@@ -20,6 +20,8 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Union des années plutôt qu'une année de référence :** un masque calé sur 2014-2018 effacerait les zones éclairées après le choc, comme la zone d'activités (H3).
 - **La série non filtrée est gardée aussi** (`sol_brut`) pour un test de robustesse.
 - **Qualité :** `part_sans_obs` donne la part des pixels éclairés sans observation dans le mois. On écarte le mois au-delà de 50 % (seuil provisoire, à calibrer sur les données).
+  - **Constat sur l'extraction du 22/11/2026 :** `part_sans_obs` n'est positive que pour 2 mois sur 3 519 (Mirleft 2018-06 : 0,20 ; Alliyene 2026-03 : 0,05) et ne dépasse jamais 50 %. `cf_cvg_moy` va de 1,8 à 43,9 observations par mois, avec une médiane de 13,7. Le seuil n'écarte donc aucun mois ; on le garde comme garde-fou.
+  - **Effet du masque :** il compte surtout pour les communes rurales. Chez Mirleft, la radiance des pixels éclairés ne représente que 24 % de la somme brute (médiane mensuelle) ; le reste est du bruit de fond.
 - La désaisonnalisation (STL) se fait ensuite, dans `src/clean`.
 
 ## D3 (22/11/2026) : limites communales GADM 4.1, niveau 4
@@ -65,6 +67,20 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Figure :** `reports/figures/01_viirs_brut_traitees_vs_donneuses.png`.
 - **Calcul :** indice base 100 = moyenne 2014-2018 de chaque commune, moyenne mobile centrée sur 12 mois, donneuses résumées par leur médiane et leur écart interquartile.
 - **Statut :** c'est une figure **descriptive**, pas l'estimation causale. Ni la désaisonnalisation ni la validation contre le RGPH ne sont encore faites.
+- **Indice moyen par phase** (non lissé, sortie de `plot_viirs_brut` du 22/11/2026) :
+
+  | Phase | Fnideq | M'diq | Martil | Médiane donneuses |
+  |---|---|---|---|---|
+  | Avant (2014-01 à 2019-09) | 100,5 | 101,6 | 101,4 | 102,3 |
+  | Fin contrebande, frontière ouverte | 82,9 | 95,9 | 94,0 | 118,3 |
+  | Frontière fermée | 77,8 | 86,1 | 87,4 | 116,4 |
+  | Réouverture + zone d'activités | 66,1 | 74,5 | 76,7 | 133,0 |
+
+- **Moment de la rupture :** on divise chaque mois par la moyenne du même mois calendaire sur 2014-2018, ce qui retire la saisonnalité.
+  - Fnideq passe de 102 en octobre 2019 à 73 en novembre et 75 en décembre, donc avant la fermeture Covid de mars 2020.
+  - Sur les mêmes mois, la médiane des donneuses reste entre 105 et 108.
+  - Les valeurs mensuelles sont bruitées (Fnideq remonte à 101 en février 2020) : à confirmer avec la STL et le contrôle synthétique.
+- **Limite du lissage :** la moyenne mobile centrée sur 12 mois mélange les 6 mois qui précèdent et les 6 qui suivent chaque date. Sur la courbe, la baisse de Fnideq semble donc commencer dès la mi-2019, avant le traitement. C'est en grande partie un artefact du lissage, pas une baisse anticipée.
 
 ## Points ouverts
 
@@ -72,3 +88,23 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - Effet probable : un écart Fnideq-synthétique sous-estimé, donc un biais conservateur.
   - Test prévu : retirer une bande tampon de 2 km autour de Sebta.
 - **Validation de l'indicateur :** la comparer aux variations RGPH 2014→2024 (population, actifs occupés) commune par commune. C'est l'étape suivante, une fois les tables HCP récupérées.
+- **Passage à l'éclairage LED (confusion possible) :** le capteur VIIRS DNB capte mal la lumière bleue des LED blanches (Kyba et al., 2017, *Science Advances*). Remplacer l'éclairage public au sodium par des LED fait donc baisser la radiance mesurée, même à activité égale.
+  - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
+  - **À faire :** chercher les programmes d'éclairage LED de Fnideq, M'diq, Martil et Tétouan, avec leurs dates, et croiser avec le bâti (GHSL) et Ookla, que la technologie d'éclairage n'affecte pas.
+- **Tétouan baisse autant que les traitées.** Moyenne annuelle de `sol_masque`, base 100 = 2014-2018, calcul du 22/11/2026 :
+
+  | | 2019 | 2022 | 2025 |
+  |---|---|---|---|
+  | Fnideq | 98 | 73 | 65 |
+  | M'diq | 108 | 77 | 75 |
+  | Martil | 106 | 80 | 80 |
+  | Tétouan Al Azhar | 98 | 65 | 57 |
+  | Tétouan Sidi Al Mandri | 120 | 75 | 73 |
+  | Médiane des 15 donneuses | 115 | 124 | 140 |
+
+  - Cela confirme qu'il faut exclure Tétouan des donneuses (D4).
+  - Il faut ensuite trancher entre deux explications : un choc qui touche toute l'aire de Tétouan, ou un effet local comme les LED (point précédent).
+- **Deux donneuses bruitées :**
+  - Sidi Ifni : 24 mois s'écartent de plus de 50 % sous sa médiane mobile de 13 mois, surtout de mai à septembre. La cause n'est pas vérifiée.
+  - Mehdia : 15 écarts de ce type ; la commune ne fait que 22 pixels.
+  - À surveiller dans les poids du contrôle synthétique ; prévoir un test de robustesse sans elles.
