@@ -1,0 +1,167 @@
+# CLAUDE.md : Datathon Data-Territoires 2026, projet « Fnideq après la contrebande »
+
+Ce fichier donne à Claude Code tout le contexte du projet. Lis-le en entier avant toute action.
+Les documents de référence sont dans `docs/` :
+- `Datathon_Fnideq_dossier_equipe.pdf` : dossier projet complet de 14 pages, la référence principale.
+- `poster_datathon.pdf` : l'affiche officielle du concours.
+
+---
+
+## 1. Qui je suis et comment travailler avec moi
+
+- **Zakariae Bouyaknifen (ALTIDORE)**, élève ingénieur en Data Science à l'INSEA (Rabat), promotion 2024–2027. J'ai fait la prépa MP.
+- Je vise un poste en finance quantitative ou en conseil data et IA. J'ai déjà construit un « fear index » pour le marché MASI pendant un stage chez Ecofinance Analytics.
+- Je maîtrise Python, R, l'économétrie (MCO, tests) et les GLM. La géomatique et la télédétection sont plus nouvelles pour moi : explique les choix dans ces domaines.
+- **Style attendu :** réponses concises et directes. Je veux des livrables prêts à l'emploi : du code qui tourne, des textes à coller tels quels. Pas de longues questions préalables : fais un choix raisonnable et signale-le.
+- **Langues :** je te parle en français ou en anglais. Tous les livrables du concours (rapport, slides, tableau de bord, README) sont **en français**.
+- **Ma machine :** Windows 11. J'ai deux PC portables, un ASUS ROG Zephyrus G16 et un MSI Cyborg 15. Les commandes doivent marcher sous Windows (PowerShell) ou proposer une alternative.
+
+## 2. Le concours
+
+- **Organisateurs :** le Haut-Commissariat au Plan (HCP), direction régionale Tanger-Tétouan-Al Hoceima (TTA), et ses partenaires. Contact : forumdata@hcp.ma.
+- **Principe :** croiser les données officielles du HCP avec au moins une source **non conventionnelle** (satellite, web scraping, mobilité…) pour éclairer une question territoriale de la région TTA.
+- **Calendrier :**
+
+  | Étape | Date |
+  |---|---|
+  | Candidature (faite) | 30 oct. 2026 |
+  | Lancement | 2 nov. 2026 |
+  | Mi-parcours | 23 nov. 2026 |
+  | Dépôt des livrables | 4 déc. 2026 |
+  | Finale (pitch de 10 min, FST Tanger) | 14 déc. 2026 |
+  | Remise des prix | 15 déc. 2026 |
+
+- **Livrables :**
+  - un dataset propre avec son dictionnaire des variables ;
+  - le code documenté sur Git ;
+  - un rapport de 5 à 10 pages ;
+  - des slides ;
+  - un pitch de 10 minutes.
+- **Ce que le jury valorise :**
+  - une question territoriale précise ;
+  - un constat qui va au-delà de la moyenne nationale ;
+  - un vrai croisement entre données officielles et non conventionnelles ;
+  - une utilité pour les décideurs ;
+  - un travail reproductible.
+
+## 3. L'équipe
+
+| Membre | Rôle | Garant de |
+|---|---|---|
+| Zakariae Bouyaknifen (INSEA) | Coordination, modélisation causale (contrôle synthétique, DiD, placebos), rapport et pitch | Résultats causaux et rapport |
+| Adam Daoudi | Satellite et géomatique (Google Earth Engine, VIIRS, Sentinel, QGIS) | Indicateur d'activité et cartes |
+| Mouad Aoussar | Collecte HCP, scraping, OSM, pipeline de données, repo Git, tableau de bord Streamlit | Dataset, tableau de bord et Git |
+
+## 4. Le projet
+
+**Titre :** *Fnideq après la contrebande : mesurer la reconversion économique d'un territoire frontalier par les données satellitaires.*
+**Thématique officielle :** 05, « Économie territoriale en temps quasi réel ».
+
+**Question centrale :** six ans après la fin de la contrebande avec Sebta, l'économie des communes littorales de la préfecture de M'diq-Fnideq (Fnideq, M'diq, Martil) s'est-elle reconvertie ? Ou a-t-elle durablement décroché par rapport à des communes comparables ?
+
+**Chronologie du choc :**
+- **2019 :** fermeture du couloir des porteurs à Bab Sebta, fin de la contrebande dite « vivrière ».
+- **2020 :** Covid et fermeture totale de la frontière.
+- **Avril 2022 :** création de la zone d'activités économiques de Fnideq, une zone franche d'environ 10 ha.
+- **Mai 2022 :** réouverture de la frontière aux personnes, sans la contrebande.
+- **RGPH 2014 et 2024 :** les mesures officielles avant et après le choc.
+
+**Hypothèses :**
+- **H1, décrochage :** après 2019, l'activité de Fnideq passe sous sa trajectoire contrefactuelle.
+- **H2, hétérogénéité :** Fnideq est la plus touchée ; M'diq et Martil, plus touristiques, le sont moins.
+- **H3, reconversion partielle :** la zone d'activités de 2022 n'a refermé qu'une partie de l'écart.
+- **H4, impact social :** le choc est visible dans la pauvreté multidimensionnelle et l'emploi entre 2014 et 2024.
+
+**Périmètre :**
+- **Communes traitées :** Fnideq, M'diq et Martil. On ajoute Belyounech et Alliyene si les données le permettent.
+- **Communes donneuses :** des communes côtières non frontalières, par exemple Assilah, Larache, Oued Laou ou Al Hoceima, y compris hors région si besoin.
+- **Exclure Nador**, touchée par la fin de la contrebande avec Melilla.
+- **Période :** 2014 à 2026, au pas mensuel pour le satellite.
+
+## 5. Les données
+
+**Données officielles (HCP) :** base régionale bds-tanger.hcp.ma et site hcp.ma/region-tanger.
+- **RGPH 2004, 2014 et 2024, par commune :** population, structure par âge, activité, chômage, habitat.
+- **Cartographie de la pauvreté multidimensionnelle 2014 et 2024, par commune.**
+- **Cartographie des établissements économiques 2023/2024.**
+- **Comptes régionaux, emploi régional et IPC de Tétouan :** pour valider l'indicateur.
+
+**Données non conventionnelles :**
+- **Lumières nocturnes VIIRS mensuelles 2014–2026 : c'est le cœur de l'indicateur.**
+  - Options : NASA Black Marble VNP46A3 (librairie Python `blackmarblepy`) ou les composites mensuels NOAA VIIRS DNB disponibles sur Google Earth Engine.
+  - Vérifier l'identifiant exact de la collection avant de coder.
+- **Sentinel-2 et couches de bâti** (GHSL, Google Open Buildings) : construction autour de la zone d'activités.
+- **OpenStreetMap et scraping** (annonces de locaux commerciaux, offres d'emploi, commerces) : décrit la situation actuelle. On ne peut pas reconstruire le passé ainsi.
+- **Ookla Open Data** (bucket S3 public `s3://ookla-open-data`, tuiles d'environ 600 m, trimestriel) : proxy complémentaire de présence.
+- **Limites communales :** à trouver (HCP, HDX ou OSM `admin_level`). Documenter la source retenue.
+
+**Point de vigilance (Banque mondiale, M. Roberts 2021, cas du Maroc) :** les lumières nocturnes ne suivent le PIB qu'après avoir retiré le bruit de fond et la saisonnalité. Elles donnent bien la **direction** des variations, moins leur **ampleur**. Il faut donc valider l'indicateur avec le RGPH et le croiser avec le bâti et Ookla.
+
+## 6. La méthode
+
+1. **Collecte :** Earth Engine, API, scraping.
+2. **Nettoyage :** retrait du bruit VIIRS (seuil, masque), désaisonnalisation (STL), agrégation par commune, harmonisation des noms de communes.
+3. **Indicateur :** indice d'activité mensuel par commune (base 100), validé contre les variations RGPH 2014→2024.
+4. **Inférence causale :**
+   - contrôle synthétique (`pysyncon` ou `SparseSC`), plus une différence-de-différences en secours ;
+   - **trois phases :** 2019 (fin de la contrebande), 2020–2022 (frontière fermée), à partir de 2022 (réouverture et zone d'activités) ;
+   - **le Covid est un choc commun** aux donneuses : il se neutralise dans la comparaison ;
+   - **tests placebo** sur chaque donneuse (in-space) et sur une fausse date (in-time), avec le ratio RMSPE post/pré.
+5. **Visualisation :** cartes des écarts (QGIS ou geopandas), graphiques, tableau de bord Streamlit.
+
+**Stack :** Python (pandas, geopandas, rasterio, statsmodels, scikit-learn, pysyncon), Google Earth Engine (API Python), QGIS, Streamlit, Git et GitHub.
+
+## 7. Structure de repo proposée
+
+```
+data/raw/          # brut, jamais modifié (gitignoré si lourd)
+data/processed/    # séries propres + dictionnaire des variables
+notebooks/         # exploration, numérotés 01_, 02_…
+src/               # code réutilisable (collect/, clean/, indicator/, causal/, viz/)
+app/               # tableau de bord Streamlit
+reports/           # rapport, slides, figures
+docs/              # dossier projet, poster, DECISIONS.md
+```
+
+Tiens à jour `docs/DECISIONS.md` : chaque choix méthodologique, daté et justifié. Ce fichier sert à rédiger le rapport.
+
+## 8. Règles pour Claude
+
+- **N'invente jamais de données ni de chiffres.** Chaque statistique citée dans le rapport ou les slides doit avoir une source vérifiable. Si une donnée manque, dis-le.
+- Le code doit être reproductible : chemins relatifs, `requirements.txt`, seeds fixées, README qui explique comment tout relancer.
+- Garder la cohérence avec le dossier projet et les réponses de candidature ci-dessous. Si on s'en écarte, le noter dans `DECISIONS.md`.
+- Priorité au livrable qui marche avant le livrable parfait. Les analyses doivent être gelées le **1er décembre**.
+
+## 9. État d'avancement au 22 novembre 2026 (À REMPLIR PAR ZAKARIAE)
+
+> Le mi-parcours a lieu le 23 novembre. Complète cette section avant de lancer Claude Code.
+- Données déjà récupérées : …
+- Indicateur d'activité : …
+- Modèle causal : …
+- Tableau de bord : …
+- Retours des mentors / ateliers : …
+- Lien du repo GitHub : …
+- Blocages actuels : …
+
+## 10. Réponses envoyées dans le formulaire de candidature (référence de cohérence)
+
+**Résumé :** La fermeture du passage de Bab Sebta aux porteurs en 2019, puis de la frontière en 2020, a privé la préfecture de M'diq-Fnideq de sa principale activité économique informelle. La zone d'activités économiques de Fnideq, lancée en 2022, devait assurer la reconversion du territoire. Notre projet évalue cet effet en croisant les données officielles du HCP (RGPH 2014 et 2024, emploi, pauvreté multidimensionnelle communale) avec des sources non conventionnelles : luminosité nocturne mensuelle VIIRS (2014–2026), évolution du bâti par imagerie satellite et scraping d'annonces commerciales et d'emploi. Une méthode de contrôle synthétique construit une « Fnideq contrefactuelle » à partir de communes côtières comparables, afin d'isoler l'effet de la fermeture de celui du Covid. Livrables : un indicateur d'activité infra-annuel par commune, une mesure de l'écart à la trajectoire attendue et un tableau de bord d'aide à la décision.
+
+**Problématique :** Six ans après la fin de la contrebande, l'économie des communes littorales de la préfecture de M'diq-Fnideq (Fnideq, M'diq, Martil) s'est-elle reconvertie, ou a-t-elle durablement décroché ? Ce territoire frontalier a subi un choc unique au Maroc : la disparition brutale d'une économie informelle installée depuis des décennies. Ce choc reste invisible dans les moyennes nationales et régionales, tirées par la dynamique de Tanger et de Tanger Med. Les statistiques officielles, décennales ou provinciales, ne permettent pas de suivre cette transition en temps réel. Nous mesurons l'écart entre la trajectoire observée et celle attendue sans le choc, pour orienter les politiques de reconversion.
+
+**Utilisateurs visés :**
+- la préfecture de M'diq-Fnideq ;
+- le Conseil régional TTA et son agence d'exécution des projets ;
+- le CRI Tanger-Tétouan-Al Hoceima ;
+- le gestionnaire de la zone d'activités de Fnideq ;
+- l'ANAPEC ;
+- la direction régionale du HCP.
+
+## 11. Sources clés
+
+- HCP, direction régionale TTA : page du datathon, notes RGPH 2024 et cartographie de la pauvreté multidimensionnelle 2014–2024.
+- Banque mondiale, M. Roberts (2021), *Tracking Economic Activity in Response to the COVID-19 Crisis Using Nighttime Lights – The Case of Morocco*, WPS 9538.
+- Médias24 (2020), entretien avec A. R. Chami (CESE) sur la contrebande.
+- Finances News Hebdo, « Zone d'activités économiques de Fnideq : bon démarrage, mais… ».
+- Hespress (2022), sur la réouverture de Bab Sebta.
+- SNRT News, sur la zone économique de Fnideq.
