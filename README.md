@@ -1,0 +1,80 @@
+# Fnideq après la contrebande
+
+**Datathon Data-Territoires 2026 (HCP, direction régionale Tanger-Tétouan-Al Hoceima), thématique 05 : économie territoriale en temps quasi réel.**
+
+Six ans après la fin de la contrebande avec Sebta (octobre 2019), l'économie des communes littorales de la préfecture de M'diq-Fnideq (Fnideq, M'diq, Martil) s'est-elle reconvertie, ou a-t-elle durablement décroché par rapport à des communes côtières comparables ?
+
+**Méthode :**
+- un indicateur d'activité mensuel par commune, construit à partir des lumières nocturnes VIIRS (2014-2026) ;
+- sa validation avec le RGPH 2014/2024 du HCP ;
+- un contrôle synthétique, avec tests placebo, pour séparer l'effet de la fin de la contrebande de celui du Covid.
+
+Équipe : Zakariae Bouyaknifen (INSEA), Adam Daoudi, Mouad Aoussar.
+
+## Structure
+
+```
+config/communes.csv   communes traitées / donneuses / exclues (jointure par GID_4)
+data/raw/             données brutes, jamais modifiées (GADM gitignoré : licence)
+data/processed/       données propres + dictionnaire des variables
+notebooks/            exploration, numérotés 01_, 02_…
+src/collect/          collecte : limites communales, VIIRS (Earth Engine)
+src/clean/            nettoyage : seuils, désaisonnalisation STL
+src/indicator/        indice d'activité par commune
+src/causal/           contrôle synthétique, DiD, placebos
+src/viz/              figures
+app/                  tableau de bord Streamlit
+reports/figures/      figures du rapport et des slides
+docs/                 dossier projet, poster, DECISIONS.md (journal des choix)
+```
+
+## Installation (Windows, PowerShell, Python 3.13)
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Si PowerShell bloque `Activate.ps1`, remplace `python` par `.\.venv\Scripts\python.exe` dans les commandes ci-dessous.
+
+## Reproduire les résultats
+
+Toutes les commandes se lancent depuis la racine du repo.
+
+**1. Limites communales.** Le script télécharge GADM 4.1 (264 Ko) puis écrit `data/processed/communes.geojson` :
+
+```powershell
+python -m src.collect.boundaries
+```
+
+**2. Lumières nocturnes VIIRS** (Google Earth Engine). Il faut un projet Google Cloud enregistré pour Earth Engine ; l'usage académique est gratuit : <https://code.earthengine.google.com/register>.
+
+```powershell
+earthengine authenticate
+python -m src.collect.viirs_gee --project TON-ID-PROJET
+```
+
+Sortie : `data/raw/viirs/viirs_mensuel_communes.csv`, une ligne par commune et par mois. Les variables sont décrites en tête de `src/collect/viirs_gee.py`.
+
+**3. Première figure** (traitées vs donneuses) :
+
+```powershell
+python -m src.viz.plot_viirs_brut
+```
+
+Sortie : `reports/figures/01_viirs_brut_traitees_vs_donneuses.png` et, dans la console, l'indice moyen par phase.
+
+Au tout premier lancement, matplotlib construit son cache de polices, ce qui peut prendre plusieurs minutes. Les lancements suivants sont rapides.
+
+## Sources
+
+**Données :**
+- NOAA VIIRS DNB, composites mensuels `VCMSLCFG` et annuels VNL V2.1/V2.2, via Google Earth Engine ;
+- GADM 4.1 pour les limites communales ;
+- HCP : RGPH 2014 et 2024, cartographie de la pauvreté multidimensionnelle (à venir).
+
+**Références :**
+- Roberts, M. (2021), *Tracking Economic Activity in Response to the COVID-19 Crisis Using Nighttime Lights – The Case of Morocco*, Banque mondiale, WPS 9538.
+
+Tous les choix méthodologiques sont justifiés dans [docs/DECISIONS.md](docs/DECISIONS.md).

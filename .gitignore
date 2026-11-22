@@ -1,0 +1,18 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Systèmes
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Données brutes lourdes ou non redistribuables
+# GADM : licence non redistribuable -> on versionne le script, pas le fichier
+data/raw/boundaries/
+data/processed/communes.geojson
+data/raw/**/*.tif
+data/raw/**/*.zip

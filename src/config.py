@@ -1,0 +1,42 @@
+"""Chemins et constantes partagés par tout le projet.
+
+Tous les chemins sont relatifs à la racine du repo : les scripts marchent
+quel que soit le dossier d'où on les lance (python -m src.xxx depuis la racine).
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# --- Dossiers -------------------------------------------------------------
+CONFIG_DIR = ROOT / "config"
+DATA_RAW = ROOT / "data" / "raw"
+DATA_PROCESSED = ROOT / "data" / "processed"
+FIGURES_DIR = ROOT / "reports" / "figures"
+
+# --- Fichiers -------------------------------------------------------------
+COMMUNES_CSV = CONFIG_DIR / "communes.csv"            # sélection traitées / donneuses
+GADM_ZIP = DATA_RAW / "boundaries" / "gadm41_MAR_4.json.zip"
+GADM_URL = "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_MAR_4.json.zip"
+COMMUNES_GEOJSON = DATA_PROCESSED / "communes.geojson"
+VIIRS_CSV = DATA_RAW / "viirs" / "viirs_mensuel_communes.csv"
+
+# --- Earth Engine ---------------------------------------------------------
+# Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
+VIIRS_MONTHLY = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"
+# Annuels « masqués » (fond et feux retirés) pour construire le masque des pixels éclairés.
+VIIRS_ANNUAL = ["NOAA/VIIRS/DNB/ANNUAL_V21", "NOAA/VIIRS/DNB/ANNUAL_V22"]
+VIIRS_SCALE_M = 463.83  # résolution native (15 secondes d'arc)
+DATE_DEBUT = "2014-01-01"
+DATE_FIN = "2026-12-01"  # borne exclusive ; le dernier mois disponible est pris automatiquement
+
+# --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
+# Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
+DATE_FIN_CONTREBANDE = "2019-10"
+# Fermeture totale de la frontière (Covid) : mois exact À SOURCER avant le rapport.
+DATE_FERMETURE_FRONTIERE = "2020-03"
+# Zone d'activités économiques de Fnideq : avril 2022 (dossier projet).
+DATE_ZAE = "2022-04"
+# Réouverture aux personnes : mai 2022 (dossier projet).
+DATE_REOUVERTURE = "2022-05"
+
+SEED = 42

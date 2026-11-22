@@ -1,0 +1,24 @@
+gid_4,commune,nom_gadm,type_commune,province_2015,region_2015,statut,note
+MAR.14.5.2.1_1,Fnideq,Fnidq,urbaine,M'diq-Fnideq,Tanger-Tétouan-Al Hoceima,traitee,Commune frontalière avec Sebta
+MAR.14.5.3.1_1,M'diq,M'Diq,urbaine,M'diq-Fnideq,Tanger-Tétouan-Al Hoceima,traitee,
+MAR.14.5.4.1_1,Martil,Martil,urbaine,M'diq-Fnideq,Tanger-Tétouan-Al Hoceima,traitee,
+MAR.14.5.1.2_1,Alliyene,Allyene,rurale,M'diq-Fnideq,Tanger-Tétouan-Al Hoceima,traitee,Rurale : signal faible attendu
+MAR.14.4.3.1_1,Assilah,Assilah,urbaine,Tanger-Assilah,Tanger-Tétouan-Al Hoceima,donneuse,
+MAR.14.3.4.1_1,Larache,Larache,urbaine,Larache,Tanger-Tétouan-Al Hoceima,donneuse,
+MAR.14.5.5.1_1,Oued Laou,OuadLaou,urbaine,Tétouan,Tanger-Tétouan-Al Hoceima,donneuse,Proche de Tétouan : contamination possible
+MAR.15.1.3.1_1,Al Hoceima,AlHoceima,urbaine,Al Hoceima,Tanger-Tétouan-Al Hoceima,donneuse,Hirak 2016-2017 dans la période pré
+MAR.4.1.4.1_1,Mehdia,Mehdia,urbaine,Kénitra,Rabat-Salé-Kénitra,donneuse,
+MAR.4.1.10.4_1,Moulay Bousselham,MoulayBousselham,rurale,Kénitra,Rabat-Salé-Kénitra,donneuse,
+MAR.11.4.4.1_1,Skhirate,Skhirate,urbaine,Skhirate-Témara,Rabat-Salé-Kénitra,donneuse,
+MAR.11.4.3.1_1,Harhoura,Harhoura,urbaine,Skhirate-Témara,Rabat-Salé-Kénitra,donneuse,
+MAR.1.1.4.1_1,Bouznika,Bouznika,urbaine,Benslimane,Casablanca-Settat,donneuse,
+MAR.2.1.4.1_1,El Jadida,ElJadida,urbaine,El Jadida,Casablanca-Settat,donneuse,
+MAR.2.1.3.1_1,Azemmour,Azemmour,urbaine,El Jadida,Casablanca-Settat,donneuse,
+MAR.2.1.10.3_1,Oualidia,Loualidia,rurale,Sidi Bennour,Casablanca-Settat,donneuse,
+MAR.8.4.4.1_1,Essaouira,Essaouira,urbaine,Essaouira,Marrakech-Safi,donneuse,
+MAR.12.6.5.1_1,Sidi Ifni,SidiIfni,urbaine,Sidi Ifni,Guelmim-Oued Noun,donneuse,
+MAR.12.6.2.4_1,Mirleft,Mirleft,rurale,Sidi Ifni,Guelmim-Oued Noun,donneuse,
+MAR.14.5.6.1_1,Tétouan Al Azhar,TetouanAlAzhar,urbaine,Tétouan,Tanger-Tétouan-Al Hoceima,voisine,Exclue des donneuses : économie liée à la contrebande (contamination)
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,TetouanSidiAlMandri,urbaine,Tétouan,Tanger-Tétouan-Al Hoceima,voisine,Exclue des donneuses : économie liée à la contrebande (contamination)
+MAR.10.4.6.1_1,Nador,Nador,urbaine,Nador,Oriental,autre_frontaliere,Choc comparable (Melilla) : réplication possible. Jamais donneuse
+MAR.10.4.5.1_1,Beni Ansar,BniAnsar,urbaine,Nador,Oriental,autre_frontaliere,Frontalière avec Melilla. Jamais donneuse
