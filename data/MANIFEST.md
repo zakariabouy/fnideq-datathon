@@ -17,6 +17,7 @@ Get-FileHash data\raw\viirs\viirs_mensuel_communes.csv
 | `data/raw/hcp/pauvrete_multidimensionnelle_2014_2024.xls` | HCP, base de la cartographie de la pauvreté multidimensionnelle 2014 et 2024 (mai 2025), toutes les communes du Maroc | téléchargement manuel | 23/11/2026 | 6 529 536 octets | `25f99b881e4ba3a74f7b54e853916c27c023f6ce5229e36e5b60c004fb960311` |
 | `data/processed/hcp_communes.csv` | Extrait des trois fichiers HCP ci-dessus pour nos 23 communes (D9) | `python -m src.collect.hcp` | 23/11/2026 | 3 472 octets (23 lignes) | `5aeb35ac8217273d8a2e79604502a2860a6991f0bd906ce18b73cdbdb8caa1b6` |
 | `data/processed/indice_mensuel.csv` | Dérivé du fichier VIIRS ci-dessus (indice corrigé de la saisonnalité, D7) | `python -m src.indicator.indice` | 23/11/2026 | 243 516 octets (3 519 lignes) | `5428648d6668f96b2219d5c909aa15f307da00ca700809e232c4d0c040d40c51` |
+| `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv` | Dynamic World V1 (`GOOGLE/DYNAMICWORLD/V1`, Sentinel-2, 10 m), probabilité « built », via Google Earth Engine | `python -m src.collect.dynamicworld_gee --project fnideq-datathon` | 23/11/2026 | 277 863 octets (3 128 lignes, 23 communes, 2015-07 → 2026-10) | `0ae4b9c1233e3350811be4fddec652799e0d7b2dcbd83f54ab9f9bd8f2648dc7` |
 
 ## Fichiers non versionnés (licence GADM), régénérés par script
 

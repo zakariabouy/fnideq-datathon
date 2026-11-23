@@ -256,6 +256,25 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - dans la troisième (sans Oued Laou), Fnideq n'est que 2ᵉ ou 3ᵉ sur 15, derrière Larache ;
 - retirer les donneuses que la validation désigne comme douteuses **renforce** l'effet ; leur présence le tirait plutôt vers le bas.
 
+## D12 (23/11/2026, Adam) : bâti mensuel par commune avec Dynamic World
+
+- **Pourquoi :** les lumières ne disent pas si la ville a continué à se construire. Le bâti donne un deuxième indicateur satellite, **insensible à l'éclairage**. Il sert à :
+  - l'analyse « structure » : construction après 2019, zones d'activités (H3) ;
+  - trancher la piste LED (Points ouverts) : si le bâti ne décroche pas alors que la lumière décroche, la baisse de lumière peut venir de l'éclairage plutôt que de l'économie.
+- **Source :** `GOOGLE/DYNAMICWORLD/V1` (Sentinel-2, 10 m). Probabilité de 9 classes pour chaque pixel sans nuage, à chaque passage. Vérifié le 23/11/2026 : images de 2015-07 à 2026-11 sur Fnideq, 8 à 13 images par mois.
+- **Écartés :**
+  - indices bruts (NDBI…) : ils confondent sol nu et bâti, fréquent dans nos communes méditerranéennes ;
+  - GHSL : les années 2020 et 2025 sont modélisées (voir SOURCES_DONNEES.md) ;
+  - **Google Open Buildings Temporal** (`GOOGLE/Research/open-buildings-temporal/v1`, nombre et hauteur des bâtiments, 2016-2023) : **le Maroc n'est pas couvert**. Test du 23/11/2026 : les tuiles existent, mais tous les pixels sont masqués à Fnideq, Tanger, Casablanca, Marrakech, Agadir et Laâyoune, alors que Tunis, Le Caire, Dakar et Nouakchott ont des valeurs. Dynamic World, agrégé par an, le remplace.
+- **Calcul :** moyenne mensuelle de la probabilité « built » par pixel, puis par commune :
+  - `part_bati` : part de la surface observée où cette moyenne est d'au moins 0,5 ;
+  - `proba_bati_moy` : moyenne de la probabilité, sans seuil (test de sensibilité au seuil) ;
+  - `part_observee` et `n_images` pour juger de la qualité du mois.
+- **Limites :**
+  - 2015-2016 : un seul satellite Sentinel-2, donc moins d'images par mois ;
+  - Dynamic World voit l'**emprise** du bâti, pas sa hauteur ni son occupation. Un entrepôt vide compte comme du bâti. C'est pourquoi on le lit **avec** les lumières, pas à leur place ;
+  - la série mensuelle est bruitée : à lisser ou à agréger par trimestre ou par an avant de l'interpréter.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

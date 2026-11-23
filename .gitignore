@@ -16,3 +16,6 @@ data/raw/boundaries/
 data/processed/communes.geojson
 data/raw/**/*.tif
 data/raw/**/*.zip
+
+# Dynamic World : cache mois par mois
+data/raw/dynamicworld/_mois/
