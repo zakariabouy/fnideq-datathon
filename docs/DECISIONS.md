@@ -185,6 +185,49 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - Al Hoceima baisse de 11 %.
 - **Prochaine étape :** la validation de l'indicateur. On compare la variation des lumières entre 2014 et 2024 à celle de la population et des ménages, commune par commune.
 
+## D10 (23/11/2026) : validation de l'indicateur face au RGPH 2014 → 2024
+
+**Script :** `python -m src.indicator.validation`. Sorties : `reports/tables/validation_rgph*.csv` et `reports/figures/03_validation_lumieres_rgph.png`.
+
+- **Unité :** la commune du HCP, soit 22 communes, les deux unités GADM de Tétouan étant additionnées.
+- **Lumières :** moyenne annuelle de `sol_masque` en 2014 et en 2024. On prend les années civiles : les deux recensements ont eu lieu en septembre.
+- **Variations en logarithme** (2024 / 2014) des lumières, de la population et des ménages. Le nombre de ménages est la variable principale : un ménage occupe un logement, donc éclaire, alors que la taille des ménages baisse partout.
+- **Statistiques :** corrélations de Pearson et de Spearman, et une régression MCO Δln(lumières) = a + b Δln(ménages) avec écarts-types HC1. Avec n = 22, les p-valeurs sont indicatives.
+
+**Résultats** (calcul du 23/11/2026) :
+
+| Comparaison | n | Pearson (p) | Spearman (p) |
+|---|---|---|---|
+| Variations : lumières et ménages | 22 | 0,43 (0,045) | 0,49 (0,020) |
+| Variations : lumières et population | 22 | 0,34 (0,117) | 0,44 (0,039) |
+| Variations : lumières et ménages, donneuses seules | 15 | 0,45 (0,094) | 0,60 (0,018) |
+| Niveaux 2024 : lumières et population | 22 | 0,61 (0,003) | 0,76 (< 0,001) |
+
+- **Élasticité des lumières aux ménages :** b = 0,68 (écart-type HC1 0,23, p = 0,004), R² = 0,19.
+- **Lecture : validation partielle.** Les lumières suivent la *direction* des changements démographiques : plus de ménages, plus de lumière. Elles en suivent moins l'*ampleur* (R² de 0,19). C'est le constat de Roberts (Banque mondiale, 2021) pour le Maroc.
+- **Tout le secteur de Tétouan tombe nettement sous la droite.** La lumière y baisse alors que les ménages augmentent :
+
+  | Commune | Lumières | Ménages |
+  |---|---|---|
+  | Tétouan | −31,5 % | +22,9 % |
+  | Fnideq | −26,7 % | +8,5 % |
+  | Oued Laou | −21,1 % | +29,2 % |
+  | M'diq | −18,7 % | +30,2 % |
+  | Martil | −16,3 % | +62,2 % |
+
+  Essaouira, loin de la frontière, présente le même profil : −16,3 % de lumière pour +21,8 % de ménages.
+- **Deux explications possibles, à départager :**
+  1. Le choc a réduit l'activité par ménage dans tout le secteur de Tétouan. C'est cohérent avec H1, et avec la dépendance de Tétouan à la contrebande (D4).
+  2. Un changement de l'éclairage public (LED) fait baisser la radiance mesurée à activité égale. Le cas d'Essaouira montre qu'une baisse de lumière avec des ménages en hausse peut exister sans contrebande.
+- **Conséquence pour le contrôle synthétique (D8) :**
+  - Oued Laou est dans le secteur touché : c'est une donneuse probablement contaminée. Cela renforce le test sans elle.
+  - Essaouira pèse 0,16 dans Fnideq synthétique, et 0,51 sans Oued Laou. Si sa lumière est artificiellement basse, la synthétique est tirée vers le bas et l'effet est **sous-estimé**.
+  - À tester : la spécification sans Oued Laou ni Essaouira.
+- **Tests qui départageront :**
+  - le bâti mensuel avec Dynamic World (Adam), insensible à l'éclairage ;
+  - la recherche des programmes LED de Tétouan, Martil, M'diq, Fnideq et Essaouira ;
+  - les lumières quotidiennes Black Marble.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
