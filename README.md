@@ -71,6 +71,14 @@ Sortie : `reports/figures/01_viirs_brut_traitees_vs_donneuses.png` et, dans la c
 
 Au tout premier lancement, matplotlib construit son cache de polices, ce qui peut prendre plusieurs minutes. Les lancements suivants sont rapides.
 
+**Contours des zones d'activités** (ZAEF depuis OpenStreetMap, Haidara détectée avec Dynamic World) :
+
+```powershell
+python -m src.collect.zones_activites --project TON-ID-PROJET
+```
+
+Sortie : `data/processed/zones_activites.geojson`. Voir `docs/DECISIONS.md`, D10.
+
 ## Sources
 
 **Données :**
