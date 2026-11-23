@@ -21,6 +21,9 @@ GADM_URL = "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_MAR_4.json.zip"
 COMMUNES_GEOJSON = DATA_PROCESSED / "communes.geojson"
 VIIRS_CSV = DATA_RAW / "viirs" / "viirs_mensuel_communes.csv"
 INDICE_CSV = DATA_PROCESSED / "indice_mensuel.csv"     # src.indicator.indice
+HCP_DIR = DATA_RAW / "hcp"                             # fichiers Excel du HCP (SOURCE.md)
+CORRESPONDANCE_HCP_CSV = CONFIG_DIR / "correspondance_hcp.csv"
+HCP_CSV = DATA_PROCESSED / "hcp_communes.csv"          # src.collect.hcp
 
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.

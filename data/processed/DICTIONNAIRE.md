@@ -56,6 +56,39 @@ Une ligne par commune et par mois (3 519 lignes). Produit par `python -m src.ind
 
 ---
 
+## `config/correspondance_hcp.csv` : codes HCP de chaque commune
+
+Une ligne par commune (23 lignes). Sert à la jointure avec les fichiers du HCP (docs/DECISIONS.md, D9).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `gid_4`, `commune` | texte | Identifiants du projet (voir `config/communes.csv`). |
+| `nom_hcp` | texte | Nom de la commune dans les fichiers du HCP (par exemple Mehdya, Loualidia, Bni Ansar). Le script vérifie qu'il apparaît dans la ligne trouvée. |
+| `code_pop_2014` | entier | Code géographique HCP dans le fichier de population 2014, sans les points (`01.573.01.01.` devient `15730101`). |
+| `code_pop_2024` | entier | Code géographique HCP dans le fichier de population 2024. |
+| `code_pauvrete` | entier | Code géographique HCP dans la base de pauvreté multidimensionnelle. |
+| `note` | texte | Particularité de la jointure (peut être vide). |
+
+---
+
+## `data/processed/hcp_communes.csv` : population et pauvreté officielles
+
+Une ligne par commune (23 lignes). Produit par `python -m src.collect.hcp` à partir des fichiers de `data/raw/hcp/`. Sources : HCP, RGPH 2014 et 2024 (population légale), cartographie de la pauvreté multidimensionnelle 2014 et 2024 (mai 2025).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants du projet. |
+| `nom_hcp`, `code_hcp_2024` | texte, entier | | Nom et code géographique HCP de la commune (code de 2024). |
+| `unite_hcp_partagee` | booléen | | Vrai si plusieurs unités GADM correspondent à la même commune HCP (Tétouan Al Azhar et Tétouan Sidi Al Mandri). Leurs chiffres sont alors ceux de toute la commune de Tétouan : ne pas les additionner. |
+| `menages_2014`, `menages_2024` | entier | ménages | Nombre de ménages, population légale. |
+| `population_2014`, `population_2024` | entier | habitants | Population légale (RGPH 2014 et 2024). |
+| `var_population_pct`, `var_menages_pct` | réel | % | Variation entre 2014 et 2024. |
+| `mpi_2014`, `mpi_2024` | réel | 0 à 1 | Indice de pauvreté multidimensionnelle (MPI = taux × intensité). |
+| `taux_pauvrete_2014`, `taux_pauvrete_2024` | réel | % de la population | Part de la population en situation de pauvreté multidimensionnelle. |
+| `taux_vulnerabilite_2014`, `taux_vulnerabilite_2024` | réel | % de la population | Part de la population vulnérable à la pauvreté multidimensionnelle. |
+
+---
+
 ## `reports/tables/sc_*.csv` : résultats du contrôle synthétique
 
 Produits par `python -m src.causal.controle_synthetique` (docs/DECISIONS.md, D8). Les trimestres s'écrivent `AAAAQn` (par exemple `2019Q4`). Avec l'option `--exclure`, les fichiers prennent le suffixe `_sans_<nom>`.

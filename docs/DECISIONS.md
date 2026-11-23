@@ -163,6 +163,28 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - la validation RGPH ;
   - le test LED avec le bâti (Dynamic World).
 
+## D9 (23/11/2026) : données officielles du HCP et jointure avec nos communes
+
+- **Fichiers retenus**, téléchargés tels quels (sources dans `data/raw/hcp/SOURCE.md`, empreintes dans `data/MANIFEST.md`) :
+  - la population légale par commune du RGPH 2014 (découpage en 12 régions) ;
+  - la population légale par commune du RGPH 2024 ;
+  - la base de la cartographie de la pauvreté multidimensionnelle 2014 et 2024 (HCP, mai 2025).
+
+  Les trois couvrent tout le Maroc, donc aussi les donneuses hors de la région TTA.
+- **Population légale plutôt que population municipale :** c'est la seule série publiée par commune pour les deux recensements dans le même format.
+- **Jointure par code géographique HCP**, fixée commune par commune dans `config/correspondance_hcp.csv` :
+  - le script vérifie que le nom HCP attendu figure dans la ligne trouvée, et s'arrête sinon ;
+  - les codes de trois communes rurales diffèrent d'un fichier à l'autre (Allyene, Loualidia, Mirleft), d'où trois colonnes de codes ;
+  - on n'a pas fait de jointure par nom : les orthographes varient (Mehdya, Loualidia, Bni Ansar) et des homonymes existent.
+- **Tétouan :** le HCP compte une seule commune, GADM deux unités. Les deux lignes reçoivent les chiffres de toute la commune, marqués par `unite_hcp_partagee`. Pour comparer avec les lumières, il faut additionner les lumières des deux unités, pas les populations.
+- **Belyounech** existe dans les fichiers du HCP (5 296 habitants en 2014, 5 208 en 2024) mais pas dans GADM (D3). Elle reste hors analyse tant qu'on n'a pas son contour.
+- **Limite :** les limites communales ont pu changer entre 2014 et 2024. Les plus fortes hausses (Mehdia +105 %, Skhirate +105 %) sont à vérifier avant de s'en servir.
+- **Premier constat** (descriptif) :
+  - Fnideq est la seule commune traitée dont la population stagne entre 2014 et 2024 (77 436, puis 77 250, soit −0,2 %). M'diq gagne 20 % et Martil 49 % ;
+  - Nador (−2 %) et Beni Ansar (−11 %), à la frontière de Melilla, stagnent ou baissent aussi ;
+  - Al Hoceima baisse de 11 %.
+- **Prochaine étape :** la validation de l'indicateur. On compare la variation des lumières entre 2014 et 2024 à celle de la population et des ménages, commune par commune.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
