@@ -12,6 +12,10 @@ Get-FileHash data\raw\viirs\viirs_mensuel_communes.csv
 | Fichier | Source | Produit par | Date | Taille | SHA-256 |
 |---|---|---|---|---|---|
 | `data/raw/viirs/viirs_mensuel_communes.csv` | NOAA VIIRS DNB mensuel `VCMSLCFG` + masque annuel V2.1/V2.2, via Google Earth Engine | `python -m src.collect.viirs_gee` | 22/11/2026 | 488 161 octets (3 519 lignes, 23 communes, 2014-01 → 2026-09) | `5d8f65329920f528c936aa981de589623783bf24816f501142568edf91fddd7c` |
+| `data/raw/hcp/population_legale_rgph2014.xlsx` | HCP, population légale RGPH 2014 par commune (voir `data/raw/hcp/SOURCE.md`) | téléchargement manuel | 23/11/2026 | 161 714 octets | `e0a7e308c0c1e185e5bec0c080d10635b19e83216d0bf91656554c707bbf0709` |
+| `data/raw/hcp/population_legale_rgph2024.xlsx` | HCP, population légale RGPH 2024 par commune | téléchargement manuel | 23/11/2026 | 164 888 octets | `814b335bfe5cba525471f5ff92ee4a69056f49fad94679d7229c3a3de4004b2b` |
+| `data/raw/hcp/pauvrete_multidimensionnelle_2014_2024.xls` | HCP, base de la cartographie de la pauvreté multidimensionnelle 2014 et 2024 (mai 2025), toutes les communes du Maroc | téléchargement manuel | 23/11/2026 | 6 529 536 octets | `25f99b881e4ba3a74f7b54e853916c27c023f6ce5229e36e5b60c004fb960311` |
+| `data/processed/hcp_communes.csv` | Extrait des trois fichiers HCP ci-dessus pour nos 23 communes (D9) | `python -m src.collect.hcp` | 23/11/2026 | 3 472 octets (23 lignes) | `5aeb35ac8217273d8a2e79604502a2860a6991f0bd906ce18b73cdbdb8caa1b6` |
 | `data/processed/indice_mensuel.csv` | Dérivé du fichier VIIRS ci-dessus (indice corrigé de la saisonnalité, D7) | `python -m src.indicator.indice` | 23/11/2026 | 243 516 octets (3 519 lignes) | `5428648d6668f96b2219d5c909aa15f307da00ca700809e232c4d0c040d40c51` |
 
 ## Fichiers non versionnés (licence GADM), régénérés par script
