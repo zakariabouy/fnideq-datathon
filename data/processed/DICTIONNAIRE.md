@@ -43,6 +43,25 @@ Une ligne par commune et par mois, de 2014-01 à 2026-09 (3 519 lignes). Produit
 
 ---
 
+## `data/raw/blackmarble/blackmarble_mensuel_communes.csv` : lumières nocturnes NASA Black Marble
+
+Une ligne par commune et par mois, de 2014-01 à 2026-07 (3 473 lignes). Produit par `vbm/bin/python -m src.collect.blackmarble --fin 2026-07`, dans l'environnement de `requirements-blackmarble.txt`. Source : NASA Black Marble VNP46A3, collection 2 (LAADS DAAC), variable `NearNadir_Composite_Snow_Free`, 15 secondes d'arc (docs/DECISIONS.md, D14). Test de robustesse de `viirs_mensuel_communes.csv`, pas l'indicateur principal.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_bm` | réel | nW/cm²/sr (somme) | Somme des radiances Black Marble sur la commune, sans masque des pixels éclairés. Chaque pixel est pondéré par la part de sa surface dans la commune. |
+| `n_pix_total` | réel | pixels | Nombre de pixels de la commune, pondéré par leur part dans la commune. Constant dans le temps. |
+| `n_pix_valides` | réel | pixels | Pixels avec une radiance valide (qualité différente de 255), même pondération. |
+| `part_qualite_faible` | réel | part (0 à 1) | Part des pixels valides de qualité 1 : composite calculé avec 3 nuits ou moins. |
+| `part_comblee` | réel | part (0 à 1) | Part des pixels valides de qualité 2 : valeur comblée par la NASA à partir de l'historique. Un mois très comblé recopie le passé et peut masquer une rupture. |
+| `nuits_moy` | réel | nuits | Nombre moyen de nuits utilisées dans le composite, sur les pixels valides. |
+
+**Précautions de lecture (D14) :** 1 306 commune-mois sur 3 473 ont `part_qualite_faible` > 0,5, et 24 ont `part_comblee` > 0,5 : à filtrer ou à signaler dans les tests de robustesse. Les niveaux de `sol_bm` sont en général 10 à 20 % au-dessus de ceux de NOAA (`sol_masque`), en raison d'un traitement différent : comparer des indices (base 100), pas des niveaux.
+
+---
+
 ## `data/processed/indice_mensuel.csv` : indice d'activité mensuel
 
 Une ligne par commune et par mois (3 519 lignes). Produit par `python -m src.indicator.indice` à partir du fichier précédent (docs/DECISIONS.md, D7).
