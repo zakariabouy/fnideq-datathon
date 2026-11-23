@@ -19,6 +19,7 @@ Get-FileHash data\raw\viirs\viirs_mensuel_communes.csv
 | `data/processed/indice_mensuel.csv` | Dérivé du fichier VIIRS ci-dessus (indice corrigé de la saisonnalité, D7) | `python -m src.indicator.indice` | 23/11/2026 | 243 516 octets (3 519 lignes) | `5428648d6668f96b2219d5c909aa15f307da00ca700809e232c4d0c040d40c51` |
 | `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv` | Dynamic World V1 (`GOOGLE/DYNAMICWORLD/V1`, Sentinel-2, 10 m), probabilité « built », via Google Earth Engine | `python -m src.collect.dynamicworld_gee --project fnideq-datathon --fin 2026-10` | 23/11/2026 | 277 863 octets (3 128 lignes, 23 communes, 2015-07 → 2026-10) | `0ae4b9c1233e3350811be4fddec652799e0d7b2dcbd83f54ab9f9bd8f2648dc7` |
 | `data/processed/zones_activites.geojson` | ZAEF : OpenStreetMap way 1136596375 (ODbL) ; Haidara : détection Dynamic World (D13) | `python -m src.collect.zones_activites --project fnideq-datathon` | 23/11/2026 | 1 616 octets (2 zones) | `ffcfebc9435315e250c1048592e7fa2a86da17d4057f417266316e2af966cb10` |
+| `data/raw/blackmarble/blackmarble_mensuel_communes.csv` | NASA Black Marble VNP46A3, collection 2 (LAADS DAAC), variable `NearNadir_Composite_Snow_Free` | `vbm/bin/python -m src.collect.blackmarble` (environnement `requirements-blackmarble.txt`) | 23/11/2026 | 496 174 octets (3 473 lignes, 23 communes, 2014-01 → 2026-07) | `23e384e0a790fc99031e6527e425c1aaaed0a2646889e702da4e8f13d93770c7` |
 
 ## Fichiers non versionnés (licence GADM), régénérés par script
 

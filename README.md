@@ -93,6 +93,18 @@ python -m src.collect.zones_activites --project TON-ID-PROJET
 
 Sortie : `data/processed/zones_activites.geojson`. Voir `docs/DECISIONS.md`, D13.
 
+**4. Test de robustesse : NASA Black Marble** (VNP46A3 mensuel, environ 30 Go téléchargés puis effacés mois par mois ; compter plusieurs heures). Il faut un environnement séparé, parce que `blackmarblepy` exige pandas < 3, et un jeton NASA Earthdata (compte gratuit sur <https://urs.earthdata.nasa.gov>, champ « Affiliation » rempli, puis « Generate Token ») :
+
+```powershell
+py -3.13 -m venv vbm
+.\vbm\Scripts\pip install -r requirements-blackmarble.txt
+$env:BLACKMARBLE_TOKEN = "TON-JETON"          # Mac/Linux : export BLACKMARBLE_TOKEN="TON-JETON"
+.\vbm\Scripts\python -m src.collect.blackmarble --debut 2019-10 --fin 2019-10   # test sur un mois
+.\vbm\Scripts\python -m src.collect.blackmarble                                  # tout (reprend si interrompu)
+```
+
+Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D14.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
