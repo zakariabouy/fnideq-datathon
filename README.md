@@ -80,10 +80,10 @@ Au tout premier lancement, matplotlib construit son cache de polices, ce qui peu
 **Bâti mensuel : Dynamic World** (Google Earth Engine, environ 40 minutes, reprend si interrompu) :
 
 ```powershell
-python -m src.collect.dynamicworld_gee --project TON-ID-PROJET
+python -m src.collect.dynamicworld_gee --project TON-ID-PROJET --fin 2026-10
 ```
 
-Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D12.
+Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D12. `--fin 2026-10` fige le dernier mois : sans lui, le script s'arrête au dernier mois complet, donc un fichier relancé plus tard aurait des mois en plus et une autre empreinte que le manifeste.
 
 **Contours des zones d'activités** (ZAEF depuis OpenStreetMap, Haidara détectée avec Dynamic World) :
 
@@ -104,6 +104,12 @@ $env:BLACKMARBLE_TOKEN = "TON-JETON"          # Mac/Linux : export BLACKMARBLE_T
 ```
 
 Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D14.
+
+**Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
+
+```powershell
+python -m src.verifier
+```
 
 ## Sources
 
