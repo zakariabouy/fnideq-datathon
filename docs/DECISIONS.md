@@ -228,6 +228,34 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - la recherche des programmes LED de Tétouan, Martil, M'diq, Fnideq et Essaouira ;
   - les lumières quotidiennes Black Marble.
 
+## D11 (23/11/2026) : test unilatéral intégré et robustesse aux donneuses douteuses
+
+- **Test unilatéral intégré au script** (`src/causal/controle_synthetique.py`). La statistique est l'écart moyen après le choc divisé par le RMSPE d'avant ; le rang se compte en partant de la valeur la plus basse.
+  - Il complète le test bilatéral (ratio RMSPE), qui compte aussi les hausses.
+  - Il est justifié parce que H1 prédit une baisse depuis le dossier de candidature.
+  - On l'a pourtant ajouté après avoir vu le test bilatéral (D8) : on présentera toujours les deux.
+- **Nouvelle variante : sans Oued Laou ni Essaouira.** Ce choix vient de la validation (D10), pas des résultats du contrôle synthétique. Ces deux donneuses sont les seules, hors secteur de Tétouan, à perdre de la lumière alors que leurs ménages augmentent nettement. Oued Laou est en plus voisine de Tétouan.
+- **La spécification de base reste la référence**, déclarée en premier (D8). Les deux autres sont des tests de robustesse.
+
+**Résultats pour Fnideq** (calcul du 23/11/2026, environnement de référence) :
+
+| Spécification | Donneuses | RMSPE avant | Écart, phase 2 | Écart, phase 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+|---|---|---|---|---|---|---|
+| Base | 15 | 4,8 | −15,3 pts (−15 %) | −40,6 pts (−38 %) | 1/16 (0,063) | 1/16 (0,063) |
+| Sans Oued Laou | 14 | 5,9 | −14,6 pts (−15 %) | −37,4 pts (−36 %) | 3/15 (0,20) | 2/15 (0,13) |
+| Sans Oued Laou ni Essaouira | 13 | 6,4 | −20,7 pts (−20 %) | −68,5 pts (−51 %) | 1/14 (0,071) | 1/14 (0,071) |
+
+- **M'diq et Martil** sont au rang 1 dans les trois spécifications et aux deux tests.
+- **Sans Oued Laou ni Essaouira,** la Fnideq synthétique repose sur Assilah (0,49), Al Hoceima (0,19), Harhoura (0,19) et Sidi Ifni (0,13).
+- **Le placebo le plus fort est toujours Larache.** Son écart standardisé vaut −5,1, −6,8 et −6,4 selon la spécification : sa lumière croît moins que celle de sa propre synthétique. À examiner : programme LED, activité du port.
+- **Placebo dans le temps** (Fnideq, faux choc en 2017T4) : écart standardisé de −0,6, −0,6 puis −1,8. Il reste loin des valeurs de Fnideq après le vrai choc (−5,0 à −8,5).
+
+**Conclusion à reprendre dans le rapport :**
+- l'écart de Fnideq à sa synthétique est négatif et grand dans les trois spécifications : de −36 % à −51 % depuis la réouverture ;
+- il atteint la significativité la plus forte possible dans deux spécifications sur trois ;
+- dans la troisième (sans Oued Laou), Fnideq n'est que 2ᵉ ou 3ᵉ sur 15, derrière Larache ;
+- retirer les donneuses que la validation désigne comme douteuses **renforce** l'effet ; leur présence le tirait plutôt vers le bas.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

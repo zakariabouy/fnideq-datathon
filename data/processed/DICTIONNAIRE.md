@@ -123,6 +123,9 @@ Produits par `python -m src.causal.controle_synthetique` (docs/DECISIONS.md, D8)
 | `ratio` | réel | `rmspe_apres` ÷ `rmspe_avant`. Plus il est grand, plus l'écart après le choc tranche avec l'ajustement d'avant. |
 | `rang` | entier | Rang du ratio de la commune traitée parmi elle-même et les placebos (1 = le plus grand). |
 | `p_valeur` | réel | `rang` ÷ nombre d'unités (16 avec toutes les donneuses). Minimum : 1/16 = 0,0625. |
+| `ecart_moyen_apres` | réel | Écart moyen observé − synthétique depuis le début du traitement, en points d'indice. |
+| `ecart_standardise` | réel | `ecart_moyen_apres` ÷ `rmspe_avant`. Très négatif = baisse nette après un bon ajustement. Statistique du test unilatéral (D11). |
+| `rang_unilateral`, `p_unilateral` | entier, réel | Rang de la commune traitée quand on classe les unités de la plus basse `ecart_standardise` à la plus haute, et p-valeur correspondante. |
 
 **`sc_placebos_ecarts.csv`** : une ligne par trimestre, une colonne par donneuse traitée à tort. Chaque valeur est l'écart observé − synthétique du placebo, en points d'indice. Ce sont les courbes grises de la figure 02.
 

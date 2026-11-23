@@ -19,6 +19,9 @@ Méthode (docs/DECISIONS.md, D8) :
   autres comme donneuses. Statistique : ratio RMSPE après / avant.
   p-valeur = (1 + nombre de placebos dont le ratio est au moins celui de la
   commune traitée) / 16. Minimum possible : 1/16 = 0,0625.
+- Test unilatéral (H1 prédit une baisse) : même principe, avec pour statistique
+  l'écart moyen après le choc divisé par le RMSPE avant (D11). Le ratio RMSPE
+  compte aussi les hausses ; celui-ci ne retient que les baisses nettes.
 - Placebo dans le temps : faux traitement en 2017T4, ajusté sur 2014T1-2017T3
   et observé jusqu'en 2019T3, avant le vrai choc. L'écart doit rester faible.
 - Phases : un trimestre est rangé dans la phase de son mois du milieu.
@@ -157,6 +160,11 @@ def rmspe(ecart: pd.Series, debut: pd.Period) -> tuple[float, float, float]:
     return pre, post, post / pre
 
 
+def ecart_moyen(ecart: pd.Series, debut: pd.Period) -> float:
+    """Écart moyen (observé − synthétique) à partir du début du traitement."""
+    return float(ecart[ecart.index >= debut].mean())
+
+
 # --- Figure ------------------------------------------------------------------
 
 def milieu_trimestre(index: pd.PeriodIndex) -> pd.DatetimeIndex:
@@ -212,7 +220,7 @@ def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, fig
     contexte(bas)
     for i, ecart in enumerate(placebos.values()):
         bas.plot(milieu_trimestre(ecart.index), ecart, color=GRIS, lw=0.9, alpha=0.55,
-                 zorder=2, label="Placebos : les 15 donneuses" if i == 0 else None)
+                 zorder=2, label=f"Placebos : les {len(placebos)} donneuses" if i == 0 else None)
     bas.plot(x, traj["ecart"], color=BLEU, lw=2, zorder=4)
     bas.annotate("Fnideq", (x[-1], traj["ecart"].iloc[-1]),
                  xytext=(x[-1] + pd.Timedelta(days=60), traj["ecart"].iloc[-1]),
@@ -234,9 +242,9 @@ def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, fig
              fontsize=12, fontweight="bold", color=TEXTE)
     fig.text(0.08, 0.92,
              f"Écart moyen depuis 2019T4 : {fr(resume['ecart'], 1, True)} points "
-             f"({fr(resume['ecart_pct'], 0, True)} %). Ratio RMSPE après/avant : "
-             f"{fr(resume['ratio'])}, rang {resume['rang']} sur {resume['n']} "
-             f"(p = {fr(resume['p'], 3)}).",
+             f"({fr(resume['ecart_pct'], 0, True)} %). Rang sur {resume['n']} : "
+             f"{resume['rang']} au test bilatéral (p = {fr(resume['p'], 3)}), "
+             f"{resume['rang_u']} au test unilatéral (p = {fr(resume['p_u'], 3)}).",
              fontsize=8.5, color=TEXTE_2)
     fig.text(0.08, 0.01, "Indice trimestriel corrigé de la saisonnalité. Source : NOAA VIIRS "
              "(VCMSLCFG), GADM 4.1 ; calculs de l'équipe (pysyncon).", fontsize=7, color=TEXTE_2)
@@ -274,7 +282,7 @@ def main() -> None:
         w, traj = ajuster(trim, traitee, donneuses, DEBUT)
         poids.append(w.rename_axis("donneuse").reset_index().assign(traitee=traitee))
         trajectoires.append(traj.rename_axis("trimestre").reset_index().assign(commune=traitee))
-        ratios[traitee] = rmspe(traj["ecart"], DEBUT)
+        ratios[traitee] = rmspe(traj["ecart"], DEBUT) + (ecart_moyen(traj["ecart"], DEBUT),)
         print(f"{traitee} : ajusté (RMSPE avant = {ratios[traitee][0]:.2f} points)")
 
     # 2. Placebos dans l'espace.
@@ -284,21 +292,34 @@ def main() -> None:
         _, traj = ajuster(trim, d, autres, DEBUT)
         placebos[d] = traj["ecart"]
         pre, post, ratio = rmspe(traj["ecart"], DEBUT)
+        moyen = ecart_moyen(traj["ecart"], DEBUT)
         lignes.append({"commune": d, "type": "placebo", "rmspe_avant": pre,
-                       "rmspe_apres": post, "ratio": ratio})
+                       "rmspe_apres": post, "ratio": ratio, "ecart_moyen_apres": moyen,
+                       "ecart_standardise": moyen / pre})
         print(f"  placebo {i:2d}/{len(donneuses)} : {d}")
     ratios_placebos = np.array([l["ratio"] for l in lignes])
-    for traitee, (pre, post, ratio) in ratios.items():
+    standardises_placebos = np.array([l["ecart_standardise"] for l in lignes])
+    n_unites = len(donneuses) + 1
+    for traitee, (pre, post, ratio, moyen) in ratios.items():
+        # Test bilatéral : ratio RMSPE après/avant, grand = écart inhabituel (hausse ou baisse).
         rang = 1 + int((ratios_placebos >= ratio).sum())
+        # Test unilatéral (H1 prédit une baisse) : écart moyen après ÷ RMSPE avant,
+        # très négatif = baisse nette après un bon ajustement.
+        standardise = moyen / pre
+        rang_u = 1 + int((standardises_placebos <= standardise).sum())
         lignes.append({"commune": traitee, "type": "traitee", "rmspe_avant": pre,
                        "rmspe_apres": post, "ratio": ratio, "rang": rang,
-                       "p_valeur": rang / (len(donneuses) + 1)})
+                       "p_valeur": rang / n_unites, "ecart_moyen_apres": moyen,
+                       "ecart_standardise": standardise, "rang_unilateral": rang_u,
+                       "p_unilateral": rang_u / n_unites})
 
     # 3. Placebo dans le temps (Fnideq, faux traitement en 2017T4).
     _, faux = ajuster(trim, "Fnideq", donneuses, FAUX_DEBUT, fin=DEBUT - 1)
     pre, post, ratio = rmspe(faux["ecart"], FAUX_DEBUT)
+    moyen = ecart_moyen(faux["ecart"], FAUX_DEBUT)
     lignes.append({"commune": "Fnideq", "type": f"placebo_temps_{FAUX_DEBUT}",
-                   "rmspe_avant": pre, "rmspe_apres": post, "ratio": ratio})
+                   "rmspe_avant": pre, "rmspe_apres": post, "ratio": ratio,
+                   "ecart_moyen_apres": moyen, "ecart_standardise": moyen / pre})
 
     # 4. Écart moyen par phase.
     traj_tout = pd.concat(trajectoires, ignore_index=True)
@@ -328,7 +349,8 @@ def main() -> None:
     resume = {"ecart": apres["ecart"].mean(),
               "ecart_pct": 100 * apres["ecart"].mean() / apres["synthetique"].mean(),
               "ratio": ligne_fn["ratio"], "rang": int(ligne_fn["rang"]), "p": ligne_fn["p_valeur"],
-              "n": len(donneuses) + 1}
+              "rang_u": int(ligne_fn["rang_unilateral"]), "p_u": ligne_fn["p_unilateral"],
+              "n": n_unites}
     tracer(fn[["observe", "synthetique", "ecart"]], placebos, resume, figure)
 
     # 6. Résumé console.
@@ -338,8 +360,11 @@ def main() -> None:
     print("\nÉcart moyen par phase (points d'indice, et % de la synthétique) :")
     print(phases.pivot(index="phase", columns="commune", values="ecart").round(1).to_string())
     print(phases.pivot(index="phase", columns="commune", values="ecart_pct").round(1).to_string())
-    print("\nInférence (ratio RMSPE après/avant) :")
-    print(placebos_df[placebos_df["type"] != "placebo"].round(3).to_string(index=False))
+    print("\nInférence (bilatéral : ratio RMSPE ; unilatéral : écart moyen ÷ RMSPE avant) :")
+    colonnes = ["commune", "type", "rmspe_avant", "ratio", "rang", "p_valeur",
+                "ecart_standardise", "rang_unilateral", "p_unilateral"]
+    print(placebos_df.loc[placebos_df["type"] != "placebo", colonnes].round(3)
+          .to_string(index=False))
     print(f"\nFigure : {figure}\nTables : {TABLES_DIR}")
 
 
