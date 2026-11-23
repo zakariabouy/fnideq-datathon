@@ -12,6 +12,7 @@ Get-FileHash data\raw\viirs\viirs_mensuel_communes.csv
 | Fichier | Source | Produit par | Date | Taille | SHA-256 |
 |---|---|---|---|---|---|
 | `data/raw/viirs/viirs_mensuel_communes.csv` | NOAA VIIRS DNB mensuel `VCMSLCFG` + masque annuel V2.1/V2.2, via Google Earth Engine | `python -m src.collect.viirs_gee` | 22/11/2026 | 488 161 octets (3 519 lignes, 23 communes, 2014-01 → 2026-09) | `5d8f65329920f528c936aa981de589623783bf24816f501142568edf91fddd7c` |
+| `data/processed/indice_mensuel.csv` | Dérivé du fichier VIIRS ci-dessus (indice corrigé de la saisonnalité, D7) | `python -m src.indicator.indice` | 23/11/2026 | 243 516 octets (3 519 lignes) | `5428648d6668f96b2219d5c909aa15f307da00ca700809e232c4d0c040d40c51` |
 
 ## Fichiers non versionnés (licence GADM), régénérés par script
 

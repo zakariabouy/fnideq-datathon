@@ -10,6 +10,7 @@ Calcul :
 3. Indice corrigé de la saisonnalité : chaque mois est divisé par la moyenne du
    MÊME mois calendaire sur 2014-2018 de la commune (x 100). Un novembre est
    comparé aux novembres d'avant le choc, un août aux mois d'août.
+   Les étapes 1 à 3 sont calculées par src.indicator.indice.
 4. Moyenne mobile centrée sur 3 mois pour réduire le bruit. Une fenêtre courte
    ne décale une rupture que d'un mois au plus ; une fenêtre de 12 mois
    l'avançait visuellement d'environ 6 mois (voir DECISIONS.md, D7).
@@ -38,9 +39,8 @@ from src.config import (
     FIGURES_DIR,
     VIIRS_CSV,
 )
+from src.indicator.indice import charger_viirs, donneuses, indice_large
 
-SEUIL_SANS_OBS = 0.5
-BASE = ("2014-01", "2018-12")
 FENETRE_LISSAGE = 3  # mois
 TRAITEES = ["Fnideq", "M'diq", "Martil"]
 # Palette catégorielle validée (daltonisme) : bleu, orange, aqua.
@@ -58,17 +58,9 @@ PHASES = {
 
 
 def indices(chemin: Path) -> tuple[pd.DataFrame, list[str]]:
-    """Indice corrigé de la saisonnalité : 100 = moyenne du même mois sur 2014-2018."""
-    df = pd.read_csv(chemin)
-    df.loc[df["part_sans_obs"] > SEUIL_SANS_OBS, "sol_masque"] = float("nan")
-    df["mois"] = pd.to_datetime(df["mois"])
-    large = df.pivot(index="mois", columns="commune", values="sol_masque").sort_index()
-    base = large.loc[BASE[0]:BASE[1]]
-    profil = base.groupby(base.index.month).mean()  # 12 lignes : janvier ... décembre
-    reference = profil.reindex(large.index.month)
-    reference.index = large.index
-    donneuses = sorted(df.loc[df["statut"] == "donneuse", "commune"].unique())
-    return 100 * large / reference, donneuses
+    """Indice corrigé de la saisonnalité (src.indicator.indice) et liste des donneuses."""
+    df = charger_viirs(chemin)
+    return indice_large(df), donneuses(df)
 
 
 def resume_phases(indice: pd.DataFrame, donneuses: list[str]) -> pd.DataFrame:

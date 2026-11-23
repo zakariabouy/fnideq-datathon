@@ -120,7 +120,7 @@ git diff --staged
 - **`data/raw/` est le brut : on ne le modifie jamais à la main.** Chaque fichier y est produit par un script de `src/collect/`, ou téléchargé à la main mais documenté (point suivant).
 - **Fichier téléchargé à la main** (par exemple un tableau Excel du HCP) : il va dans `data/raw/<source>/`, accompagné d'un `SOURCE.md` qui donne l'URL, la date du téléchargement et qui l'a fait.
 - **`data/processed/` est produit uniquement par des scripts.**
-- **Chaque nouvelle variable** est décrite dans le dictionnaire des variables, à créer dans `data/processed/`. C'est un livrable du concours.
+- **Chaque nouvelle variable** est décrite dans le dictionnaire des variables, [`data/processed/DICTIONNAIRE.md`](data/processed/DICTIONNAIRE.md). C'est un livrable du concours.
 - **Les communes** sont toujours identifiées par `gid_4` et nommées via `config/communes.csv`. On ne retape jamais un nom à la main.
 
 ### Où ranger chaque type de données
