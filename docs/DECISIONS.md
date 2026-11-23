@@ -119,15 +119,20 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **placebo dans le temps** : faux traitement en 2017T4 pour Fnideq, ajusté sur 2014T1-2017T3 et observé jusqu'en 2019T3.
 - **Phases :** un trimestre est rangé dans la phase de son mois du milieu. Ainsi 2020T1 (milieu en février) appartient à la phase 2, et 2022T2 (milieu en mai) à la phase 4.
 
-**Résultats de la spécification de base** (calcul du 23/11/2026) :
+**Environnement de référence :** les chiffres ci-dessous sortent de la venv installée avec `requirements.txt` (Python 3.13, pandas 3.1.1, numpy 2.5.5, scipy 1.17.1).
+- Avec d'autres versions, l'optimiseur peut aboutir à des poids un peu différents.
+- Constaté le 23/11 : avec le Python 3.14 global, l'écart de Martil en phase 4 était de −39,1 points au lieu de −39,9. Les rangs et les conclusions ne changent pas.
+- Pour citer un chiffre, on relance donc toujours dans la venv.
+
+**Résultats de la spécification de base** (calcul du 23/11/2026, environnement de référence) :
 
 | | Fnideq | M'diq | Martil |
 |---|---|---|---|
-| Principales donneuses (poids) | Oued Laou 0,45 ; Harhoura 0,38 ; Essaouira 0,16 | Harhoura 0,39 ; Assilah 0,35 ; Mehdia 0,14 ; Azemmour 0,13 | Harhoura 0,49 ; Oued Laou 0,34 ; Essaouira 0,13 |
-| RMSPE avant (points) | 4,8 | 4,8 | 3,9 |
-| Écart, phase 2 (fin contrebande) | −15,3 pts (−15 %) | −11,6 pts (−10 %) | −9,2 pts (−9 %) |
-| Écart, phase 3 (frontière fermée) | −21,1 pts (−21 %) | −22,0 pts (−20 %) | −15,1 pts (−15 %) |
-| Écart, phase 4 (réouverture + zone) | −40,6 pts (−38 %) | −61,7 pts (−45 %) | −39,1 pts (−34 %) |
+| Principales donneuses (poids) | Oued Laou 0,45 ; Harhoura 0,38 ; Essaouira 0,16 | Harhoura 0,39 ; Assilah 0,35 ; Mehdia 0,14 ; Azemmour 0,13 | Harhoura 0,49 ; Oued Laou 0,32 ; Essaouira 0,15 ; Al Hoceima 0,03 |
+| RMSPE avant (points) | 4,8 | 4,8 | 4,0 |
+| Écart, phase 2 (fin contrebande) | −15,3 pts (−15 %) | −11,6 pts (−10 %) | −9,0 pts (−9 %) |
+| Écart, phase 3 (frontière fermée) | −21,1 pts (−21 %) | −22,0 pts (−20 %) | −15,2 pts (−15 %) |
+| Écart, phase 4 (réouverture + zone) | −40,6 pts (−38 %) | −61,7 pts (−45 %) | −39,9 pts (−34 %) |
 | Ratio RMSPE après/avant | 7,4 | 10,9 | 8,4 |
 | Rang sur 16, p-valeur | 1, p = 0,0625 | 1, p = 0,0625 | 1, p = 0,0625 |
 
