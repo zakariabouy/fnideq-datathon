@@ -3,3 +3,6 @@
 # système (Windows, Mac, Linux), et donc la même empreinte SHA-256 que dans
 # data/MANIFEST.md.
 data/** -text
+# Même règle pour les tables de résultats : un CSV produit par un script doit
+# avoir la même empreinte sur tous les PC.
+reports/tables/*.csv -text

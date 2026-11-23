@@ -2,7 +2,7 @@
 
 **À qui il s'adresse :** toute l'équipe (Zakariae, Adam, Mouad), et toute personne qui reprend le repo.
 **Ce qu'il contient :** le projet expliqué de A à Z, simplement : le problème, la question, la méthode, les données, les outils, ce qui est fait, les premiers résultats et les limites.
-**Mis à jour le :** 23/11/2026, jour de la mi-parcours.
+**Mis à jour le :** 23/11/2026 au soir, après le contrôle synthétique, les données du HCP et la validation (DECISIONS.md, D8 à D11).
 
 > **Guide provisoire.** Ce document décrit le projet tel qu'il est prévu au 23/11/2026. Il n'est pas figé. On le modifie quand :
 > - le résultat d'une étape l'impose (par exemple, une validation RGPH décevante ou une confirmation de l'effet LED) ;
@@ -164,10 +164,10 @@ Le Covid a touché **aussi** les donneuses, et la comparaison le retire. Une nua
 | 1. Limites communales | Récupérer le contour de chaque commune | Adam | Fait (GADM) |
 | 2. Extraction VIIRS | Somme des lumières par commune et par mois, 2014-2026 | Adam | Fait (3 519 lignes) |
 | 3. Figure descriptive | Traitées contre donneuses | Zakariae | Fait |
-| 4. Nettoyage | Désaisonnalisation STL, contrôle des valeurs aberrantes | Adam / Zakariae | À faire |
-| 5. Validation | Comparer les lumières aux variations RGPH 2014→2024 | Mouad (tables HCP) / Zakariae | À faire |
-| 6. Inférence causale | Contrôle synthétique, DiD, placebos | Zakariae | À faire |
-| 7. Robustesse | Retrait du halo de Sebta, test sans les donneuses bruitées, vérification LED | Toute l'équipe | À faire |
+| 4. Nettoyage | Désaisonnalisation STL, contrôle des valeurs aberrantes | Adam / Zakariae | En partie : saisonnalité retirée mois par mois (D7) ; STL à faire |
+| 5. Validation | Comparer les lumières aux variations RGPH 2014→2024 | Mouad (tables HCP) / Zakariae | Fait : tables HCP (D9), validation partielle (D10) |
+| 6. Inférence causale | Contrôle synthétique, DiD, placebos | Zakariae | Contrôle synthétique et placebos faits (D8, D11) ; DiD à faire |
+| 7. Robustesse | Retrait du halo de Sebta, test sans les donneuses douteuses, vérification LED | Toute l'équipe | En cours : sans Oued Laou, sans Essaouira (D11) ; halo et LED à faire |
 | 8. Sources complémentaires | Bâti (GHSL, Sentinel-2) ; Ookla, OSM, scraping | Adam ; Mouad | À faire |
 | 9. Livrables | Tableau de bord Streamlit (Mouad), rapport et pitch (Zakariae), slides | Toute l'équipe | À faire |
 
@@ -193,7 +193,7 @@ Le catalogue complet, avec les liens, les identifiants Earth Engine, le statut d
 | Établissements économiques 2023/2024 | Nombre et type d'entreprises | Ponctuelle | Photographie actuelle |
 | Comptes régionaux, emploi, IPC de Tétouan | Données agrégées | Annuelle | Contexte, validation |
 
-Où : bds-tanger.hcp.ma et hcp.ma/region-tanger. **Au 23/11, rien n'est encore récupéré.**
+**Récupérés le 23/11** (D9, fichiers dans `data/raw/hcp/`) : la population légale par commune des RGPH 2014 et 2024, et la pauvreté multidimensionnelle 2014 et 2024. Les trois fichiers couvrent tout le Maroc, donc aussi les donneuses. Les autres données restent à faire.
 
 ### Données non conventionnelles
 
@@ -237,7 +237,8 @@ La liste se modifie dans `config/communes.csv`.
 | **pandas** | Tableaux, regroupements, calculs | |
 | **matplotlib** | Figures | |
 | **statsmodels** | STL, régressions DiD | |
-| **pysyncon** | Contrôle synthétique et placebos | À installer plus tard |
+| **pysyncon** | Contrôle synthétique et placebos | Version 1.7.0, dans `requirements.txt` |
+| **openpyxl, xlrd** | Lecture des fichiers Excel du HCP | |
 | **QGIS** | Logiciel de cartographie | Pour les cartes |
 | **Streamlit** | Tableau de bord web en Python | Pour les décideurs |
 | **Git / GitHub** | Historique du code, partage | |
@@ -258,12 +259,19 @@ Les **serveurs de Google** exécutent ce calcul. Le PC ne reçoit que le résult
 ## 8. Ce qui est déjà fait, fichier par fichier
 
 ```
-config/communes.csv          → la liste des 23 communes et leur statut
-src/config.py                → tous les chemins et les dates clés au même endroit
-src/collect/boundaries.py    → télécharge GADM, garde nos 23 communes, écrit communes.geojson
-src/collect/viirs_gee.py     → calcule la lumière par commune et par mois sur Earth Engine
-src/viz/plot_viirs_brut.py   → trace la figure et le tableau par phase
-docs/DECISIONS.md            → journal de chaque choix, avec date et justification
+config/communes.csv              → la liste des 23 communes et leur statut
+config/correspondance_hcp.csv    → le code HCP de chaque commune, dans chaque fichier du HCP
+src/config.py                    → tous les chemins et les dates clés au même endroit
+src/collect/boundaries.py        → télécharge GADM, garde nos 23 communes, écrit communes.geojson
+src/collect/viirs_gee.py         → calcule la lumière par commune et par mois sur Earth Engine
+src/collect/hcp.py               → extrait population et pauvreté de nos communes (fichiers HCP)
+src/indicator/indice.py          → l'indice mensuel corrigé de la saisonnalité (seule définition)
+src/indicator/validation.py      → compare lumières et recensement, 2014 → 2024
+src/causal/controle_synthetique.py → contrôle synthétique, placebos, tests de robustesse
+src/viz/plot_viirs_brut.py       → la figure 01 et le tableau par phase
+data/processed/DICTIONNAIRE.md   → le dictionnaire des variables (livrable)
+data/MANIFEST.md                 → chaque fichier de données, avec son empreinte
+docs/DECISIONS.md                → journal de chaque choix, avec date et justification
 ```
 
 ### Ce que fait `viirs_gee.py`, en détail
@@ -307,11 +315,53 @@ docs/DECISIONS.md            → journal de chaque choix, avec date et justifica
 3. **Fnideq est la plus touchée, ce qui va dans le sens de H2.** Juste après la fin de la contrebande, Fnideq perd environ 15 points, alors que M'diq et Martil restent proches de leur niveau d'avant. Leur décrochage vient surtout avec la fermeture de la frontière.
 4. **Pas de rattrapage visible après 2022, ce qui va dans le sens de H3.** L'écart continue même de se creuser : 66 contre 132.
 
-**Attention, ce ne sont pas encore des résultats causaux.** C'est une comparaison descriptive. Il manque :
-- la désaisonnalisation propre (STL) ;
-- le contrôle synthétique ;
-- les placebos ;
-- la validation avec le RGPH.
+Ce tableau est une **comparaison descriptive**. Les deux parties suivantes la complètent : la validation de l'indicateur, puis le contrôle synthétique.
+
+### La validation : les lumières suivent-elles le recensement ? (D10)
+
+Si les lumières mesurent l'activité, les communes qui gagnent des ménages entre 2014 et 2024 doivent aussi gagner de la lumière. Sur 22 communes, les deux variations sont liées :
+- corrélation de Spearman de 0,49 (p = 0,02) avec les ménages ;
+- 0,60 (p = 0,02) en ne gardant que les 15 donneuses, non touchées par le choc.
+
+Les lumières suivent donc la **direction** des changements, moins leur **ampleur** (R² de 0,19). On parle de **validation partielle**, comme la Banque mondiale pour le Maroc (Roberts, 2021).
+
+**Le fait marquant :** dans tout le secteur de Tétouan, la lumière baisse alors que les ménages augmentent :
+
+| Commune | Lumière | Ménages |
+|---|---|---|
+| Tétouan | −32 % | +23 % |
+| Fnideq | −27 % | +9 % |
+| Oued Laou | −21 % | +29 % |
+| M'diq | −19 % | +30 % |
+| Martil | −16 % | +62 % |
+
+Deux explications sont possibles :
+- **le choc** a réduit l'activité par ménage dans toute la zone ;
+- **un passage à l'éclairage LED** fait baisser la mesure à activité égale. Essaouira, loin de la frontière, a le même profil : −16 % de lumière pour +22 % de ménages.
+
+Le bâti (Dynamic World) départagera ces deux explications.
+
+### Le contrôle synthétique (D8, D11)
+
+Pour chaque commune traitée, on construit une « jumelle » à partir des donneuses, qui la reproduit avant 2019. Après le choc, l'écart entre la commune et sa jumelle estime l'effet.
+
+| Fnideq | Spécification de base (15 donneuses) | Sans Oued Laou (14) | Sans Oued Laou ni Essaouira (13) |
+|---|---|---|---|
+| Écart, fin de la contrebande | −15 % | −15 % | −20 % |
+| Écart, réouverture + zone d'activités | **−38 %** | −36 % | −51 % |
+| Rang parmi les placebos (bilatéral / unilatéral) | 1 / 1 sur 16 | 3 / 2 sur 15 | 1 / 1 sur 14 |
+
+**Comment le lire :**
+1. **L'effet est négatif et grand dans les trois cas**, de −36 % à −51 % depuis la réouverture.
+2. **Il est le plus significatif possible dans deux cas sur trois** (p = 0,06 à 0,07, le minimum avec 13 à 15 donneuses). Sans Oued Laou, Fnideq passe 2ᵉ ou 3ᵉ, derrière Larache.
+3. **Retirer les donneuses que la validation désigne comme douteuses renforce l'effet.** Oued Laou est probablement touchée par le choc ; Essaouira est peut-être faussée par les LED.
+4. **M'diq et Martil sont au rang 1 partout.** Fnideq décroche la première, dès la fin de la contrebande ; M'diq et Martil surtout avec la fermeture de la frontière. C'est cohérent avec H2.
+5. **Faux choc en 2017 :** pas d'effet. La méthode ne voit pas de rupture là où il n'y en a pas.
+
+**Ce qui reste à faire :**
+- la désaisonnalisation STL et la DiD en complément ;
+- le test LED avec le bâti ;
+- le retrait du halo de Sebta.
 
 ---
 
@@ -322,10 +372,11 @@ docs/DECISIONS.md            → journal de chaque choix, avec date et justifica
 | **Lumière ≠ PIB** | Les lumières donnent la direction d'une variation, moins son ampleur (Banque mondiale) | Valider avec le RGPH ; parler en « % de la trajectoire attendue », jamais en dirhams |
 | **La contrebande se faisait le jour** | Le satellite ne voit pas l'activité elle-même | On mesure ses conséquences, et on le dit |
 | **Passage aux LED** | Le capteur voit mal la lumière bleue des LED (Kyba et al., 2017) : un nouvel éclairage public fait baisser la mesure à activité égale | Chercher les programmes LED de ces villes et leurs dates ; croiser avec le bâti et Ookla, que l'éclairage n'affecte pas |
-| **Tétouan baisse autant que Fnideq** | Soit le choc touche toute la zone de Tétouan, soit c'est un phénomène local, comme les LED | À trancher : c'est la question la plus sérieuse du moment |
+| **Tout le secteur de Tétouan s'éclaire moins alors que ses ménages augmentent** (D10) | Soit le choc touche toute la zone, soit c'est un changement d'éclairage public (LED) | À trancher avec le bâti (Dynamic World) : c'est la question la plus sérieuse du moment |
+| **Donneuses douteuses** (D10, D11) | Oued Laou est probablement touchée par le choc ; Essaouira est peut-être faussée par les LED | Test de robustesse sans elles : l'effet sur Fnideq passe de −38 % à −51 %. On présente les trois spécifications |
 | **Halo de Sebta** | La lumière de Sebta « bave » sur 1 à 2 km dans les pixels de Fnideq | Test sans une bande de 2 km le long de la frontière. Ce biais va dans le sens prudent : il sous-estime la chute |
 | **Événements trop rapprochés** | La fin de la contrebande et le Covid ne sont séparés que de 5 mois ; la zone d'activités (avril 2022) et la réouverture (mai 2022) sont simultanées | On ne peut pas séparer l'effet de la zone de celui de la réouverture avec la lumière de toute la commune. Il faut une analyse locale du site de la zone (Sentinel-2, pixels de la zone) |
-| **Peu de donneuses** | La p-valeur des placebos ne descend pas sous 0,06 | Ajouter des donneuses si possible ; le dire honnêtement |
+| **Peu de donneuses** | La p-valeur des placebos ne descend pas sous 0,06, et le rang de Fnideq dépend de la composition des donneuses (rang 3 sans Oued Laou) | Présenter les deux tests et les trois spécifications ; ajouter des donneuses si le temps le permet |
 | **Donneuses bruitées** | Sidi Ifni (24 mois anormaux, surtout l'été), Mehdia (22 pixels seulement) | Regarder leurs poids ; test de robustesse sans elles |
 | **Petites communes** | Peu de pixels, donc une série bruitée | Même réponse |
 | **Contours GADM** | Anciens, licence restrictive, Belyounech absente | Passer à OSM ou aux contours du HCP avant le tableau de bord public |

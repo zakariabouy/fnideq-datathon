@@ -1,19 +1,19 @@
-commune,type,rmspe_avant,rmspe_apres,ratio,rang,p_valeur
-Al Hoceima,placebo,7.0762,20.4214,2.8859,,
-Assilah,placebo,4.9436,26.9127,5.444,,
-Azemmour,placebo,13.4707,30.9707,2.2991,,
-Bouznika,placebo,5.7813,17.576,3.0401,,
-El Jadida,placebo,4.7719,17.6128,3.6909,,
-Essaouira,placebo,9.4604,43.6825,4.6174,,
-Harhoura,placebo,6.7031,16.5379,2.4672,,
-Larache,placebo,4.2994,33.5187,7.7962,,
-Mehdia,placebo,13.1918,40.4752,3.0682,,
-Mirleft,placebo,13.0693,50.1953,3.8407,,
-Moulay Bousselham,placebo,7.5729,35.7577,4.7218,,
-Oualidia,placebo,4.8696,12.4275,2.552,,
-Sidi Ifni,placebo,9.4887,15.6474,1.649,,
-Skhirate,placebo,3.5311,17.2736,4.8918,,
-Fnideq,traitee,5.8601,31.7432,5.4169,3.0,0.2
-M'diq,traitee,4.7667,51.9663,10.902,1.0,0.0667
-Martil,traitee,4.7759,38.7062,8.1046,1.0,0.0667
-Fnideq,placebo_temps_2017Q4,6.4877,5.561,0.8572,,
+commune,type,rmspe_avant,rmspe_apres,ratio,ecart_moyen_apres,ecart_standardise,rang,p_valeur,rang_unilateral,p_unilateral
+Al Hoceima,placebo,7.0762,20.4214,2.8859,-4.9812,-0.7039,,,,
+Assilah,placebo,4.9436,26.9127,5.444,18.3519,3.7123,,,,
+Azemmour,placebo,13.4707,30.9707,2.2991,-22.7447,-1.6885,,,,
+Bouznika,placebo,5.7813,17.576,3.0401,15.7204,2.7192,,,,
+El Jadida,placebo,4.7719,17.6128,3.6909,-4.1485,-0.8694,,,,
+Essaouira,placebo,9.4604,43.6825,4.6174,-37.444,-3.958,,,,
+Harhoura,placebo,6.7031,16.5379,2.4672,11.4755,1.712,,,,
+Larache,placebo,4.2994,33.5187,7.7962,-29.1585,-6.782,,,,
+Mehdia,placebo,13.1918,40.4752,3.0682,-33.4593,-2.5364,,,,
+Mirleft,placebo,13.0693,50.1953,3.8407,44.5213,3.4065,,,,
+Moulay Bousselham,placebo,7.5729,35.7577,4.7218,26.5943,3.5118,,,,
+Oualidia,placebo,4.8696,12.4275,2.552,-4.7656,-0.9786,,,,
+Sidi Ifni,placebo,9.4887,15.6474,1.649,5.7794,0.6091,,,,
+Skhirate,placebo,3.5311,17.2736,4.8918,4.848,1.3729,,,,
+Fnideq,traitee,5.8601,31.7432,5.4169,-29.3948,-5.0161,3.0,0.2,2.0,0.1333
+M'diq,traitee,4.7667,51.9663,10.902,-46.7943,-9.8169,1.0,0.0667,1.0,0.0667
+Martil,traitee,4.7759,38.7062,8.1046,-34.4653,-7.2166,1.0,0.0667,1.0,0.0667
+Fnideq,placebo_temps_2017Q4,6.4877,5.561,0.8572,-4.1481,-0.6394,,,,
