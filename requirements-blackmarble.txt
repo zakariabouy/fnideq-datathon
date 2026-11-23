@@ -1,0 +1,18 @@
+# Environnement dédié à src/collect/blackmarble.py (Python 3.13).
+# Séparé de requirements.txt : blackmarblepy exige pandas < 3, le projet est en pandas 3.
+# Création :
+#   python3.13 -m venv vbm
+#   vbm/bin/pip install -r requirements-blackmarble.txt      (Windows : vbm\Scripts\pip)
+blackmarblepy==2026.6.1
+pandas==2.3.3
+geopandas==1.2.0
+pyogrio==0.13.0
+shapely==2.2.0
+pyproj==3.8.0
+numpy==2.5.5
+xarray==2026.9.0
+rioxarray==0.17.0
+rasterio==1.5.2
+exactextract==0.3.0
+h5py==3.16.0
+httpx==0.28.1

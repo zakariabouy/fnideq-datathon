@@ -1,5 +1,6 @@
 # Environnement Python
 .venv/
+vbm/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -16,3 +17,7 @@ data/raw/boundaries/
 data/processed/communes.geojson
 data/raw/**/*.tif
 data/raw/**/*.zip
+
+# Black Marble : cache mois par mois et rasters découpés (copiés dans le bucket du projet)
+data/raw/blackmarble/_mois/
+data/raw/blackmarble/rasters/

@@ -71,6 +71,18 @@ Sortie : `reports/figures/01_viirs_brut_traitees_vs_donneuses.png` et, dans la c
 
 Au tout premier lancement, matplotlib construit son cache de polices, ce qui peut prendre plusieurs minutes. Les lancements suivants sont rapides.
 
+**4. Test de robustesse : NASA Black Marble** (VNP46A3 mensuel, environ 30 Go téléchargés puis effacés mois par mois ; compter plusieurs heures). Il faut un environnement séparé, parce que `blackmarblepy` exige pandas < 3, et un jeton NASA Earthdata (compte gratuit sur <https://urs.earthdata.nasa.gov>, champ « Affiliation » rempli, puis « Generate Token ») :
+
+```powershell
+py -3.13 -m venv vbm
+.\vbm\Scripts\pip install -r requirements-blackmarble.txt
+$env:BLACKMARBLE_TOKEN = "TON-JETON"          # Mac/Linux : export BLACKMARBLE_TOKEN="TON-JETON"
+.\vbm\Scripts\python -m src.collect.blackmarble --debut 2019-10 --fin 2019-10   # test sur un mois
+.\vbm\Scripts\python -m src.collect.blackmarble                                  # tout (reprend si interrompu)
+```
+
+Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D8.
+
 ## Sources
 
 **Données :**
