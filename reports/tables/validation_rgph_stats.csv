@@ -1,0 +1,6 @@
+comparaison,n,pearson,p_pearson,spearman,p_spearman,coef_b,se_b,p_b,r2
+Variation 2014-2024 : lumières et ménages,22,0.4308,0.0453,0.4918,0.0201,,,,
+Variation 2014-2024 : lumières et population,22,0.3436,0.1174,0.4433,0.0388,,,,
+"Variation 2014-2024 : lumières et ménages, donneuses seules",15,0.4475,0.0944,0.6,0.0181,,,,
+Niveau 2024 : ln(lumières) et ln(population),22,0.6063,0.0028,0.7628,0.0,,,,
+"MCO Δln(lumières) = a + b Δln(ménages), b (HC1)",22,,,,,0.6755,0.233,0.0037,0.1856

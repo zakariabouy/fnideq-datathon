@@ -125,3 +125,21 @@ Produits par `python -m src.causal.controle_synthetique` (docs/DECISIONS.md, D8)
 | `p_valeur` | réel | `rang` ÷ nombre d'unités (16 avec toutes les donneuses). Minimum : 1/16 = 0,0625. |
 
 **`sc_placebos_ecarts.csv`** : une ligne par trimestre, une colonne par donneuse traitée à tort. Chaque valeur est l'écart observé − synthétique du placebo, en points d'indice. Ce sont les courbes grises de la figure 02.
+
+---
+
+## `reports/tables/validation_rgph*.csv` : validation de l'indicateur
+
+Produits par `python -m src.indicator.validation` (docs/DECISIONS.md, D10).
+
+**`validation_rgph.csv`** : une ligne par commune du HCP (22 lignes ; Tétouan regroupe ses deux unités GADM).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `code_hcp_2024`, `commune`, `statut` | entier, texte | | Code HCP, nom, statut. |
+| `lumieres_2014`, `lumieres_2024` | réel | nW·cm⁻²·sr⁻¹ × pixels | Moyenne annuelle de `sol_masque`, sommée sur les unités GADM de la commune. |
+| `population_*`, `menages_*` | entier | | Recensements 2014 et 2024 (voir `hcp_communes.csv`). |
+| `dlog_lumieres`, `dlog_population`, `dlog_menages` | réel | log | ln(valeur 2024 ÷ valeur 2014). |
+| `var_lumieres_pct`, `var_population_pct`, `var_menages_pct` | réel | % | Même variation, en pourcentage. |
+
+**`validation_rgph_stats.csv`** : une ligne par comparaison. Colonnes `n`, `pearson`, `p_pearson`, `spearman` et `p_spearman` ; pour la régression, `coef_b` (élasticité), `se_b` (écart-type HC1), `p_b` et `r2`.
