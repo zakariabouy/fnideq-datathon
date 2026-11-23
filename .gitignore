@@ -18,6 +18,9 @@ data/processed/communes.geojson
 data/raw/**/*.tif
 data/raw/**/*.zip
 
+# Dynamic World : cache mois par mois
+data/raw/dynamicworld/_mois/
+
 # Black Marble : cache mois par mois et rasters découpés (copiés dans le bucket du projet)
 data/raw/blackmarble/_mois/
 data/raw/blackmarble/rasters/

@@ -106,7 +106,188 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - c'est cohérent avec H2 : Fnideq est la commune la plus directement liée à la contrebande ;
   - reste à confirmer avec le contrôle synthétique.
 
-## D8 (23/11/2026, Adam) : Black Marble mensuel (VNP46A3) comme test de robustesse
+## D8 (23/11/2026) : contrôle synthétique, spécification de base et premiers résultats
+
+**Script :** `python -m src.causal.controle_synthetique` (pysyncon 1.7.0). Durée : environ 5 minutes.
+
+- **Pas trimestriel.** L'indice mensuel corrigé de la saisonnalité (D7) est moyenné par trimestre complet, pour réduire le bruit des mois isolés. Ça donne 51 trimestres, de 2014T1 à 2026T3.
+- **Début du traitement : 2019T4.** La période avant compte 23 trimestres (2014T1-2019T3), la période après 28 (2019T4-2026T3).
+- **Donneuses :** les 15 de D4.
+- **Prédicteurs :** l'indice moyen sur toute la période avant, et l'indice moyen de chaque année avant (2014 à 2018, puis 2019 jusqu'au T3). pysyncon choisit les poids des prédicteurs et des donneuses en minimisant l'erreur sur les 23 trimestres d'avant (méthode d'Abadie, Diamond et Hainmueller, optimiseur Nelder-Mead, départ à poids égaux).
+- **Inférence :**
+  - **placebos dans l'espace** : chaque donneuse est traitée à tort, avec les 14 autres comme donneuses. La statistique est le ratio RMSPE après/avant. p-valeur = (1 + nombre de placebos dont le ratio est au moins celui de la traitée) ÷ 16 ;
+  - **placebo dans le temps** : faux traitement en 2017T4 pour Fnideq, ajusté sur 2014T1-2017T3 et observé jusqu'en 2019T3.
+- **Phases :** un trimestre est rangé dans la phase de son mois du milieu. Ainsi 2020T1 (milieu en février) appartient à la phase 2, et 2022T2 (milieu en mai) à la phase 4.
+
+**Environnement de référence :** les chiffres ci-dessous sortent de la venv installée avec `requirements.txt` (Python 3.13, pandas 3.1.1, numpy 2.5.5, scipy 1.17.1).
+- Avec d'autres versions, l'optimiseur peut aboutir à des poids un peu différents.
+- Constaté le 23/11 : avec le Python 3.14 global, l'écart de Martil en phase 4 était de −39,1 points au lieu de −39,9. Les rangs et les conclusions ne changent pas.
+- Pour citer un chiffre, on relance donc toujours dans la venv.
+
+**Résultats de la spécification de base** (calcul du 23/11/2026, environnement de référence) :
+
+| | Fnideq | M'diq | Martil |
+|---|---|---|---|
+| Principales donneuses (poids) | Oued Laou 0,45 ; Harhoura 0,38 ; Essaouira 0,16 | Harhoura 0,39 ; Assilah 0,35 ; Mehdia 0,14 ; Azemmour 0,13 | Harhoura 0,49 ; Oued Laou 0,32 ; Essaouira 0,15 ; Al Hoceima 0,03 |
+| RMSPE avant (points) | 4,8 | 4,8 | 4,0 |
+| Écart, phase 2 (fin contrebande) | −15,3 pts (−15 %) | −11,6 pts (−10 %) | −9,0 pts (−9 %) |
+| Écart, phase 3 (frontière fermée) | −21,1 pts (−21 %) | −22,0 pts (−20 %) | −15,2 pts (−15 %) |
+| Écart, phase 4 (réouverture + zone) | −40,6 pts (−38 %) | −61,7 pts (−45 %) | −39,9 pts (−34 %) |
+| Ratio RMSPE après/avant | 7,4 | 10,9 | 8,4 |
+| Rang sur 16, p-valeur | 1, p = 0,0625 | 1, p = 0,0625 | 1, p = 0,0625 |
+
+- **Placebo dans le temps (Fnideq, 2017T4) :** ratio de 1,5, contre 7,4 avec la vraie date. Il n'y a pas de faux effet avant le choc.
+- **Lecture :**
+  - les trois communes décrochent nettement de leur synthétique, avec la p-valeur la plus faible que permettent 15 donneuses ;
+  - Fnideq décroche la première et le plus fort dans la phase 2, ce qui va dans le sens de H2 ;
+  - en phase 4, l'écart en points est plus grand pour M'diq. Sa synthétique s'appuie sur Assilah et Harhoura, qui croissent fortement après 2022 ;
+  - H2 se lit donc plutôt dans le calendrier (Fnideq touchée d'abord) que dans l'ampleur finale.
+
+**Robustesse : sans Oued Laou** (`--exclure "Oued Laou"`, 14 donneuses, p minimum = 1/15 ≈ 0,067).
+- **Pourquoi ce test :** Oued Laou pèse 45 % dans Fnideq synthétique. Elle est proche de Tétouan et sa lumière baisse aussi après 2019 (D4). Si elle a subi le choc, la synthétique est tirée vers le bas et l'effet est sous-estimé.
+- **L'ampleur ne bouge presque pas.** Pour Fnideq : −14,6 points en phase 2, −15,0 en phase 3, −37,4 en phase 4 (−36 %). Les nouvelles principales donneuses sont Essaouira (0,51), Larache (0,25) et Harhoura (0,24).
+- **La significativité de Fnideq, si.** Son ajustement d'avant se dégrade (RMSPE 5,9) et son ratio tombe à 5,4. Fnideq passe au **rang 3 sur 15 (p = 0,20)**, derrière Larache (ratio 7,9) et Assilah (5,4).
+- **M'diq et Martil restent au rang 1** (p = 0,067).
+- **Conclusion provisoire :** le décrochage de Fnideq est robuste en ampleur (environ −36 à −38 % depuis la réouverture). Sa significativité formelle dépend de la présence d'Oued Laou. Il faut le dire dans le rapport.
+- **Test unilatéral, premier calcul exploratoire** (spécification de base, à partir de `sc_placebos_ecarts.csv`) :
+  - on classe les unités par écart moyen après le choc divisé par leur RMSPE d'avant. Une baisse nette après un bon ajustement donne une valeur très négative ;
+  - Fnideq : −33,2 ÷ 4,8 = −7,0. M'diq : −9,8. Martil : −7,6 ;
+  - le placebo le plus négatif est Larache, à −5,1 (−24,9 ÷ 4,9) ;
+  - les trois communes traitées sont donc toutes plus basses que les 15 placebos.
+  - **Sans normalisation**, Mehdia a un écart moyen de −33,5, aussi grand que Fnideq. Mais son ajustement d'avant est mauvais (RMSPE de 13,2 : 22 pixels, série bruitée).
+  - **Transparence :** H1 est directionnelle depuis le dossier de candidature, donc un test unilatéral se justifie. Mais on l'a calculé après avoir vu le test bilatéral, et il faut le dire.
+  - **À intégrer au script**, puis à refaire sans Oued Laou.
+- **Prochaines étapes :**
+  - les tests sans Sidi Ifni et sans Mehdia ;
+  - la différence-de-différences en complément ;
+  - la validation RGPH ;
+  - le test LED avec le bâti (Dynamic World).
+
+## D9 (23/11/2026) : données officielles du HCP et jointure avec nos communes
+
+- **Fichiers retenus**, téléchargés tels quels (sources dans `data/raw/hcp/SOURCE.md`, empreintes dans `data/MANIFEST.md`) :
+  - la population légale par commune du RGPH 2014 (découpage en 12 régions) ;
+  - la population légale par commune du RGPH 2024 ;
+  - la base de la cartographie de la pauvreté multidimensionnelle 2014 et 2024 (HCP, mai 2025).
+
+  Les trois couvrent tout le Maroc, donc aussi les donneuses hors de la région TTA.
+- **Population légale plutôt que population municipale :** c'est la seule série publiée par commune pour les deux recensements dans le même format.
+- **Jointure par code géographique HCP**, fixée commune par commune dans `config/correspondance_hcp.csv` :
+  - le script vérifie que le nom HCP attendu figure dans la ligne trouvée, et s'arrête sinon ;
+  - les codes de trois communes rurales diffèrent d'un fichier à l'autre (Allyene, Loualidia, Mirleft), d'où trois colonnes de codes ;
+  - on n'a pas fait de jointure par nom : les orthographes varient (Mehdya, Loualidia, Bni Ansar) et des homonymes existent.
+- **Tétouan :** le HCP compte une seule commune, GADM deux unités. Les deux lignes reçoivent les chiffres de toute la commune, marqués par `unite_hcp_partagee`. Pour comparer avec les lumières, il faut additionner les lumières des deux unités, pas les populations.
+- **Belyounech** existe dans les fichiers du HCP (5 296 habitants en 2014, 5 208 en 2024) mais pas dans GADM (D3). Elle reste hors analyse tant qu'on n'a pas son contour.
+- **Limite :** les limites communales ont pu changer entre 2014 et 2024. Les plus fortes hausses (Mehdia +105 %, Skhirate +105 %) sont à vérifier avant de s'en servir.
+- **Premier constat** (descriptif) :
+  - Fnideq est la seule commune traitée dont la population stagne entre 2014 et 2024 (77 436, puis 77 250, soit −0,2 %). M'diq gagne 20 % et Martil 49 % ;
+  - Nador (−2 %) et Beni Ansar (−11 %), à la frontière de Melilla, stagnent ou baissent aussi ;
+  - Al Hoceima baisse de 11 %.
+- **Prochaine étape :** la validation de l'indicateur. On compare la variation des lumières entre 2014 et 2024 à celle de la population et des ménages, commune par commune.
+
+## D10 (23/11/2026) : validation de l'indicateur face au RGPH 2014 → 2024
+
+**Script :** `python -m src.indicator.validation`. Sorties : `reports/tables/validation_rgph*.csv` et `reports/figures/03_validation_lumieres_rgph.png`.
+
+- **Unité :** la commune du HCP, soit 22 communes, les deux unités GADM de Tétouan étant additionnées.
+- **Lumières :** moyenne annuelle de `sol_masque` en 2014 et en 2024. On prend les années civiles : les deux recensements ont eu lieu en septembre.
+- **Variations en logarithme** (2024 / 2014) des lumières, de la population et des ménages. Le nombre de ménages est la variable principale : un ménage occupe un logement, donc éclaire, alors que la taille des ménages baisse partout.
+- **Statistiques :** corrélations de Pearson et de Spearman, et une régression MCO Δln(lumières) = a + b Δln(ménages) avec écarts-types HC1. Avec n = 22, les p-valeurs sont indicatives.
+
+**Résultats** (calcul du 23/11/2026) :
+
+| Comparaison | n | Pearson (p) | Spearman (p) |
+|---|---|---|---|
+| Variations : lumières et ménages | 22 | 0,43 (0,045) | 0,49 (0,020) |
+| Variations : lumières et population | 22 | 0,34 (0,117) | 0,44 (0,039) |
+| Variations : lumières et ménages, donneuses seules | 15 | 0,45 (0,094) | 0,60 (0,018) |
+| Niveaux 2024 : lumières et population | 22 | 0,61 (0,003) | 0,76 (< 0,001) |
+
+- **Élasticité des lumières aux ménages :** b = 0,68 (écart-type HC1 0,23, p = 0,004), R² = 0,19.
+- **Lecture : validation partielle.** Les lumières suivent la *direction* des changements démographiques : plus de ménages, plus de lumière. Elles en suivent moins l'*ampleur* (R² de 0,19). C'est le constat de Roberts (Banque mondiale, 2021) pour le Maroc.
+- **Tout le secteur de Tétouan tombe nettement sous la droite.** La lumière y baisse alors que les ménages augmentent :
+
+  | Commune | Lumières | Ménages |
+  |---|---|---|
+  | Tétouan | −31,5 % | +22,9 % |
+  | Fnideq | −26,7 % | +8,5 % |
+  | Oued Laou | −21,1 % | +29,2 % |
+  | M'diq | −18,7 % | +30,2 % |
+  | Martil | −16,3 % | +62,2 % |
+
+  Essaouira, loin de la frontière, présente le même profil : −16,3 % de lumière pour +21,8 % de ménages.
+- **Deux explications possibles, à départager :**
+  1. Le choc a réduit l'activité par ménage dans tout le secteur de Tétouan. C'est cohérent avec H1, et avec la dépendance de Tétouan à la contrebande (D4).
+  2. Un changement de l'éclairage public (LED) fait baisser la radiance mesurée à activité égale. Le cas d'Essaouira montre qu'une baisse de lumière avec des ménages en hausse peut exister sans contrebande.
+- **Conséquence pour le contrôle synthétique (D8) :**
+  - Oued Laou est dans le secteur touché : c'est une donneuse probablement contaminée. Cela renforce le test sans elle.
+  - Essaouira pèse 0,16 dans Fnideq synthétique, et 0,51 sans Oued Laou. Si sa lumière est artificiellement basse, la synthétique est tirée vers le bas et l'effet est **sous-estimé**.
+  - À tester : la spécification sans Oued Laou ni Essaouira.
+- **Tests qui départageront :**
+  - le bâti mensuel avec Dynamic World (Adam), insensible à l'éclairage ;
+  - la recherche des programmes LED de Tétouan, Martil, M'diq, Fnideq et Essaouira ;
+  - les lumières quotidiennes Black Marble.
+
+## D11 (23/11/2026) : test unilatéral intégré et robustesse aux donneuses douteuses
+
+- **Test unilatéral intégré au script** (`src/causal/controle_synthetique.py`). La statistique est l'écart moyen après le choc divisé par le RMSPE d'avant ; le rang se compte en partant de la valeur la plus basse.
+  - Il complète le test bilatéral (ratio RMSPE), qui compte aussi les hausses.
+  - Il est justifié parce que H1 prédit une baisse depuis le dossier de candidature.
+  - On l'a pourtant ajouté après avoir vu le test bilatéral (D8) : on présentera toujours les deux.
+- **Nouvelle variante : sans Oued Laou ni Essaouira.** Ce choix vient de la validation (D10), pas des résultats du contrôle synthétique. Ces deux donneuses sont les seules, hors secteur de Tétouan, à perdre de la lumière alors que leurs ménages augmentent nettement. Oued Laou est en plus voisine de Tétouan.
+- **La spécification de base reste la référence**, déclarée en premier (D8). Les deux autres sont des tests de robustesse.
+
+**Résultats pour Fnideq** (calcul du 23/11/2026, environnement de référence) :
+
+| Spécification | Donneuses | RMSPE avant | Écart, phase 2 | Écart, phase 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+|---|---|---|---|---|---|---|
+| Base | 15 | 4,8 | −15,3 pts (−15 %) | −40,6 pts (−38 %) | 1/16 (0,063) | 1/16 (0,063) |
+| Sans Oued Laou | 14 | 5,9 | −14,6 pts (−15 %) | −37,4 pts (−36 %) | 3/15 (0,20) | 2/15 (0,13) |
+| Sans Oued Laou ni Essaouira | 13 | 6,4 | −20,7 pts (−20 %) | −68,5 pts (−51 %) | 1/14 (0,071) | 1/14 (0,071) |
+
+- **M'diq et Martil** sont au rang 1 dans les trois spécifications et aux deux tests.
+- **Sans Oued Laou ni Essaouira,** la Fnideq synthétique repose sur Assilah (0,49), Al Hoceima (0,19), Harhoura (0,19) et Sidi Ifni (0,13).
+- **Le placebo le plus fort est toujours Larache.** Son écart standardisé vaut −5,1, −6,8 et −6,4 selon la spécification : sa lumière croît moins que celle de sa propre synthétique. À examiner : programme LED, activité du port.
+- **Placebo dans le temps** (Fnideq, faux choc en 2017T4) : écart standardisé de −0,6, −0,6 puis −1,8. Il reste loin des valeurs de Fnideq après le vrai choc (−5,0 à −8,5).
+
+**Conclusion à reprendre dans le rapport :**
+- l'écart de Fnideq à sa synthétique est négatif et grand dans les trois spécifications : de −36 % à −51 % depuis la réouverture ;
+- il atteint la significativité la plus forte possible dans deux spécifications sur trois ;
+- dans la troisième (sans Oued Laou), Fnideq n'est que 2ᵉ ou 3ᵉ sur 15, derrière Larache ;
+- retirer les donneuses que la validation désigne comme douteuses **renforce** l'effet ; leur présence le tirait plutôt vers le bas.
+
+## D12 (23/11/2026, Adam) : bâti mensuel par commune avec Dynamic World
+
+- **Pourquoi :** les lumières ne disent pas si la ville a continué à se construire. Le bâti donne un deuxième indicateur satellite, **insensible à l'éclairage**. Il sert à :
+  - l'analyse « structure » : construction après 2019, zones d'activités (H3) ;
+  - trancher la piste LED (Points ouverts) : si le bâti ne décroche pas alors que la lumière décroche, la baisse de lumière peut venir de l'éclairage plutôt que de l'économie.
+- **Source :** `GOOGLE/DYNAMICWORLD/V1` (Sentinel-2, 10 m). Probabilité de 9 classes pour chaque pixel sans nuage, à chaque passage. Vérifié le 23/11/2026 : images de 2015-07 à 2026-11 sur Fnideq, 8 à 13 images par mois.
+- **Écartés :**
+  - indices bruts (NDBI…) : ils confondent sol nu et bâti, fréquent dans nos communes méditerranéennes ;
+  - GHSL : les années 2020 et 2025 sont modélisées (voir SOURCES_DONNEES.md) ;
+  - **Google Open Buildings Temporal** (`GOOGLE/Research/open-buildings-temporal/v1`, nombre et hauteur des bâtiments, 2016-2023) : **le Maroc n'est pas couvert**. Test du 23/11/2026 : les tuiles existent, mais tous les pixels sont masqués à Fnideq, Tanger, Casablanca, Marrakech, Agadir et Laâyoune, alors que Tunis, Le Caire, Dakar et Nouakchott ont des valeurs. Dynamic World, agrégé par an, le remplace.
+- **Calcul :** moyenne mensuelle de la probabilité « built » par pixel, puis par commune :
+  - `part_bati` : part de la surface observée où cette moyenne est d'au moins 0,5 ;
+  - `proba_bati_moy` : moyenne de la probabilité, sans seuil (test de sensibilité au seuil) ;
+  - `part_observee` et `n_images` pour juger de la qualité du mois.
+- **Limites :**
+  - 2015-2016 : un seul satellite Sentinel-2, donc moins d'images par mois ;
+  - Dynamic World voit l'**emprise** du bâti, pas sa hauteur ni son occupation. Un entrepôt vide compte comme du bâti. C'est pourquoi on le lit **avec** les lumières, pas à leur place ;
+  - la série mensuelle est bruitée : à lisser ou à agréger par trimestre ou par an avant de l'interpréter.
+
+## D13 (23/11/2026, Adam) : contours des deux zones d'activités
+
+- **Pourquoi :** une zone de 10 à 15 ha fait moins d'un pixel de lumière nocturne (environ 21 ha). Pour suivre les zones elles-mêmes (H3), il faut leurs contours et des capteurs à 10 m : Dynamic World, Sentinel-1.
+- **ZAEF :** polygone OpenStreetMap `way 1136596375`, dessiné en janvier 2023 : 11,0 ha, dans la commune de Fnideq. Cohérent avec les « environ 10 ha » de la presse. Licence ODbL : citer « © contributeurs OpenStreetMap ».
+- **Zone industrielle de Haidara :** absente d'OSM, où seul le village de Haïdra est cartographié (nœud 9118269280).
+  - **Contour détecté** avec Dynamic World : pixels dont la probabilité « bâti + sol nu » passe de moins de 0,3 (2020-01 à 2021-06) à au moins 0,5 (2025), à moins de 3 km du village, dans la commune de Fnideq.
+  - Une seule tache de plus d'1 ha ressort, à 1,3 km du village. On garde son enveloppe convexe, parce que le centre du site, déjà terrassé en 2020, serait sinon exclu.
+  - Résultat : 13,2 ha, proches des 15 ha annoncés par la presse.
+  - Images Sentinel-2 de 2020 et 2025 : `reports/figures/02_zones_activites_2020_2025.png`.
+  - **À confirmer à l'œil** : le terrassement est visible dès l'été 2020, alors que la presse date le lancement des travaux de fin 2021. Champ `validee = false` dans le fichier tant que ce n'est pas fait.
+- **Fichier :** `data/processed/zones_activites.geojson`, produit par `src/collect/zones_activites.py`.
+
+## D14 (23/11/2026, Adam) : Black Marble mensuel (VNP46A3) comme test de robustesse
 
 - **Ce qui change par rapport à D1 :** D1 écartait Black Marble pour garder un seul outil (Earth Engine). On l'ajoute maintenant, **uniquement comme test de robustesse**. L'indicateur principal reste VIIRS NOAA `VCMSLCFG`.
 - **Pourquoi :** même capteur, mais traitement NASA indépendant (correction de la lune, de l'atmosphère, de l'angle de visée et de la neige). Si la chute de Fnideq après octobre 2019 se retrouve dans les deux séries, elle ne vient pas du traitement NOAA.

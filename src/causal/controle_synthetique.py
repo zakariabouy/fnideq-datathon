@@ -1,0 +1,372 @@
+"""Contrôle synthétique : Fnideq, M'diq et Martil face à leur « jumelle » synthétique.
+
+Entrée  : data/processed/indice_mensuel.csv (src.indicator.indice)
+Sorties : reports/tables/sc_poids.csv, sc_trajectoires.csv, sc_phases.csv,
+          sc_placebos.csv, sc_placebos_ecarts.csv
+          reports/figures/02_controle_synthetique_fnideq.png
+
+Méthode (docs/DECISIONS.md, D8) :
+- Pas trimestriel : moyenne de l'indice mensuel corrigé de la saisonnalité sur
+  chaque trimestre complet, pour réduire le bruit.
+- Début du traitement : 2019T4 (fin de la contrebande en octobre 2019).
+  Avant : 2014T1-2019T3 (23 trimestres). Après : 2019T4-2026T3 (28 trimestres).
+- Donneuses : les 15 communes de statut « donneuse » (config/communes.csv).
+- Prédicteurs : indice moyen sur toute la période avant, et sur chaque année
+  avant (2014 à 2018, puis 2019 jusqu'au T3). pysyncon choisit les poids des
+  prédicteurs (V) et des donneuses (W) qui minimisent l'erreur sur les
+  trimestres d'avant (Abadie, Diamond et Hainmueller, 2010).
+- Placebos dans l'espace : chaque donneuse est traitée « à tort », avec les 14
+  autres comme donneuses. Statistique : ratio RMSPE après / avant.
+  p-valeur = (1 + nombre de placebos dont le ratio est au moins celui de la
+  commune traitée) / 16. Minimum possible : 1/16 = 0,0625.
+- Test unilatéral (H1 prédit une baisse) : même principe, avec pour statistique
+  l'écart moyen après le choc divisé par le RMSPE avant (D11). Le ratio RMSPE
+  compte aussi les hausses ; celui-ci ne retient que les baisses nettes.
+- Placebo dans le temps : faux traitement en 2017T4, ajusté sur 2014T1-2017T3
+  et observé jusqu'en 2019T3, avant le vrai choc. L'écart doit rester faible.
+- Phases : un trimestre est rangé dans la phase de son mois du milieu.
+
+Usage (depuis la racine du repo) :
+    python -m src.causal.controle_synthetique
+    python -m src.causal.controle_synthetique --exclure "Oued Laou"   # robustesse
+
+Avec --exclure, les donneuses citées sont retirées et les sorties prennent le
+suffixe « _sans_<nom> ». Durée : environ 5 minutes (19 ajustements).
+"""
+from __future__ import annotations
+
+import argparse
+import unicodedata
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from pysyncon import Dataprep, Synth
+
+from src.config import (
+    DATE_FERMETURE_FRONTIERE,
+    DATE_FIN_CONTREBANDE,
+    DATE_REOUVERTURE,
+    DATE_ZAE,
+    FIGURES_DIR,
+    INDICE_CSV,
+    TABLES_DIR,
+)
+
+TRAITEES = ["Fnideq", "M'diq", "Martil"]
+DEBUT = pd.Period(DATE_FIN_CONTREBANDE, freq="Q")  # 2019Q4
+FAUX_DEBUT = pd.Period("2017Q4", freq="Q")
+
+# Mêmes couleurs que la figure 01.
+BLEU = "#2a78d6"
+GRIS = "#8a8984"
+TEXTE = "#0b0b0b"
+TEXTE_2 = "#52514e"
+
+
+# --- Données -----------------------------------------------------------------
+
+def charger_trimestriel() -> tuple[pd.DataFrame, list[str]]:
+    """Indice trimestriel par commune (trimestres complets seulement) et donneuses."""
+    df = pd.read_csv(INDICE_CSV)
+    df["trimestre"] = pd.to_datetime(df["mois"]).dt.to_period("Q")
+    trim = df.groupby(["commune", "statut", "trimestre"], as_index=False).agg(
+        indice=("indice", "mean"), n_mois=("indice", "count")
+    )
+    trim = trim[trim["n_mois"] == 3].drop(columns="n_mois").reset_index(drop=True)
+    donneuses = sorted(trim.loc[trim["statut"] == "donneuse", "commune"].unique())
+    return trim, donneuses
+
+
+def suffixe(exclues: list[str]) -> str:
+    """« _sans_oued-laou » pour --exclure "Oued Laou" ; vide sinon."""
+    if not exclues:
+        return ""
+    noms = []
+    for nom in exclues:
+        sans_accent = unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode()
+        noms.append("".join(c if c.isalnum() else "-" for c in sans_accent.lower()))
+    return "_sans_" + "_".join(noms)
+
+
+def fr(valeur: float, decimales: int = 1, signe: bool = False) -> str:
+    """Nombre à la française : virgule décimale, vrai signe moins."""
+    texte = f"{valeur:+.{decimales}f}" if signe else f"{valeur:.{decimales}f}"
+    return texte.replace("-", "−").replace(".", ",")
+
+
+def phase(trimestre: pd.Period) -> str:
+    """Phase du trimestre, d'après son mois du milieu."""
+    milieu = trimestre.asfreq("M", how="start") + 1
+    if milieu < pd.Period(DATE_FIN_CONTREBANDE, freq="M"):
+        return "1. Avant"
+    if milieu < pd.Period(DATE_FERMETURE_FRONTIERE, freq="M"):
+        return "2. Fin contrebande, frontière ouverte"
+    if milieu < pd.Period(DATE_REOUVERTURE, freq="M"):
+        return "3. Frontière fermée"
+    return "4. Réouverture + zone d'activités"
+
+
+# --- Contrôle synthétique ----------------------------------------------------
+
+def ajuster(trim: pd.DataFrame, traitee: str, donneuses: list[str], debut: pd.Period,
+            fin: pd.Period | None = None) -> tuple[pd.Series, pd.DataFrame]:
+    """Ajuste un contrôle synthétique. Renvoie les poids et la trajectoire.
+
+    `fin` coupe les données (utile pour le placebo dans le temps).
+    """
+    donnees = trim if fin is None else trim[trim["trimestre"] <= fin]
+    trimestres = sorted(donnees["trimestre"].unique())
+    avant = [t for t in trimestres if t < debut]
+    speciaux = [
+        ("indice", [t for t in avant if t.year == annee], "mean")
+        for annee in sorted({t.year for t in avant})
+    ]
+    dp = Dataprep(
+        foo=donnees,
+        predictors=["indice"],
+        predictors_op="mean",
+        dependent="indice",
+        unit_variable="commune",
+        time_variable="trimestre",
+        treatment_identifier=traitee,
+        controls_identifier=list(donneuses),
+        time_predictors_prior=avant,
+        time_optimize_ssr=avant,
+        special_predictors=speciaux,
+    )
+    sc = Synth()
+    sc.fit(dataprep=dp, optim_method="Nelder-Mead", optim_initial="equal")
+
+    Z0, Z1 = dp.make_outcome_mats(time_period=trimestres)
+    synthetique = pd.Series(Z0.to_numpy() @ sc.W, index=Z0.index)
+    poids = pd.Series(sc.W, index=list(donneuses), name="poids")
+    trajectoire = pd.DataFrame(
+        {"observe": Z1, "synthetique": synthetique, "ecart": Z1 - synthetique}
+    )
+    return poids, trajectoire
+
+
+def rmspe(ecart: pd.Series, debut: pd.Period) -> tuple[float, float, float]:
+    """RMSPE avant, après, et leur ratio (après / avant)."""
+    avant = ecart[ecart.index < debut]
+    apres = ecart[ecart.index >= debut]
+    pre = float(np.sqrt((avant**2).mean()))
+    post = float(np.sqrt((apres**2).mean()))
+    return pre, post, post / pre
+
+
+def ecart_moyen(ecart: pd.Series, debut: pd.Period) -> float:
+    """Écart moyen (observé − synthétique) à partir du début du traitement."""
+    return float(ecart[ecart.index >= debut].mean())
+
+
+# --- Figure ------------------------------------------------------------------
+
+def milieu_trimestre(index: pd.PeriodIndex) -> pd.DatetimeIndex:
+    return index.to_timestamp(how="start") + pd.Timedelta(days=45)
+
+
+def contexte(ax) -> None:
+    """Bande « frontière fermée » et lignes des événements."""
+    debut_f, fin_f = pd.Timestamp(DATE_FERMETURE_FRONTIERE), pd.Timestamp(DATE_REOUVERTURE)
+    ax.axvspan(debut_f, fin_f, color="#f0efec", zorder=0)
+    for date in (DATE_FIN_CONTREBANDE, DATE_ZAE):
+        ax.axvline(pd.Timestamp(date), color=TEXTE_2, lw=0.8, ls=(0, (3, 3)), zorder=1)
+    ax.tick_params(colors=TEXTE_2, labelsize=8.5, length=0)
+    ax.grid(axis="y", color="#e4e3df", lw=0.6)
+    for cote in ("top", "right", "left"):
+        ax.spines[cote].set_visible(False)
+    ax.spines["bottom"].set_color("#c9c8c3")
+
+
+def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, figure) -> None:
+    fig, (haut, bas) = plt.subplots(2, 1, figsize=(10, 8.4), dpi=200, sharex=True,
+                                    gridspec_kw={"height_ratios": [1.15, 1]})
+    fig.patch.set_facecolor("#fcfcfb")
+    fig.subplots_adjust(left=0.08, right=0.86, top=0.86, bottom=0.11, hspace=0.18)
+    x = milieu_trimestre(traj.index)
+
+    # Haut : Fnideq observée et synthétique.
+    haut.set_facecolor("#fcfcfb")
+    contexte(haut)
+    haut.plot(x, traj["synthetique"], color=GRIS, lw=2, ls=(0, (4, 2)), zorder=3,
+              label="Fnideq synthétique (sans le choc)")
+    haut.plot(x, traj["observe"], color=BLEU, lw=2, zorder=4, label="Fnideq observée")
+    for col, nom in (("observe", "Observée"), ("synthetique", "Synthétique")):
+        haut.annotate(nom, (x[-1], traj[col].iloc[-1]),
+                      xytext=(x[-1] + pd.Timedelta(days=60), traj[col].iloc[-1]),
+                      textcoords="data", va="center", fontsize=8.5, color=TEXTE,
+                      annotation_clip=False)
+    haut.axhline(100, color=TEXTE_2, lw=0.6, zorder=1)
+    haut.set_ylabel("Indice (100 = 2014-2018)", color=TEXTE_2, fontsize=9)
+    for date, libelle, alignement in [
+        (DATE_FIN_CONTREBANDE, "Fin de la\ncontrebande", "right"),
+        (DATE_ZAE, "Zone d'activités\n+ réouverture", "left"),
+    ]:
+        haut.text(pd.Timestamp(date), 1.01, libelle, transform=haut.get_xaxis_transform(),
+                  ha=alignement, va="bottom", fontsize=7.5, color=TEXTE_2)
+    milieu_f = pd.Timestamp(DATE_FERMETURE_FRONTIERE) + (
+        pd.Timestamp(DATE_REOUVERTURE) - pd.Timestamp(DATE_FERMETURE_FRONTIERE)) / 2
+    haut.text(milieu_f, 1.01, "Frontière\nfermée", transform=haut.get_xaxis_transform(),
+              ha="center", va="bottom", fontsize=7.5, color=TEXTE_2)
+
+    # Bas : écart de Fnideq face aux écarts des placebos.
+    bas.set_facecolor("#fcfcfb")
+    contexte(bas)
+    for i, ecart in enumerate(placebos.values()):
+        bas.plot(milieu_trimestre(ecart.index), ecart, color=GRIS, lw=0.9, alpha=0.55,
+                 zorder=2, label=f"Placebos : les {len(placebos)} donneuses" if i == 0 else None)
+    bas.plot(x, traj["ecart"], color=BLEU, lw=2, zorder=4)
+    bas.annotate("Fnideq", (x[-1], traj["ecart"].iloc[-1]),
+                 xytext=(x[-1] + pd.Timedelta(days=60), traj["ecart"].iloc[-1]),
+                 textcoords="data", va="center", fontsize=8.5, color=TEXTE,
+                 annotation_clip=False)
+    bas.axhline(0, color=TEXTE_2, lw=0.6, zorder=1)
+    bas.set_ylabel("Écart observé − synthétique\n(points d'indice)", color=TEXTE_2, fontsize=9)
+    bas.xaxis.set_major_locator(mdates.YearLocator())
+    bas.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    # L'axe s'arrête à la fin de la dernière année de données (pas de graduation vide).
+    bas.set_xlim(right=pd.Timestamp(f"{traj.index.max().year}-12-31"))
+
+    poignees = haut.get_legend_handles_labels()[0] + bas.get_legend_handles_labels()[0]
+    libelles = haut.get_legend_handles_labels()[1] + bas.get_legend_handles_labels()[1]
+    fig.legend(poignees, libelles, loc="lower center", bbox_to_anchor=(0.47, 0.035),
+               ncol=3, fontsize=8, frameon=False, handlelength=1.8, columnspacing=1.4)
+
+    fig.text(0.08, 0.955, "Contrôle synthétique : Fnideq face à sa « jumelle » sans le choc",
+             fontsize=12, fontweight="bold", color=TEXTE)
+    fig.text(0.08, 0.92,
+             f"Écart moyen depuis 2019T4 : {fr(resume['ecart'], 1, True)} points "
+             f"({fr(resume['ecart_pct'], 0, True)} %). Rang sur {resume['n']} : "
+             f"{resume['rang']} au test bilatéral (p = {fr(resume['p'], 3)}), "
+             f"{resume['rang_u']} au test unilatéral (p = {fr(resume['p_u'], 3)}).",
+             fontsize=8.5, color=TEXTE_2)
+    fig.text(0.08, 0.01, "Indice trimestriel corrigé de la saisonnalité. Source : NOAA VIIRS "
+             "(VCMSLCFG), GADM 4.1 ; calculs de l'équipe (pysyncon).", fontsize=7, color=TEXTE_2)
+    figure.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(figure, facecolor=fig.get_facecolor())
+    plt.close(fig)
+
+
+# --- Programme principal -----------------------------------------------------
+
+def ecrire(df: pd.DataFrame, nom: str) -> None:
+    TABLES_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(TABLES_DIR / nom, index=False, encoding="utf-8", lineterminator="\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Contrôle synthétique et placebos")
+    parser.add_argument("--exclure", nargs="*", default=[],
+                        help="donneuses à retirer (test de robustesse)")
+    args = parser.parse_args()
+
+    trim, donneuses = charger_trimestriel()
+    inconnues = [n for n in args.exclure if n not in donneuses]
+    if inconnues:
+        parser.error(f"pas des donneuses : {inconnues}. Donneuses : {donneuses}")
+    donneuses = [d for d in donneuses if d not in args.exclure]
+    fin_nom = suffixe(args.exclure)
+    figure = FIGURES_DIR / f"02_controle_synthetique_fnideq{fin_nom}.png"
+    print(f"{trim['commune'].nunique()} communes, {trim['trimestre'].nunique()} trimestres, "
+          f"{len(donneuses)} donneuses, début du traitement : {DEBUT}\n")
+
+    # 1. Communes traitées.
+    poids, trajectoires, ratios = [], [], {}
+    for traitee in TRAITEES:
+        w, traj = ajuster(trim, traitee, donneuses, DEBUT)
+        poids.append(w.rename_axis("donneuse").reset_index().assign(traitee=traitee))
+        trajectoires.append(traj.rename_axis("trimestre").reset_index().assign(commune=traitee))
+        ratios[traitee] = rmspe(traj["ecart"], DEBUT) + (ecart_moyen(traj["ecart"], DEBUT),)
+        print(f"{traitee} : ajusté (RMSPE avant = {ratios[traitee][0]:.2f} points)")
+
+    # 2. Placebos dans l'espace.
+    placebos, lignes = {}, []
+    for i, d in enumerate(donneuses, 1):
+        autres = [c for c in donneuses if c != d]
+        _, traj = ajuster(trim, d, autres, DEBUT)
+        placebos[d] = traj["ecart"]
+        pre, post, ratio = rmspe(traj["ecart"], DEBUT)
+        moyen = ecart_moyen(traj["ecart"], DEBUT)
+        lignes.append({"commune": d, "type": "placebo", "rmspe_avant": pre,
+                       "rmspe_apres": post, "ratio": ratio, "ecart_moyen_apres": moyen,
+                       "ecart_standardise": moyen / pre})
+        print(f"  placebo {i:2d}/{len(donneuses)} : {d}")
+    ratios_placebos = np.array([l["ratio"] for l in lignes])
+    standardises_placebos = np.array([l["ecart_standardise"] for l in lignes])
+    n_unites = len(donneuses) + 1
+    for traitee, (pre, post, ratio, moyen) in ratios.items():
+        # Test bilatéral : ratio RMSPE après/avant, grand = écart inhabituel (hausse ou baisse).
+        rang = 1 + int((ratios_placebos >= ratio).sum())
+        # Test unilatéral (H1 prédit une baisse) : écart moyen après ÷ RMSPE avant,
+        # très négatif = baisse nette après un bon ajustement.
+        standardise = moyen / pre
+        rang_u = 1 + int((standardises_placebos <= standardise).sum())
+        lignes.append({"commune": traitee, "type": "traitee", "rmspe_avant": pre,
+                       "rmspe_apres": post, "ratio": ratio, "rang": rang,
+                       "p_valeur": rang / n_unites, "ecart_moyen_apres": moyen,
+                       "ecart_standardise": standardise, "rang_unilateral": rang_u,
+                       "p_unilateral": rang_u / n_unites})
+
+    # 3. Placebo dans le temps (Fnideq, faux traitement en 2017T4).
+    _, faux = ajuster(trim, "Fnideq", donneuses, FAUX_DEBUT, fin=DEBUT - 1)
+    pre, post, ratio = rmspe(faux["ecart"], FAUX_DEBUT)
+    moyen = ecart_moyen(faux["ecart"], FAUX_DEBUT)
+    lignes.append({"commune": "Fnideq", "type": f"placebo_temps_{FAUX_DEBUT}",
+                   "rmspe_avant": pre, "rmspe_apres": post, "ratio": ratio,
+                   "ecart_moyen_apres": moyen, "ecart_standardise": moyen / pre})
+
+    # 4. Écart moyen par phase.
+    traj_tout = pd.concat(trajectoires, ignore_index=True)
+    traj_tout["phase"] = traj_tout["trimestre"].map(phase)
+    phases = traj_tout.groupby(["commune", "phase"], as_index=False)[
+        ["observe", "synthetique", "ecart"]].mean()
+    phases["ecart_pct"] = 100 * phases["ecart"] / phases["synthetique"]
+
+    # 5. Sorties.
+    poids_df = pd.concat(poids, ignore_index=True)[["traitee", "donneuse", "poids"]]
+    traj_tout["trimestre"] = traj_tout["trimestre"].astype(str)
+    placebos_df = pd.DataFrame(lignes)
+    ecrire(poids_df.round(4), f"sc_poids{fin_nom}.csv")
+    ecrire(traj_tout[["commune", "trimestre", "phase", "observe", "synthetique", "ecart"]].round(4),
+           f"sc_trajectoires{fin_nom}.csv")
+    ecrire(phases.round(2), f"sc_phases{fin_nom}.csv")
+    ecrire(placebos_df.round(4), f"sc_placebos{fin_nom}.csv")
+    ecarts_placebos = pd.DataFrame(placebos)
+    ecarts_placebos.index = ecarts_placebos.index.astype(str)
+    ecrire(ecarts_placebos.rename_axis("trimestre").round(4).reset_index(),
+           f"sc_placebos_ecarts{fin_nom}.csv")
+
+    fn = traj_tout[(traj_tout["commune"] == "Fnideq")].set_index(
+        pd.PeriodIndex(traj_tout.loc[traj_tout["commune"] == "Fnideq", "trimestre"], freq="Q"))
+    apres = fn[fn.index >= DEBUT]
+    ligne_fn = placebos_df[(placebos_df["commune"] == "Fnideq") & (placebos_df["type"] == "traitee")].iloc[0]
+    resume = {"ecart": apres["ecart"].mean(),
+              "ecart_pct": 100 * apres["ecart"].mean() / apres["synthetique"].mean(),
+              "ratio": ligne_fn["ratio"], "rang": int(ligne_fn["rang"]), "p": ligne_fn["p_valeur"],
+              "rang_u": int(ligne_fn["rang_unilateral"]), "p_u": ligne_fn["p_unilateral"],
+              "n": n_unites}
+    tracer(fn[["observe", "synthetique", "ecart"]], placebos, resume, figure)
+
+    # 6. Résumé console.
+    print("\nPoids des donneuses (> 1 %) :")
+    print(poids_df[poids_df["poids"] > 0.01].pivot(index="donneuse", columns="traitee",
+                                                     values="poids").fillna(0).round(3).to_string())
+    print("\nÉcart moyen par phase (points d'indice, et % de la synthétique) :")
+    print(phases.pivot(index="phase", columns="commune", values="ecart").round(1).to_string())
+    print(phases.pivot(index="phase", columns="commune", values="ecart_pct").round(1).to_string())
+    print("\nInférence (bilatéral : ratio RMSPE ; unilatéral : écart moyen ÷ RMSPE avant) :")
+    colonnes = ["commune", "type", "rmspe_avant", "ratio", "rang", "p_valeur",
+                "ecart_standardise", "rang_unilateral", "p_unilateral"]
+    print(placebos_df.loc[placebos_df["type"] != "placebo", colonnes].round(3)
+          .to_string(index=False))
+    print(f"\nFigure : {figure}\nTables : {TABLES_DIR}")
+
+
+if __name__ == "__main__":
+    main()

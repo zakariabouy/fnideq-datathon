@@ -1,0 +1,13 @@
+commune,phase,observe,synthetique,ecart,ecart_pct
+Fnideq,1. Avant,100.41,100.9,-0.48,-0.48
+Fnideq,"2. Fin contrebande, frontière ouverte",84.53,99.87,-15.34,-15.36
+Fnideq,3. Frontière fermée,77.97,99.09,-21.12,-21.31
+Fnideq,4. Réouverture + zone d'activités,66.32,106.93,-40.61,-37.98
+M'diq,1. Avant,101.63,101.79,-0.17,-0.16
+M'diq,"2. Fin contrebande, frontière ouverte",99.77,111.41,-11.64,-10.45
+M'diq,3. Frontière fermée,86.52,108.52,-22.0,-20.28
+M'diq,4. Réouverture + zone d'activités,74.42,136.14,-61.72,-45.33
+Martil,1. Avant,101.47,101.48,-0.01,-0.01
+Martil,"2. Fin contrebande, frontière ouverte",95.97,105.0,-9.03,-8.6
+Martil,3. Frontière fermée,87.99,103.22,-15.23,-14.75
+Martil,4. Réouverture + zone d'activités,76.94,116.81,-39.88,-34.14

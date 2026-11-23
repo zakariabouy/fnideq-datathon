@@ -42,6 +42,12 @@ pip install -r requirements.txt
 
 Si PowerShell bloque `Activate.ps1`, remplace `python` par `.\.venv\Scripts\python.exe` dans les commandes ci-dessous.
 
+Si `pip` affiche « Defaulting to user installation », il installe hors de la venv. C'est le cas d'une venv créée avec `uv`, qui ne contient pas `pip`. Installe alors avec uv :
+
+```powershell
+uv pip install -r requirements.txt
+```
+
 ## Reproduire les résultats
 
 Toutes les commandes se lancent depuis la racine du repo.
@@ -71,6 +77,22 @@ Sortie : `reports/figures/01_viirs_brut_traitees_vs_donneuses.png` et, dans la c
 
 Au tout premier lancement, matplotlib construit son cache de polices, ce qui peut prendre plusieurs minutes. Les lancements suivants sont rapides.
 
+**Bâti mensuel : Dynamic World** (Google Earth Engine, environ 40 minutes, reprend si interrompu) :
+
+```powershell
+python -m src.collect.dynamicworld_gee --project TON-ID-PROJET
+```
+
+Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D12.
+
+**Contours des zones d'activités** (ZAEF depuis OpenStreetMap, Haidara détectée avec Dynamic World) :
+
+```powershell
+python -m src.collect.zones_activites --project TON-ID-PROJET
+```
+
+Sortie : `data/processed/zones_activites.geojson`. Voir `docs/DECISIONS.md`, D13.
+
 **4. Test de robustesse : NASA Black Marble** (VNP46A3 mensuel, environ 30 Go téléchargés puis effacés mois par mois ; compter plusieurs heures). Il faut un environnement séparé, parce que `blackmarblepy` exige pandas < 3, et un jeton NASA Earthdata (compte gratuit sur <https://urs.earthdata.nasa.gov>, champ « Affiliation » rempli, puis « Generate Token ») :
 
 ```powershell
@@ -81,7 +103,7 @@ $env:BLACKMARBLE_TOKEN = "TON-JETON"          # Mac/Linux : export BLACKMARBLE_T
 .\vbm\Scripts\python -m src.collect.blackmarble                                  # tout (reprend si interrompu)
 ```
 
-Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D8.
+Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D14.
 
 ## Sources
 
