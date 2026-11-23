@@ -13,6 +13,8 @@ Six ans après la fin de la contrebande avec Sebta (octobre 2019), l'économie d
 
 **Nouveau sur le projet ?** Commence par [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) : le problème, la méthode, les données, les outils et les limites, expliqués simplement.
 
+**Pour contribuer :** branches, messages de commit (`feat`, `fix`, `docs`…), relectures et règles sur les données sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Structure
 
 ```
