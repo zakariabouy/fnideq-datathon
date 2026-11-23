@@ -77,6 +77,14 @@ Sortie : `reports/figures/01_viirs_brut_traitees_vs_donneuses.png` et, dans la c
 
 Au tout premier lancement, matplotlib construit son cache de polices, ce qui peut prendre plusieurs minutes. Les lancements suivants sont rapides.
 
+**Bâti mensuel : Dynamic World** (Google Earth Engine, environ 40 minutes, reprend si interrompu) :
+
+```powershell
+python -m src.collect.dynamicworld_gee --project TON-ID-PROJET
+```
+
+Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D12.
+
 **Contours des zones d'activités** (ZAEF depuis OpenStreetMap, Haidara détectée avec Dynamic World) :
 
 ```powershell
