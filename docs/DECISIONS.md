@@ -106,6 +106,58 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - c'est cohérent avec H2 : Fnideq est la commune la plus directement liée à la contrebande ;
   - reste à confirmer avec le contrôle synthétique.
 
+## D8 (23/11/2026) : contrôle synthétique, spécification de base et premiers résultats
+
+**Script :** `python -m src.causal.controle_synthetique` (pysyncon 1.7.0). Durée : environ 5 minutes.
+
+- **Pas trimestriel.** L'indice mensuel corrigé de la saisonnalité (D7) est moyenné par trimestre complet, pour réduire le bruit des mois isolés. Ça donne 51 trimestres, de 2014T1 à 2026T3.
+- **Début du traitement : 2019T4.** La période avant compte 23 trimestres (2014T1-2019T3), la période après 28 (2019T4-2026T3).
+- **Donneuses :** les 15 de D4.
+- **Prédicteurs :** l'indice moyen sur toute la période avant, et l'indice moyen de chaque année avant (2014 à 2018, puis 2019 jusqu'au T3). pysyncon choisit les poids des prédicteurs et des donneuses en minimisant l'erreur sur les 23 trimestres d'avant (méthode d'Abadie, Diamond et Hainmueller, optimiseur Nelder-Mead, départ à poids égaux).
+- **Inférence :**
+  - **placebos dans l'espace** : chaque donneuse est traitée à tort, avec les 14 autres comme donneuses. La statistique est le ratio RMSPE après/avant. p-valeur = (1 + nombre de placebos dont le ratio est au moins celui de la traitée) ÷ 16 ;
+  - **placebo dans le temps** : faux traitement en 2017T4 pour Fnideq, ajusté sur 2014T1-2017T3 et observé jusqu'en 2019T3.
+- **Phases :** un trimestre est rangé dans la phase de son mois du milieu. Ainsi 2020T1 (milieu en février) appartient à la phase 2, et 2022T2 (milieu en mai) à la phase 4.
+
+**Résultats de la spécification de base** (calcul du 23/11/2026) :
+
+| | Fnideq | M'diq | Martil |
+|---|---|---|---|
+| Principales donneuses (poids) | Oued Laou 0,45 ; Harhoura 0,38 ; Essaouira 0,16 | Harhoura 0,39 ; Assilah 0,35 ; Mehdia 0,14 ; Azemmour 0,13 | Harhoura 0,49 ; Oued Laou 0,34 ; Essaouira 0,13 |
+| RMSPE avant (points) | 4,8 | 4,8 | 3,9 |
+| Écart, phase 2 (fin contrebande) | −15,3 pts (−15 %) | −11,6 pts (−10 %) | −9,2 pts (−9 %) |
+| Écart, phase 3 (frontière fermée) | −21,1 pts (−21 %) | −22,0 pts (−20 %) | −15,1 pts (−15 %) |
+| Écart, phase 4 (réouverture + zone) | −40,6 pts (−38 %) | −61,7 pts (−45 %) | −39,1 pts (−34 %) |
+| Ratio RMSPE après/avant | 7,4 | 10,9 | 8,4 |
+| Rang sur 16, p-valeur | 1, p = 0,0625 | 1, p = 0,0625 | 1, p = 0,0625 |
+
+- **Placebo dans le temps (Fnideq, 2017T4) :** ratio de 1,5, contre 7,4 avec la vraie date. Il n'y a pas de faux effet avant le choc.
+- **Lecture :**
+  - les trois communes décrochent nettement de leur synthétique, avec la p-valeur la plus faible que permettent 15 donneuses ;
+  - Fnideq décroche la première et le plus fort dans la phase 2, ce qui va dans le sens de H2 ;
+  - en phase 4, l'écart en points est plus grand pour M'diq. Sa synthétique s'appuie sur Assilah et Harhoura, qui croissent fortement après 2022 ;
+  - H2 se lit donc plutôt dans le calendrier (Fnideq touchée d'abord) que dans l'ampleur finale.
+
+**Robustesse : sans Oued Laou** (`--exclure "Oued Laou"`, 14 donneuses, p minimum = 1/15 ≈ 0,067).
+- **Pourquoi ce test :** Oued Laou pèse 45 % dans Fnideq synthétique. Elle est proche de Tétouan et sa lumière baisse aussi après 2019 (D4). Si elle a subi le choc, la synthétique est tirée vers le bas et l'effet est sous-estimé.
+- **L'ampleur ne bouge presque pas.** Pour Fnideq : −14,6 points en phase 2, −15,0 en phase 3, −37,4 en phase 4 (−36 %). Les nouvelles principales donneuses sont Essaouira (0,51), Larache (0,25) et Harhoura (0,24).
+- **La significativité de Fnideq, si.** Son ajustement d'avant se dégrade (RMSPE 5,9) et son ratio tombe à 5,4. Fnideq passe au **rang 3 sur 15 (p = 0,20)**, derrière Larache (ratio 7,9) et Assilah (5,4).
+- **M'diq et Martil restent au rang 1** (p = 0,067).
+- **Conclusion provisoire :** le décrochage de Fnideq est robuste en ampleur (environ −36 à −38 % depuis la réouverture). Sa significativité formelle dépend de la présence d'Oued Laou. Il faut le dire dans le rapport.
+- **Test unilatéral, premier calcul exploratoire** (spécification de base, à partir de `sc_placebos_ecarts.csv`) :
+  - on classe les unités par écart moyen après le choc divisé par leur RMSPE d'avant. Une baisse nette après un bon ajustement donne une valeur très négative ;
+  - Fnideq : −33,2 ÷ 4,8 = −7,0. M'diq : −9,8. Martil : −7,6 ;
+  - le placebo le plus négatif est Larache, à −5,1 (−24,9 ÷ 4,9) ;
+  - les trois communes traitées sont donc toutes plus basses que les 15 placebos.
+  - **Sans normalisation**, Mehdia a un écart moyen de −33,5, aussi grand que Fnideq. Mais son ajustement d'avant est mauvais (RMSPE de 13,2 : 22 pixels, série bruitée).
+  - **Transparence :** H1 est directionnelle depuis le dossier de candidature, donc un test unilatéral se justifie. Mais on l'a calculé après avoir vu le test bilatéral, et il faut le dire.
+  - **À intégrer au script**, puis à refaire sans Oued Laou.
+- **Prochaines étapes :**
+  - les tests sans Sidi Ifni et sans Mehdia ;
+  - la différence-de-différences en complément ;
+  - la validation RGPH ;
+  - le test LED avec le bâti (Dynamic World).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

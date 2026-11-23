@@ -12,6 +12,7 @@ CONFIG_DIR = ROOT / "config"
 DATA_RAW = ROOT / "data" / "raw"
 DATA_PROCESSED = ROOT / "data" / "processed"
 FIGURES_DIR = ROOT / "reports" / "figures"
+TABLES_DIR = ROOT / "reports" / "tables"
 
 # --- Fichiers -------------------------------------------------------------
 COMMUNES_CSV = CONFIG_DIR / "communes.csv"            # sélection traitées / donneuses
