@@ -1,0 +1,40 @@
+# Vérification automatique de chaque Pull Request (CONTRIBUTING.md, §2).
+# Elle remplace la relecture humaine pour les règles mécaniques du contrat :
+# manifeste, dictionnaire, fins de ligne, figures, code, décisions, secrets,
+# et format du titre de la PR. Verte : l'auteur peut fusionner. Rouge : on
+# corrige sur la branche et on repousse.
+name: Vérification
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Bibliothèque standard seulement : aucune dépendance à installer.
+      - name: Règles du contrat (python -m src.verifier)
+        run: python -m src.verifier
+
+      - name: Titre de la PR au format du contrat (§4)
+        if: github.event_name == 'pull_request'
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Titre : $TITRE"
+          if ! printf '%s' "$TITRE" | grep -Eq '^(feat|fix|data|docs|refactor|chore|test)(\([a-z0-9-]+\))?!?: .+'; then
+            echo "::error::Titre attendu : <type>(<zone>): <description>, par exemple « feat(causal): ajoute la DiD ». Voir CONTRIBUTING.md, §4."
+            exit 1
+          fi

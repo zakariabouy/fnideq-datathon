@@ -274,6 +274,13 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - 2015-2016 : un seul satellite Sentinel-2, donc moins d'images par mois ;
   - Dynamic World voit l'**emprise** du bâti, pas sa hauteur ni son occupation. Un entrepôt vide compte comme du bâti. C'est pourquoi on le lit **avec** les lumières, pas à leur place ;
   - la série mensuelle est bruitée : à lisser ou à agréger par trimestre ou par an avant de l'interpréter.
+- **Constats sur le fichier (complété le 23/11/2026, Zakariae)**, à intégrer au futur script d'analyse du bâti :
+  - **Mois peu observés :** 46 commune-mois sans aucun pixel vu sans nuage (`part_bati` vide) et 118 avec `part_observee` < 0,5, dont 71 en 2015-2016. On écarte ces mois et la période de référence commence en 2017.
+  - **Saisonnalité :** pour une même commune, la part bâtie détectée est plus basse en été (juillet-août) qu'en hiver. On compare donc chaque mois au même mois des années de référence, comme pour les lumières (D7), ou on agrège par année complète.
+  - **Creux commun en 2022 :** la médiane des communes baisse en 2022 puis remonte en 2023. La surface bâtie ne recule pas en réalité : c'est probablement un artefact du capteur ou de la classification. Il s'annule dans une comparaison entre traitées et donneuses, mais interdit de lire les niveaux d'une année à l'autre.
+  - **Lecture du test LED :** le bâti recule rarement. On compare donc son **rythme** de croissance avant et après 2019, entre traitées et donneuses, pas son niveau.
+    - Si Fnideq construit nettement moins vite que ses donneuses après 2019, le choc est réel, indépendamment de l'éclairage.
+    - Si elle construit au même rythme, ce n'est **pas** une preuve de l'effet LED : l'activité par bâtiment peut aussi avoir baissé (locaux vides).
 
 ## D13 (23/11/2026, Adam) : contours des deux zones d'activités
 
@@ -292,11 +299,11 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
   - Effet probable : un écart Fnideq-synthétique sous-estimé, donc un biais conservateur.
   - Test prévu : retirer une bande tampon de 2 km autour de Sebta.
-- **Validation de l'indicateur :** la comparer aux variations RGPH 2014→2024 (population, actifs occupés) commune par commune. C'est l'étape suivante, une fois les tables HCP récupérées.
+- **Validation de l'indicateur :** faite avec la population et les ménages (D10). Reste à la refaire avec les actifs occupés et le chômage du RGPH par commune, pas encore récupérés.
 - **Passage à l'éclairage LED (confusion possible) :** le capteur VIIRS DNB capte mal la lumière bleue des LED blanches (Kyba et al., 2017, *Science Advances*). Remplacer l'éclairage public au sodium par des LED fait donc baisser la radiance mesurée, même à activité égale.
   - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
   - **À faire :** chercher les programmes d'éclairage LED de Fnideq, M'diq, Martil et Tétouan, avec leurs dates, et croiser avec le bâti (GHSL) et Ookla, que la technologie d'éclairage n'affecte pas.
-  - **Piste du catalogue d'Adam ([SOURCES_DONNEES.md](SOURCES_DONNEES.md)) :** Dynamic World donne une probabilité de bâti à 10 m à chaque passage de Sentinel-2, depuis mi-2015. On peut en tirer une série mensuelle du bâti par commune, indépendante de l'éclairage. Si le bâti ne décroche pas mais que la lumière décroche, la piste LED se renforce.
+  - **Bâti Dynamic World :** la série mensuelle par commune existe (D12). Règle de lecture du test : voir les constats de D12. Reste à écrire le script d'analyse.
 - **Opération Marhaba (confusion propre à Fnideq, signalée par Adam) :** chaque été, les Marocains résidant à l'étranger transitent par Bab Sebta. Les étés 2020 et 2021, il n'y a eu aucun transit par Bab Sebta, puisque la frontière était fermée. Cela touche les étés de Fnideq, mais pas ceux des donneuses : à prendre en compte dans l'interprétation de la phase « frontière fermée ».
 - **Tétouan baisse autant que les traitées.** Moyenne annuelle de `sol_masque`, base 100 = 2014-2018, calcul du 22/11/2026 :
 
