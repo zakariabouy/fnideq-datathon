@@ -182,6 +182,8 @@ Le Covid a touché **aussi** les donneuses, et la comparaison le retire. Une nua
 
 ## 6. Les sources de données
 
+Le catalogue complet, avec les liens, les identifiants Earth Engine, le statut de vérification et les priorités, est dans [SOURCES_DONNEES.md](SOURCES_DONNEES.md) (Adam, 23/11/2026). Les tableaux ci-dessous n'en sont qu'un résumé.
+
 ### Données officielles (HCP)
 
 | Source | Ce qu'elle donne | Fréquence | Rôle |
@@ -201,7 +203,7 @@ Où : bds-tanger.hcp.ma et hcp.ma/region-tanger. **Au 23/11, rien n'est encore r
 | VIIRS annuel masqué (V2.1 / V2.2) | Lumière annuelle sans bruit ni incendies | 460 m, annuel | Repérer les pixels « vraiment éclairés » | Utilisé |
 | Sentinel-2 | Images en couleur | 10 m, tous les 5 jours depuis 2015 | Voir les constructions sur la zone d'activités | À faire |
 | GHSL, Google Open Buildings | Surface bâtie | Par pas de 5 ans pour GHSL | Croiser : est-ce qu'on construit encore ? | À faire |
-| Ookla Open Data | Tests de débit internet (nombre d'appareils) | Tuiles d'environ 600 m, trimestriel | Signal de présence humaine, insensible aux LED | À faire (la série commencerait en 2019, à vérifier) |
+| Ookla Open Data | Tests de débit internet (nombre d'appareils) | Tuiles d'environ 600 m, trimestriel | Signal de présence humaine, insensible aux LED | À faire. La série commence en 2019 : il n'y a pas de période avant le choc, donc pas d'inférence causale possible |
 | OpenStreetMap, scraping | Commerces, annonces, offres d'emploi | Situation actuelle | Décrire le présent, pas le passé | À faire |
 | **GADM 4.1** | Contours des communes | Niveau 4 | Savoir quels pixels appartiennent à quelle commune | Fait |
 
@@ -278,28 +280,32 @@ docs/DECISIONS.md            → journal de chaque choix, avec date et justifica
 
 ### Ce que fait `plot_viirs_brut.py`
 
-1. **Indice base 100.** On divise chaque mois par la moyenne 2014-2018 de la commune, puis on multiplie par 100. Une valeur de 65 veut dire 35 % de moins que le niveau habituel d'avant le choc. Cela permet de comparer Fnideq (environ 160 pixels) à El Jadida (environ 180 pixels, mais beaucoup plus lumineuse).
-2. **Moyenne mobile sur 12 mois**, pour effacer la saisonnalité. Avec 12 mois, chaque été et chaque hiver comptent une fois.
+1. **Indice corrigé de la saisonnalité, base 100.**
+   - On divise chaque mois par la moyenne **du même mois** sur 2014-2018 de la commune, puis on multiplie par 100. Un novembre est comparé aux novembres d'avant le choc, un août aux mois d'août.
+   - Le tourisme d'été ne fausse donc plus la comparaison.
+   - Une valeur de 65 veut dire 35 % de moins que le niveau habituel de ce mois-là avant le choc.
+   - Cela permet aussi de comparer Fnideq (environ 160 pixels) à El Jadida (environ 180 pixels, mais beaucoup plus lumineuse).
+2. **Moyenne mobile centrée sur 3 mois**, pour réduire le bruit sans déplacer les ruptures : un changement apparaît au plus un mois trop tôt. Une première version lissait sur 12 mois, et la chute semblait alors commencer six mois avant le choc (DECISIONS.md, D6 et D7).
 3. **La médiane des donneuses et leur écart interquartile** (la zone grise). La médiane est la donneuse « typique ». L'écart interquartile montre la dispersion de la moitié centrale des donneuses. On prend la médiane plutôt que la moyenne parce qu'une donneuse qui explose, comme Mirleft à +97 %, ne la déforme pas.
 
 ---
 
 ## 9. Ce que montrent les premiers résultats
 
-**Le tableau par phase** (indice moyen, sans lissage, extraction du 22/11/2026) :
+**Le tableau par phase** (indice moyen corrigé de la saisonnalité, sans lissage, calcul du 23/11/2026) :
 
 | Phase | Fnideq | M'diq | Martil | Donneuses (médiane) |
 |---|---|---|---|---|
-| Avant (2014 à 09/2019) | 100,5 | 101,6 | 101,4 | 102,3 |
-| Fin contrebande, frontière ouverte | 82,9 | 95,9 | 94,0 | 118,3 |
-| Frontière fermée | 77,8 | 86,1 | 87,4 | 116,4 |
-| Réouverture + zone d'activités | 66,1 | 74,5 | 76,7 | 133,0 |
+| Avant (2014 à 09/2019) | 100,4 | 101,6 | 101,5 | 101,6 |
+| Fin contrebande, frontière ouverte | 85,6 | 98,8 | 95,8 | 113,4 |
+| Frontière fermée | 78,5 | 87,0 | 88,2 | 116,6 |
+| Réouverture + zone d'activités | 65,9 | 74,3 | 76,8 | 132,2 |
 
 **Comment le lire :**
 1. **Avant le choc, tout le monde évolue pareil.** C'est la condition des tendances parallèles, et elle est bien remplie. C'est indispensable pour la DiD comme pour le contrôle synthétique.
 2. **La rupture arrive en novembre 2019, avant le Covid.** On a retiré la saisonnalité en divisant chaque mois par la moyenne du même mois sur 2014-2018. Fnideq passe alors de 102 (octobre 2019) à 73 (novembre). Les donneuses, elles, restent à 105-108. Le Covid n'arrive qu'en mars 2020. C'est l'argument le plus fort pour attribuer la chute à la contrebande et non au Covid.
-3. **Fnideq est la plus touchée, ce qui va dans le sens de H2.** M'diq et Martil baissent moins.
-4. **Pas de rattrapage visible après 2022, ce qui va dans le sens de H3.** L'écart continue même de se creuser : 66 contre 133.
+3. **Fnideq est la plus touchée, ce qui va dans le sens de H2.** Juste après la fin de la contrebande, Fnideq perd environ 15 points, alors que M'diq et Martil restent proches de leur niveau d'avant. Leur décrochage vient surtout avec la fermeture de la frontière.
+4. **Pas de rattrapage visible après 2022, ce qui va dans le sens de H3.** L'écart continue même de se creuser : 66 contre 132.
 
 **Attention, ce ne sont pas encore des résultats causaux.** C'est une comparaison descriptive. Il manque :
 - la désaisonnalisation propre (STL) ;
@@ -325,7 +331,7 @@ docs/DECISIONS.md            → journal de chaque choix, avec date et justifica
 | **Contours GADM** | Anciens, licence restrictive, Belyounech absente | Passer à OSM ou aux contours du HCP avant le tableau de bord public |
 | **Données officielles rares** | Seulement 2014 et 2024 | C'est justement pour cela qu'on utilise le satellite, mais la validation repose sur 2 points |
 | **Effets de déplacement** | Une activité qui part de Fnideq vers Tétouan ou Tanger | Les donneuses sont loin, donc peu touchées ; Tétouan est exclue |
-| **Lissage centré** | Sur la figure, la chute semble commencer mi-2019, avant le choc | C'est un artefact du lissage. Correction prévue : retirer la saisonnalité mois par mois et lisser sur 3 mois |
+| **Lissage centré** | Avec un lissage sur 12 mois, la chute semblait commencer mi-2019, avant le choc | **Corrigé le 23/11 (D7)** : saisonnalité retirée mois par mois et lissage sur 3 mois. La courbe est plus bruitée, mais la rupture est au bon endroit |
 
 ---
 

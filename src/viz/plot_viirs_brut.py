@@ -1,14 +1,18 @@
 """Première courbe : lumières nocturnes des communes traitées vs donneuses.
 
 Figure descriptive pour la mi-parcours, PAS le résultat causal : la série n'est
-ni désaisonnalisée (STL) ni validée contre le RGPH.
+pas encore validée contre le RGPH, et la STL viendra dans src/clean.
 
 Calcul :
 1. Variable sol_masque (somme des radiances sur les pixels éclairés).
 2. Mois écarté si plus de 50 % des pixels éclairés n'ont aucune observation
    (interpolé pour la courbe si le trou fait au plus 2 mois).
-3. Indice base 100 = moyenne 2014-2018 de chaque commune.
-4. Moyenne mobile centrée sur 12 mois pour lisser la saisonnalité.
+3. Indice corrigé de la saisonnalité : chaque mois est divisé par la moyenne du
+   MÊME mois calendaire sur 2014-2018 de la commune (x 100). Un novembre est
+   comparé aux novembres d'avant le choc, un août aux mois d'août.
+4. Moyenne mobile centrée sur 3 mois pour réduire le bruit. Une fenêtre courte
+   ne décale une rupture que d'un mois au plus ; une fenêtre de 12 mois
+   l'avançait visuellement d'environ 6 mois (voir DECISIONS.md, D7).
 5. Donneuses résumées par leur médiane et leur intervalle interquartile.
 
 Usage (depuis la racine du repo) :
@@ -37,6 +41,7 @@ from src.config import (
 
 SEUIL_SANS_OBS = 0.5
 BASE = ("2014-01", "2018-12")
+FENETRE_LISSAGE = 3  # mois
 TRAITEES = ["Fnideq", "M'diq", "Martil"]
 # Palette catégorielle validée (daltonisme) : bleu, orange, aqua.
 COULEURS = {"Fnideq": "#2a78d6", "M'diq": "#eb6834", "Martil": "#1baf7a"}
@@ -53,17 +58,21 @@ PHASES = {
 
 
 def indices(chemin: Path) -> tuple[pd.DataFrame, list[str]]:
+    """Indice corrigé de la saisonnalité : 100 = moyenne du même mois sur 2014-2018."""
     df = pd.read_csv(chemin)
     df.loc[df["part_sans_obs"] > SEUIL_SANS_OBS, "sol_masque"] = float("nan")
     df["mois"] = pd.to_datetime(df["mois"])
     large = df.pivot(index="mois", columns="commune", values="sol_masque").sort_index()
-    base = large.loc[BASE[0]:BASE[1]].mean()
+    base = large.loc[BASE[0]:BASE[1]]
+    profil = base.groupby(base.index.month).mean()  # 12 lignes : janvier ... décembre
+    reference = profil.reindex(large.index.month)
+    reference.index = large.index
     donneuses = sorted(df.loc[df["statut"] == "donneuse", "commune"].unique())
-    return 100 * large / base, donneuses
+    return 100 * large / reference, donneuses
 
 
 def resume_phases(indice: pd.DataFrame, donneuses: list[str]) -> pd.DataFrame:
-    """Indice moyen (non lissé) par phase : traitées + médiane des donneuses."""
+    """Indice moyen (corrigé de la saisonnalité, non lissé) par phase : traitées + médiane des donneuses."""
     tableau = indice[TRAITEES].copy()
     tableau["Médiane donneuses"] = indice[donneuses].median(axis=1)
     lignes = {}
@@ -87,11 +96,10 @@ def etiquettes_sans_chevauchement(y: dict[str, float], ecart: float) -> dict[str
 
 def tracer(indice: pd.DataFrame, donneuses: list[str], sortie: Path) -> None:
     # Un ou deux mois isolés écartés (pas d'observation) sont interpolés pour ne pas
-    # couper la courbe sur 12 mois. Fenêtre centrée complète uniquement : pas d'effet
-    # de bord sur les 6 premiers et 6 derniers mois (une fenêtre incomplète
-    # réintroduit la saisonnalité).
+    # couper la courbe. Fenêtre centrée complète uniquement (pas de demi-fenêtre
+    # au premier et au dernier mois).
     bouche = indice.interpolate(limit=2, limit_area="inside")
-    lisse = bouche.rolling(12, center=True, min_periods=12).mean()
+    lisse = bouche.rolling(FENETRE_LISSAGE, center=True, min_periods=FENETRE_LISSAGE).mean()
     don = lisse[donneuses]
     q25, med, q75 = don.quantile(0.25, axis=1), don.median(axis=1), don.quantile(0.75, axis=1)
 
@@ -134,8 +142,10 @@ def tracer(indice: pd.DataFrame, donneuses: list[str], sortie: Path) -> None:
                     textcoords="data", va="center", fontsize=8.5, color=TEXTE,
                     annotation_clip=False)
 
+    # L'axe s'arrête à la fin de la dernière année de données (pas de graduation vide).
+    ax.set_xlim(right=pd.Timestamp(f"{indice.index.max().year}-12-31"))
     ax.axhline(100, color=TEXTE_2, lw=0.6, zorder=1)
-    ax.set_ylabel("Indice (base 100 = moyenne 2014-2018)", color=TEXTE_2, fontsize=9)
+    ax.set_ylabel("Indice (100 = même mois, moyenne 2014-2018)", color=TEXTE_2, fontsize=9)
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.tick_params(colors=TEXTE_2, labelsize=8.5, length=0)
@@ -148,8 +158,9 @@ def tracer(indice: pd.DataFrame, donneuses: list[str], sortie: Path) -> None:
 
     fig.text(0.08, 0.955, "Lumières nocturnes : communes de M'diq-Fnideq et communes "
              "côtières comparables", fontsize=12, fontweight="bold", color=TEXTE)
-    fig.text(0.08, 0.915, "Moyenne mobile centrée sur 12 mois. Série brute, ni désaisonnalisée "
-             "ni validée : figure descriptive, pas un effet causal.", fontsize=8.5, color=TEXTE_2)
+    fig.text(0.08, 0.915, "Chaque mois comparé au même mois de 2014-2018 (saisonnalité retirée), "
+             f"lissé sur {FENETRE_LISSAGE} mois. Figure descriptive, pas un effet causal.",
+             fontsize=8.5, color=TEXTE_2)
     fig.text(0.08, 0.02, "Source : NOAA VIIRS DNB mensuel (VCMSLCFG) via Google Earth Engine ; "
              "limites communales GADM 4.1 ; calculs de l'équipe.", fontsize=7, color=TEXTE_2)
 

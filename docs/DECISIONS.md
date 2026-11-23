@@ -67,7 +67,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Figure :** `reports/figures/01_viirs_brut_traitees_vs_donneuses.png`.
 - **Calcul :** indice base 100 = moyenne 2014-2018 de chaque commune, moyenne mobile centrée sur 12 mois, donneuses résumées par leur médiane et leur écart interquartile.
 - **Statut :** c'est une figure **descriptive**, pas l'estimation causale. Ni la désaisonnalisation ni la validation contre le RGPH ne sont encore faites.
-- **Indice moyen par phase** (non lissé, sortie de `plot_viirs_brut` du 22/11/2026) :
+- **Indice moyen par phase** (non lissé, sortie de `plot_viirs_brut` du 22/11/2026 ; **remplacé par le tableau de D7**) :
 
   | Phase | Fnideq | M'diq | Martil | Médiane donneuses |
   |---|---|---|---|---|
@@ -80,7 +80,31 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - Fnideq passe de 102 en octobre 2019 à 73 en novembre et 75 en décembre, donc avant la fermeture Covid de mars 2020.
   - Sur les mêmes mois, la médiane des donneuses reste entre 105 et 108.
   - Les valeurs mensuelles sont bruitées (Fnideq remonte à 101 en février 2020) : à confirmer avec la STL et le contrôle synthétique.
-- **Limite du lissage :** la moyenne mobile centrée sur 12 mois mélange les 6 mois qui précèdent et les 6 qui suivent chaque date. Sur la courbe, la baisse de Fnideq semble donc commencer dès la mi-2019, avant le traitement. C'est en grande partie un artefact du lissage, pas une baisse anticipée.
+- **Limite du lissage :** la moyenne mobile centrée sur 12 mois mélange les 6 mois qui précèdent et les 6 qui suivent chaque date. Sur la courbe, la baisse de Fnideq semble donc commencer dès la mi-2019, avant le traitement. C'est en grande partie un artefact du lissage, pas une baisse anticipée. **Corrigé le 23/11/2026 (D7).**
+
+## D7 (23/11/2026) : indice corrigé de la saisonnalité mois par mois, lissage sur 3 mois
+
+- **Nouveau calcul de l'indice :** chaque mois est divisé par la moyenne du **même mois calendaire** sur 2014-2018 de la commune, puis multiplié par 100. On compare ainsi un novembre aux novembres d'avant le choc, un août aux mois d'août. La saisonnalité, notamment le tourisme d'été, disparaît sans lissage long.
+- **Lissage :** moyenne mobile centrée sur 3 mois au lieu de 12. Une rupture n'est plus décalée que d'un mois au plus sur la figure.
+- **Pourquoi :**
+  - avec 12 mois, la chute de Fnideq paraissait commencer mi-2019, avant le traitement (voir D6) ;
+  - l'ancien tableau par phase comparait des saisons différentes. La phase 2 (octobre 2019 à février 2020) ne contient que des mois d'hiver.
+- **Contrepartie :** la courbe est plus bruitée. On l'accepte, parce que le calendrier des ruptures est le message principal.
+- **Ce n'est pas la STL**, qui reste prévue dans `src/clean` pour l'analyse causale. C'est une correction simple et transparente, suffisante pour une figure descriptive.
+- **Indice moyen par phase** (corrigé de la saisonnalité, non lissé, calcul du 23/11/2026) :
+
+  | Phase | Fnideq | M'diq | Martil | Médiane donneuses |
+  |---|---|---|---|---|
+  | Avant (2014-01 à 2019-09) | 100,4 | 101,6 | 101,5 | 101,6 |
+  | Fin contrebande, frontière ouverte | 85,6 | 98,8 | 95,8 | 113,4 |
+  | Frontière fermée | 78,5 | 87,0 | 88,2 | 116,6 |
+  | Réouverture + zone d'activités | 65,9 | 74,3 | 76,8 | 132,2 |
+
+- **Lecture :**
+  - dans la phase 2, Fnideq perd environ 15 points par rapport à avant, alors que M'diq et Martil restent proches de leur niveau ;
+  - l'écart de M'diq et Martil se creuse surtout à partir de la fermeture de la frontière ;
+  - c'est cohérent avec H2 : Fnideq est la commune la plus directement liée à la contrebande ;
+  - reste à confirmer avec le contrôle synthétique.
 
 ## Points ouverts
 
@@ -91,6 +115,8 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Passage à l'éclairage LED (confusion possible) :** le capteur VIIRS DNB capte mal la lumière bleue des LED blanches (Kyba et al., 2017, *Science Advances*). Remplacer l'éclairage public au sodium par des LED fait donc baisser la radiance mesurée, même à activité égale.
   - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
   - **À faire :** chercher les programmes d'éclairage LED de Fnideq, M'diq, Martil et Tétouan, avec leurs dates, et croiser avec le bâti (GHSL) et Ookla, que la technologie d'éclairage n'affecte pas.
+  - **Piste du catalogue d'Adam ([SOURCES_DONNEES.md](SOURCES_DONNEES.md)) :** Dynamic World donne une probabilité de bâti à 10 m à chaque passage de Sentinel-2, depuis mi-2015. On peut en tirer une série mensuelle du bâti par commune, indépendante de l'éclairage. Si le bâti ne décroche pas mais que la lumière décroche, la piste LED se renforce.
+- **Opération Marhaba (confusion propre à Fnideq, signalée par Adam) :** chaque été, les Marocains résidant à l'étranger transitent par Bab Sebta. Les étés 2020 et 2021, il n'y a eu aucun transit par Bab Sebta, puisque la frontière était fermée. Cela touche les étés de Fnideq, mais pas ceux des donneuses : à prendre en compte dans l'interprétation de la phase « frontière fermée ».
 - **Tétouan baisse autant que les traitées.** Moyenne annuelle de `sol_masque`, base 100 = 2014-2018, calcul du 22/11/2026 :
 
   | | 2019 | 2022 | 2025 |
