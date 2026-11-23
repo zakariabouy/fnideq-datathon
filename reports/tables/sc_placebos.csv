@@ -1,0 +1,20 @@
+commune,type,rmspe_avant,rmspe_apres,ratio,rang,p_valeur
+Al Hoceima,placebo,7.3685,16.0275,2.1751,,
+Assilah,placebo,6.7214,20.3648,3.0298,,
+Azemmour,placebo,13.5094,32.2809,2.3895,,
+Bouznika,placebo,5.7813,17.5765,3.0402,,
+El Jadida,placebo,4.7723,17.4801,3.6629,,
+Essaouira,placebo,7.4528,14.678,1.9695,,
+Harhoura,placebo,6.7022,16.1942,2.4162,,
+Larache,placebo,4.8603,27.7849,5.7167,,
+Mehdia,placebo,13.1918,40.4745,3.0682,,
+Mirleft,placebo,13.0693,50.1953,3.8407,,
+Moulay Bousselham,placebo,7.5286,36.8179,4.8904,,
+Oualidia,placebo,4.8675,12.657,2.6003,,
+Oued Laou,placebo,7.3548,17.786,2.4183,,
+Sidi Ifni,placebo,10.2622,25.1962,2.4552,,
+Skhirate,placebo,2.8536,19.6454,6.8844,,
+Fnideq,traitee,4.7696,35.2003,7.3802,1.0,0.0625
+M'diq,traitee,4.7667,51.9664,10.902,1.0,0.0625
+Martil,traitee,4.0218,33.7166,8.3835,1.0,0.0625
+Fnideq,placebo_temps_2017Q4,4.3587,6.5428,1.5011,,

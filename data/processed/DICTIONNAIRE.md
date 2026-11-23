@@ -53,3 +53,42 @@ Une ligne par commune et par mois (3 519 lignes). Produit par `python -m src.ind
 | `mois` | texte | `AAAA-MM` | Mois. |
 | `sol_masque` | réel | nW·cm⁻²·sr⁻¹ × pixels | Repris tel quel du fichier brut ; vide si `part_sans_obs` > 0,5. |
 | `indice` | réel | base 100 | Indice corrigé de la saisonnalité : 100 × `sol_masque` du mois ÷ moyenne de `sol_masque` du même mois calendaire sur 2014-2018, pour la commune. 100 = le niveau habituel de ce mois-là avant le choc ; 65 = 35 % en dessous. Arrondi à 4 décimales. |
+
+---
+
+## `reports/tables/sc_*.csv` : résultats du contrôle synthétique
+
+Produits par `python -m src.causal.controle_synthetique` (docs/DECISIONS.md, D8). Les trimestres s'écrivent `AAAAQn` (par exemple `2019Q4`). Avec l'option `--exclure`, les fichiers prennent le suffixe `_sans_<nom>`.
+
+**`sc_poids.csv`** : poids de chaque donneuse dans chaque commune synthétique.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `traitee` | texte | Commune traitée (Fnideq, M'diq, Martil). |
+| `donneuse` | texte | Commune donneuse. |
+| `poids` | réel (0 à 1) | Poids de la donneuse dans la synthétique. Les poids d'une commune traitée somment à 1. |
+
+**`sc_trajectoires.csv`** : une ligne par commune traitée et par trimestre.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `commune`, `trimestre` | texte | Commune traitée, trimestre. |
+| `phase` | texte | Phase du trimestre, d'après son mois du milieu. |
+| `observe` | réel | Indice trimestriel observé (moyenne des 3 mois). |
+| `synthetique` | réel | Indice de la commune synthétique : moyenne des donneuses pondérée par `poids`. |
+| `ecart` | réel | `observe` − `synthetique`, en points d'indice. Après le choc, c'est l'effet estimé. |
+
+**`sc_phases.csv`** : moyennes par commune traitée et par phase de `observe`, `synthetique` et `ecart`, plus `ecart_pct` = 100 × `ecart` ÷ `synthetique`.
+
+**`sc_placebos.csv`** : une ligne par unité testée.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `commune` | texte | Unité testée. |
+| `type` | texte | `placebo` (donneuse traitée à tort), `traitee`, ou `placebo_temps_2017Q4` (faux traitement dans le temps). |
+| `rmspe_avant`, `rmspe_apres` | réel | Racine de l'écart quadratique moyen avant et après le début du traitement, en points d'indice. |
+| `ratio` | réel | `rmspe_apres` ÷ `rmspe_avant`. Plus il est grand, plus l'écart après le choc tranche avec l'ajustement d'avant. |
+| `rang` | entier | Rang du ratio de la commune traitée parmi elle-même et les placebos (1 = le plus grand). |
+| `p_valeur` | réel | `rang` ÷ nombre d'unités (16 avec toutes les donneuses). Minimum : 1/16 = 0,0625. |
+
+**`sc_placebos_ecarts.csv`** : une ligne par trimestre, une colonne par donneuse traitée à tort. Chaque valeur est l'écart observé − synthétique du placebo, en points d'indice. Ce sont les courbes grises de la figure 02.
