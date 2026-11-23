@@ -291,12 +291,26 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 
 - **Ce qui change par rapport à D1 :** D1 écartait Black Marble pour garder un seul outil (Earth Engine). On l'ajoute maintenant, **uniquement comme test de robustesse**. L'indicateur principal reste VIIRS NOAA `VCMSLCFG`.
 - **Pourquoi :** même capteur, mais traitement NASA indépendant (correction de la lune, de l'atmosphère, de l'angle de visée et de la neige). Si la chute de Fnideq après octobre 2019 se retrouve dans les deux séries, elle ne vient pas du traitement NOAA.
-- **Produit :** VNP46A3, collection 2 (archiveSet 5200), variable `NearNadir_Composite_Snow_Free` : composite mensuel, 15 secondes d'arc, comme NOAA. Disponible de 2014-01 à 2026-06 (catalogue LAADS, vérifié le 23/11/2026).
+- **Produit :** VNP46A3, collection 2 (archiveSet 5200), variable `NearNadir_Composite_Snow_Free` : composite mensuel, 15 secondes d'arc, comme NOAA. Extrait de 2014-01 à 2026-07, dernier mois publié par la NASA le 23/11/2026 (151 mois, 3 473 lignes).
 - **Mensuel plutôt que quotidien (VNP46A2) :** l'analyse est mensuelle ; le quotidien coûterait des dizaines de Go pour des nuits bruitées qu'on moyennerait de toute façon. Le quotidien reste une piste pour dater la rupture à la semaine près (septembre-décembre 2019, via Earth Engine).
 - **Outil :** `blackmarblepy` (Banque mondiale), dans un environnement séparé `vbm/`, car il exige pandas < 3 alors que le projet est en pandas 3.1.1 (`requirements-blackmarble.txt`).
 - **Calcul :** somme des radiances par commune, pixels pondérés par leur part de surface (exactextract), sans masque des pixels éclairés. Le masque NOAA de D2 pourra être appliqué ensuite à partir des rasters mensuels conservés.
 - **Qualité :** les pixels de qualité 255 (pas de valeur) sont retirés. Les parts de pixels de qualité faible (1) et comblés par l'historique (2) sont gardées en colonnes, pour filtrer les mois douteux. Un pixel comblé recopie le passé et peut masquer une rupture.
 - **Volume :** 3 tuiles par mois (h17v05, h16v06, h17v06), 60 à 80 Mo chacune, environ 30 Go au total. Elles sont effacées après chaque mois. Seuls le CSV (Git) et un petit raster découpé par mois (bucket du projet) sont gardés.
+- **Résultat (calcul du 23/11/2026, indice corrigé de la saisonnalité de D7, moyenne par phase, non lissé) :**
+
+  | Phase | Fnideq NOAA | Fnideq Black Marble | Médiane donneuses, Black Marble |
+  |---|---|---|---|
+  | Avant (2014-01 à 2019-09) | 100,4 | 99,5 | 101,2 |
+  | Fin contrebande, frontière ouverte | 85,6 | 85,7 | 112,0 |
+  | Frontière fermée | 78,5 | 88,1 | 116,1 |
+  | Réouverture + zone d'activités | 66,2 | 72,8 | 137,5 |
+
+  - **La chute de Fnideq se retrouve avec le traitement NASA** : −14 points juste après la fin de la contrebande dans les deux séries, pendant que les donneuses montent.
+  - Corrélation mensuelle NOAA / Black Marble : 0,82 pour Fnideq, 0,98 sur toutes les communes.
+  - **Nuance :** la chute est moins forte avec Black Marble pendant la frontière fermée (88 contre 78,5).
+- **Qualité à filtrer :** 1 306 commune-mois sur 3 473 ont plus de la moitié de leurs pixels calculés avec 3 nuits ou moins (`part_qualite_faible` > 0,5). 24 ont plus de la moitié de leurs pixels comblés par l'historique (`part_comblee` > 0,5).
+- **Robustesse du téléchargement :** le serveur LAADS renvoie parfois des erreurs passagères (404, connexion coupée). Le script réessaie jusqu'à 5 fois ; un 404 du catalogue signifie « mois pas encore publié ».
 
 ## Points ouverts
 
