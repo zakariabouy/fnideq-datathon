@@ -42,6 +42,12 @@ pip install -r requirements.txt
 
 Si PowerShell bloque `Activate.ps1`, remplace `python` par `.\.venv\Scripts\python.exe` dans les commandes ci-dessous.
 
+Si `pip` affiche « Defaulting to user installation », il installe hors de la venv. C'est le cas d'une venv créée avec `uv`, qui ne contient pas `pip`. Installe alors avec uv :
+
+```powershell
+uv pip install -r requirements.txt
+```
+
 ## Reproduire les résultats
 
 Toutes les commandes se lancent depuis la racine du repo.
@@ -77,7 +83,7 @@ Au tout premier lancement, matplotlib construit son cache de polices, ce qui peu
 python -m src.collect.dynamicworld_gee --project TON-ID-PROJET
 ```
 
-Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D9.
+Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D12.
 
 ## Sources
 

@@ -1,7 +1,7 @@
 """Bâti mensuel par commune, d'après Dynamic World (Sentinel-2, 10 m), via Google Earth Engine.
 
 Rôle : deuxième indicateur satellite, indépendant de l'éclairage. Il répond à
-deux questions laissées ouvertes par les lumières (docs/DECISIONS.md, D9) :
+deux questions laissées ouvertes par les lumières (docs/DECISIONS.md, D12) :
 - la ville a-t-elle continué à se construire après 2019 (analyse « structure »,
   H3) ?
 - la baisse des lumières vient-elle de l'économie ou d'un effet technique,
