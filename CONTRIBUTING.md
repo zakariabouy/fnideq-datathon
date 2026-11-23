@@ -8,15 +8,13 @@ Ce fichier fixe la façon dont on travaille à trois (Zakariae, Adam, Mouad) sur
 
 ## 1. Qui est garant de quoi
 
-Le garant relit les Pull Requests de sa zone et tranche en cas de désaccord technique. Ce n'est pas le seul à y travailler.
+Le garant répond de sa zone : il tranche en cas de désaccord technique et s'assure que les résultats de sa zone tiennent. Ce n'est pas le seul à y travailler. Les Pull Requests ne passent pas par une relecture humaine systématique (§2) : la vérification automatique s'en charge.
 
 | Zone | Fichiers concernés | Garant |
 |---|---|---|
 | Satellite et géomatique | scripts Earth Engine (`src/collect/viirs_gee.py` et suivants), cartes, QGIS | Adam |
 | Données, pipeline, Git, tableau de bord | `data/`, `config/`, collecte HCP, scraping, OSM (`src/collect/`), `app/` | Mouad |
 | Méthode causale, rapport, pitch | `src/clean/`, `src/indicator/`, `src/causal/`, `reports/`, `docs/DECISIONS.md` | Zakariae |
-
-Quand le garant est lui-même l'auteur, c'est un autre membre qui relit.
 
 ---
 
@@ -32,23 +30,35 @@ Quand le garant est lui-même l'auteur, c'est un autre membre qui relit.
    git switch -c feat/stl-desaisonnalisation
    ```
 3. **Travailler** en faisant des commits petits et fréquents (format au §4).
-4. **Pousser la branche** sur GitHub. `-u` n'est utile que la première fois :
+4. **Vérifier avant de pousser.** Demander à Claude Code d'appliquer la checklist de `CLAUDE.md` (§12), puis lancer :
+   ```powershell
+   python -m src.verifier
+   ```
+   Corriger toute `ERREUR` avant de pousser.
+5. **Pousser la branche** sur GitHub. `-u` n'est utile que la première fois :
    ```powershell
    git push -u origin feat/stl-desaisonnalisation
    ```
-5. **Ouvrir une Pull Request (PR)** sur GitHub, avec le bouton « Compare & pull request ».
-   - Le titre suit le format des commits.
-   - La description dit **quoi**, **pourquoi** et **comment vérifier** (la commande à lancer, la figure à regarder).
-6. **Faire relire** par le garant de la zone.
-7. **Fusionner** avec « **Squash and merge** » : l'auteur fusionne lui-même après approbation. Tous les commits de la branche deviennent un seul commit propre sur `main`.
-8. **Revenir sur `main`** et supprimer la branche locale :
-   ```powershell
-   git switch main
-   git pull
-   git branch -d feat/stl-desaisonnalisation
-   ```
+6. **Ouvrir une Pull Request (PR)** sur GitHub, avec le bouton « Compare & pull request ».
+   - Le titre suit le format des commits (§4). La vérification le contrôle.
+   - La description dit **quoi**, **pourquoi**, **comment vérifier** (la commande à lancer, la figure à regarder) et **ce qui reste incertain**.
+7. **Attendre la vérification automatique** (onglet « Checks » de la PR, une minute environ).
+   - **Verte :** l'auteur fusionne.
+   - **Rouge :** on corrige sur la branche et on repousse ; la vérification se relance seule.
+8. **Fusionner** avec « **Squash and merge** », et seulement ce bouton. Tous les commits de la branche deviennent un seul commit propre sur `main`, qui porte le titre de la PR.
+9. **Prévenir l'équipe** dans le groupe : le titre de la PR et une phrase sur ce qui change.
+10. **Revenir sur `main`** et supprimer la branche locale. Après un « Squash and merge », il faut `-D` (majuscule) : Git ne reconnaît pas les commits de la branche comme fusionnés.
+    ```powershell
+    git switch main
+    git pull
+    git branch -D feat/stl-desaisonnalisation
+    ```
 
-**Délai de relecture :** on relit dans la journée. Si personne n'a relu au bout de 12 h, l'auteur peut fusionner, à condition de le signaler à l'équipe.
+**Pas de relecture humaine systématique.** On n'a pas le temps de relire toutes les PR, et chacun travaille avec Claude Code. La relecture est donc remplacée par deux filets :
+- **la checklist de `CLAUDE.md` (§12)**, que Claude Code applique avant chaque push, chez chacun ;
+- **la vérification automatique** (`python -m src.verifier`, relancée par GitHub sur chaque PR) : manifeste et empreintes, dictionnaire des variables, fins de ligne, figures produites par un script, code qui se compile, numérotation des décisions, secrets, fichiers trop gros et format du titre de la PR.
+
+**Seule exception : une PR qui change un résultat déjà présenté** (titre avec `!`, §4). Avant de la fusionner, un autre membre lit la description et regarde la figure : cinq minutes, dans la journée. Si personne n'a répondu au bout de 12 h, l'auteur fusionne et le signale dans le groupe.
 
 **Exception :** une petite correction de documentation (faute, lien cassé) peut aller directement sur `main`.
 
@@ -179,7 +189,9 @@ git diff --staged
 
 ## 9. Assistants IA
 
-Un code ou un texte produit avec une IA (Claude, ChatGPT…) est **relu et lancé par son auteur**, qui en répond comme s'il l'avait écrit. On le mentionne dans la PR.
+Un code ou un texte produit avec une IA (Claude, ChatGPT…) est **lancé par son auteur**, qui en répond comme s'il l'avait écrit. On le mentionne dans la PR.
+
+Avec Claude Code, la checklist de `CLAUDE.md` (§12) s'applique avant chaque push. Comme `CLAUDE.md` est dans le repo, le Claude Code de chaque membre suit les mêmes règles.
 
 ---
 
@@ -203,7 +215,7 @@ En cas de doute, demander à l'auteur de l'autre modification avant de trancher.
 | Date | Règle |
 |---|---|
 | Jusqu'au 30/11 | Nouvelles analyses (`feat`, `data`) |
-| **1er déc. : gel des analyses** | Après cette date, seulement des `fix` et des `docs`. Aucun nouveau résultat. |
+| **1er déc. : gel des analyses** | Après cette date, seulement des `fix` et des `docs`. Aucun nouveau résultat. `python -m src.verifier --strict` doit passer : plus aucun avertissement. |
 | **4 déc. : dépôt** | Mouad pose le tag `v1.0-depot` sur la version déposée (`git tag v1.0-depot`, puis `git push origin v1.0-depot`) |
 | 14 déc. : finale | Le pitch ne montre que des résultats de la version taguée |
 

@@ -56,6 +56,39 @@ Une ligne par commune et par mois (3 519 lignes). Produit par `python -m src.ind
 
 ---
 
+## `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv` : bâti mensuel (Dynamic World)
+
+Une ligne par commune et par mois, de 2015-07 à 2026-10 (3 128 lignes). Produit par `python -m src.collect.dynamicworld_gee --project <ID> --fin 2026-10`. Source : Dynamic World V1 (`GOOGLE/DYNAMICWORLD/V1`, Sentinel-2, 10 m), via Google Earth Engine (docs/DECISIONS.md, D12).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `part_bati` | réel | part (0 à 1) | Part de la surface observée dans le mois dont la probabilité moyenne de « bâti » est d'au moins 0,5. Vide si aucun pixel n'a été vu sans nuage. Surface bâtie en km² = `part_bati` × surface de la commune. |
+| `proba_bati_moy` | réel | 0 à 1 | Probabilité moyenne de « bâti » sur la surface observée, sans seuil. Sert à tester la sensibilité au seuil de 0,5. Vide si aucun pixel observé. |
+| `part_observee` | réel | part (0 à 1) | Part de la surface de la commune vue au moins une fois sans nuage dans le mois. En dessous de 0,5, le mois est peu fiable. |
+| `n_images` | entier | images | Nombre d'images Dynamic World du mois qui touchent la commune. |
+
+**Précautions de lecture (D12) :** mois peu observés surtout en 2015-2016, saisonnalité marquée (moins de bâti détecté en été), creux commun à toutes les communes en 2022. Ne pas lire les niveaux bruts d'un mois ou d'une année à l'autre.
+
+---
+
+## `data/processed/zones_activites.geojson` : contours des zones d'activités
+
+Une entité par zone (2 zones), en longitude et latitude (WGS84). Produit par `python -m src.collect.zones_activites --project <ID>` (docs/DECISIONS.md, D13).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `zone` | texte | | Code court : `ZAEF` (zone d'activités économiques de Fnideq) ou `Haidara` (zone industrielle). |
+| `nom` | texte | | Nom complet de la zone. |
+| `source` | texte | | Origine du contour : polygone OpenStreetMap (ODbL, citer « © contributeurs OpenStreetMap ») ou détection Dynamic World. |
+| `validee` | booléen | | Vrai si le contour est confirmé. **Faux pour Haidara** tant qu'elle n'a pas été vérifiée à l'œil : ne pas l'utiliser dans une analyse. |
+| `surface_ha` | réel | ha | Surface calculée en UTM 30N (EPSG:32630), arrondie à 0,1 ha. |
+| `commune` | texte | | Commune(s) que la zone touche, séparées par des virgules. |
+| `geometry` | polygone | | Contour de la zone. |
+
+---
+
 ## `config/correspondance_hcp.csv` : codes HCP de chaque commune
 
 Une ligne par commune (23 lignes). Sert à la jointure avec les fichiers du HCP (docs/DECISIONS.md, D9).

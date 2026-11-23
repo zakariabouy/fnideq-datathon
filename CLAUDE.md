@@ -165,3 +165,16 @@ Tiens à jour `docs/DECISIONS.md` : chaque choix méthodologique, daté et justi
 - Finances News Hebdo, « Zone d'activités économiques de Fnideq : bon démarrage, mais… ».
 - Hespress (2022), sur la réouverture de Bab Sebta.
 - SNRT News, sur la zone économique de Fnideq.
+
+## 12. Avant chaque push : checklist pour Claude Code (tous les membres)
+
+L'équipe ne relit pas les Pull Requests à la main (CONTRIBUTING.md, §2). Cette checklist et la vérification automatique remplacent la relecture. Elle s'applique quel que soit le membre qui utilise Claude Code. Avant de proposer un commit ou un push, vérifie chaque point et signale ce qui manque :
+
+1. **`python -m src.verifier` passe**, sans `ERREUR`. Corrige d'abord ce qu'il signale.
+2. **Chaque fichier de données nouveau ou modifié** a sa ligne dans `data/MANIFEST.md`, avec la bonne empreinte SHA-256, et sa description dans `data/processed/DICTIONNAIRE.md` (titre `##` avec son chemin, puis une ligne par variable).
+3. **Chaque figure** de `reports/figures/` est produite par un script de `src/`. Son numéro (`01_`, `02_`…) n'est pas déjà pris par une autre figure.
+4. **Chaque chiffre ou fait extérieur** (presse, rapport, site officiel) a sa référence complète : titre, média ou auteur, date, lien. Sinon, écris « source à trouver » au lieu du chiffre.
+5. **Chaque choix méthodologique** a son entrée dans `docs/DECISIONS.md`, avec le numéro suivant (le vérificateur l'indique), la date et l'auteur.
+6. **Un résultat déjà présenté change** : `!` dans le titre (`feat(causal)!: …`) et explication dans `docs/DECISIONS.md`. Cette PR-là demande la lecture d'un autre membre.
+7. **Ce qui est provisoire est dit** : contour non validé (`validee = false`), calcul exploratoire, donnée manquante.
+8. **Donne le titre et la description de la PR**, prêts à coller : le titre au format de CONTRIBUTING.md (§4) ; la description dit quoi, pourquoi, comment vérifier et ce qui reste incertain. Rappelle de fusionner avec « Squash and merge », puis de prévenir l'équipe.
