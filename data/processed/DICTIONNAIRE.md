@@ -1,0 +1,148 @@
+# Dictionnaire des variables
+
+Livrable du concours : chaque fichier de données du projet, avec ses variables, leur type, leur unité et leur définition. Toute nouvelle variable est ajoutée ici dans le même commit que le script qui la produit ([CONTRIBUTING.md](../../CONTRIBUTING.md), §6). Les empreintes et les dates des fichiers sont dans [data/MANIFEST.md](../MANIFEST.md).
+
+**Conventions communes à tous les fichiers :**
+- Encodage UTF-8, séparateur `,`, décimale `.`, fins de ligne LF.
+- Une commune est identifiée par `gid_4`, le code GADM 4.1 de niveau 4. Son nom et son statut viennent de `config/communes.csv`.
+- Les mois s'écrivent `AAAA-MM`.
+
+---
+
+## `config/communes.csv` : sélection des communes
+
+Une ligne par commune étudiée (23 lignes).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `gid_4` | texte | Identifiant GADM 4.1 de la commune (niveau 4). Clé de jointure. |
+| `commune` | texte | Nom usuel, avec accents, utilisé partout dans le projet. |
+| `nom_gadm` | texte | Nom tel qu'écrit dans GADM, sans accents. Sert au contrôle de la jointure. |
+| `type_commune` | texte | `urbaine` ou `rurale`. |
+| `province_2015` | texte | Province ou préfecture, découpage de 2015. |
+| `region_2015` | texte | Région, découpage de 2015. |
+| `statut` | texte | Rôle dans l'analyse : `traitee` (a subi le choc), `donneuse` (sert au contrefactuel), `voisine` (Tétouan, exclue des donneuses), `autre_frontaliere` (Nador, Beni Ansar). |
+| `note` | texte | Remarque libre (peut être vide). |
+
+---
+
+## `data/raw/viirs/viirs_mensuel_communes.csv` : lumières nocturnes brutes
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09 (3 519 lignes). Produit par `python -m src.collect.viirs_gee`. Source : NOAA VIIRS DNB, composites mensuels `VCMSLCFG`, via Google Earth Engine (docs/DECISIONS.md, D1 et D2).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv`). |
+| `mois` | texte | `AAAA-MM` | Mois du composite. |
+| `sol_brut` | réel | nW·cm⁻²·sr⁻¹ × pixels | Somme des radiances moyennes du mois sur tous les pixels de la commune, sans filtre. Peut contenir du bruit, y compris négatif. |
+| `sol_masque` | réel | nW·cm⁻²·sr⁻¹ × pixels | Somme des radiances, valeurs négatives ramenées à 0, sur les seuls pixels « éclairés » : ceux qui ont une radiance positive dans au moins un composite annuel masqué 2014-2024. **Variable de base de l'indicateur.** |
+| `cf_cvg_moy` | réel | nombre de nuits | Nombre moyen d'observations sans nuage dans le mois, sur les pixels de la commune. Mesure la qualité du composite. |
+| `part_sans_obs` | réel | part (0 à 1) | Part des pixels éclairés sans aucune observation valide dans le mois. Au-delà de 0,5, le mois est jugé non fiable. |
+| `n_pix_eclaires` | réel | pixels | Nombre de pixels éclairés dans la commune. Un pixel coupé par la limite communale compte pour sa fraction. Constant dans le temps. |
+| `n_pix_total` | réel | pixels | Nombre total de pixels (d'environ 460 m de côté) dans la commune, même règle. Constant dans le temps. |
+
+---
+
+## `data/processed/indice_mensuel.csv` : indice d'activité mensuel
+
+Une ligne par commune et par mois (3 519 lignes). Produit par `python -m src.indicator.indice` à partir du fichier précédent (docs/DECISIONS.md, D7).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_masque` | réel | nW·cm⁻²·sr⁻¹ × pixels | Repris tel quel du fichier brut ; vide si `part_sans_obs` > 0,5. |
+| `indice` | réel | base 100 | Indice corrigé de la saisonnalité : 100 × `sol_masque` du mois ÷ moyenne de `sol_masque` du même mois calendaire sur 2014-2018, pour la commune. 100 = le niveau habituel de ce mois-là avant le choc ; 65 = 35 % en dessous. Arrondi à 4 décimales. |
+
+---
+
+## `config/correspondance_hcp.csv` : codes HCP de chaque commune
+
+Une ligne par commune (23 lignes). Sert à la jointure avec les fichiers du HCP (docs/DECISIONS.md, D9).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `gid_4`, `commune` | texte | Identifiants du projet (voir `config/communes.csv`). |
+| `nom_hcp` | texte | Nom de la commune dans les fichiers du HCP (par exemple Mehdya, Loualidia, Bni Ansar). Le script vérifie qu'il apparaît dans la ligne trouvée. |
+| `code_pop_2014` | entier | Code géographique HCP dans le fichier de population 2014, sans les points (`01.573.01.01.` devient `15730101`). |
+| `code_pop_2024` | entier | Code géographique HCP dans le fichier de population 2024. |
+| `code_pauvrete` | entier | Code géographique HCP dans la base de pauvreté multidimensionnelle. |
+| `note` | texte | Particularité de la jointure (peut être vide). |
+
+---
+
+## `data/processed/hcp_communes.csv` : population et pauvreté officielles
+
+Une ligne par commune (23 lignes). Produit par `python -m src.collect.hcp` à partir des fichiers de `data/raw/hcp/`. Sources : HCP, RGPH 2014 et 2024 (population légale), cartographie de la pauvreté multidimensionnelle 2014 et 2024 (mai 2025).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants du projet. |
+| `nom_hcp`, `code_hcp_2024` | texte, entier | | Nom et code géographique HCP de la commune (code de 2024). |
+| `unite_hcp_partagee` | booléen | | Vrai si plusieurs unités GADM correspondent à la même commune HCP (Tétouan Al Azhar et Tétouan Sidi Al Mandri). Leurs chiffres sont alors ceux de toute la commune de Tétouan : ne pas les additionner. |
+| `menages_2014`, `menages_2024` | entier | ménages | Nombre de ménages, population légale. |
+| `population_2014`, `population_2024` | entier | habitants | Population légale (RGPH 2014 et 2024). |
+| `var_population_pct`, `var_menages_pct` | réel | % | Variation entre 2014 et 2024. |
+| `mpi_2014`, `mpi_2024` | réel | 0 à 1 | Indice de pauvreté multidimensionnelle (MPI = taux × intensité). |
+| `taux_pauvrete_2014`, `taux_pauvrete_2024` | réel | % de la population | Part de la population en situation de pauvreté multidimensionnelle. |
+| `taux_vulnerabilite_2014`, `taux_vulnerabilite_2024` | réel | % de la population | Part de la population vulnérable à la pauvreté multidimensionnelle. |
+
+---
+
+## `reports/tables/sc_*.csv` : résultats du contrôle synthétique
+
+Produits par `python -m src.causal.controle_synthetique` (docs/DECISIONS.md, D8). Les trimestres s'écrivent `AAAAQn` (par exemple `2019Q4`). Avec l'option `--exclure`, les fichiers prennent le suffixe `_sans_<nom>`.
+
+**`sc_poids.csv`** : poids de chaque donneuse dans chaque commune synthétique.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `traitee` | texte | Commune traitée (Fnideq, M'diq, Martil). |
+| `donneuse` | texte | Commune donneuse. |
+| `poids` | réel (0 à 1) | Poids de la donneuse dans la synthétique. Les poids d'une commune traitée somment à 1. |
+
+**`sc_trajectoires.csv`** : une ligne par commune traitée et par trimestre.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `commune`, `trimestre` | texte | Commune traitée, trimestre. |
+| `phase` | texte | Phase du trimestre, d'après son mois du milieu. |
+| `observe` | réel | Indice trimestriel observé (moyenne des 3 mois). |
+| `synthetique` | réel | Indice de la commune synthétique : moyenne des donneuses pondérée par `poids`. |
+| `ecart` | réel | `observe` − `synthetique`, en points d'indice. Après le choc, c'est l'effet estimé. |
+
+**`sc_phases.csv`** : moyennes par commune traitée et par phase de `observe`, `synthetique` et `ecart`, plus `ecart_pct` = 100 × `ecart` ÷ `synthetique`.
+
+**`sc_placebos.csv`** : une ligne par unité testée.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `commune` | texte | Unité testée. |
+| `type` | texte | `placebo` (donneuse traitée à tort), `traitee`, ou `placebo_temps_2017Q4` (faux traitement dans le temps). |
+| `rmspe_avant`, `rmspe_apres` | réel | Racine de l'écart quadratique moyen avant et après le début du traitement, en points d'indice. |
+| `ratio` | réel | `rmspe_apres` ÷ `rmspe_avant`. Plus il est grand, plus l'écart après le choc tranche avec l'ajustement d'avant. |
+| `rang` | entier | Rang du ratio de la commune traitée parmi elle-même et les placebos (1 = le plus grand). |
+| `p_valeur` | réel | `rang` ÷ nombre d'unités (16 avec toutes les donneuses). Minimum : 1/16 = 0,0625. |
+| `ecart_moyen_apres` | réel | Écart moyen observé − synthétique depuis le début du traitement, en points d'indice. |
+| `ecart_standardise` | réel | `ecart_moyen_apres` ÷ `rmspe_avant`. Très négatif = baisse nette après un bon ajustement. Statistique du test unilatéral (D11). |
+| `rang_unilateral`, `p_unilateral` | entier, réel | Rang de la commune traitée quand on classe les unités de la plus basse `ecart_standardise` à la plus haute, et p-valeur correspondante. |
+
+**`sc_placebos_ecarts.csv`** : une ligne par trimestre, une colonne par donneuse traitée à tort. Chaque valeur est l'écart observé − synthétique du placebo, en points d'indice. Ce sont les courbes grises de la figure 02.
+
+---
+
+## `reports/tables/validation_rgph*.csv` : validation de l'indicateur
+
+Produits par `python -m src.indicator.validation` (docs/DECISIONS.md, D10).
+
+**`validation_rgph.csv`** : une ligne par commune du HCP (22 lignes ; Tétouan regroupe ses deux unités GADM).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `code_hcp_2024`, `commune`, `statut` | entier, texte | | Code HCP, nom, statut. |
+| `lumieres_2014`, `lumieres_2024` | réel | nW·cm⁻²·sr⁻¹ × pixels | Moyenne annuelle de `sol_masque`, sommée sur les unités GADM de la commune. |
+| `population_*`, `menages_*` | entier | | Recensements 2014 et 2024 (voir `hcp_communes.csv`). |
+| `dlog_lumieres`, `dlog_population`, `dlog_menages` | réel | log | ln(valeur 2024 ÷ valeur 2014). |
+| `var_lumieres_pct`, `var_population_pct`, `var_menages_pct` | réel | % | Même variation, en pourcentage. |
+
+**`validation_rgph_stats.csv`** : une ligne par comparaison. Colonnes `n`, `pearson`, `p_pearson`, `spearman` et `p_spearman` ; pour la régression, `coef_b` (élasticité), `se_b` (écart-type HC1), `p_b` et `r2`.

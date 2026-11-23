@@ -3,7 +3,7 @@
 Rôle : délimiter les deux zones créées pour remplacer la contrebande, afin de les
 suivre au pixel près avec des capteurs à 10 m (Dynamic World, Sentinel-1). Une
 zone de 10 à 15 ha fait moins d'un pixel de lumière nocturne (environ 21 ha) :
-les lumières ne peuvent pas la mesurer seule. Voir docs/DECISIONS.md, D10.
+les lumières ne peuvent pas la mesurer seule. Voir docs/DECISIONS.md, D13.
 
 Deux zones, deux méthodes :
 1. ZAEF (zone d'activités économiques de Fnideq, ouverte en 2022) : polygone

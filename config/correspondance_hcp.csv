@@ -1,0 +1,24 @@
+gid_4,commune,nom_hcp,code_pop_2014,code_pop_2024,code_pauvrete,note
+MAR.14.5.2.1_1,Fnideq,Fnideq,15730101,15730101,15730101,
+MAR.14.5.3.1_1,M'diq,M'diq,15730105,15730105,15730105,
+MAR.14.5.4.1_1,Martil,Martil,15730103,15730103,15730103,
+MAR.14.5.1.2_1,Alliyene,Allyene,15730303,15730303,15730107,Code différent dans la base pauvreté
+MAR.14.4.3.1_1,Assilah,Assilah,15110101,15110101,15110101,
+MAR.14.3.4.1_1,Larache,Larache,13310103,13310103,13310103,
+MAR.14.5.5.1_1,Oued Laou,Oued Laou,15710107,15710107,15710107,
+MAR.15.1.3.1_1,Al Hoceima,Al Hoceima,10510101,10510101,10510101,
+MAR.4.1.4.1_1,Mehdia,Mehdya,42810105,42810105,42810105,Orthographe HCP : Mehdya
+MAR.4.1.10.4_1,Moulay Bousselham,Moulay Bousselham,42811107,42811107,42811107,
+MAR.11.4.4.1_1,Skhirate,Skhirate,45010105,45010105,45010105,
+MAR.11.4.3.1_1,Harhoura,Harhoura,45010103,45010103,45010103,
+MAR.1.1.4.1_1,Bouznika,Bouznika,61110103,61110103,61110103,
+MAR.2.1.4.1_1,El Jadida,El Jadida,61810103,61810103,61810103,
+MAR.2.1.3.1_1,Azemmour,Azemmour,61810101,61810101,61810101,
+MAR.2.1.10.3_1,Oualidia,Loualidia,64671105,64671305,64670105,Orthographe HCP : Loualidia ; code différent dans chaque fichier
+MAR.8.4.4.1_1,Essaouira,Essaouira,72110105,72110105,72110105,
+MAR.12.6.5.1_1,Sidi Ifni,Sidi Ifni,104730103,104730103,104730103,
+MAR.12.6.2.4_1,Mirleft,Mirleft,104730507,104730507,104730107,Code différent dans la base pauvreté
+MAR.14.5.6.1_1,Tétouan Al Azhar,Tétouan,15710111,15710111,15710111,Une seule commune HCP (Tétouan) pour deux unités GADM
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,Tétouan,15710111,15710111,15710111,Une seule commune HCP (Tétouan) pour deux unités GADM
+MAR.10.4.6.1_1,Nador,Nador,23810105,23810105,23810105,
+MAR.10.4.5.1_1,Beni Ansar,Bni Ansar,23810103,23810103,23810103,Orthographe HCP : Bni Ansar

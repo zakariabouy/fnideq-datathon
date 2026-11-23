@@ -12,6 +12,7 @@ CONFIG_DIR = ROOT / "config"
 DATA_RAW = ROOT / "data" / "raw"
 DATA_PROCESSED = ROOT / "data" / "processed"
 FIGURES_DIR = ROOT / "reports" / "figures"
+TABLES_DIR = ROOT / "reports" / "tables"
 
 # --- Fichiers -------------------------------------------------------------
 COMMUNES_CSV = CONFIG_DIR / "communes.csv"            # sélection traitées / donneuses
@@ -19,6 +20,10 @@ GADM_ZIP = DATA_RAW / "boundaries" / "gadm41_MAR_4.json.zip"
 GADM_URL = "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_MAR_4.json.zip"
 COMMUNES_GEOJSON = DATA_PROCESSED / "communes.geojson"
 VIIRS_CSV = DATA_RAW / "viirs" / "viirs_mensuel_communes.csv"
+INDICE_CSV = DATA_PROCESSED / "indice_mensuel.csv"     # src.indicator.indice
+HCP_DIR = DATA_RAW / "hcp"                             # fichiers Excel du HCP (SOURCE.md)
+CORRESPONDANCE_HCP_CSV = CONFIG_DIR / "correspondance_hcp.csv"
+HCP_CSV = DATA_PROCESSED / "hcp_communes.csv"          # src.collect.hcp
 
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
