@@ -275,6 +275,18 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - Dynamic World voit l'**emprise** du bâti, pas sa hauteur ni son occupation. Un entrepôt vide compte comme du bâti. C'est pourquoi on le lit **avec** les lumières, pas à leur place ;
   - la série mensuelle est bruitée : à lisser ou à agréger par trimestre ou par an avant de l'interpréter.
 
+## D13 (23/11/2026, Adam) : contours des deux zones d'activités
+
+- **Pourquoi :** une zone de 10 à 15 ha fait moins d'un pixel de lumière nocturne (environ 21 ha). Pour suivre les zones elles-mêmes (H3), il faut leurs contours et des capteurs à 10 m : Dynamic World, Sentinel-1.
+- **ZAEF :** polygone OpenStreetMap `way 1136596375`, dessiné en janvier 2023 : 11,0 ha, dans la commune de Fnideq. Cohérent avec les « environ 10 ha » de la presse. Licence ODbL : citer « © contributeurs OpenStreetMap ».
+- **Zone industrielle de Haidara :** absente d'OSM, où seul le village de Haïdra est cartographié (nœud 9118269280).
+  - **Contour détecté** avec Dynamic World : pixels dont la probabilité « bâti + sol nu » passe de moins de 0,3 (2020-01 à 2021-06) à au moins 0,5 (2025), à moins de 3 km du village, dans la commune de Fnideq.
+  - Une seule tache de plus d'1 ha ressort, à 1,3 km du village. On garde son enveloppe convexe, parce que le centre du site, déjà terrassé en 2020, serait sinon exclu.
+  - Résultat : 13,2 ha, proches des 15 ha annoncés par la presse.
+  - Images Sentinel-2 de 2020 et 2025 : `reports/figures/02_zones_activites_2020_2025.png`.
+  - **À confirmer à l'œil** : le terrassement est visible dès l'été 2020, alors que la presse date le lancement des travaux de fin 2021. Champ `validee = false` dans le fichier tant que ce n'est pas fait.
+- **Fichier :** `data/processed/zones_activites.geojson`, produit par `src/collect/zones_activites.py`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

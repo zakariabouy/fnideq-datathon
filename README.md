@@ -85,6 +85,14 @@ python -m src.collect.dynamicworld_gee --project TON-ID-PROJET
 
 Sortie : `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv`. Voir `docs/DECISIONS.md`, D12.
 
+**Contours des zones d'activités** (ZAEF depuis OpenStreetMap, Haidara détectée avec Dynamic World) :
+
+```powershell
+python -m src.collect.zones_activites --project TON-ID-PROJET
+```
+
+Sortie : `data/processed/zones_activites.geojson`. Voir `docs/DECISIONS.md`, D13.
+
 ## Sources
 
 **Données :**
