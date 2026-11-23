@@ -3,7 +3,7 @@
 Rôle : test de robustesse de l'indicateur VIIRS NOAA (src.collect.viirs_gee).
 Black Marble part du même capteur, mais avec un traitement indépendant :
 correction de la lune, de l'atmosphère, de l'angle de visée et de la neige.
-Voir docs/DECISIONS.md, D8.
+Voir docs/DECISIONS.md, D14.
 
 Entrée  : data/processed/communes.geojson (produit par src.collect.boundaries)
 Sorties :
@@ -52,6 +52,7 @@ import argparse
 import os
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import geopandas as gpd
@@ -109,6 +110,10 @@ def tuiles_disponibles(mois: pd.Timestamp, communes: gpd.GeoDataFrame) -> set[st
         "regions": f"[BBOX]W{o} N{n} E{e} S{s}",
     }
     reponse = httpx.get(API_LAADS, params=params, timeout=60)
+    # Le catalogue répond 404 quand aucun fichier n'est publié pour ce mois (mois
+    # récents) : le mois est alors noté absent, sans relances inutiles.
+    if reponse.status_code == 404:
+        return set()
     reponse.raise_for_status()
     return {f["name"].split(".")[2] for f in reponse.json().get("content", [])}
 
@@ -176,6 +181,21 @@ def traiter_mois(mois: pd.Timestamp, communes: gpd.GeoDataFrame, token: str) -> 
     return res
 
 
+def avec_relances(fonction, mois: pd.Timestamp, *args, essais: int = 5):
+    """Le serveur LAADS renvoie parfois une erreur passagère (404, 5xx, connexion
+    coupée, délai) : on réessaie avec une attente croissante avant d'abandonner."""
+    for essai in range(1, essais + 1):
+        try:
+            return fonction(mois, *args)
+        except httpx.HTTPError as erreur:
+            if essai == essais:
+                raise
+            attente = 30 * essai
+            print(f"{mois:%Y-%m} : erreur réseau NASA ({erreur.__class__.__name__}), "
+                  f"nouvel essai dans {attente} s")
+            time.sleep(attente)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--debut", default=DATE_DEBUT[:7], help="premier mois, AAAA-MM")
@@ -198,12 +218,12 @@ def main() -> None:
         cache = DOSSIER_MOIS / f"{mois:%Y-%m}.csv"
         if cache.exists():
             continue
-        manquantes = besoin - tuiles_disponibles(mois, communes)
+        manquantes = besoin - avec_relances(tuiles_disponibles, mois, communes)
         if manquantes:
             absents.append(f"{mois:%Y-%m}")
             print(f"{mois:%Y-%m} : tuiles absentes {sorted(manquantes)}, mois ignoré")
             continue
-        res = traiter_mois(mois, communes, token)
+        res = avec_relances(traiter_mois, mois, communes, token)
         res.to_csv(cache, index=False, encoding="utf-8", lineterminator="\n")
         print(f"{mois:%Y-%m} : ok ({res['sol_bm'].notna().sum()} communes)")
 
