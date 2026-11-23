@@ -1,0 +1,5 @@
+# Données : Git ne convertit jamais les fins de ligne (LF / CRLF).
+# Chaque membre récupère ainsi exactement les mêmes octets, quel que soit son
+# système (Windows, Mac, Linux), et donc la même empreinte SHA-256 que dans
+# data/MANIFEST.md.
+data/** -text

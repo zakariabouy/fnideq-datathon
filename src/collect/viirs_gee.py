@@ -150,7 +150,9 @@ def main() -> None:
     df = df[colonnes].sort_values(["commune", "mois"]).reset_index(drop=True)
 
     VIIRS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(VIIRS_CSV, index=False, encoding="utf-8")
+    # Fins de ligne LF sur tous les systèmes : même fichier, même empreinte SHA-256
+    # (voir data/MANIFEST.md et .gitattributes).
+    df.to_csv(VIIRS_CSV, index=False, encoding="utf-8", lineterminator="\n")
     print(
         f"\n{len(df)} lignes, {df['commune'].nunique()} communes, "
         f"{df['mois'].min()} -> {df['mois'].max()}  ->  {VIIRS_CSV}"
