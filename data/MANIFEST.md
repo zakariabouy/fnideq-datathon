@@ -12,6 +12,7 @@ Get-FileHash data\raw\viirs\viirs_mensuel_communes.csv
 | Fichier | Source | Produit par | Date | Taille | SHA-256 |
 |---|---|---|---|---|---|
 | `data/raw/viirs/viirs_mensuel_communes.csv` | NOAA VIIRS DNB mensuel `VCMSLCFG` + masque annuel V2.1/V2.2, via Google Earth Engine | `python -m src.collect.viirs_gee` | 22/11/2026 | 488 161 octets (3 519 lignes, 23 communes, 2014-01 → 2026-09) | `5d8f65329920f528c936aa981de589623783bf24816f501142568edf91fddd7c` |
+| `data/raw/dynamicworld/dynamicworld_mensuel_communes.csv` | Dynamic World V1 (`GOOGLE/DYNAMICWORLD/V1`, Sentinel-2, 10 m), probabilité « built », via Google Earth Engine | `python -m src.collect.dynamicworld_gee --project fnideq-datathon` | 23/11/2026 | 277 863 octets (3 128 lignes, 23 communes, 2015-07 → 2026-10) | `0ae4b9c1233e3350811be4fddec652799e0d7b2dcbd83f54ab9f9bd8f2648dc7` |
 
 ## Fichiers non versionnés (licence GADM), régénérés par script
 
