@@ -116,7 +116,7 @@ python -m src.verifier
 **Données :**
 - NOAA VIIRS DNB, composites mensuels `VCMSLCFG` et annuels VNL V2.1/V2.2, via Google Earth Engine ;
 - GADM 4.1 pour les limites communales ;
-- HCP : RGPH 2014 et 2024, cartographie de la pauvreté multidimensionnelle (à venir).
+- HCP : RGPH 2014 et 2024, cartographie de la pauvreté multidimensionnelle.
 
 **Références :**
 - Roberts, M. (2021), *Tracking Economic Activity in Response to the COVID-19 Crisis Using Nighttime Lights – The Case of Morocco*, Banque mondiale, WPS 9538.
