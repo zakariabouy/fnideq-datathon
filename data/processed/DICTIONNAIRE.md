@@ -198,3 +198,48 @@ Produits par `python -m src.indicator.validation` (docs/DECISIONS.md, D10).
 | `var_lumieres_pct`, `var_population_pct`, `var_menages_pct` | réel | % | Même variation, en pourcentage. |
 
 **`validation_rgph_stats.csv`** : une ligne par comparaison. Colonnes `n`, `pearson`, `p_pearson`, `spearman` et `p_spearman` ; pour la régression, `coef_b` (élasticité), `se_b` (écart-type HC1), `p_b` et `r2`.
+
+---
+
+## `config/correspondance_hcp_littoral.csv` : codes HCP des communes littorales
+
+Une ligne par commune littorale hors provinces exclues (critères 1 et 2 de D15 : 114 lignes). Saisie à la main et vérifiée ; sert au critère de taille de `src.collect.donneuses_elargies`.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `gid_4` | texte | Identifiant GADM 4.1 de la commune. |
+| `nom_gadm` | texte | Nom dans GADM, sans accents ni espaces. |
+| `commune` | texte | Nom usuel. Pour les 15 donneuses de D4, c'est celui de `config/communes.csv`. |
+| `nom_hcp` | texte | Nom dans le fichier de population 2014 du HCP. Le script vérifie qu'il apparaît dans la ligne trouvée. |
+| `code_pop_2014` | entier | Code géographique HCP 2014, sans les points. Pour un arrondissement ou une ancienne commune fusionnée, c'est le code de la ville entière : municipalité, ou préfecture pour Casablanca, Rabat, Salé et Tanger. |
+| `verification` | texte | Comment la correspondance a été établie : `nom identique`, `nom proche`, `partie de la commune de …`, ou une explication pour les cas vérifiés à la main. |
+
+---
+
+## `data/processed/selection_donneuses.csv` : application de la règle des donneuses élargies
+
+Une ligne par commune à moins de 1 km de la côte (145 lignes). Produit par `python -m src.collect.donneuses_elargies` (docs/DECISIONS.md, D15). Pas de géométrie : les contours des communes retenues sont dans `data/processed/communes_elargi.geojson`, non versionné (licence GADM).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `nom_gadm` | texte | | Identifiants (voir le fichier précédent). |
+| `province_gadm`, `region_gadm` | texte | | Province et région dans GADM, découpage de 2009. |
+| `dist_cote_km` | réel | km | Distance entre la commune et le trait de côte. 0 = la commune touche la mer. |
+| `nom_hcp`, `code_hcp_2014` | texte, entier | | Ligne du HCP utilisée ; vides pour les provinces exclues. |
+| `population_2014` | entier | habitants | Population légale au RGPH 2014 (de la ville entière pour un arrondissement). |
+| `donneuse_d4` | booléen | | La commune fait partie des 15 donneuses de D4. |
+| `c2_hors_zone` | booléen | | Critère 2 : hors des provinces exclues. |
+| `c3_urbaine` | booléen | | Critère 3 : municipalité au RGPH 2014. Vide pour les provinces exclues. |
+| `c4_taille` | booléen | | Critère 4 : population 2014 dans la fourchette des donneuses de D4. Vide pour les provinces exclues. |
+| `retenue` | booléen | | Critères 1 à 4 remplis. Le critère 5 (série complète) est appliqué ensuite par `src.causal.controle_synthetique`. |
+| `motif_exclusion` | texte | | Premier critère non rempli ; vide si la commune est retenue. |
+
+---
+
+## `data/raw/viirs/viirs_mensuel_elargi.csv` et `data/processed/indice_mensuel_elargi.csv` : lumières des donneuses élargies
+
+Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.csv` et `indice_mensuel.csv`, pour les communes retenues par D15. Produits par :
+- `python -m src.collect.viirs_gee --jeu elargi --fin 2026-09` ;
+- puis `python -m src.indicator.indice --jeu elargi`.
+
+`statut` vaut `donneuse_elargie` pour toutes les lignes.

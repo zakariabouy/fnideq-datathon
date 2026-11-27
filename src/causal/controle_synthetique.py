@@ -10,7 +10,8 @@ Méthode (docs/DECISIONS.md, D8) :
   chaque trimestre complet, pour réduire le bruit.
 - Début du traitement : 2019T4 (fin de la contrebande en octobre 2019).
   Avant : 2014T1-2019T3 (23 trimestres). Après : 2019T4-2026T3 (28 trimestres).
-- Donneuses : les 15 communes de statut « donneuse » (config/communes.csv).
+- Donneuses : les 15 communes de statut « donneuse » (config/communes.csv), ou
+  les donneuses élargies de D15 avec --donneuses elargies.
 - Prédicteurs : indice moyen sur toute la période avant, et sur chaque année
   avant (2014 à 2018, puis 2019 jusqu'au T3). pysyncon choisit les poids des
   prédicteurs (V) et des donneuses (W) qui minimisent l'erreur sur les
@@ -29,14 +30,20 @@ Méthode (docs/DECISIONS.md, D8) :
 Usage (depuis la racine du repo) :
     python -m src.causal.controle_synthetique
     python -m src.causal.controle_synthetique --exclure "Oued Laou"   # robustesse
+    python -m src.causal.controle_synthetique --donneuses elargies    # règle de D15
 
 Avec --exclure, les donneuses citées sont retirées et les sorties prennent le
 suffixe « _sans_<nom> ». Durée : environ 5 minutes (19 ajustements).
+
+Avec --donneuses elargies, les donneuses sont celles de la règle de D15
+(data/processed/indice_mensuel_elargi.csv, critère 5 appliqué ici) ; les
+communes traitées restent celles du fichier de base. Sorties suffixées « _elargi ».
 """
 from __future__ import annotations
 
 import argparse
 import unicodedata
+from pathlib import Path
 
 import matplotlib
 
@@ -54,10 +61,12 @@ from src.config import (
     DATE_ZAE,
     FIGURES_DIR,
     INDICE_CSV,
+    INDICE_ELARGI_CSV,
     TABLES_DIR,
 )
 
 TRAITEES = ["Fnideq", "M'diq", "Martil"]
+STATUT_ELARGI = "donneuse_elargie"  # src.collect.donneuses_elargies
 DEBUT = pd.Period(DATE_FIN_CONTREBANDE, freq="Q")  # 2019Q4
 FAUX_DEBUT = pd.Period("2017Q4", freq="Q")
 
@@ -70,15 +79,48 @@ TEXTE_2 = "#52514e"
 
 # --- Données -----------------------------------------------------------------
 
-def charger_trimestriel() -> tuple[pd.DataFrame, list[str]]:
+def charger_trimestriel(chemin: Path = INDICE_CSV,
+                        statut: str = "donneuse") -> tuple[pd.DataFrame, list[str]]:
     """Indice trimestriel par commune (trimestres complets seulement) et donneuses."""
-    df = pd.read_csv(INDICE_CSV)
+    df = pd.read_csv(chemin)
     df["trimestre"] = pd.to_datetime(df["mois"]).dt.to_period("Q")
     trim = df.groupby(["commune", "statut", "trimestre"], as_index=False).agg(
         indice=("indice", "mean"), n_mois=("indice", "count")
     )
     trim = trim[trim["n_mois"] == 3].drop(columns="n_mois").reset_index(drop=True)
-    donneuses = sorted(trim.loc[trim["statut"] == "donneuse", "commune"].unique())
+    donneuses = sorted(trim.loc[trim["statut"] == statut, "commune"].unique())
+    return trim, donneuses
+
+
+def charger_elargi() -> tuple[pd.DataFrame, list[str]]:
+    """Communes traitées (fichier de base) + donneuses élargies de D15.
+
+    Applique le critère 5 de D15 : une donneuse n'est gardée que si sa série est
+    complète (aucun mois vide), donc si elle a tous les trimestres des traitées.
+    Compare aussi, au passage, les lumières des donneuses extraites deux fois
+    (base et élargi) : elles doivent être identiques.
+    """
+    base, _ = charger_trimestriel()
+    traitees = base[base["commune"].isin(TRAITEES)]
+    elargi, candidates = charger_trimestriel(INDICE_ELARGI_CSV, statut=STATUT_ELARGI)
+    n_trimestres = traitees["trimestre"].nunique()
+    completes = elargi[elargi["trimestre"].isin(traitees["trimestre"].unique())]
+    n_par_commune = completes.groupby("commune")["trimestre"].nunique()
+    donneuses = sorted(n_par_commune.index[n_par_commune == n_trimestres])
+    for nom in sorted(set(candidates) - set(donneuses)):
+        print(f"Critère 5 (D15) : {nom} retirée, série incomplète "
+              f"({n_par_commune.get(nom, 0)} trimestres sur {n_trimestres})")
+
+    mensuel_base = pd.read_csv(INDICE_CSV)[["gid_4", "mois", "sol_masque"]]
+    mensuel_elargi = pd.read_csv(INDICE_ELARGI_CSV)[["gid_4", "mois", "sol_masque"]]
+    communs = mensuel_base.merge(mensuel_elargi, on=["gid_4", "mois"], suffixes=("_base", "_elargi"))
+    if len(communs):
+        ecart = (communs["sol_masque_base"] - communs["sol_masque_elargi"]).abs().max()
+        print(f"Contrôle : {communs['gid_4'].nunique()} communes extraites deux fois, "
+              f"écart maximal de sol_masque = {ecart:.6g} (attendu : 0)")
+
+    trim = pd.concat([traitees, completes[completes["commune"].isin(donneuses)]],
+                     ignore_index=True)
     return trim, donneuses
 
 
@@ -264,14 +306,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Contrôle synthétique et placebos")
     parser.add_argument("--exclure", nargs="*", default=[],
                         help="donneuses à retirer (test de robustesse)")
+    parser.add_argument("--donneuses", choices=["base", "elargies"], default="base",
+                        help="base : les 15 donneuses de D4 ; elargies : la règle de D15")
     args = parser.parse_args()
 
-    trim, donneuses = charger_trimestriel()
+    trim, donneuses = charger_elargi() if args.donneuses == "elargies" else charger_trimestriel()
     inconnues = [n for n in args.exclure if n not in donneuses]
     if inconnues:
         parser.error(f"pas des donneuses : {inconnues}. Donneuses : {donneuses}")
     donneuses = [d for d in donneuses if d not in args.exclure]
-    fin_nom = suffixe(args.exclure)
+    fin_nom = ("_elargi" if args.donneuses == "elargies" else "") + suffixe(args.exclure)
     figure = FIGURES_DIR / f"02_controle_synthetique_fnideq{fin_nom}.png"
     print(f"{trim['commune'].nunique()} communes, {trim['trimestre'].nunique()} trimestres, "
           f"{len(donneuses)} donneuses, début du traitement : {DEBUT}\n")

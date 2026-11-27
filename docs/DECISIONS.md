@@ -319,6 +319,55 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Qualité à filtrer :** 1 306 commune-mois sur 3 473 ont plus de la moitié de leurs pixels calculés avec 3 nuits ou moins (`part_qualite_faible` > 0,5). 24 ont plus de la moitié de leurs pixels comblés par l'historique (`part_comblee` > 0,5).
 - **Robustesse du téléchargement :** le serveur LAADS renvoie parfois des erreurs passagères (404, connexion coupée). Le script réessaie jusqu'à 5 fois ; un 404 du catalogue signifie « mois pas encore publié ».
 
+## D15 (27/11/2026, Zakariae) : donneuses élargies, avec une règle fixée avant le calcul
+
+- **Pourquoi :** avec 15 donneuses, la p-valeur des placebos ne peut pas descendre sous 1/16 = 0,0625 (D8). Il faut au moins 20 donneuses pour passer sous 0,05 : 1/21 ≈ 0,048. C'est l'engagement pris dans la fiche de mi-parcours.
+- **Pré-enregistrement :** la règle est écrite et commitée avant toute extraction de lumière pour les nouvelles communes. Elle n'utilise que la géographie (GADM) et le recensement 2014 (HCP), jamais l'indice. L'historique Git en fait foi.
+- **La règle,** appliquée aux 1 515 communes de GADM 4.1 par `python -m src.collect.donneuses_elargies` :
+  1. **Littorale :** à moins de 1 km du trait de côte.
+     - Le trait de côte est le pourtour de GADM, de l'embouchure de l'oued Kiss (Saïdia) au point le plus au sud-ouest de GADM. La frontière algérienne et la limite sud de GADM en sont donc exclues.
+     - 1 km plutôt que « touche la mer », car GADM laisse parfois une fine bande côtière entre une commune et la mer. Azemmour, par exemple, est à 0,3 km.
+  2. **Hors de la zone du choc et des frontières terrestres.** On exclut quatre provinces, dans le découpage de 2009 qu'utilise GADM :
+     - Tétouan, qui inclut M'diq-Fnideq ;
+     - Fahs-Anjra (frontière de Sebta) ;
+     - Nador, qui inclut l'actuelle Driouch (frontière de Melilla) ;
+     - Berkane-Taourirt (frontière algérienne).
+
+     D4 excluait déjà la ville de Tétouan pour contamination. La règle étend cette exclusion à toute sa province, donc **Oued Laou sort** ; D4 la signalait déjà comme « contamination possible ».
+  3. **Commune urbaine** (municipalité au RGPH 2014), comme Fnideq, M'diq et Martil.
+     - Dans une commune rurale, la lumière vient de villages épars, de routes et de cultures. L'indicateur, lui, suit une économie urbaine de commerce et de services.
+     - L'électrification rurale a aussi fait croître la lumière rurale avant 2019, pour une raison sans lien avec l'activité. Source à trouver : bilan du programme PERG de l'ONEE.
+     - **Moulay Bousselham, Oualidia et Mirleft sortent** à cause de ce critère.
+  4. **Même fourchette de taille que les 15 donneuses de D4 :** population légale 2014 entre 8 162 (Mirleft) et 194 934 (El Jadida).
+     - Un arrondissement, ou une ancienne commune fusionnée, prend la population de sa ville.
+     - Casablanca, Rabat, Salé, Tanger, Agadir, Safi, Kénitra, Témara et Mohammedia (208 612) dépassent le plafond.
+  5. **Série complète :** aucun mois vide (D7) de 2014-01 à 2026-09. C'est une condition technique du contrôle synthétique, vérifiée par `src.causal.controle_synthetique`.
+- **Résultat de la règle :** critères 1 à 4, calcul du 27/11/2026, avant toute donnée de lumière.
+  - Critère 1 : 145 communes. Critère 2 : il en reste 114. Critère 3 : 43. Critère 4 : **20 donneuses**.
+  - **11 donneuses viennent de D4 :** Assilah, Larache, Al Hoceima, Mehdia, Skhirate, Harhoura, Bouznika, El Jadida, Azemmour, Essaouira, Sidi Ifni.
+  - **9 sont nouvelles :** El Mansouria, Sidi Rahal Chatai, Dar Bouazza, Ain Harrouda, Sidi Bouknadel, Ain Attig, Lqliaa, Gueznaia, El Ouatia.
+  - Si le critère 5 en retire une, il restera 19 donneuses (p minimum = 0,05). On ne changera pas la règle pour autant.
+- **Pourquoi ne pas garder aussi les communes rurales (72 donneuses) :**
+  - un ajustement prend environ 4 minutes avec 71 donneuses, contre moins d'une seconde avec 15 (essai du 27/11/2026 sur des séries simulées) ;
+  - les placebos demanderaient donc plus de 5 heures ;
+  - surtout, les communes rurales sont moins comparables (critère 3).
+- **Correspondance GADM → HCP :** `config/correspondance_hcp_littoral.csv`, qui couvre les 114 communes des critères 1 et 2.
+  - Chaque nom est vérifié ; la méthode est notée dans la colonne `verification`.
+  - Les arrondissements et anciennes communes fusionnées pointent vers leur ville.
+  - **Trois correspondances incertaines** ne changent aucune décision : Charrate et Soualem Trifiya sont rurales de toute façon ; Gueznaia reste dans la fourchette, même si son unité GADM couvre aussi deux communes rurales voisines.
+- **Ce qu'on présentera, quel que soit le résultat :**
+  - pour Fnideq, M'diq et Martil : le rang et la p-valeur aux deux tests (D8, D11), les écarts par phase et les poids ;
+  - **la spécification de base (15 donneuses) reste dans le rapport.** Pour la question « l'écart peut-il venir du hasard ? », on citera d'abord la spécification élargie, la seule où p peut passer sous 0,05 ;
+  - toute variante ajoutée après avoir vu les résultats (retirer une donneuse, par exemple) sera étiquetée « exploratoire ».
+- **Ce qu'on sait déjà (D11) :** sans Oued Laou, Larache dépassait Fnideq au test bilatéral (3ᵉ sur 15). Un rang 1 sur 21 n'est donc pas acquis ; on publiera le rang obtenu.
+- **Contrôle de reproductibilité :** les 11 donneuses de D4 sont extraites une deuxième fois. Le script compare leurs lumières à celles du fichier de base ; l'écart attendu est nul.
+- **Fichiers :**
+  - `data/processed/selection_donneuses.csv` : les 145 communes littorales, critère par critère ;
+  - `data/raw/viirs/viirs_mensuel_elargi.csv` et `data/processed/indice_mensuel_elargi.csv` ;
+  - `reports/tables/sc_*_elargi.csv` et la figure `02_controle_synthetique_fnideq_elargi.png`.
+
+  Les fichiers de base (D7 à D14) ne changent pas.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

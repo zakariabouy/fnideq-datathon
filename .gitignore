@@ -15,6 +15,7 @@ desktop.ini
 # GADM : licence non redistribuable -> on versionne le script, pas le fichier
 data/raw/boundaries/
 data/processed/communes.geojson
+data/processed/communes_elargi.geojson
 data/raw/**/*.tif
 data/raw/**/*.zip
 

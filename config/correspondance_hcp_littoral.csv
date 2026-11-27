@@ -1,0 +1,115 @@
+gid_4,nom_gadm,commune,nom_hcp,code_pop_2014,verification
+MAR.1.1.2.2_1,BniYakhlef,Bni Yakhlef,Bni Yakhlef,63710301,nom identique
+MAR.1.1.2.3_1,ElMansouria,El Mansouria,El Mansouria,61110105,nom identique
+MAR.1.1.2.5_1,SidiKhdim,Charrate,Charrate,61110505,par élimination : seule commune HCP de Benslimane sans unité GADM (plage de Cherrat)
+MAR.1.1.4.1_1,Bouznika,Bouznika,Bouznika,61110103,nom identique
+MAR.1.3.2.9_1,SidiRahalChatai,Sidi Rahal Chatai,Sidi Rahal Chatai,61170113,nom identique
+MAR.1.3.2.10_1,Soualem,Soualem Trifiya,Soualem Trifiya,61170533,"l'unité GADM couvre peut-être aussi Had Soualem (Mun., 36 765 hab.) : la décision ne change pas"
+MAR.2.1.1.1_1,Chtouka,Chtouka,Chtouka,61810301,nom identique
+MAR.2.1.1.2_1,Haouzia,Haouzia,Haouzia,61810703,nom identique
+MAR.2.1.1.4_1,LamharzaEssahel,Lamharza Essahel,Lamharza Essahel,61810307,nom identique
+MAR.2.1.1.6_1,SidiAliBenHamdouche,Sidi Ali Ben Hamdouche,Sidi Ali Ben Hamdouche,61810311,nom identique
+MAR.2.1.2.1_1,MoulayAbdellah,My Abdellah,My Abdellah,61810501,nom proche
+MAR.2.1.2.2_1,OuladAissa,Oulad Aissa,Oulad Aissa,61810503,homonyme à Khouribga écarté
+MAR.2.1.2.3_1,OuladGhanem,Ouled Ghanem,Ouled Ghanem,61810505,nom proche
+MAR.2.1.2.5_1,SidiAbed,Sidi Abed,Sidi Abed,61810509,nom identique
+MAR.2.1.3.1_1,Azemmour,Azemmour,Azemmour,61810101,nom identique
+MAR.2.1.4.1_1,ElJadida,El Jadida,El Jadida,61810103,nom identique
+MAR.2.1.10.3_1,Loualidia,Oualidia,Loualidia,64671105,nom identique
+MAR.2.2.3.3_1,Khatazakane,Khatazakane,Khatazakane,74310705,nom identique
+MAR.2.2.3.5_1,Lamaachate,Lamaachate,Lamaachate,74310709,nom identique
+MAR.2.2.3.7_1,OuladSalmane,Ouled Salmane,Ouled Salmane,74310713,nom proche
+MAR.2.2.4.1_1,Ayir,Ayir,Ayir,74310901,nom identique
+MAR.2.2.4.3_1,ElBeddouza,El Beddouza,El Beddouza,74310905,nom identique
+MAR.2.2.4.4_1,Hrara,Hrara,Hrara,74310907,nom identique
+MAR.2.2.5.1_1,AsfiBiyada,Safi (AsfiBiyada),Safi,74310103,partie de la commune de Safi : population de la ville entière
+MAR.2.2.6.1_1,AsfiBoudheb,Safi (AsfiBoudheb),Safi,74310103,partie de la commune de Safi : population de la ville entière
+MAR.2.2.7.1_1,AsfiZaouia,Safi (AsfiZaouia),Safi,74310103,partie de la commune de Safi : population de la ville entière
+MAR.4.1.1.2_1,BenMansour,Ben Mansour,Ben Mansour,42810503,nom identique
+MAR.4.1.1.4_1,Mnasra,Mnasra,Mnasra,42810507,nom identique
+MAR.4.1.1.7_1,SidiTaibi,Sidi Taibi,Sidi Taibi,42810313,nom identique
+MAR.4.1.3.1_1,KenitraSaknia,Kénitra (KenitraSaknia),Kénitra,42810101,partie de la commune de Kénitra : population de la ville entière
+MAR.4.1.4.1_1,Mehdia,Mehdia,Mehdya,42810105,nom proche
+MAR.4.1.10.1_1,BahharaOuladAyad,Bahhara Ouled Ayad,Bahhara Ouled Ayad,42810901,nom proche
+MAR.4.1.10.2_1,Chouafaa,Chouafaa,Chouafaa,42811103,nom identique
+MAR.4.1.10.3_1,LallaMimouna,Lalla Mimouna,Lalla Mimouna,42811105,nom identique
+MAR.4.1.10.4_1,MoulayBousselham,Moulay Bousselham,Moulay Bousselham,42811107,nom identique
+MAR.5.1.1.2_1,DarBouazza,Dar Bouazza,Dar Bouazza,63850102,nom identique
+MAR.5.1.5.1_1,AinHarrouda,Ain Harrouda,Ain Harrouda,63710103,nom identique
+MAR.5.1.6.1_1,AinSebaa,Casablanca (AinSebaa),Casablanca,6141,partie de la commune de Casablanca : population de la ville entière
+MAR.5.1.9.1_1,Anfa,Casablanca (Anfa),Casablanca,6141,partie de la commune de Casablanca : population de la ville entière
+MAR.5.1.10.1_1,AssoukhourAssawda,Casablanca (AssoukhourAssawda),Casablanca,6141,partie de la commune de Casablanca : population de la ville entière
+MAR.5.1.21.1_1,MoulayYoussef,Casablanca (MoulayYoussef),Casablanca,6141,partie de la commune de Casablanca : population de la ville entière
+MAR.5.1.25.1_1,SidiBelyout,Casablanca (SidiBelyout),Casablanca,6141,partie de la commune de Casablanca : population de la ville entière
+MAR.5.1.26.1_1,SidiBernoussi,Casablanca (SidiBernoussi),Casablanca,6141,partie de la commune de Casablanca : population de la ville entière
+MAR.5.2.1.1_1,Mohammedia,Mohammadia,Mohammadia,63710101,nom proche
+MAR.6.2.2.4_1,EchateaElAbied,Echatea El Abied,Echatea El Abied,102610707,nom identique
+MAR.6.2.2.8_1,RasOumlil,Rass Oumlil,Rass Oumlil,102610715,nom proche
+MAR.6.3.2.1_1,ElOuatia,El Ouatia,El Ouatia,105210103,nom identique
+MAR.6.3.4.2_1,BenKhlil,Ben Khlil,Ben Khlil,105210503,nom identique
+MAR.6.3.4.3_1,Chbika,Chbika,Chbika,105210505,nom identique
+MAR.7.1.1.1_1,Akhfennir,Akhfennir,Akhfennir,115370501,nom identique
+MAR.7.1.1.2_1,Tah,Tah,Tah,115370507,nom identique
+MAR.8.4.1.2_1,Aqermoud,Aquermoud,Aquermoud,72110303,nom proche
+MAR.8.4.1.13_1,MoulayBouZarqtoune,Moulay Bouzarqtoune,Moulay Bouzarqtoune,72110321,nom identique
+MAR.8.4.1.16_1,Ounagha,Ounagha,Ounagha,72110331,nom identique
+MAR.8.4.1.21_1,SidiIshaq,Sidi Ishaq,Sidi Ishaq,72110341,nom identique
+MAR.8.4.4.1_1,Essaouira,Essaouira,Essaouira,72110105,nom identique
+MAR.8.4.7.14_1,SidiAhmedEssayeh,Sidi Ahmed Essayeh,Sidi Ahmed Essayeh,72110527,nom identique
+MAR.8.4.7.19_1,SidiKaouki,Sidi Kaouki,Sidi Kaouki,72110537,nom identique
+MAR.8.4.7.21_1,Tafedna,Tafedna,Tafedna,72110541,nom identique
+MAR.8.4.7.26_1,TimizguidaOuftas,Timizguida-Ouftas,Timizguida-Ouftas,72110551,nom identique
+MAR.11.2.1.1_1,AgdalRiyad,Rabat (AgdalRiyad),Rabat,4421,partie de la commune de Rabat : population de la ville entière
+MAR.11.2.3.1_1,RabatHassan,Rabat (RabatHassan),Rabat,4421,partie de la commune de Rabat : population de la ville entière
+MAR.11.2.4.1_1,Touarga,Touarga,Touarga,44210107,nom identique
+MAR.11.2.5.1_1,YacoubElMansour,Rabat (YacoubElMansour),Rabat,4421,partie de la commune de Rabat : population de la ville entière
+MAR.11.3.2.1_1,SaleBabLamrissa,Salé (SaleBabLamrissa),Salé,4441,partie de la commune de Salé : population de la ville entière
+MAR.11.3.4.1_1,SaleLaayayda,Salé (SaleLaayayda),Salé,4441,partie de la commune de Salé : population de la ville entière
+MAR.11.3.6.2_1,SidiBouknadel,Sidi Bouknadel,Sidi Bouknadel,44410108,nom identique
+MAR.11.4.3.1_1,Harhoura,Harhoura,Harhoura,45010103,nom identique
+MAR.11.4.4.1_1,Skhirate,Skhirate,Skhirate,45010105,nom identique
+MAR.11.4.5.1_1,Temara,Témara,Témara,45010107,nom identique
+MAR.11.4.6.1_1,AinAttig,Ain Attig,Ain Attig,45010109,nom identique
+MAR.11.4.6.3_1,Sabbah,Sabbah,Sabbah,45010505,nom identique
+MAR.12.1.1.2_1,Aourir,Aourir,Aourir,90010703,nom identique
+MAR.12.1.1.8_1,Imsouane,Imsouane,Imsouane,90010715,nom identique
+MAR.12.1.1.10_1,Taghazout,Taghazout,Taghazout,90010723,nom identique
+MAR.12.1.1.11_1,Tamri,Tamri,Tamri,90010725,nom identique
+MAR.12.1.2.1_1,Agadir,Agadir (Agadir),Agadir,90010101,partie de la commune de Agadir : population de la ville entière
+MAR.12.1.3.1_1,Anza,Agadir (Anza),Agadir,90010101,partie de la commune de Agadir : population de la ville entière
+MAR.12.1.4.1_1,Bensergao,Agadir (Bensergao),Agadir,90010101,partie de la commune de Agadir : population de la ville entière
+MAR.12.2.2.3_1,Inchaden,Inchaden,Inchaden,91630519,nom identique
+MAR.12.2.2.4_1,Massa,Massa,Massa,91630521,nom identique
+MAR.12.2.2.5_1,SidiOuassay,Sidi Ouassay,Sidi Ouassay,91630531,nom identique
+MAR.12.2.3.4_1,SidiBibi,Sidi Bibi,Sidi Bibi,91630727,nom identique
+MAR.12.3.1.1_1,Lgliaa,Lqliaa,Lqliaa,92730117,nom proche
+MAR.12.6.2.3_1,Mesti,Mesti,Mesti,104730505,nom identique
+MAR.12.6.2.4_1,Mirleft,Mirleft,Mirleft,104730507,nom identique
+MAR.12.6.2.5_1,Sbouya,Sbouya,Sbouya,104730509,nom identique
+MAR.12.6.2.7_1,Tioughza,Tioughza,Tioughza,104730513,nom identique
+MAR.12.6.5.1_1,SidiIfni,Sidi Ifni,Sidi Ifni,104730103,nom identique
+MAR.12.6.9.2_1,ArbaaSahel,Arbaa Sahel,Arbaa Sahel,95811103,nom identique
+MAR.12.6.9.4_1,ElMaaderElKabir,El Maader El Kabir,El Maader El Kabir,95811107,nom identique
+MAR.12.6.9.8_1,TnineAglou,Tnine Aglou,Tnine Aglou,95811115,nom identique
+MAR.14.1.1.1_1,Amtar,Amtar,Amtar,11510901,nom identique
+MAR.14.1.1.6_1,BniSmih,Bni Smih,Bni Smih,11510911,nom identique
+MAR.14.1.1.9_1,Mtioua,M'tioua,M'tioua,11510917,nom identique
+MAR.14.1.3.1_1,BniBouzra,Bni Bouzra,Bni Bouzra,11510701,nom identique
+MAR.14.1.3.4_1,Steha,Steha,Steha,11510707,nom identique
+MAR.14.1.3.7_1,Tizgane,Tizgane,Tizgane,11510713,nom identique
+MAR.14.3.1.3_1,Laouamra,Laouamra,Laouamra,13310705,nom identique
+MAR.14.3.2.6_1,Sahel,Sahel,Sahel,13311111,nom identique
+MAR.14.3.4.1_1,Larache,Larache,Larache,13310103,nom identique
+MAR.14.4.1.2_1,AqouassBriech,Aquouass Briech,Aquouass Briech,15110303,nom proche
+MAR.14.4.1.6_1,SahelChamali,Sahel Chamali,Sahel Chamali,15110311,nom identique
+MAR.14.4.2.1_1,Boukhalef,Gueznaia,Gueznaia,15110109,par élimination ; l'unité GADM couvre peut-être aussi Laaouama et Hjar Ennhal : la décision ne change pas
+MAR.14.4.3.1_1,Assilah,Assilah,Assilah,15110101,nom identique
+MAR.14.4.4.1_1,Charf,Tanger (Charf),Tanger,1511,partie de la commune de Tanger : population de la ville entière
+MAR.14.4.5.1_1,Tanger,Tanger (Tanger),Tanger,1511,partie de la commune de Tanger : population de la ville entière
+MAR.15.1.1.1_1,BniBoufrah,Bni Boufrah,Bni Boufrah,10510301,nom identique
+MAR.15.1.1.2_1,BniGmil,Bni Gmil,Bni Gmil,10510303,nom identique
+MAR.15.1.1.4_1,Senada,Senada,Senada,10510307,nom identique
+MAR.15.1.2.2_1,AitYoussefOuali,Ait Youssef Ou Ali,Ait Youssef Ou Ali,10510503,nom identique
+MAR.15.1.2.8_1,Izemmouren,Izemmouren,Izemmouren,10510515,nom identique
+MAR.15.1.2.11_1,Rouadi,Rouadi,Rouadi,10510521,nom identique
+MAR.15.1.3.1_1,AlHoceima,Al Hoceima,Al Hoceima,10510101,nom identique
