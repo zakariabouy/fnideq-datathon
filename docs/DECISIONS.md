@@ -368,6 +368,46 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 
   Les fichiers de base (D7 à D14) ne changent pas.
 
+**Résultats** (calcul du 27/11/2026, après le commit de la règle `7e85a0c`, environnement de référence) :
+
+- **Le critère 5 ne retire aucune commune.** Aucun mois n'est vide : il y a donc 20 donneuses, et la p-valeur minimale est 1/21 ≈ 0,048.
+- **Contrôle de reproductibilité :** les 11 donneuses extraites deux fois ont la même lumière dans les deux fichiers. L'écart maximal de `sol_masque` vaut 5 × 10⁻¹², un simple arrondi de calcul.
+- **Inférence** (deux tests, comme en D8 et D11) :
+
+  | Commune | RMSPE avant | Ratio RMSPE | Rang bilatéral (p) | Écart standardisé | Rang unilatéral (p) |
+  |---|---|---|---|---|---|
+  | Fnideq | 4,3 | 12,8 | **1/21 (0,048)** | −11,9 | **1/21 (0,048)** |
+  | M'diq | 4,8 | 10,9 | 2/21 (0,095) | −9,8 | **1/21 (0,048)** |
+  | Martil | 4,1 | 12,3 | **1/21 (0,048)** | −11,4 | **1/21 (0,048)** |
+
+  - **Au test bilatéral, l'avance de Fnideq est étroite.** Son ratio vaut 12,8 ; vient ensuite El Mansouria, à 11,6, une donneuse dont la lumière **monte** nettement (écart de +30,7 points). C'est elle qui passe devant M'diq.
+  - **Au test unilatéral, l'avance est large.** La baisse la plus forte parmi les placebos est celle de Larache (−7,0), comme en D11, contre −9,8 à −11,9 pour les trois traitées.
+  - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 0,94 et écart standardisé de −0,4. La méthode ne crée pas d'effet avant le vrai choc.
+- **Écart de Fnideq à sa synthétique, par phase,** comparé à la spécification de base (D8) :
+
+  | Phase | Élargie (20 donneuses) | Base (15 donneuses) |
+  |---|---|---|
+  | Fin contrebande, frontière ouverte | −17,0 pts (−17 %) | −15,3 pts (−15 %) |
+  | Frontière fermée | −32,3 pts (−29 %) | −21,1 pts (−21 %) |
+  | Réouverture + zone d'activités | −64,3 pts (−49 %) | −40,6 pts (−38 %) |
+
+  - Pour M'diq, les poids et les écarts sont identiques à ceux de la base. Aucune des donneuses qui ont changé ne pesait dans sa synthétique.
+  - Martil : −15 %, −25 %, puis −43 %.
+- **La Fnideq synthétique repose sur Ain Harrouda (0,60), Essaouira (0,24) et Gueznaia (0,16).**
+  - Ain Harrouda est une commune de la périphérie de Casablanca et Mohammedia ; Gueznaia, de celle de Tanger.
+  - Leur croissance après 2019 peut refléter l'étalement de ces métropoles, que Fnideq n'aurait pas connu sans le choc. **L'écart de −49 % est donc plutôt un haut de fourchette.**
+  - Fnideq observée est la même dans les deux spécifications : la différence vient entièrement de la synthétique.
+- **Variante exploratoire, ajoutée après avoir vu les résultats :** sans Ain Harrouda (`--donneuses elargies --exclure "Ain Harrouda"`, 19 donneuses, p minimum = 0,05).
+  - Nouvelle synthétique : Essaouira 0,36, Gueznaia 0,27, Assilah 0,19, Ain Attig 0,14, Harhoura 0,05.
+  - Écart en phase 4 : **−49,0 %, inchangé.** L'ampleur ne dépend donc pas d'Ain Harrouda.
+  - Rang unilatéral : 1/20 (p = 0,05). Rang bilatéral : 2/20 (p = 0,10), derrière El Mansouria.
+- **Conclusion à reprendre dans le rapport :**
+  - **la règle fixée à l'avance place Fnideq au premier rang sur 21 aux deux tests (p = 0,048)** ; elle fait de même pour Martil ;
+  - l'écart à la synthétique va de −38 % (base) à −49 % (élargie) depuis la réouverture, selon les donneuses ;
+  - au test unilatéral, Fnideq est 1ʳᵉ dans la base, dans la spécification élargie et dans la variante sans Ain Harrouda. Seule la variante de base sans Oued Laou (D11) la classe 2ᵉ, derrière Larache ;
+  - le test bilatéral est le plus fragile, car il est sensible à une donneuse en forte hausse (El Mansouria) ;
+  - **la réserve des LED reste entière :** ces résultats viennent tous du même capteur.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

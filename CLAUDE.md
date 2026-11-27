@@ -158,6 +158,9 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 
 - **Lien du repo GitHub :** `zakariabouy/fnideq-datathon`.
 
+**Suivi depuis la fiche :**
+- **27/11 : p-valeur traitée (D15).** Avec la règle de donneuses fixée à l'avance (20 communes urbaines du littoral), Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048). Écart de −38 % (base) à −49 % (élargie) depuis la réouverture.
+
 ## 10. Réponses envoyées dans le formulaire de candidature (référence de cohérence)
 
 **Résumé :** La fermeture du passage de Bab Sebta aux porteurs en 2019, puis de la frontière en 2020, a privé la préfecture de M'diq-Fnideq de sa principale activité économique informelle. La zone d'activités économiques de Fnideq, lancée en 2022, devait assurer la reconversion du territoire. Notre projet évalue cet effet en croisant les données officielles du HCP (RGPH 2014 et 2024, emploi, pauvreté multidimensionnelle communale) avec des sources non conventionnelles : luminosité nocturne mensuelle VIIRS (2014–2026), évolution du bâti par imagerie satellite et scraping d'annonces commerciales et d'emploi. Une méthode de contrôle synthétique construit une « Fnideq contrefactuelle » à partir de communes côtières comparables, afin d'isoler l'effet de la fermeture de celui du Covid. Livrables : un indicateur d'activité infra-annuel par commune, une mesure de l'écart à la trajectoire attendue et un tableau de bord d'aide à la décision.
