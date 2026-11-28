@@ -116,6 +116,17 @@ python -m src.causal.controle_synthetique --donneuses elargies
 
 Sorties : `data/processed/selection_donneuses.csv` (la règle, critère par critère), `data/raw/viirs/viirs_mensuel_elargi.csv`, `data/processed/indice_mensuel_elargi.csv`, puis `reports/tables/sc_*_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_elargi.png`.
 
+**6. Deuxième indicateur : dépôts et crédits bancaires** (Bank Al-Maghrib, voir `docs/DECISIONS.md`, D16). Une mesure en dirhams, sans lien avec l'éclairage. Le premier script télécharge 138 PDF mensuels (environ 4 Mo, dans `data/raw/bam/pdf/`, non versionné) et vérifie chacun contre sa ligne SOUS-TOTAL :
+
+```powershell
+python -m src.collect.bam
+python -m src.indicator.indice_bam
+python -m src.causal.controle_synthetique --indicateur bam_depots
+python -m src.causal.controle_synthetique --indicateur bam_credits
+```
+
+Sorties : `data/raw/bam/bam_localites_mensuel.csv`, `data/raw/bam/bam_fichiers.csv`, `data/processed/indice_bam.csv`, puis `reports/tables/sc_*_bam_depots.csv`, `sc_*_bam_credits.csv` et les figures `02_controle_synthetique_fnideq_bam_*.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

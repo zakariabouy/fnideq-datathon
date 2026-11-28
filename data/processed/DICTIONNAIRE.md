@@ -243,3 +243,63 @@ Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.c
 - puis `python -m src.indicator.indice --jeu elargi`.
 
 `statut` vaut `donneuse_elargie` pour toutes les lignes.
+
+---
+
+## `config/correspondance_bam.csv` : codes Bank Al-Maghrib de nos communes
+
+Une ligne par commune utile à D16 (24 lignes) : les 3 traitées, Tétouan et les 20 donneuses élargies de D15. Saisie à la main d'après les PDF de BAM.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `gid_4`, `commune` | texte | Identifiants du projet. `gid_4` est vide pour Tétouan, qui couvre deux unités GADM. |
+| `statut_d15` | texte | `traitee`, `voisine` (Tétouan) ou `donneuse_elargie` (pool de D15). |
+| `code_bam` | texte | Code de la localité dans les tableaux de BAM, sur 3 chiffres (par exemple `050`). Vide si la commune n'a pas de ligne propre. |
+| `nom_bam` | texte | Nom de la localité chez BAM (par exemple `IFNI` pour Sidi Ifni). |
+| `note` | texte | Particularité (peut être vide). |
+
+---
+
+## `data/raw/bam/bam_localites_mensuel.csv` : guichets, dépôts et crédits par localité (Bank Al-Maghrib)
+
+Une ligne par localité et par mois (32 099 lignes, 246 localités, 2014-01 à 2026-06, sans 2015 ni novembre 2020). Produit par `python -m src.collect.bam` (docs/DECISIONS.md, D16). Seules les localités où sont installées au moins 3 banques ont une ligne ; les autres sont regroupées par BAM dans « autres localités », non reprises ici.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `mois` | texte | `AAAA-MM` | Mois, lu dans l'en-tête du PDF (situation en fin de mois). |
+| `code_localite` | texte | | Code de la localité chez BAM, sur 3 chiffres, stable dans le temps. |
+| `localite` | texte | | Nom de la localité chez BAM ; l'orthographe peut changer (FNIDEK en 2014, FNIDEQ ensuite). |
+| `guichets` | entier | guichets | Nombre de guichets bancaires. |
+| `depots_kdh` | entier | milliers de DH | Dépôts de la clientèle auprès des banques de la localité. |
+| `credits_kdh` | entier | milliers de DH | Crédits, comptés au lieu de décaissement. |
+
+---
+
+## `data/raw/bam/bam_fichiers.csv` : les PDF de Bank Al-Maghrib et leur contrôle
+
+Une ligne par PDF listé sur la page de BAM (138 lignes). Produit par `python -m src.collect.bam`. Les PDF eux-mêmes restent dans `data/raw/bam/pdf/`, non versionné.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `fichier` | texte | Nom du PDF dans `data/raw/bam/pdf/` (identifiants de téléchargement de BAM). |
+| `url` | texte | Adresse du PDF sur bkam.ma. |
+| `sha256_pdf` | texte | Empreinte SHA-256 du PDF téléchargé. |
+| `mois` | texte | Mois lu dans l'en-tête (`AAAA-MM`). |
+| `n_localites` | entier | Nombre de localités lues dans le fichier. |
+| `controle` | texte | `ok` si la somme des localités égale la ligne SOUS-TOTAL du fichier pour les guichets, les dépôts et les crédits ; sinon, la raison du rejet. |
+| `sous_total_guichets`, `sous_total_depots_kdh`, `sous_total_credits_kdh` | entier | Valeurs de la ligne SOUS-TOTAL du fichier. |
+
+---
+
+## `data/processed/indice_bam.csv` : indices bancaires de nos communes
+
+Une ligne par commune et par mois (2 730 lignes, 20 communes). Produit par `python -m src.indicator.indice_bam` (docs/DECISIONS.md, D16).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune` | texte | | Identifiants (voir `config/correspondance_bam.csv`). |
+| `statut` | texte | | `traitee`, `voisine`, `donneuse` (retenue par la règle de D16) ou `donneuse_exclue` (pas de ligne propre chaque mois). |
+| `code_bam` | texte | | Code de la localité chez BAM. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `guichets`, `depots_kdh`, `credits_kdh` | entier | | Repris du fichier brut. |
+| `indice_depots`, `indice_credits` | réel | base 100 | 100 × montant du mois ÷ moyenne du même mois calendaire sur 2014, 2016, 2017 et 2018, pour la commune. Dirhams courants. Arrondi à 4 décimales. |

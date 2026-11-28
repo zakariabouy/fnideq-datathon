@@ -1,0 +1,25 @@
+gid_4,commune,statut_d15,code_bam,nom_bam,note
+MAR.14.5.2.1_1,Fnideq,traitee,726,FNIDEQ,Écrite FNIDEK en 2014
+MAR.14.5.3.1_1,M'diq,traitee,728,M'DIQ,
+MAR.14.5.4.1_1,Martil,traitee,727,MARTIL,
+,Tétouan,voisine,720,TETOUAN,Une seule localité BAM pour les deux unités GADM de Tétouan ; description seulement
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,827,AIN ATTIG,Regroupée dans « autres localités » en janvier 2014
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,796,AIN HARROUDA,
+MAR.15.1.3.1_1,Al Hoceima,donneuse_elargie,050,AL HOCEIMA,
+MAR.14.4.3.1_1,Assilah,donneuse_elargie,643,ASILAH,Nom BAM : ASILAH
+MAR.2.1.3.1_1,Azemmour,donneuse_elargie,176,AZEMMOUR,
+MAR.1.1.4.1_1,Bouznika,donneuse_elargie,121,BOUZNIKA,
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,792,DAR BOUAZZA,
+MAR.2.1.4.1_1,El Jadida,donneuse_elargie,170,EL JADIDA,
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,,,Moins de 3 banques : regroupée dans « autres localités »
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,,,Absente des tableaux BAM (Tan Tan est une autre commune)
+MAR.8.4.4.1_1,Essaouira,donneuse_elargie,240,ESSAOUIRA,
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,,,Moins de 3 banques : regroupée dans « autres localités »
+MAR.11.4.3.1_1,Harhoura,donneuse_elargie,826,HARHOURA,
+MAR.14.3.4.1_1,Larache,donneuse_elargie,735,LARACHE,
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,018,LQLIAA,
+MAR.4.1.4.1_1,Mehdia,donneuse_elargie,,,Absente des tableaux BAM ; pas de rattachement à Kénitra (D16)
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,824,SIDI BOUKNADEL,
+MAR.12.6.5.1_1,Sidi Ifni,donneuse_elargie,761,IFNI,Nom BAM : IFNI
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,625,SIDI RAHAL CHATAI,
+MAR.11.4.4.1_1,Skhirate,donneuse_elargie,821,SKHIRATE,
