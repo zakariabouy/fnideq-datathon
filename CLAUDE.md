@@ -160,6 +160,55 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 
 **Suivi depuis la fiche :**
 - **27/11 : p-valeur traitée (D15).** Avec la règle de donneuses fixée à l'avance (20 communes urbaines du littoral), Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048). Écart de −38 % (base) à −49 % (élargie) depuis la réouverture.
+- **28/11 : deuxième indicateur sans lumière (D16).** Dépôts bancaires de Bank Al-Maghrib : Fnideq −23 % et Martil −28 % depuis la réouverture, toutes deux 2ᵉ sur 16 (p = 0,125). M'diq −9 % seulement, donc H2 est à revoir. Crédits : rien d'inhabituel.
+
+### Plan d'action complet (28/11/2026)
+
+**Règle d'équipe : on n'écarte aucune tâche faute de temps.** Chaque membre travaille avec Claude Code. Les sources, et la raison de chaque choix, sont dans `docs/SOURCES_DONNEES.md`. Chaque nouvelle analyse a sa décision dans `docs/DECISIONS.md`, écrite et commitée **avant** le calcul quand elle produit un test, comme D15 et D16. Les dates du concours ordonnent le travail : gel des analyses le 1/12, dépôt le 4/12.
+
+**1. Inférence causale (Zakariae)**
+
+| # | Tâche | Ce qu'elle apporte |
+|---|---|---|
+| 1 | Différence-de-différences sur les lumières et sur les dépôts, avec intervalles de confiance | Le résultat de secours promis, lisible par le jury |
+| 2 | Contrôle synthétique sur Black Marble (D14) | Engagement de la fiche ; robustesse au traitement NASA |
+| 3 | Réplication Melilla : Nador et Beni Ansar, lumières et dépôts, avec la date du choc de Melilla | Le choc est-il détecté là où il a eu lieu ailleurs ? Validité externe |
+| 4 | H4 : pauvreté et ménages 2014 → 2024, Fnideq face aux donneuses | Impact social |
+| 5 | Test du halo de Sebta : retirer une bande de 2 km autour de la frontière | Le biais va-t-il dans le sens conservateur ? |
+| 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période |
+| 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts |
+| 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter |
+
+**2. Satellite (Adam)**
+
+| # | Tâche | Ce qu'elle apporte |
+|---|---|---|
+| 9 | Analyse du bâti Dynamic World : tendances avant et après 2019 par commune, et autour de la ZAEF et de Haidara | H3 ; données déjà collectées |
+| 10 | Bâti annuel Esri LULC 2017-2025 | Contrôle de Dynamic World |
+| 11 | Radar Sentinel-1 : rétrodiffusion annuelle par commune et autour des zones | La mesure la plus indépendante de l'éclairage |
+| 12 | Black Marble quotidien, septembre à décembre 2019 | Dater la rupture au jour près |
+| 13 | Indices Sentinel-2 (NDBI, sol nu) sur les zones d'activités | Suivi des chantiers (H3) |
+| 14 | Camions détectés sur Sentinel-2 (méthode Fisser 2022) sur la N13, la N16 et l'accès à Bab Sebta | Un flux, pas un stock : vrai test face aux LED |
+| 15 | NO₂ TROPOMI, 2018-2019 contre 2022-2025, par préfecture | Description complémentaire |
+| 16 | Dater le passage aux LED dans la presse locale (Fnideq, M'diq, Martil, Tétouan) | Trancher la piste LED, surtout pour M'diq |
+| 17 | Contour de Haidara à valider ; cartes des écarts par commune ; figures finales | Engagements de la fiche |
+
+**3. Données, scraping et tableau de bord (Mouad)**
+
+| # | Tâche | Ce qu'elle apporte |
+|---|---|---|
+| 18 | Trafic mensuel du port de Ceuta (Puertos del Estado), 2014-2022 | Prouver et dater le choc (premier étage) |
+| 19 | Hôtellerie (INE), chômage (SEPE) et affiliés (Seguridad Social) à Ceuta ; Comext, partenaire Ceuta | Côté Sebta ; validation |
+| 20 | Scraping des annonces (locaux commerciaux, offres d'emploi) par ville, avec comptes agrégés seulement | **Promis dans la candidature** ; situation actuelle |
+| 21 | Test des archives d'annonces (Wayback Machine) avant 2019 | Un historique, peut-être |
+| 22 | Pêche par port (ONP), M'diq face aux ports méditerranéens | Placebo sectoriel |
+| 23 | Tableau de bord de l'Observatoire du tourisme (inscription gratuite) : Tétouan, M'diq | H2 |
+| 24 | ACLED, manifestations (compte gratuit) | H4, angle social |
+| 25 | Ookla, historique d'OpenStreetMap, consultations Wikipédia, Meta RWI | Situation actuelle et attention, pour le tableau de bord |
+| 26 | IPC de Tétouan par produit, notes depuis 2020 ; archives d'avant 2020 à demander au HCP | Test de prix sur les biens de contrebande |
+| 27 | Tableau de bord Streamlit | Livrable |
+
+**4. Livrables (équipe)** : dataset final et dictionnaire, README, rapport de 5 à 10 pages, slides, pitch. Demandes en parallèle, sans les attendre : emploi par commune et archives de l'IPC au HCP ; électricité par catégorie au distributeur, via la préfecture.
 
 ## 10. Réponses envoyées dans le formulaire de candidature (référence de cohérence)
 
