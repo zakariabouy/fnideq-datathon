@@ -408,6 +408,87 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - le test bilatéral est le plus fragile, car il est sensible à une donneuse en forte hausse (El Mansouria) ;
   - **la réserve des LED reste entière :** ces résultats viennent tous du même capteur.
 
+## D16 (28/11/2026, Zakariae) : deuxième indicateur, les dépôts et crédits bancaires par localité (Bank Al-Maghrib)
+
+- **Pourquoi :**
+  - Les lumières VIIRS peuvent baisser sans baisse d'activité, à cause du passage aux LED. Black Marble (D14) ne lève pas ce doute, car c'est le même capteur.
+  - Il faut donc une mesure qui ne dépend pas de l'éclairage. La recherche de sources du 28/11/2026 (`docs/Sources de données activité Fnideq.md`) en trouve une seule qui remplit les trois critères : avant et après le choc, mêmes données pour les donneuses, au moins le niveau de la préfecture.
+  - C'est la série de Bank Al-Maghrib (BAM) **« Répartition par localités, des guichets, des dépôts et des crédits des banques »**.
+- **La source :**
+  - 138 PDF mensuels, de 2014-01 à 2026-06. **L'année 2015 est absente de la page.**
+  - Pour chaque localité où sont installées au moins 3 banques : le nombre de guichets, les dépôts et les crédits (comptés au lieu de décaissement), en milliers de DH, en fin de mois.
+  - Fnideq (code 726, écrit « FNIDEK » en 2014), M'diq (728) et Martil (727) sont séparées. Tétouan (720) aussi.
+- **Extraction** (`python -m src.collect.bam`) :
+  - Le script lit chaque case du PDF, son texte et sa position, avec la seule bibliothèque standard de Python : ni OCR, ni outil externe.
+  - Le mois est lu dans l'en-tête du fichier, pas dans son nom : les noms de fichiers changent d'une année à l'autre.
+  - **Contrôle :** pour chaque fichier, la somme des localités doit égaler la ligne « SOUS-TOTAL » au millier de DH près, pour les guichets, les dépôts et les crédits.
+  - Un fichier qui n'est pas ce tableau, ou qui échoue au contrôle, est écarté et signalé. Son mois reste vide : on n'interpole pas.
+- **La règle des donneuses**, fixée avant tout calcul :
+  - Ce sont les 20 donneuses élargies de D15 qui ont **leur propre ligne, avec dépôts et crédits, chaque mois où les communes traitées en ont une**.
+  - On ne rattache aucune commune à une autre localité. Par exemple, Mehdia n'est pas rattachée à Kénitra, qui dépasse le plafond de taille de D15.
+  - **D'après deux fichiers** (janvier 2014 et janvier 2026), cela devrait donner 15 donneuses :
+    - Aïn Harrouda, Al Hoceima, Assilah, Azemmour, Bouznika, Dar Bouazza, El Jadida, Essaouira, Harhoura, Sidi Ifni (« IFNI »), Larache, Lqliaa, Sidi Bouknadel, Sidi Rahal Chatai, Skhirate.
+    - Sortent Mehdia et El Ouatia (absentes), El Mansouria et Gueznaia (regroupées dans « autres localités »), et Aïn Attig (regroupée en janvier 2014).
+    - La liste exacte sortira de l'application de la règle à tous les mois.
+  - Avec 15 donneuses, la p-valeur minimale est 1/16 = 0,0625. **Ce test corrobore celui des lumières ; il ne le remplace pas.**
+- **L'indicateur :** la même formule que D7.
+  - Indice = 100 × montant du mois ÷ moyenne du même mois calendaire sur les années de base 2014, 2016, 2017 et 2018 (2015 manque).
+  - Moyenne trimestrielle, trimestres complets seulement.
+  - **Pas de déflation :** les prix sont communs à toutes les communes, donc l'inflation change l'échelle de l'écart en points, mais à peu près pas son signe ni le rang des placebos.
+- **Le contrôle synthétique :** identique à D8 et D11.
+  - Pas trimestriel, début du traitement en 2019T4.
+  - Prédicteurs : moyenne de la période avant, et moyennes annuelles 2014, 2016, 2017, 2018 et 2019.
+  - Deux tests (ratio RMSPE et écart standardisé), et le placebo dans le temps en 2017T4.
+- **Variables et sens des tests, fixés à l'avance :**
+  - **Dépôts : variable principale, pour H1 et H2.** Le test unilatéral cherche une baisse.
+  - **Crédits : variable secondaire, pour H3.** Le sens n'est pas fixé à l'avance : une reconversion ferait monter les crédits, un décrochage les ferait baisser. On ne lit que le test bilatéral.
+  - **Guichets :** description seulement. Leur nombre baisse partout au Maroc après 2019.
+- **Biais connus, à rappeler dans le rapport :**
+  - Les dépôts sont comptés à l'agence, pas au domicile du titulaire : un habitant de Fnideq peut avoir son compte à Tétouan.
+  - Les Marocains résidant à l'étranger (MRE) déposent selon leur propre calendrier, surtout l'été.
+  - Les crédits sont comptés au lieu de décaissement, pas au lieu de l'investissement. Quelques gros dossiers peuvent peser lourd.
+  - La « localité » bancaire n'est pas exactement la commune. La recherche du 28/11 note que les guichets de Fnideq, M'diq et Martil en décembre 2019 (36) égalent le total de la préfecture publié par le HCP pour 2019. C'est à revérifier.
+- **Ce qu'on savait déjà en écrivant cette règle (transparence) :**
+  - La recherche du 28/11 a lu quelques valeurs (décembre 2014, décembre 2019, avril 2026) et calculé des croissances brutes : dépôts de Fnideq +22 % puis +20 %, M'diq +40 % puis +55 %, Martil +66 % puis +76 %, ensemble du pays +23 % puis +45 %.
+  - **Aucun contrôle synthétique n'avait été calculé.** La règle n'ignore donc pas la tendance brute. Ce qui est fixé à l'avance, ce sont les donneuses, la méthode et la lecture des tests.
+- **Ce qu'on présentera, quel que soit le résultat :**
+  - pour les dépôts et pour les crédits : rangs et p-valeurs, écarts par phase, poids ;
+  - si les dépôts ne décrochent pas, on le dira : cela affaiblirait H1, ou montrerait que les lumières captent autre chose que l'activité ;
+  - toute variante ajoutée après coup (retirer une donneuse, déflater…) sera étiquetée « exploratoire ».
+- **Fichiers :**
+  - `config/correspondance_bam.csv` : codes BAM de nos communes ;
+  - `data/raw/bam/bam_localites_mensuel.csv` : toutes les localités, tous les mois ;
+  - `data/raw/bam/bam_fichiers.csv` : chaque PDF, son mois et le résultat du contrôle ;
+  - `data/processed/indice_bam.csv` ;
+  - les tables `reports/tables/sc_*_bam_*.csv`.
+
+  Les PDF eux-mêmes ne sont pas versionnés : ils restent dans `data/raw/bam/pdf/`, et `bam_fichiers.csv` garde leur adresse et leur empreinte.
+
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `fcca532`, poussé sur GitHub avant le calcul) :
+
+- **Extraction :** 137 PDF sur 138 passent le contrôle du sous-total. Celui de novembre 2020 est un autre tableau (20 « rayons d'action », pas des localités) et il est écarté. Il reste 45 trimestres complets : 2015 et 2020T4 manquent.
+- **Donneuses :** la règle en retient **15**, exactement la liste attendue. Le p minimum est donc 1/16 = 0,0625.
+- **Dépôts (variable principale) :**
+
+  | Commune | RMSPE avant | Ratio RMSPE | Rang bilatéral (p) | Écart standardisé | Rang unilatéral (p) | Écart phase 2 / 3 / 4 |
+  |---|---|---|---|---|---|---|
+  | **Fnideq** | 1,3 | 24,1 | 2/16 (0,125) | −20,6 | 2/16 (0,125) | −2 % / −8 % / **−23 %** |
+  | M'diq | 1,4 | 9,4 | 6/16 (0,375) | −7,9 | 3/16 (0,188) | +1 % / −3 % / −9 % |
+  | Martil | 2,0 | 33,3 | 2/16 (0,125) | −28,1 | 2/16 (0,125) | −1 % / −14 % / **−28 %** |
+
+  - **Une seule donneuse passe devant Fnideq et Martil : El Jadida** (ratio 33,6, écart standardisé −28,1). Ses dépôts croissent bien moins vite que ceux de sa synthétique. Comme c'est la plus grande des donneuses, les autres la reproduisent sans doute mal. À examiner.
+  - **La Fnideq synthétique repose sur Al Hoceima (0,72), Skhirate (0,15) et Dar Bouazza (0,14).** L'écart se creuse lentement : environ −2 points jusqu'à mi-2020, puis −8 % pendant la fermeture, puis −23 % depuis la réouverture.
+  - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 4,6 et écart standardisé de −2,8, contre −20,6 après le vrai choc. Le ratio est gonflé par un ajustement presque parfait (RMSPE avant de 0,5 point). L'écart reste petit, sans être nul. Il est compatible avec les quotas de 2017-2018 au Tarajal, ou avec du bruit.
+- **Crédits (variable secondaire, test bilatéral seulement) :**
+  - **Fnideq : +5 % depuis la réouverture, rang 15/16 (p = 0,94).** Ses crédits suivent leur synthétique. La « hausse des crédits » vue en lecture brute par la recherche du 28/11 disparaît face à des communes comparables.
+  - M'diq : −28 %, rang 8/16. Martil : −29 %, rang 4/16.
+  - Les crédits sont très volatils chez les donneuses : ratios jusqu'à 70, écarts de ±150 points, sans doute à cause de gros dossiers. Cette variable informe peu. **Elle ne montre ni effondrement, ni reconversion par le crédit** : H3 n'y trouve pas d'appui.
+- **Conclusion à reprendre dans le rapport :**
+  - **Les dépôts confirment la direction du choc pour Fnideq et Martil**, avec une mesure qui ne doit rien à l'éclairage. Les deux communes ont le 2ᵉ plus fort décrochage sur 16, aux deux tests. Le passage aux LED ne peut donc pas expliquer à lui seul la baisse mesurée par les lumières à Fnideq.
+  - **Ce n'est pas significatif au seuil de 5 %** (p = 0,125, rang 2/16) : c'est une corroboration indépendante, comme D16 l'avait prévu, pas une preuve.
+  - **L'effet est plus faible et plus tardif dans les dépôts que dans les lumières :** −2 % contre −15 % dans la phase 2, et −23 % contre −38 % (base) ou −49 % (élargie) depuis la réouverture. On l'attend d'un stock d'épargne, qui réagit avec retard à une perte de revenu, alors que la lumière suit l'activité au jour le jour.
+  - **M'diq décroche dans les lumières (−45 %) mais à peine dans les dépôts (−9 %, rang 6/16).** Pour M'diq, la baisse de lumière n'est pas confirmée : la piste LED, ou un effet propre au tourisme et aux MRE, y gagne du poids. **H2 est à revoir :** Fnideq et Martil sont touchées, M'diq beaucoup moins.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

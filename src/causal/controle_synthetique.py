@@ -31,6 +31,8 @@ Usage (depuis la racine du repo) :
     python -m src.causal.controle_synthetique
     python -m src.causal.controle_synthetique --exclure "Oued Laou"   # robustesse
     python -m src.causal.controle_synthetique --donneuses elargies    # règle de D15
+    python -m src.causal.controle_synthetique --indicateur bam_depots   # D16
+    python -m src.causal.controle_synthetique --indicateur bam_credits  # D16
 
 Avec --exclure, les donneuses citées sont retirées et les sorties prennent le
 suffixe « _sans_<nom> ». Durée : environ 5 minutes (19 ajustements).
@@ -38,6 +40,11 @@ suffixe « _sans_<nom> ». Durée : environ 5 minutes (19 ajustements).
 Avec --donneuses elargies, les donneuses sont celles de la règle de D15
 (data/processed/indice_mensuel_elargi.csv, critère 5 appliqué ici) ; les
 communes traitées restent celles du fichier de base. Sorties suffixées « _elargi ».
+
+Avec --indicateur bam_depots ou bam_credits, l'indice vient de Bank Al-Maghrib
+(data/processed/indice_bam.csv, D16) et les donneuses sont celles de la règle de
+D16 (statut « donneuse » dans ce fichier). Sorties suffixées « _bam_depots » ou
+« _bam_credits ». Les trimestres absents (2015, 2020T4) sont simplement sautés.
 """
 from __future__ import annotations
 
@@ -60,6 +67,7 @@ from src.config import (
     DATE_REOUVERTURE,
     DATE_ZAE,
     FIGURES_DIR,
+    INDICE_BAM_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     TABLES_DIR,
@@ -67,6 +75,24 @@ from src.config import (
 
 TRAITEES = ["Fnideq", "M'diq", "Martil"]
 STATUT_ELARGI = "donneuse_elargie"  # src.collect.donneuses_elargies
+# Indicateur -> (fichier, colonne de l'indice) et textes de la figure.
+INDICATEURS = {
+    "viirs": (INDICE_CSV, "indice"),
+    "bam_depots": (INDICE_BAM_CSV, "indice_depots"),   # D16
+    "bam_credits": (INDICE_BAM_CSV, "indice_credits"),  # D16
+}
+SOURCE_BAM = ("Indice trimestriel corrigé de la saisonnalité, en dirhams courants ; 2015 et novembre 2020 "
+              "absents. Source : Bank Al-Maghrib ; calculs de l'équipe (pysyncon).")
+TEXTES = {
+    "viirs": {"titre": "Contrôle synthétique : Fnideq face à sa « jumelle » sans le choc",
+              "axe": "Indice (100 = 2014-2018)",
+              "source": "Indice trimestriel corrigé de la saisonnalité. Source : NOAA VIIRS "
+                        "(VCMSLCFG), GADM 4.1 ; calculs de l'équipe (pysyncon)."},
+    "bam_depots": {"titre": "Dépôts bancaires : Fnideq face à sa « jumelle » sans le choc",
+                   "axe": "Indice des dépôts\n(100 = 2014, 2016-2018)", "source": SOURCE_BAM},
+    "bam_credits": {"titre": "Crédits bancaires : Fnideq face à sa « jumelle » sans le choc",
+                    "axe": "Indice des crédits\n(100 = 2014, 2016-2018)", "source": SOURCE_BAM},
+}
 DEBUT = pd.Period(DATE_FIN_CONTREBANDE, freq="Q")  # 2019Q4
 FAUX_DEBUT = pd.Period("2017Q4", freq="Q")
 
@@ -79,13 +105,13 @@ TEXTE_2 = "#52514e"
 
 # --- Données -----------------------------------------------------------------
 
-def charger_trimestriel(chemin: Path = INDICE_CSV,
-                        statut: str = "donneuse") -> tuple[pd.DataFrame, list[str]]:
+def charger_trimestriel(chemin: Path = INDICE_CSV, statut: str = "donneuse",
+                        colonne: str = "indice") -> tuple[pd.DataFrame, list[str]]:
     """Indice trimestriel par commune (trimestres complets seulement) et donneuses."""
     df = pd.read_csv(chemin)
     df["trimestre"] = pd.to_datetime(df["mois"]).dt.to_period("Q")
     trim = df.groupby(["commune", "statut", "trimestre"], as_index=False).agg(
-        indice=("indice", "mean"), n_mois=("indice", "count")
+        indice=(colonne, "mean"), n_mois=(colonne, "count")
     )
     trim = trim[trim["n_mois"] == 3].drop(columns="n_mois").reset_index(drop=True)
     donneuses = sorted(trim.loc[trim["statut"] == statut, "commune"].unique())
@@ -226,7 +252,8 @@ def contexte(ax) -> None:
     ax.spines["bottom"].set_color("#c9c8c3")
 
 
-def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, figure) -> None:
+def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, figure,
+           textes: dict = TEXTES["viirs"]) -> None:
     fig, (haut, bas) = plt.subplots(2, 1, figsize=(10, 8.4), dpi=200, sharex=True,
                                     gridspec_kw={"height_ratios": [1.15, 1]})
     fig.patch.set_facecolor("#fcfcfb")
@@ -245,7 +272,7 @@ def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, fig
                       textcoords="data", va="center", fontsize=8.5, color=TEXTE,
                       annotation_clip=False)
     haut.axhline(100, color=TEXTE_2, lw=0.6, zorder=1)
-    haut.set_ylabel("Indice (100 = 2014-2018)", color=TEXTE_2, fontsize=9)
+    haut.set_ylabel(textes["axe"], color=TEXTE_2, fontsize=9)
     for date, libelle, alignement in [
         (DATE_FIN_CONTREBANDE, "Fin de la\ncontrebande", "right"),
         (DATE_ZAE, "Zone d'activités\n+ réouverture", "left"),
@@ -280,16 +307,14 @@ def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, fig
     fig.legend(poignees, libelles, loc="lower center", bbox_to_anchor=(0.47, 0.035),
                ncol=3, fontsize=8, frameon=False, handlelength=1.8, columnspacing=1.4)
 
-    fig.text(0.08, 0.955, "Contrôle synthétique : Fnideq face à sa « jumelle » sans le choc",
-             fontsize=12, fontweight="bold", color=TEXTE)
+    fig.text(0.08, 0.955, textes["titre"], fontsize=12, fontweight="bold", color=TEXTE)
     fig.text(0.08, 0.92,
              f"Écart moyen depuis 2019T4 : {fr(resume['ecart'], 1, True)} points "
              f"({fr(resume['ecart_pct'], 0, True)} %). Rang sur {resume['n']} : "
              f"{resume['rang']} au test bilatéral (p = {fr(resume['p'], 3)}), "
              f"{resume['rang_u']} au test unilatéral (p = {fr(resume['p_u'], 3)}).",
              fontsize=8.5, color=TEXTE_2)
-    fig.text(0.08, 0.01, "Indice trimestriel corrigé de la saisonnalité. Source : NOAA VIIRS "
-             "(VCMSLCFG), GADM 4.1 ; calculs de l'équipe (pysyncon).", fontsize=7, color=TEXTE_2)
+    fig.text(0.08, 0.01, textes["source"], fontsize=7, color=TEXTE_2)
     figure.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(figure, facecolor=fig.get_facecolor())
     plt.close(fig)
@@ -308,14 +333,27 @@ def main() -> None:
                         help="donneuses à retirer (test de robustesse)")
     parser.add_argument("--donneuses", choices=["base", "elargies"], default="base",
                         help="base : les 15 donneuses de D4 ; elargies : la règle de D15")
+    parser.add_argument("--indicateur", choices=INDICATEURS, default="viirs",
+                        help="viirs : lumières nocturnes ; bam_depots / bam_credits : "
+                             "Bank Al-Maghrib, avec les donneuses de la règle de D16")
     args = parser.parse_args()
 
-    trim, donneuses = charger_elargi() if args.donneuses == "elargies" else charger_trimestriel()
+    if args.indicateur == "viirs":
+        trim, donneuses = (charger_elargi() if args.donneuses == "elargies"
+                           else charger_trimestriel())
+    else:
+        if args.donneuses == "elargies":
+            parser.error("avec Bank Al-Maghrib, les donneuses sont fixées par D16 : "
+                         "ne pas ajouter --donneuses")
+        chemin, colonne = INDICATEURS[args.indicateur]
+        trim, donneuses = charger_trimestriel(chemin, statut="donneuse", colonne=colonne)
     inconnues = [n for n in args.exclure if n not in donneuses]
     if inconnues:
         parser.error(f"pas des donneuses : {inconnues}. Donneuses : {donneuses}")
     donneuses = [d for d in donneuses if d not in args.exclure]
     fin_nom = ("_elargi" if args.donneuses == "elargies" else "") + suffixe(args.exclure)
+    if args.indicateur != "viirs":
+        fin_nom = f"_{args.indicateur}" + fin_nom
     figure = FIGURES_DIR / f"02_controle_synthetique_fnideq{fin_nom}.png"
     print(f"{trim['commune'].nunique()} communes, {trim['trimestre'].nunique()} trimestres, "
           f"{len(donneuses)} donneuses, début du traitement : {DEBUT}\n")
@@ -395,7 +433,8 @@ def main() -> None:
               "ratio": ligne_fn["ratio"], "rang": int(ligne_fn["rang"]), "p": ligne_fn["p_valeur"],
               "rang_u": int(ligne_fn["rang_unilateral"]), "p_u": ligne_fn["p_unilateral"],
               "n": n_unites}
-    tracer(fn[["observe", "synthetique", "ecart"]], placebos, resume, figure)
+    tracer(fn[["observe", "synthetique", "ecart"]], placebos, resume, figure,
+           TEXTES[args.indicateur])
 
     # 6. Résumé console.
     print("\nPoids des donneuses (> 1 %) :")

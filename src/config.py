@@ -32,6 +32,16 @@ COMMUNES_ELARGI_GEOJSON = DATA_PROCESSED / "communes_elargi.geojson"  # gitignor
 VIIRS_ELARGI_CSV = DATA_RAW / "viirs" / "viirs_mensuel_elargi.csv"
 INDICE_ELARGI_CSV = DATA_PROCESSED / "indice_mensuel_elargi.csv"
 
+# Bank Al-Maghrib : guichets, dépôts et crédits par localité (docs/DECISIONS.md, D16).
+BAM_PAGE = ("https://www.bkam.ma/Statistiques/Statistiques-sur-le-secteur-bancaire/Repartition-regionale/"
+            "Ventilation-par-localites-des-guichets-des-depots-et-des-credits-par-decaissement-des-banques")
+BAM_DIR = DATA_RAW / "bam"
+BAM_PDF_DIR = BAM_DIR / "pdf"                            # gitignoré : adresse et empreinte dans bam_fichiers.csv
+BAM_CSV = BAM_DIR / "bam_localites_mensuel.csv"          # src.collect.bam
+BAM_FICHIERS_CSV = BAM_DIR / "bam_fichiers.csv"          # src.collect.bam
+CORRESPONDANCE_BAM_CSV = CONFIG_DIR / "correspondance_bam.csv"
+INDICE_BAM_CSV = DATA_PROCESSED / "indice_bam.csv"       # src.indicator.indice_bam
+
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
 VIIRS_MONTHLY = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"
