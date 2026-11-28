@@ -39,6 +39,8 @@ VARIABLES = {
 }
 GROUPES = {"elargi": "20 donneuses de D15", "base": "15 donneuses de D4"}
 COULEURS = {"Fnideq": BLEU, "M'diq": "#eb6834", "Martil": "#1baf7a"}
+# Hauteur fixe de chaque commune traitée dans les bandes : deux valeurs proches restent visibles.
+HAUTEURS = {"Fnideq": 0.2, "M'diq": 0.0, "Martil": -0.2}
 FOND = "#fcfcfb"
 FIGURE = FIGURES_DIR / "11_h4_pauvrete_population.png"
 
@@ -103,11 +105,11 @@ def tracer(tableau: pd.DataFrame) -> None:
         ax.scatter(dn["valeur"], rng.uniform(-0.25, 0.25, len(dn)), s=28, color=GRIS, alpha=0.7,
                    edgecolor=FOND, linewidth=0.6, zorder=2, label="Donneuses de D15")
         tet = v[v["type"] == "voisine"]
-        ax.scatter(tet["valeur"], [-0.38] * len(tet), s=60, facecolor="none", edgecolor=TEXTE, linewidth=1.2,
+        ax.scatter(tet["valeur"], [-0.42] * len(tet), s=60, facecolor="none", edgecolor=TEXTE, linewidth=1.2,
                    marker="D", zorder=3, label="Tétouan (voisine, sans rang)")
         for commune, couleur in COULEURS.items():
             c = v[v["commune"] == commune]
-            ax.scatter(c["valeur"], [0] * len(c), s=95, color=couleur, edgecolor=FOND, linewidth=1.2,
+            ax.scatter(c["valeur"], [HAUTEURS[commune]] * len(c), s=95, color=couleur, edgecolor=FOND, linewidth=1.2,
                        zorder=4, label=commune)
         ax.axvline(float(dn["valeur"].median()), color=TEXTE_2, lw=0.8, ls=(0, (3, 3)), zorder=1)
         fn = v[v["commune"] == "Fnideq"].iloc[0]
@@ -116,7 +118,7 @@ def tracer(tableau: pd.DataFrame) -> None:
                      f"{int(fn['rang'])} sur {int(fn['n_unites'])} (1 = {sens_txt}, p = {fr(fn['p_unilateral'], 3)})",
                      loc="left", fontsize=8, color=TEXTE)
         ax.set_yticks([])
-        ax.set_ylim(-0.5, 0.5)
+        ax.set_ylim(-0.55, 0.45)
         ax.tick_params(colors=TEXTE_2, labelsize=8, length=0)
         ax.grid(axis="x", color="#e4e3df", lw=0.6)
         for cote in ("top", "right", "left"):
