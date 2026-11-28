@@ -181,6 +181,15 @@ python -m src.causal.h4
 
 Sorties : `data/processed/hcp_communes_elargi.csv`, `reports/tables/h4_pauvrete_population.csv` et `reports/figures/11_h4_pauvrete_population.png`.
 
+**12. Dater la rupture nuit par nuit avec Black Marble quotidien** (voir `docs/DECISIONS.md`, D24). Demande Earth Engine, `communes.geojson` (étape 1) et `communes_elargi.geojson` (étape 5). L'extraction prend quelques minutes ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.blackmarble_quotidien_gee --project fnideq-datathon
+python -m src.causal.rupture_quotidienne
+```
+
+Sorties : `data/raw/blackmarble/blackmarble_quotidien.csv`, `reports/tables/rupture_quotidienne_serie.csv`, `rupture_quotidienne_resultats.csv` et `reports/figures/12_rupture_quotidienne_fnideq.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
