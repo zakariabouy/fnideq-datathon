@@ -83,8 +83,10 @@ def en_long(large: pd.DataFrame, communes: gpd.GeoDataFrame) -> pd.DataFrame:
         id_vars=["commune", "longitude", "latitude"], var_name="variable", value_name="valeur")
     long["mois"] = long["variable"].str[-7:]
     long["variable"] = long["variable"].str[:-8]
-    df = long.pivot_table(index=["commune", "longitude", "latitude", "mois"], columns="variable",
-                          values="valeur", dropna=False).reset_index()
+    # pivot (et non pivot_table) : garde exactement les pixels présents, valeurs vides comprises,
+    # sans fabriquer toutes les combinaisons commune × longitude × latitude.
+    df = long.pivot(index=["commune", "longitude", "latitude", "mois"], columns="variable",
+                    values="valeur").reset_index()
     df.columns.name = None
     return df.rename(columns={"longitude": "lon", "latitude": "lat"})
 
@@ -127,15 +129,18 @@ def main() -> None:
     df["avg_rad"] = df["avg_rad"].round(4)
     df = df[["commune", "lon", "lat", "mois", "avg_rad", "cf_cvg"]]
     df = df.sort_values(["commune", "lat", "lon", "mois"]).reset_index(drop=True)
-    # Contrôle : chaque pixel a tous les mois.
-    n = df.groupby(["lon", "lat"])["mois"].nunique()
-    if n.nunique() != 1:
-        raise ValueError(f"Pixels incomplets : {n.value_counts().to_dict()}")
+    # Contrôles : chaque pixel est dans une seule commune et a tous les mois, une fois chacun.
+    communes_par_pixel = df.groupby(["lon", "lat"])["commune"].nunique()
+    if communes_par_pixel.max() > 1:
+        raise ValueError(f"{(communes_par_pixel > 1).sum()} pixels rattachés à plusieurs communes")
+    n = df.groupby(["lon", "lat"])["mois"].agg(["nunique", "size"])
+    if n["nunique"].nunique() != 1 or (n["nunique"] != n["size"]).any():
+        raise ValueError(f"Pixels incomplets ou en double : {n['nunique'].value_counts().to_dict()}")
     VIIRS_PIXELS_CSV.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(VIIRS_PIXELS_CSV, index=False, encoding="utf-8", lineterminator="\n")
     print(f"\n{len(df)} lignes, {len(n)} pixels, {df['mois'].min()} -> {df['mois'].max()}  ->  "
           f"{VIIRS_PIXELS_CSV}")
-    print(df.groupby("commune")[["lon", "lat"]].apply(lambda d: d.drop_duplicates().shape[0])
+    print(df[["commune", "lon", "lat"]].drop_duplicates()["commune"].value_counts()
           .rename("pixels").to_string())
 
 

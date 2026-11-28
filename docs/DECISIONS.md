@@ -720,6 +720,12 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Indice, avec la formule de D7 :** 100 × `part_bati` du mois ÷ moyenne du même mois calendaire en 2017-2018 (mois valides seulement).
     - Le trimestre est la moyenne des mois valides, avec au moins un mois valide.
     - Panel cylindré : une donneuse à qui il manque un trimestre est retirée, et le script le signale. Au 28/11/2026, les 23 communes du fichier de base ont tous leurs trimestres.
+    - **Ajout du 28/11/2026, après l'extraction et avant tout résultat** (le script s'est arrêté sur un logarithme impossible). Deux cas que la règle n'avait pas prévus :
+      - **Référence nulle :** si la moyenne 2017-2018 d'un mois calendaire vaut 0, l'indice de ce mois n'est pas défini (division par 0). Le mois est mis à vide. Cas trouvé : **El Ouatia** (donneuse de D15), dont la part bâtie de juillet vaut 0 en 2018 (juillet 2017 est nuageux). Ses mois de juillet sont donc vides ; elle reste donneuse.
+      - **Trimestre d'indice nul :** un indice de 0 n'a pas de logarithme. Le trimestre compte comme manquant, et la règle du panel cylindré s'applique. Cas trouvé : **Sidi Ifni** (donneuse de D4 et de D15), dont la part bâtie mesurée vaut 0 % sur 6 trimestres entiers. Elle est retirée des deux groupes ; elle était déjà signalée comme bruitée (Points ouverts).
+      - Ces deux communes ont une part bâtie très basse (médianes de 0,9 % et 4,9 %) : au seuil de 0,5, Dynamic World y classe parfois toute la commune en non bâti.
+      - Écarté : ajouter une petite constante avant le log, ce qui serait arbitraire.
+      - **Conséquence :** 19 donneuses de D15 (le plus petit p possible est 1/20 = 0,05, atteint seulement au 1ᵉʳ rang) et 14 donneuses de D4 (plus petit p : 1/15 ≈ 0,067).
   - **Test :** la DiD et l'étude d'événement de D17, avec le même code.
     - On calcule β après 2019T4, β par phase et la pente d'avant.
     - Le test est par permutation, unilatéral : le choc prédit une construction plus lente, donc un β négatif.

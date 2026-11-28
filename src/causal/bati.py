@@ -11,7 +11,8 @@ Méthode (docs/DECISIONS.md, D21, partie A) :
 2. Indice (formule de D7) : 100 × part_bati du mois ÷ moyenne du même mois
    calendaire en 2017-2018, mois valides seulement.
 3. Trimestre : moyenne des mois valides (au moins un). Panel cylindré : une
-   donneuse à qui il manque un trimestre est retirée, et le script le dit.
+   donneuse à qui il manque un trimestre est retirée, et le script le dit. Un
+   trimestre d'indice nul (part bâtie mesurée à 0) compte comme manquant.
 4. DiD, placebos et étude d'événement de D17 (src.causal.did), sans changement.
    Le test est unilatéral : le choc prédit une construction plus lente (β < 0).
 Deux groupes de donneuses : les 20 de D15 (référence) et les 15 de D4 (variante).
@@ -44,14 +45,20 @@ def indice_mensuel(df: pd.DataFrame) -> pd.DataFrame:
     reference = (df[dans_base].groupby(["commune", "mois_cal"])["part_bati"].mean()
                  .rename("reference").reset_index())
     df = df.merge(reference, on=["commune", "mois_cal"], how="left")
-    df["indice"] = 100 * df["part_bati"] / df["reference"]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        df["indice"] = 100 * df["part_bati"] / df["reference"]
+    # Ajout à D21 : une référence nulle ne définit pas d'indice ; le mois est mis à vide.
+    df.loc[~np.isfinite(df["indice"]), "indice"] = np.nan
     return df[["commune", "statut", "mois", "indice"]]
 
 
 def trimestriel(df: pd.DataFrame) -> pd.DataFrame:
     df = df.assign(trimestre=pd.PeriodIndex(df["mois"], freq="Q"))
-    return (df.dropna(subset=["indice"])
+    trim = (df.dropna(subset=["indice"])
               .groupby(["commune", "statut", "trimestre"], as_index=False)["indice"].mean())
+    # Ajout à D21 (avant le calcul des résultats) : un trimestre d'indice nul n'a pas de
+    # logarithme ; il compte comme manquant, donc la règle du panel cylindré s'applique.
+    return trim[trim["indice"] > 0]
 
 
 def charger(groupe: str) -> tuple[pd.DataFrame, list[str]]:
