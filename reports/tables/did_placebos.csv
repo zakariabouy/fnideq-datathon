@@ -1,0 +1,36 @@
+indicateur,commune,beta_log,effet_pct,pente_avant_pct_an
+viirs,Ain Attig,0.214,23.8571,-2.0663
+viirs,Ain Harrouda,0.0069,0.6948,-4.4671
+viirs,Al Hoceima,-0.0338,-3.323,-0.8003
+viirs,Assilah,-0.1155,-10.9113,-7.619
+viirs,Azemmour,-0.1683,-15.4923,2.1406
+viirs,Bouznika,0.1332,14.2517,1.9207
+viirs,Dar Bouazza,0.0909,9.5137,3.0244
+viirs,El Jadida,-0.0884,-8.4591,-2.2935
+viirs,El Mansouria,0.3683,44.5309,4.1052
+viirs,El Ouatia,-0.0373,-3.6614,3.4702
+viirs,Essaouira,-0.4846,-38.407,-9.4667
+viirs,Gueznaia,0.1059,11.1722,2.6122
+viirs,Harhoura,0.0379,3.8618,2.6154
+viirs,Larache,-0.2763,-24.1388,-2.0225
+viirs,Lqliaa,-0.0118,-1.1686,1.8882
+viirs,Mehdia,-0.0502,-4.8968,-0.5262
+viirs,Sidi Bouknadel,0.2753,31.6919,5.2387
+viirs,Sidi Ifni,-0.0829,-7.9574,-8.2891
+viirs,Sidi Rahal Chatai,0.073,7.5769,11.1082
+viirs,Skhirate,0.0437,4.4631,-0.5728
+bam_depots,Ain Harrouda,0.0154,1.5521,0.0695
+bam_depots,Al Hoceima,-0.2923,-25.346,-4.4277
+bam_depots,Assilah,-0.152,-14.1038,-2.1507
+bam_depots,Azemmour,-0.1599,-14.7771,-1.9751
+bam_depots,Bouznika,-0.0001,-0.0075,-2.3333
+bam_depots,Dar Bouazza,0.4915,63.4833,6.7227
+bam_depots,El Jadida,-0.0877,-8.3999,1.1331
+bam_depots,Essaouira,-0.0872,-8.3496,-2.265
+bam_depots,Harhoura,0.1916,21.1207,2.3833
+bam_depots,Larache,-0.0231,-2.2806,-0.4575
+bam_depots,Lqliaa,-0.1337,-12.5121,0.9555
+bam_depots,Sidi Bouknadel,0.0973,10.2159,0.3054
+bam_depots,Sidi Ifni,-0.1998,-18.1091,-3.0226
+bam_depots,Sidi Rahal Chatai,0.2815,32.5123,3.2725
+bam_depots,Skhirate,0.0584,6.0164,1.7899
