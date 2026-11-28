@@ -73,7 +73,7 @@ def ecarts_annees_avant(df: pd.DataFrame) -> pd.DataFrame:
 def serie_principale(ecarts: pd.DataFrame) -> pd.DataFrame:
     fn = ecarts[ecarts["commune"] == "Fnideq"].set_index("date")["ecart"].rename("ecart_fnideq")
     dn = ecarts[ecarts["statut"] == STATUT_DONNEUSE].groupby("date")["ecart"]
-    serie = pd.concat([fn, dn.median().rename("mediane_donneuses"), dn.count().rename("n_donneuses")], axis=1)
+    serie = pd.concat([fn, dn.median().rename("mediane_donneuses"), dn.count().rename("n_donneuses")], axis=1, sort=True)
     serie = serie[serie["ecart_fnideq"].notna()].copy()
     serie["n_donneuses"] = serie["n_donneuses"].fillna(0).astype(int)
     serie["principale"] = np.where(serie["n_donneuses"] >= MIN_DONNEUSES,

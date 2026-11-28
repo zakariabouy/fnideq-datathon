@@ -164,6 +164,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **28/11 : H3 testée (D21).** Les zones d'activités sont construites à partir de fin 2021, mais aucun effet d'entraînement n'est mesurable autour d'elles : pas de construction dans leurs abords, pas de gain de lumière autour de Haidara. Le gain autour de la ZAEF (+29 %, p = 0,10) se confond avec la réouverture de la frontière. H3 n'est soutenue que dans sa version la plus faible.
 - **28/11 : halo de Sebta (D22).** Sans les pixels à moins de 2 km de la frontière, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart plus grand (−46 % contre −42 %). La bande frontalière, elle, ne baisse que de 15 %. Le décrochage n'est pas un effet de la lumière de Sebta.
 - **28/11 : H4 (D23).** La pauvreté multidimensionnelle de Fnideq baisse presque comme celle des donneuses (−30 %, 8ᵉ sur 21) : H4 n'est pas confirmée par cet indicateur. Sa population stagne (−0,2 % en dix ans, 3ᵉ plus faible sur 21) et sa vulnérabilité baisse peu (3ᵉ sur 21), sans être significatives (p = 0,14). L'emploi par commune reste à obtenir.
+- **28/11 : date de la rupture (D24).** Black Marble nuit par nuit : la lumière de Fnideq décroche fin octobre 2019 (le 26, intervalle à 90 % du 25 septembre au 12 décembre), quelques semaines après la fermeture du passage le 9 octobre, et pas fin août. La date de D5 est confirmée.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -194,7 +195,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 9 | Analyse du bâti Dynamic World : tendances avant et après 2019 par commune, et autour de la ZAEF et de Haidara | H3 ; données déjà collectées. **Fait (D21, par Zakariae)** : pas de rupture du bâti de Fnideq en 2019 (−11 %, 2ᵉ sur 20, p = 0,10), mais une croissance plus lente que les donneuses depuis 2017 ; ZAEF et Haidara construites à partir de fin 2021, leurs abords non |
 | 10 | Bâti annuel Esri LULC 2017-2025 | Contrôle de Dynamic World |
 | 11 | Radar Sentinel-1 : rétrodiffusion annuelle par commune et autour des zones | La mesure la plus indépendante de l'éclairage |
-| 12 | Black Marble quotidien, septembre à décembre 2019 | Dater la rupture au jour près |
+| 12 | Black Marble quotidien, septembre à décembre 2019 | Dater la rupture au jour près. **Fait (D24, par Zakariae)** : rupture le 26 octobre 2019 (intervalle à 90 % : 25 septembre – 12 décembre), aucun jour d'août ; D5 confirmée |
 | 30 | Black Marble mensuel avec le masque des pixels éclairés de D2, appliqué aux rasters conservés (D14), puis contrôle synthétique refait (exploratoire) | Vérifier que la perte de significativité de D18 vient de l'absence de masque |
 | 13 | Indices Sentinel-2 (NDBI, sol nu) sur les zones d'activités | Suivi des chantiers (H3) |
 | 14 | Camions détectés sur Sentinel-2 (méthode Fisser 2022) sur la N13, la N16 et l'accès à Bab Sebta | Un flux, pas un stock : vrai test face aux LED |

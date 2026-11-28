@@ -1002,6 +1002,29 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - `src/collect/blackmarble_quotidien_gee.py` → `data/raw/blackmarble/blackmarble_quotidien.csv` ;
   - `src/causal/rupture_quotidienne.py` → `reports/tables/rupture_quotidienne_serie.csv`, `rupture_quotidienne_resultats.csv`, figure `12_rupture_quotidienne_fnideq.png`.
 
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `1446f25`, poussé sur GitHub avant le calcul) :
+
+- **Données :** 733 nuits extraites et 23 communes. Selon le mois, 47 à 80 % des commune-nuits ont au moins la moitié de leurs pixels valides. Sur la période analysée, il reste 120 nuits valides pour la spécification principale et 136 pour Fnideq seule.
+- **Date de rupture :**
+
+  | Spécification | Rupture estimée | Intervalle à 90 % | Avant la rupture* | Après* | Saut |
+  |---|---|---|---|---|---|
+  | **Principale** (Fnideq − médiane des donneuses) | **26 octobre 2019** | 25 septembre – 12 décembre 2019 | −17 % | −25 % | **−9 %** |
+  | Fnideq seule (variante) | 30 octobre 2019 | 2 octobre – 30 novembre 2019 | −10 % | −22 % | −13 % |
+
+  \* Écart moyen de Fnideq aux mêmes dates de 2017-2018.
+
+  - **Somme des carrés des résidus aux dates des sources, rapportée au minimum (spécification principale) :** 1,021 au 9 octobre, 1,027 au 16 octobre, 1,058 au 31 août. Les deux dates d'octobre ajustent presque aussi bien que la meilleure date ; la « fin août » est la moins bonne des trois.
+- **Selon la lecture fixée d'avance, D5 est confirmée.** La date estimée tombe en octobre 2019, et l'intervalle à 90 % ne contient aucun jour d'août, dans les deux spécifications.
+- **Ce que montre la figure 12 :**
+  - De début août à fin octobre 2019, la lumière de Fnideq reste stable, déjà sous son niveau de 2017-2018 (−17 % face aux donneuses).
+  - Elle descend d'un cran entre la fin octobre et début novembre, puis reste basse jusqu'en février 2020.
+  - **La rupture suit donc la fermeture du passage avec deux à trois semaines de retard,** pas la fin de l'été. Un effet progressif est plausible : blocage des produits alimentaires le 16 octobre, épuisement des stocks. Mais l'intervalle est trop large pour séparer le 9 octobre, le 16 octobre et la fin octobre.
+  - Début mars 2020, juste avant la fermeture totale, la lumière de Fnideq remonte dans les deux spécifications. Ce n'est pas expliqué.
+- **Deux nuances à dire dans le rapport :**
+  - **Fnideq était déjà sous ses niveaux de 2017-2018 avant la rupture** (−17 % face aux donneuses, −10 % seule). C'est cohérent avec le déclin progressif vu en D17 et avec les quotas de 2017-2018, qui touchent aussi l'année de référence.
+  - **Le saut nuit par nuit (−9 % à −13 %) est plus petit que la chute mensuelle de D6** (indice NOAA de 102 en octobre à 73 en novembre 2019). Les deux produits diffèrent : Black Marble est corrigé de la lune et de l'angle de visée, et D14 et D18 trouvaient déjà des baisses plus faibles avec Black Marble. **Cette analyse sert à dater la rupture, pas à mesurer son ampleur,** qui reste celle du contrôle synthétique (D15, D18).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
