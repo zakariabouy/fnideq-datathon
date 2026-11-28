@@ -489,6 +489,41 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **L'effet est plus faible et plus tardif dans les dépôts que dans les lumières :** −2 % contre −15 % dans la phase 2, et −23 % contre −38 % (base) ou −49 % (élargie) depuis la réouverture. On l'attend d'un stock d'épargne, qui réagit avec retard à une perte de revenu, alors que la lumière suit l'activité au jour le jour.
   - **M'diq décroche dans les lumières (−45 %) mais à peine dans les dépôts (−9 %, rang 6/16).** Pour M'diq, la baisse de lumière n'est pas confirmée : la piste LED, ou un effet propre au tourisme et aux MRE, y gagne du poids. **H2 est à revoir :** Fnideq et Martil sont touchées, M'diq beaucoup moins.
 
+## D17 (28/11/2026, Zakariae) : différence-de-différences et étude d'événement, sur les lumières et les dépôts
+
+- **Pourquoi :**
+  - C'est le résultat « de secours » promis dans la fiche de mi-parcours.
+  - C'est aussi la version la plus lisible : un seul coefficient, « Fnideq face à la moyenne des donneuses », avec un intervalle de confiance.
+  - L'étude d'événement montre, trimestre par trimestre, si Fnideq et les donneuses évoluaient en parallèle avant le choc. C'est la condition de validité de la DiD.
+- **Données :** les mêmes que les contrôles synthétiques, au pas trimestriel (trimestres complets seulement).
+  - **Lumières :** indice VIIRS de D7. Traitées : fichier de base. Témoins : les **20 donneuses élargies de D15** (statut `donneuse_elargie`).
+  - **Dépôts :** indice Bank Al-Maghrib de D16. Témoins : les **15 donneuses de D16**.
+- **Le modèle**, pour une commune traitée à la fois, face à toutes les donneuses :
+  - ln(indice) = effet commune + effet trimestre + β × (commune traitée × après le choc) + erreur.
+  - « Après le choc » commence en 2019T4.
+  - β est en points de log ; on le traduit en pourcentage : 100 × (e^β − 1).
+  - Une variante remplace β par trois coefficients, un par phase de D8 (fin de la contrebande, frontière fermée, réouverture).
+- **L'étude d'événement :**
+  - un coefficient par trimestre, avec 2019T3 (dernier trimestre avant le choc) comme référence ;
+  - avant le choc, les coefficients doivent rester proches de 0.
+  - **Test des tendances d'avant :** la pente de l'écart traitée − donneuses avant 2019T4, en % par an, comparée à la même pente pour chaque donneuse traitée à tort. Si la pente de Fnideq est parmi les plus extrêmes, la DiD n'est pas crédible pour Fnideq, et on le dira.
+- **L'inférence :**
+  - Avec une seule commune traitée, les écarts-types groupés par commune sous-estiment l'incertitude (Conley et Taber, 2011, *Review of Economics and Statistics* 93(1), 113-125). On donne l'intervalle de confiance à 95 % qu'ils produisent, **à titre indicatif seulement**.
+  - **Le test retenu est par permutation, comme les placebos de D8.** On ré-estime β en traitant à tort chaque donneuse, avec les autres donneuses comme témoins.
+  - p-valeur unilatérale, puisque H1 prédit une baisse : rang du β de la commune traitée, en partant du plus négatif, divisé par le nombre d'unités.
+  - Le minimum est 1/21 ≈ 0,048 pour les lumières, et 1/16 = 0,0625 pour les dépôts.
+- **Ce que la DiD ajoute, et sa limite :**
+  - Le témoin est la moyenne simple des donneuses, sans pondération : c'est simple à expliquer, et cela ne dépend d'aucune optimisation.
+  - Mais si Fnideq avait déjà une tendance différente avant 2019, la DiD prend cette tendance pour un effet. L'étude d'événement le montrera.
+  - **Le contrôle synthétique reste la référence pour l'ampleur** (D8, D15, D16).
+- **Ce qu'on présentera, quel que soit le résultat :**
+  - pour Fnideq, M'diq et Martil, sur les lumières et sur les dépôts : β en %, l'intervalle indicatif, la p-valeur de permutation et les coefficients par phase ;
+  - l'étude d'événement de Fnideq pour les deux indicateurs, avec le test des tendances d'avant.
+- **Fichiers :**
+  - `src/causal/did.py` ;
+  - `reports/tables/did_effets.csv`, `did_placebos.csv` et `did_evenements.csv` ;
+  - `reports/figures/05_did_etude_evenement_fnideq.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

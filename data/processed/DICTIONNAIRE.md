@@ -303,3 +303,32 @@ Une ligne par commune et par mois (2 730 lignes, 20 communes). Produit par `pyth
 | `mois` | texte | `AAAA-MM` | Mois. |
 | `guichets`, `depots_kdh`, `credits_kdh` | entier | | Repris du fichier brut. |
 | `indice_depots`, `indice_credits` | réel | base 100 | 100 × montant du mois ÷ moyenne du même mois calendaire sur 2014, 2016, 2017 et 2018, pour la commune. Dirhams courants. Arrondi à 4 décimales. |
+
+---
+
+## `reports/tables/did_*.csv` : différence-de-différences et étude d'événement
+
+Produits par `python -m src.causal.did` (docs/DECISIONS.md, D17). `indicateur` vaut `viirs` (lumières, 20 donneuses de D15) ou `bam_depots` (dépôts, 15 donneuses de D16). Les trimestres s'écrivent `AAAAQn`.
+
+**`did_effets.csv`** : une ligne par indicateur, commune traitée et spécification.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `indicateur`, `commune` | texte | Indicateur et commune traitée. |
+| `specification` | texte | `apres` (un seul effet à partir de 2019T4) ou le nom d'une phase de D8 (un effet par phase). |
+| `beta_log` | réel | Coefficient de la DiD sur ln(indice), avec effets fixes commune et trimestre. |
+| `effet_pct` | réel | 100 × (e^`beta_log` − 1) : écart en % face à la moyenne des donneuses, par rapport à l'avant-choc. |
+| `ic95_bas_pct_indicatif`, `ic95_haut_pct_indicatif` | réel | Intervalle à 95 % tiré des écarts-types groupés par commune. **Indicatif** : avec une seule commune traitée, il sous-estime l'incertitude. |
+| `rang_permutation`, `n_unites`, `p_permutation` | entier, entier, réel | Test retenu : rang du `beta_log` de la commune traitée parmi elle-même et les placebos (1 = le plus négatif), nombre d'unités, et p-valeur unilatérale. Seulement pour `apres`. |
+| `pente_avant_pct_an`, `rang_pente_avant` | réel, entier | Pente de l'écart traitée − donneuses avant 2019T4 (% par an), et son rang en valeur absolue parmi les placebos (1 = la plus forte). Seulement pour `apres`. |
+
+**`did_placebos.csv`** : une ligne par donneuse traitée à tort : `indicateur`, `commune`, `beta_log`, `effet_pct`, `pente_avant_pct_an` (mêmes définitions).
+
+**`did_evenements.csv`** : étude d'événement, une ligne par indicateur, commune et trimestre.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `indicateur`, `commune`, `trimestre` | texte | Indicateur, commune, trimestre. |
+| `type` | texte | `traitee` ou `placebo`. |
+| `coef_log` | réel | ln(commune) − moyenne des ln(témoins) au trimestre, moins sa valeur en 2019T3. |
+| `coef_pct` | réel | 100 × (e^`coef_log` − 1). |
