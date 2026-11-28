@@ -22,6 +22,10 @@ data/raw/bam/pdf/
 
 # Notes de recherche documentaire (le rapport de synthèse est dans docs/)
 research_notes/
+
+# Articles scientifiques téléchargés (droits d'auteur des éditeurs : ne pas redistribuer)
+docs/*.zip
+docs/litterature/
 data/raw/**/*.tif
 data/raw/**/*.zip
 
