@@ -1,0 +1,1522 @@
+indicateur,commune,type,trimestre,coef_log,coef_pct
+bati_elargi,Ain Attig,placebo,2017Q1,0.0722,7.4855
+bati_elargi,Ain Attig,placebo,2017Q2,0.0859,8.9696
+bati_elargi,Ain Attig,placebo,2017Q3,0.1152,12.2133
+bati_elargi,Ain Attig,placebo,2017Q4,0.0545,5.6064
+bati_elargi,Ain Attig,placebo,2018Q1,0.0649,6.7015
+bati_elargi,Ain Attig,placebo,2018Q2,0.0686,7.0986
+bati_elargi,Ain Attig,placebo,2018Q3,0.0361,3.6777
+bati_elargi,Ain Attig,placebo,2018Q4,0.0847,8.837
+bati_elargi,Ain Attig,placebo,2019Q1,0.044,4.4955
+bati_elargi,Ain Attig,placebo,2019Q2,0.1542,16.6776
+bati_elargi,Ain Attig,placebo,2019Q3,0.0,0.0
+bati_elargi,Ain Attig,placebo,2019Q4,-0.0189,-1.8703
+bati_elargi,Ain Attig,placebo,2020Q1,0.0498,5.102
+bati_elargi,Ain Attig,placebo,2020Q2,0.08,8.3234
+bati_elargi,Ain Attig,placebo,2020Q3,0.2267,25.44
+bati_elargi,Ain Attig,placebo,2020Q4,0.1023,10.7747
+bati_elargi,Ain Attig,placebo,2021Q1,0.0807,8.4035
+bati_elargi,Ain Attig,placebo,2021Q2,0.1142,12.093
+bati_elargi,Ain Attig,placebo,2021Q3,0.1217,12.9407
+bati_elargi,Ain Attig,placebo,2021Q4,0.1035,10.9064
+bati_elargi,Ain Attig,placebo,2022Q1,0.0707,7.3312
+bati_elargi,Ain Attig,placebo,2022Q2,0.1897,20.8851
+bati_elargi,Ain Attig,placebo,2022Q3,-0.1,-9.513
+bati_elargi,Ain Attig,placebo,2022Q4,-0.0681,-6.5797
+bati_elargi,Ain Attig,placebo,2023Q1,0.1403,15.0638
+bati_elargi,Ain Attig,placebo,2023Q2,0.3349,39.7791
+bati_elargi,Ain Attig,placebo,2023Q3,0.0112,1.1239
+bati_elargi,Ain Attig,placebo,2023Q4,0.1362,14.5932
+bati_elargi,Ain Attig,placebo,2024Q1,0.134,14.3341
+bati_elargi,Ain Attig,placebo,2024Q2,0.3208,37.8263
+bati_elargi,Ain Attig,placebo,2024Q3,0.2819,32.5598
+bati_elargi,Ain Attig,placebo,2024Q4,0.1666,18.1245
+bati_elargi,Ain Attig,placebo,2025Q1,0.1854,20.3672
+bati_elargi,Ain Attig,placebo,2025Q2,0.2607,29.7821
+bati_elargi,Ain Attig,placebo,2025Q3,0.0445,4.5548
+bati_elargi,Ain Attig,placebo,2025Q4,0.1394,14.961
+bati_elargi,Ain Attig,placebo,2026Q1,0.0065,0.6533
+bati_elargi,Ain Attig,placebo,2026Q2,0.1863,20.4818
+bati_elargi,Ain Attig,placebo,2026Q3,0.164,17.8259
+bati_elargi,Ain Harrouda,placebo,2017Q1,0.3711,44.9311
+bati_elargi,Ain Harrouda,placebo,2017Q2,0.1878,20.6538
+bati_elargi,Ain Harrouda,placebo,2017Q3,0.2647,30.3043
+bati_elargi,Ain Harrouda,placebo,2017Q4,0.2479,28.1325
+bati_elargi,Ain Harrouda,placebo,2018Q1,0.3591,43.2105
+bati_elargi,Ain Harrouda,placebo,2018Q2,0.494,63.8834
+bati_elargi,Ain Harrouda,placebo,2018Q3,0.4415,55.4991
+bati_elargi,Ain Harrouda,placebo,2018Q4,0.4548,57.5881
+bati_elargi,Ain Harrouda,placebo,2019Q1,0.237,26.7439
+bati_elargi,Ain Harrouda,placebo,2019Q2,0.4063,50.1259
+bati_elargi,Ain Harrouda,placebo,2019Q3,0.0,0.0
+bati_elargi,Ain Harrouda,placebo,2019Q4,0.365,44.0466
+bati_elargi,Ain Harrouda,placebo,2020Q1,0.2966,34.5255
+bati_elargi,Ain Harrouda,placebo,2020Q2,0.4407,55.3776
+bati_elargi,Ain Harrouda,placebo,2020Q3,0.3338,39.6296
+bati_elargi,Ain Harrouda,placebo,2020Q4,0.2423,27.4145
+bati_elargi,Ain Harrouda,placebo,2021Q1,0.3699,44.7609
+bati_elargi,Ain Harrouda,placebo,2021Q2,0.3535,42.4076
+bati_elargi,Ain Harrouda,placebo,2021Q3,0.1332,14.2484
+bati_elargi,Ain Harrouda,placebo,2021Q4,0.3301,39.1046
+bati_elargi,Ain Harrouda,placebo,2022Q1,0.1057,11.1506
+bati_elargi,Ain Harrouda,placebo,2022Q2,0.4286,53.5102
+bati_elargi,Ain Harrouda,placebo,2022Q3,-0.0975,-9.2896
+bati_elargi,Ain Harrouda,placebo,2022Q4,0.1384,14.8436
+bati_elargi,Ain Harrouda,placebo,2023Q1,0.3759,45.6282
+bati_elargi,Ain Harrouda,placebo,2023Q2,0.2061,22.8839
+bati_elargi,Ain Harrouda,placebo,2023Q3,-0.0479,-4.6811
+bati_elargi,Ain Harrouda,placebo,2023Q4,0.3441,41.0773
+bati_elargi,Ain Harrouda,placebo,2024Q1,0.226,25.3535
+bati_elargi,Ain Harrouda,placebo,2024Q2,0.5375,71.1673
+bati_elargi,Ain Harrouda,placebo,2024Q3,0.3194,37.6289
+bati_elargi,Ain Harrouda,placebo,2024Q4,0.2651,30.3612
+bati_elargi,Ain Harrouda,placebo,2025Q1,0.1468,15.8146
+bati_elargi,Ain Harrouda,placebo,2025Q2,0.5211,68.3845
+bati_elargi,Ain Harrouda,placebo,2025Q3,0.171,18.6538
+bati_elargi,Ain Harrouda,placebo,2025Q4,0.3502,41.9312
+bati_elargi,Ain Harrouda,placebo,2026Q1,0.1959,21.6401
+bati_elargi,Ain Harrouda,placebo,2026Q2,0.2916,33.8624
+bati_elargi,Ain Harrouda,placebo,2026Q3,0.2067,22.9605
+bati_elargi,Al Hoceima,placebo,2017Q1,0.0572,5.8908
+bati_elargi,Al Hoceima,placebo,2017Q2,0.2519,28.647
+bati_elargi,Al Hoceima,placebo,2017Q3,0.1866,20.5163
+bati_elargi,Al Hoceima,placebo,2017Q4,0.1785,19.5467
+bati_elargi,Al Hoceima,placebo,2018Q1,0.1882,20.7023
+bati_elargi,Al Hoceima,placebo,2018Q2,0.0231,2.3398
+bati_elargi,Al Hoceima,placebo,2018Q3,0.0741,7.6916
+bati_elargi,Al Hoceima,placebo,2018Q4,0.0725,7.5149
+bati_elargi,Al Hoceima,placebo,2019Q1,0.0933,9.7749
+bati_elargi,Al Hoceima,placebo,2019Q2,0.0407,4.1549
+bati_elargi,Al Hoceima,placebo,2019Q3,0.0,0.0
+bati_elargi,Al Hoceima,placebo,2019Q4,0.1991,22.0274
+bati_elargi,Al Hoceima,placebo,2020Q1,0.1879,20.6749
+bati_elargi,Al Hoceima,placebo,2020Q2,0.0537,5.5139
+bati_elargi,Al Hoceima,placebo,2020Q3,0.1969,21.7672
+bati_elargi,Al Hoceima,placebo,2020Q4,-0.0061,-0.606
+bati_elargi,Al Hoceima,placebo,2021Q1,0.1336,14.2961
+bati_elargi,Al Hoceima,placebo,2021Q2,-0.0412,-4.038
+bati_elargi,Al Hoceima,placebo,2021Q3,-0.0093,-0.9301
+bati_elargi,Al Hoceima,placebo,2021Q4,0.169,18.4061
+bati_elargi,Al Hoceima,placebo,2022Q1,0.2406,27.195
+bati_elargi,Al Hoceima,placebo,2022Q2,0.0586,6.031
+bati_elargi,Al Hoceima,placebo,2022Q3,-0.0303,-2.9893
+bati_elargi,Al Hoceima,placebo,2022Q4,0.4562,57.8108
+bati_elargi,Al Hoceima,placebo,2023Q1,0.2024,22.4394
+bati_elargi,Al Hoceima,placebo,2023Q2,0.2991,34.8657
+bati_elargi,Al Hoceima,placebo,2023Q3,0.0673,6.9592
+bati_elargi,Al Hoceima,placebo,2023Q4,0.1526,16.4857
+bati_elargi,Al Hoceima,placebo,2024Q1,0.1382,14.8217
+bati_elargi,Al Hoceima,placebo,2024Q2,0.1603,17.3876
+bati_elargi,Al Hoceima,placebo,2024Q3,0.1073,11.3305
+bati_elargi,Al Hoceima,placebo,2024Q4,0.0879,9.1874
+bati_elargi,Al Hoceima,placebo,2025Q1,0.1243,13.2354
+bati_elargi,Al Hoceima,placebo,2025Q2,0.15,16.1804
+bati_elargi,Al Hoceima,placebo,2025Q3,-0.0257,-2.5362
+bati_elargi,Al Hoceima,placebo,2025Q4,0.129,13.7676
+bati_elargi,Al Hoceima,placebo,2026Q1,0.1927,21.2573
+bati_elargi,Al Hoceima,placebo,2026Q2,0.0994,10.4499
+bati_elargi,Al Hoceima,placebo,2026Q3,0.1871,20.5806
+bati_elargi,Assilah,placebo,2017Q1,0.1331,14.2341
+bati_elargi,Assilah,placebo,2017Q2,0.2109,23.4806
+bati_elargi,Assilah,placebo,2017Q3,0.0813,8.4663
+bati_elargi,Assilah,placebo,2017Q4,0.1213,12.8974
+bati_elargi,Assilah,placebo,2018Q1,0.0431,4.4037
+bati_elargi,Assilah,placebo,2018Q2,-0.0294,-2.8971
+bati_elargi,Assilah,placebo,2018Q3,0.0834,8.6985
+bati_elargi,Assilah,placebo,2018Q4,0.0398,4.065
+bati_elargi,Assilah,placebo,2019Q1,0.0871,9.1
+bati_elargi,Assilah,placebo,2019Q2,-0.0309,-3.0386
+bati_elargi,Assilah,placebo,2019Q3,0.0,0.0
+bati_elargi,Assilah,placebo,2019Q4,-0.1124,-10.6322
+bati_elargi,Assilah,placebo,2020Q1,0.0107,1.0756
+bati_elargi,Assilah,placebo,2020Q2,-0.1798,-16.4596
+bati_elargi,Assilah,placebo,2020Q3,0.1974,21.8254
+bati_elargi,Assilah,placebo,2020Q4,-0.0459,-4.4837
+bati_elargi,Assilah,placebo,2021Q1,-0.1491,-13.8552
+bati_elargi,Assilah,placebo,2021Q2,-0.1419,-13.227
+bati_elargi,Assilah,placebo,2021Q3,0.0343,3.494
+bati_elargi,Assilah,placebo,2021Q4,0.0107,1.0792
+bati_elargi,Assilah,placebo,2022Q1,0.1309,13.9898
+bati_elargi,Assilah,placebo,2022Q2,-0.0845,-8.0988
+bati_elargi,Assilah,placebo,2022Q3,-0.1654,-15.2455
+bati_elargi,Assilah,placebo,2022Q4,0.1383,14.8286
+bati_elargi,Assilah,placebo,2023Q1,0.0097,0.975
+bati_elargi,Assilah,placebo,2023Q2,0.1927,21.2484
+bati_elargi,Assilah,placebo,2023Q3,-0.0624,-6.0449
+bati_elargi,Assilah,placebo,2023Q4,-0.1132,-10.7029
+bati_elargi,Assilah,placebo,2024Q1,-0.0683,-6.6001
+bati_elargi,Assilah,placebo,2024Q2,0.0726,7.529
+bati_elargi,Assilah,placebo,2024Q3,0.2383,26.9033
+bati_elargi,Assilah,placebo,2024Q4,-0.0334,-3.2886
+bati_elargi,Assilah,placebo,2025Q1,-0.0365,-3.5883
+bati_elargi,Assilah,placebo,2025Q2,0.1009,10.6142
+bati_elargi,Assilah,placebo,2025Q3,-0.0598,-5.8085
+bati_elargi,Assilah,placebo,2025Q4,-0.0606,-5.8762
+bati_elargi,Assilah,placebo,2026Q1,-0.0416,-4.0772
+bati_elargi,Assilah,placebo,2026Q2,-0.0223,-2.2022
+bati_elargi,Assilah,placebo,2026Q3,0.1042,10.9807
+bati_elargi,Azemmour,placebo,2017Q1,-0.2446,-21.6963
+bati_elargi,Azemmour,placebo,2017Q2,-0.1501,-13.942
+bati_elargi,Azemmour,placebo,2017Q3,-0.6428,-47.4164
+bati_elargi,Azemmour,placebo,2017Q4,-0.356,-29.9547
+bati_elargi,Azemmour,placebo,2018Q1,-0.3827,-31.7971
+bati_elargi,Azemmour,placebo,2018Q2,-0.482,-38.247
+bati_elargi,Azemmour,placebo,2018Q3,-0.1105,-10.4639
+bati_elargi,Azemmour,placebo,2018Q4,-0.2986,-25.8138
+bati_elargi,Azemmour,placebo,2019Q1,-0.2254,-20.1774
+bati_elargi,Azemmour,placebo,2019Q2,-0.2819,-24.5631
+bati_elargi,Azemmour,placebo,2019Q3,0.0,0.0
+bati_elargi,Azemmour,placebo,2019Q4,-0.1148,-10.8434
+bati_elargi,Azemmour,placebo,2020Q1,-0.0157,-1.5532
+bati_elargi,Azemmour,placebo,2020Q2,-0.2305,-20.5879
+bati_elargi,Azemmour,placebo,2020Q3,0.3964,48.643
+bati_elargi,Azemmour,placebo,2020Q4,-0.1473,-13.7008
+bati_elargi,Azemmour,placebo,2021Q1,-0.1309,-12.2661
+bati_elargi,Azemmour,placebo,2021Q2,-0.3469,-29.3144
+bati_elargi,Azemmour,placebo,2021Q3,0.2045,22.6916
+bati_elargi,Azemmour,placebo,2021Q4,-0.1245,-11.7028
+bati_elargi,Azemmour,placebo,2022Q1,0.0793,8.2482
+bati_elargi,Azemmour,placebo,2022Q2,-0.3486,-29.4314
+bati_elargi,Azemmour,placebo,2022Q3,0.0539,5.5418
+bati_elargi,Azemmour,placebo,2022Q4,0.0887,9.2764
+bati_elargi,Azemmour,placebo,2023Q1,0.0008,0.08
+bati_elargi,Azemmour,placebo,2023Q2,-0.0034,-0.3372
+bati_elargi,Azemmour,placebo,2023Q3,0.1092,11.5426
+bati_elargi,Azemmour,placebo,2023Q4,-0.128,-12.015
+bati_elargi,Azemmour,placebo,2024Q1,0.0006,0.0587
+bati_elargi,Azemmour,placebo,2024Q2,-0.196,-17.7986
+bati_elargi,Azemmour,placebo,2024Q3,0.3005,35.0565
+bati_elargi,Azemmour,placebo,2024Q4,-0.1181,-11.1425
+bati_elargi,Azemmour,placebo,2025Q1,0.0284,2.8766
+bati_elargi,Azemmour,placebo,2025Q2,-0.1614,-14.9028
+bati_elargi,Azemmour,placebo,2025Q3,0.2615,29.8903
+bati_elargi,Azemmour,placebo,2025Q4,-0.1489,-13.8313
+bati_elargi,Azemmour,placebo,2026Q1,-0.0429,-4.1963
+bati_elargi,Azemmour,placebo,2026Q2,-0.3111,-26.7394
+bati_elargi,Azemmour,placebo,2026Q3,0.3372,40.1065
+bati_elargi,Bouznika,placebo,2017Q1,0.1752,19.147
+bati_elargi,Bouznika,placebo,2017Q2,0.2114,23.5421
+bati_elargi,Bouznika,placebo,2017Q3,0.2067,22.956
+bati_elargi,Bouznika,placebo,2017Q4,0.17,18.5328
+bati_elargi,Bouznika,placebo,2018Q1,0.1258,13.4029
+bati_elargi,Bouznika,placebo,2018Q2,0.1267,13.5062
+bati_elargi,Bouznika,placebo,2018Q3,0.1234,13.132
+bati_elargi,Bouznika,placebo,2018Q4,0.1501,16.1905
+bati_elargi,Bouznika,placebo,2019Q1,0.1452,15.6317
+bati_elargi,Bouznika,placebo,2019Q2,0.192,21.1631
+bati_elargi,Bouznika,placebo,2019Q3,0.0,0.0
+bati_elargi,Bouznika,placebo,2019Q4,0.4112,50.8602
+bati_elargi,Bouznika,placebo,2020Q1,0.2376,26.8148
+bati_elargi,Bouznika,placebo,2020Q2,0.1199,12.7428
+bati_elargi,Bouznika,placebo,2020Q3,0.2584,29.4812
+bati_elargi,Bouznika,placebo,2020Q4,0.2145,23.924
+bati_elargi,Bouznika,placebo,2021Q1,0.2087,23.2116
+bati_elargi,Bouznika,placebo,2021Q2,0.1778,19.4548
+bati_elargi,Bouznika,placebo,2021Q3,0.1401,15.0434
+bati_elargi,Bouznika,placebo,2021Q4,0.2491,28.281
+bati_elargi,Bouznika,placebo,2022Q1,0.2847,32.935
+bati_elargi,Bouznika,placebo,2022Q2,0.2525,28.7213
+bati_elargi,Bouznika,placebo,2022Q3,-0.0278,-2.7427
+bati_elargi,Bouznika,placebo,2022Q4,0.1756,19.2013
+bati_elargi,Bouznika,placebo,2023Q1,0.3681,44.5044
+bati_elargi,Bouznika,placebo,2023Q2,0.4085,50.4562
+bati_elargi,Bouznika,placebo,2023Q3,0.0169,1.7015
+bati_elargi,Bouznika,placebo,2023Q4,0.3513,42.094
+bati_elargi,Bouznika,placebo,2024Q1,0.3744,45.4156
+bati_elargi,Bouznika,placebo,2024Q2,0.482,61.923
+bati_elargi,Bouznika,placebo,2024Q3,0.4134,51.1985
+bati_elargi,Bouznika,placebo,2024Q4,0.3681,44.5021
+bati_elargi,Bouznika,placebo,2025Q1,0.4269,53.2439
+bati_elargi,Bouznika,placebo,2025Q2,0.5014,65.1096
+bati_elargi,Bouznika,placebo,2025Q3,0.1826,20.0357
+bati_elargi,Bouznika,placebo,2025Q4,0.3999,49.1726
+bati_elargi,Bouznika,placebo,2026Q1,0.3294,39.0109
+bati_elargi,Bouznika,placebo,2026Q2,0.348,41.6297
+bati_elargi,Bouznika,placebo,2026Q3,0.2778,32.0247
+bati_elargi,Dar Bouazza,placebo,2017Q1,0.0282,2.8572
+bati_elargi,Dar Bouazza,placebo,2017Q2,-0.0111,-1.1057
+bati_elargi,Dar Bouazza,placebo,2017Q3,-0.0383,-3.759
+bati_elargi,Dar Bouazza,placebo,2017Q4,-0.0149,-1.4768
+bati_elargi,Dar Bouazza,placebo,2018Q1,0.0646,6.6712
+bati_elargi,Dar Bouazza,placebo,2018Q2,0.0662,6.8478
+bati_elargi,Dar Bouazza,placebo,2018Q3,0.1323,14.1457
+bati_elargi,Dar Bouazza,placebo,2018Q4,0.114,12.0771
+bati_elargi,Dar Bouazza,placebo,2019Q1,0.0916,9.5966
+bati_elargi,Dar Bouazza,placebo,2019Q2,0.1731,18.9029
+bati_elargi,Dar Bouazza,placebo,2019Q3,0.0,0.0
+bati_elargi,Dar Bouazza,placebo,2019Q4,0.1557,16.842
+bati_elargi,Dar Bouazza,placebo,2020Q1,0.1523,16.4532
+bati_elargi,Dar Bouazza,placebo,2020Q2,0.2019,22.3726
+bati_elargi,Dar Bouazza,placebo,2020Q3,-0.0126,-1.2546
+bati_elargi,Dar Bouazza,placebo,2020Q4,0.1693,18.4428
+bati_elargi,Dar Bouazza,placebo,2021Q1,0.1168,12.3892
+bati_elargi,Dar Bouazza,placebo,2021Q2,0.1494,16.1082
+bati_elargi,Dar Bouazza,placebo,2021Q3,-0.0486,-4.7439
+bati_elargi,Dar Bouazza,placebo,2021Q4,0.1115,11.7957
+bati_elargi,Dar Bouazza,placebo,2022Q1,0.0677,7.0005
+bati_elargi,Dar Bouazza,placebo,2022Q2,0.2231,24.9908
+bati_elargi,Dar Bouazza,placebo,2022Q3,-0.0609,-5.9122
+bati_elargi,Dar Bouazza,placebo,2022Q4,-0.0191,-1.8872
+bati_elargi,Dar Bouazza,placebo,2023Q1,0.1362,14.5939
+bati_elargi,Dar Bouazza,placebo,2023Q2,0.1936,21.3605
+bati_elargi,Dar Bouazza,placebo,2023Q3,-0.1159,-10.9462
+bati_elargi,Dar Bouazza,placebo,2023Q4,0.1619,17.5771
+bati_elargi,Dar Bouazza,placebo,2024Q1,0.1934,21.3417
+bati_elargi,Dar Bouazza,placebo,2024Q2,0.3452,41.2213
+bati_elargi,Dar Bouazza,placebo,2024Q3,0.3256,38.4861
+bati_elargi,Dar Bouazza,placebo,2024Q4,0.1452,15.6296
+bati_elargi,Dar Bouazza,placebo,2025Q1,0.1812,19.8703
+bati_elargi,Dar Bouazza,placebo,2025Q2,0.2352,26.5199
+bati_elargi,Dar Bouazza,placebo,2025Q3,0.1021,10.7479
+bati_elargi,Dar Bouazza,placebo,2025Q4,0.1768,19.3348
+bati_elargi,Dar Bouazza,placebo,2026Q1,0.1436,15.4382
+bati_elargi,Dar Bouazza,placebo,2026Q2,0.1606,17.4237
+bati_elargi,Dar Bouazza,placebo,2026Q3,0.253,28.7895
+bati_elargi,El Jadida,placebo,2017Q1,-0.0076,-0.7535
+bati_elargi,El Jadida,placebo,2017Q2,0.0946,9.9266
+bati_elargi,El Jadida,placebo,2017Q3,-0.133,-12.4498
+bati_elargi,El Jadida,placebo,2017Q4,0.0215,2.1759
+bati_elargi,El Jadida,placebo,2018Q1,-0.0216,-2.138
+bati_elargi,El Jadida,placebo,2018Q2,-0.1051,-9.9746
+bati_elargi,El Jadida,placebo,2018Q3,0.0783,8.1491
+bati_elargi,El Jadida,placebo,2018Q4,-0.0525,-5.119
+bati_elargi,El Jadida,placebo,2019Q1,-0.1087,-10.2964
+bati_elargi,El Jadida,placebo,2019Q2,-0.157,-14.5325
+bati_elargi,El Jadida,placebo,2019Q3,0.0,0.0
+bati_elargi,El Jadida,placebo,2019Q4,-0.0647,-6.2665
+bati_elargi,El Jadida,placebo,2020Q1,-0.0678,-6.559
+bati_elargi,El Jadida,placebo,2020Q2,-0.2059,-18.6079
+bati_elargi,El Jadida,placebo,2020Q3,0.2251,25.2391
+bati_elargi,El Jadida,placebo,2020Q4,-0.1197,-11.2839
+bati_elargi,El Jadida,placebo,2021Q1,-0.1308,-12.2647
+bati_elargi,El Jadida,placebo,2021Q2,-0.3484,-29.4186
+bati_elargi,El Jadida,placebo,2021Q3,0.0601,6.1917
+bati_elargi,El Jadida,placebo,2021Q4,-0.1091,-10.3347
+bati_elargi,El Jadida,placebo,2022Q1,-0.0293,-2.8913
+bati_elargi,El Jadida,placebo,2022Q2,-0.3213,-27.4799
+bati_elargi,El Jadida,placebo,2022Q3,-0.2033,-18.3997
+bati_elargi,El Jadida,placebo,2022Q4,0.0787,8.1902
+bati_elargi,El Jadida,placebo,2023Q1,-0.0925,-8.8381
+bati_elargi,El Jadida,placebo,2023Q2,-0.0109,-1.0837
+bati_elargi,El Jadida,placebo,2023Q3,0.0374,3.8065
+bati_elargi,El Jadida,placebo,2023Q4,-0.1615,-14.9169
+bati_elargi,El Jadida,placebo,2024Q1,-0.1436,-13.378
+bati_elargi,El Jadida,placebo,2024Q2,-0.2126,-19.1536
+bati_elargi,El Jadida,placebo,2024Q3,0.2083,23.1586
+bati_elargi,El Jadida,placebo,2024Q4,-0.196,-17.801
+bati_elargi,El Jadida,placebo,2025Q1,-0.0825,-7.92
+bati_elargi,El Jadida,placebo,2025Q2,-0.1493,-13.8686
+bati_elargi,El Jadida,placebo,2025Q3,0.1253,13.3437
+bati_elargi,El Jadida,placebo,2025Q4,-0.1332,-12.4738
+bati_elargi,El Jadida,placebo,2026Q1,-0.1137,-10.7473
+bati_elargi,El Jadida,placebo,2026Q2,-0.2126,-19.1521
+bati_elargi,El Jadida,placebo,2026Q3,0.2375,26.8056
+bati_elargi,El Mansouria,placebo,2017Q1,0.1141,12.0863
+bati_elargi,El Mansouria,placebo,2017Q2,0.1808,19.8129
+bati_elargi,El Mansouria,placebo,2017Q3,0.1377,14.76
+bati_elargi,El Mansouria,placebo,2017Q4,0.0923,9.671
+bati_elargi,El Mansouria,placebo,2018Q1,0.0911,9.5382
+bati_elargi,El Mansouria,placebo,2018Q2,0.0638,6.5877
+bati_elargi,El Mansouria,placebo,2018Q3,0.0772,8.0255
+bati_elargi,El Mansouria,placebo,2018Q4,0.1119,11.8405
+bati_elargi,El Mansouria,placebo,2019Q1,0.1026,10.8051
+bati_elargi,El Mansouria,placebo,2019Q2,0.0965,10.1309
+bati_elargi,El Mansouria,placebo,2019Q3,0.0,0.0
+bati_elargi,El Mansouria,placebo,2019Q4,0.2225,24.9166
+bati_elargi,El Mansouria,placebo,2020Q1,0.106,11.1793
+bati_elargi,El Mansouria,placebo,2020Q2,-0.0101,-1.0039
+bati_elargi,El Mansouria,placebo,2020Q3,0.1747,19.0916
+bati_elargi,El Mansouria,placebo,2020Q4,0.0094,0.9408
+bati_elargi,El Mansouria,placebo,2021Q1,0.0625,6.4466
+bati_elargi,El Mansouria,placebo,2021Q2,-0.023,-2.2751
+bati_elargi,El Mansouria,placebo,2021Q3,0.0201,2.0314
+bati_elargi,El Mansouria,placebo,2021Q4,0.0497,5.095
+bati_elargi,El Mansouria,placebo,2022Q1,-0.1171,-11.0507
+bati_elargi,El Mansouria,placebo,2022Q2,0.0966,10.1423
+bati_elargi,El Mansouria,placebo,2022Q3,-0.0403,-3.947
+bati_elargi,El Mansouria,placebo,2022Q4,0.0337,3.4283
+bati_elargi,El Mansouria,placebo,2023Q1,0.1592,17.2591
+bati_elargi,El Mansouria,placebo,2023Q2,0.2026,22.4558
+bati_elargi,El Mansouria,placebo,2023Q3,-0.043,-4.2043
+bati_elargi,El Mansouria,placebo,2023Q4,0.1526,16.4849
+bati_elargi,El Mansouria,placebo,2024Q1,0.1514,16.344
+bati_elargi,El Mansouria,placebo,2024Q2,0.2979,34.7072
+bati_elargi,El Mansouria,placebo,2024Q3,0.2809,32.4309
+bati_elargi,El Mansouria,placebo,2024Q4,0.1364,14.6125
+bati_elargi,El Mansouria,placebo,2025Q1,0.0827,8.6207
+bati_elargi,El Mansouria,placebo,2025Q2,0.2553,29.0827
+bati_elargi,El Mansouria,placebo,2025Q3,-0.0008,-0.0775
+bati_elargi,El Mansouria,placebo,2025Q4,0.1626,17.6533
+bati_elargi,El Mansouria,placebo,2026Q1,0.1483,15.9811
+bati_elargi,El Mansouria,placebo,2026Q2,0.0438,4.4782
+bati_elargi,El Mansouria,placebo,2026Q3,0.1184,12.5721
+bati_elargi,El Ouatia,placebo,2017Q1,-2.3499,-90.4618
+bati_elargi,El Ouatia,placebo,2017Q2,-2.8371,-94.1404
+bati_elargi,El Ouatia,placebo,2017Q3,-2.012,-86.6282
+bati_elargi,El Ouatia,placebo,2017Q4,-2.4111,-91.0281
+bati_elargi,El Ouatia,placebo,2018Q1,-2.0173,-86.698
+bati_elargi,El Ouatia,placebo,2018Q2,-1.6086,-79.9836
+bati_elargi,El Ouatia,placebo,2018Q3,-2.2931,-89.9047
+bati_elargi,El Ouatia,placebo,2018Q4,-1.9394,-85.6203
+bati_elargi,El Ouatia,placebo,2019Q1,-1.9213,-85.3583
+bati_elargi,El Ouatia,placebo,2019Q2,-0.9056,-59.5698
+bati_elargi,El Ouatia,placebo,2019Q3,0.0,0.0
+bati_elargi,El Ouatia,placebo,2019Q4,-2.0325,-86.8992
+bati_elargi,El Ouatia,placebo,2020Q1,-2.0839,-87.5562
+bati_elargi,El Ouatia,placebo,2020Q2,-0.4826,-38.2849
+bati_elargi,El Ouatia,placebo,2020Q3,-2.9156,-94.5831
+bati_elargi,El Ouatia,placebo,2020Q4,-1.773,-83.0171
+bati_elargi,El Ouatia,placebo,2021Q1,-1.6854,-81.4625
+bati_elargi,El Ouatia,placebo,2021Q2,-0.1996,-18.0903
+bati_elargi,El Ouatia,placebo,2021Q3,-2.0055,-86.54
+bati_elargi,El Ouatia,placebo,2021Q4,-2.1125,-87.907
+bati_elargi,El Ouatia,placebo,2022Q1,-2.3484,-90.448
+bati_elargi,El Ouatia,placebo,2022Q2,-1.1029,-66.8096
+bati_elargi,El Ouatia,placebo,2022Q3,1.1928,229.633
+bati_elargi,El Ouatia,placebo,2022Q4,-1.6853,-81.462
+bati_elargi,El Ouatia,placebo,2023Q1,-2.6169,-92.6973
+bati_elargi,El Ouatia,placebo,2023Q2,-3.4633,-96.8674
+bati_elargi,El Ouatia,placebo,2023Q3,0.1285,13.717
+bati_elargi,El Ouatia,placebo,2023Q4,-2.1009,-87.7648
+bati_elargi,El Ouatia,placebo,2024Q1,-2.2129,-89.0622
+bati_elargi,El Ouatia,placebo,2024Q2,-3.0115,-95.0784
+bati_elargi,El Ouatia,placebo,2024Q3,-3.4279,-96.7543
+bati_elargi,El Ouatia,placebo,2024Q4,-2.21,-89.0297
+bati_elargi,El Ouatia,placebo,2025Q1,-2.0955,-87.6988
+bati_elargi,El Ouatia,placebo,2025Q2,-2.0051,-86.5347
+bati_elargi,El Ouatia,placebo,2025Q3,-0.8923,-59.0285
+bati_elargi,El Ouatia,placebo,2025Q4,-1.9104,-85.1984
+bati_elargi,El Ouatia,placebo,2026Q1,-1.8161,-83.7348
+bati_elargi,El Ouatia,placebo,2026Q2,-2.1912,-88.8217
+bati_elargi,El Ouatia,placebo,2026Q3,-2.6942,-93.2403
+bati_elargi,Essaouira,placebo,2017Q1,0.0199,2.0128
+bati_elargi,Essaouira,placebo,2017Q2,0.0354,3.6024
+bati_elargi,Essaouira,placebo,2017Q3,0.0119,1.1952
+bati_elargi,Essaouira,placebo,2017Q4,-0.0364,-3.5711
+bati_elargi,Essaouira,placebo,2018Q1,-0.0978,-9.3173
+bati_elargi,Essaouira,placebo,2018Q2,-0.1128,-10.6698
+bati_elargi,Essaouira,placebo,2018Q3,-0.0993,-9.4502
+bati_elargi,Essaouira,placebo,2018Q4,-0.0618,-5.9889
+bati_elargi,Essaouira,placebo,2019Q1,-0.1321,-12.3758
+bati_elargi,Essaouira,placebo,2019Q2,-0.2509,-22.1862
+bati_elargi,Essaouira,placebo,2019Q3,0.0,0.0
+bati_elargi,Essaouira,placebo,2019Q4,-0.0994,-9.4613
+bati_elargi,Essaouira,placebo,2020Q1,-0.115,-10.8651
+bati_elargi,Essaouira,placebo,2020Q2,-0.1679,-15.4575
+bati_elargi,Essaouira,placebo,2020Q3,-0.0911,-8.7064
+bati_elargi,Essaouira,placebo,2020Q4,-0.0878,-8.4027
+bati_elargi,Essaouira,placebo,2021Q1,-0.2049,-18.5252
+bati_elargi,Essaouira,placebo,2021Q2,-0.2923,-25.3423
+bati_elargi,Essaouira,placebo,2021Q3,0.0357,3.6295
+bati_elargi,Essaouira,placebo,2021Q4,-0.153,-14.1882
+bati_elargi,Essaouira,placebo,2022Q1,-0.1822,-16.6575
+bati_elargi,Essaouira,placebo,2022Q2,-0.4059,-33.3617
+bati_elargi,Essaouira,placebo,2022Q3,-0.2621,-23.0603
+bati_elargi,Essaouira,placebo,2022Q4,0.0977,10.2611
+bati_elargi,Essaouira,placebo,2023Q1,-0.1957,-17.7745
+bati_elargi,Essaouira,placebo,2023Q2,-0.0061,-0.6121
+bati_elargi,Essaouira,placebo,2023Q3,-0.16,-14.7875
+bati_elargi,Essaouira,placebo,2023Q4,-0.1763,-16.1629
+bati_elargi,Essaouira,placebo,2024Q1,-0.2824,-24.6027
+bati_elargi,Essaouira,placebo,2024Q2,-0.1429,-13.3163
+bati_elargi,Essaouira,placebo,2024Q3,-0.0475,-4.6365
+bati_elargi,Essaouira,placebo,2024Q4,-0.1544,-14.3047
+bati_elargi,Essaouira,placebo,2025Q1,-0.3782,-31.4932
+bati_elargi,Essaouira,placebo,2025Q2,-0.3252,-27.764
+bati_elargi,Essaouira,placebo,2025Q3,-0.037,-3.6283
+bati_elargi,Essaouira,placebo,2025Q4,-0.1625,-14.9996
+bati_elargi,Essaouira,placebo,2026Q1,-0.1762,-16.1583
+bati_elargi,Essaouira,placebo,2026Q2,-0.08,-7.6857
+bati_elargi,Essaouira,placebo,2026Q3,-0.3169,-27.157
+bati_elargi,Gueznaia,placebo,2017Q1,0.1053,11.108
+bati_elargi,Gueznaia,placebo,2017Q2,0.1835,20.1424
+bati_elargi,Gueznaia,placebo,2017Q3,0.1007,10.594
+bati_elargi,Gueznaia,placebo,2017Q4,0.1357,14.5356
+bati_elargi,Gueznaia,placebo,2018Q1,0.0732,7.596
+bati_elargi,Gueznaia,placebo,2018Q2,-0.0008,-0.0764
+bati_elargi,Gueznaia,placebo,2018Q3,0.0677,7.0079
+bati_elargi,Gueznaia,placebo,2018Q4,0.0266,2.6966
+bati_elargi,Gueznaia,placebo,2019Q1,0.1295,13.8259
+bati_elargi,Gueznaia,placebo,2019Q2,0.0182,1.8407
+bati_elargi,Gueznaia,placebo,2019Q3,0.0,0.0
+bati_elargi,Gueznaia,placebo,2019Q4,-0.1146,-10.8253
+bati_elargi,Gueznaia,placebo,2020Q1,0.1651,17.9569
+bati_elargi,Gueznaia,placebo,2020Q2,-0.0195,-1.9351
+bati_elargi,Gueznaia,placebo,2020Q3,0.3051,35.6721
+bati_elargi,Gueznaia,placebo,2020Q4,0.0667,6.8956
+bati_elargi,Gueznaia,placebo,2021Q1,-0.0467,-4.5627
+bati_elargi,Gueznaia,placebo,2021Q2,-0.1197,-11.284
+bati_elargi,Gueznaia,placebo,2021Q3,0.0815,8.492
+bati_elargi,Gueznaia,placebo,2021Q4,0.1045,11.0133
+bati_elargi,Gueznaia,placebo,2022Q1,0.3243,38.3114
+bati_elargi,Gueznaia,placebo,2022Q2,0.1104,11.6678
+bati_elargi,Gueznaia,placebo,2022Q3,-0.036,-3.5352
+bati_elargi,Gueznaia,placebo,2022Q4,0.0066,0.6663
+bati_elargi,Gueznaia,placebo,2023Q1,0.182,19.9616
+bati_elargi,Gueznaia,placebo,2023Q2,0.309,36.2027
+bati_elargi,Gueznaia,placebo,2023Q3,-0.1519,-14.0901
+bati_elargi,Gueznaia,placebo,2023Q4,-0.0172,-1.7051
+bati_elargi,Gueznaia,placebo,2024Q1,0.1485,16.0098
+bati_elargi,Gueznaia,placebo,2024Q2,0.2141,23.8741
+bati_elargi,Gueznaia,placebo,2024Q3,0.3234,38.1763
+bati_elargi,Gueznaia,placebo,2024Q4,0.0947,9.9367
+bati_elargi,Gueznaia,placebo,2025Q1,0.1242,13.2196
+bati_elargi,Gueznaia,placebo,2025Q2,0.2126,23.6921
+bati_elargi,Gueznaia,placebo,2025Q3,0.0597,6.1484
+bati_elargi,Gueznaia,placebo,2025Q4,0.0574,5.9028
+bati_elargi,Gueznaia,placebo,2026Q1,0.1721,18.7774
+bati_elargi,Gueznaia,placebo,2026Q2,0.1787,19.5616
+bati_elargi,Gueznaia,placebo,2026Q3,0.1882,20.7018
+bati_elargi,Harhoura,placebo,2017Q1,0.1851,20.3301
+bati_elargi,Harhoura,placebo,2017Q2,0.3017,35.2209
+bati_elargi,Harhoura,placebo,2017Q3,0.2669,30.5849
+bati_elargi,Harhoura,placebo,2017Q4,0.3341,39.6672
+bati_elargi,Harhoura,placebo,2018Q1,0.1743,19.0411
+bati_elargi,Harhoura,placebo,2018Q2,0.08,8.3325
+bati_elargi,Harhoura,placebo,2018Q3,0.1049,11.0545
+bati_elargi,Harhoura,placebo,2018Q4,0.0151,1.5246
+bati_elargi,Harhoura,placebo,2019Q1,0.1284,13.6969
+bati_elargi,Harhoura,placebo,2019Q2,0.0942,9.8793
+bati_elargi,Harhoura,placebo,2019Q3,0.0,0.0
+bati_elargi,Harhoura,placebo,2019Q4,0.3514,42.1107
+bati_elargi,Harhoura,placebo,2020Q1,-0.1965,-17.8408
+bati_elargi,Harhoura,placebo,2020Q2,0.0053,0.5292
+bati_elargi,Harhoura,placebo,2020Q3,0.2219,24.8453
+bati_elargi,Harhoura,placebo,2020Q4,0.3658,44.1633
+bati_elargi,Harhoura,placebo,2021Q1,0.0971,10.2009
+bati_elargi,Harhoura,placebo,2021Q2,-0.0357,-3.508
+bati_elargi,Harhoura,placebo,2021Q3,0.0699,7.2437
+bati_elargi,Harhoura,placebo,2021Q4,0.3285,38.8916
+bati_elargi,Harhoura,placebo,2022Q1,0.133,14.2207
+bati_elargi,Harhoura,placebo,2022Q2,0.0595,6.1311
+bati_elargi,Harhoura,placebo,2022Q3,-0.1685,-15.5066
+bati_elargi,Harhoura,placebo,2022Q4,-0.1111,-10.5171
+bati_elargi,Harhoura,placebo,2023Q1,0.1525,16.476
+bati_elargi,Harhoura,placebo,2023Q2,0.2397,27.0831
+bati_elargi,Harhoura,placebo,2023Q3,-0.1334,-12.4847
+bati_elargi,Harhoura,placebo,2023Q4,0.267,30.5977
+bati_elargi,Harhoura,placebo,2024Q1,0.067,6.9254
+bati_elargi,Harhoura,placebo,2024Q2,0.0611,6.3026
+bati_elargi,Harhoura,placebo,2024Q3,0.0886,9.2642
+bati_elargi,Harhoura,placebo,2024Q4,0.3178,37.4098
+bati_elargi,Harhoura,placebo,2025Q1,0.1039,10.9464
+bati_elargi,Harhoura,placebo,2025Q2,0.0623,6.4262
+bati_elargi,Harhoura,placebo,2025Q3,-0.156,-14.4465
+bati_elargi,Harhoura,placebo,2025Q4,0.2686,30.813
+bati_elargi,Harhoura,placebo,2026Q1,0.0482,4.9392
+bati_elargi,Harhoura,placebo,2026Q2,0.0241,2.4382
+bati_elargi,Harhoura,placebo,2026Q3,-0.0093,-0.9212
+bati_elargi,Larache,placebo,2017Q1,0.1453,15.6418
+bati_elargi,Larache,placebo,2017Q2,0.2576,29.3805
+bati_elargi,Larache,placebo,2017Q3,0.1845,20.2673
+bati_elargi,Larache,placebo,2017Q4,0.1934,21.3358
+bati_elargi,Larache,placebo,2018Q1,0.1392,14.938
+bati_elargi,Larache,placebo,2018Q2,0.0473,4.8405
+bati_elargi,Larache,placebo,2018Q3,0.1082,11.4249
+bati_elargi,Larache,placebo,2018Q4,0.0909,9.5178
+bati_elargi,Larache,placebo,2019Q1,0.2216,24.808
+bati_elargi,Larache,placebo,2019Q2,0.0019,0.1941
+bati_elargi,Larache,placebo,2019Q3,0.0,0.0
+bati_elargi,Larache,placebo,2019Q4,0.0338,3.4337
+bati_elargi,Larache,placebo,2020Q1,0.2003,22.1713
+bati_elargi,Larache,placebo,2020Q2,-0.051,-4.9704
+bati_elargi,Larache,placebo,2020Q3,0.2339,26.3514
+bati_elargi,Larache,placebo,2020Q4,0.0515,5.2801
+bati_elargi,Larache,placebo,2021Q1,0.1455,15.6597
+bati_elargi,Larache,placebo,2021Q2,-0.151,-14.0137
+bati_elargi,Larache,placebo,2021Q3,0.0467,4.7792
+bati_elargi,Larache,placebo,2021Q4,0.0306,3.1059
+bati_elargi,Larache,placebo,2022Q1,0.2327,26.1956
+bati_elargi,Larache,placebo,2022Q2,-0.0274,-2.7036
+bati_elargi,Larache,placebo,2022Q3,-0.1774,-16.258
+bati_elargi,Larache,placebo,2022Q4,-0.0442,-4.3257
+bati_elargi,Larache,placebo,2023Q1,0.1393,14.9423
+bati_elargi,Larache,placebo,2023Q2,0.149,16.0633
+bati_elargi,Larache,placebo,2023Q3,-0.142,-13.2405
+bati_elargi,Larache,placebo,2023Q4,-0.0602,-5.8384
+bati_elargi,Larache,placebo,2024Q1,0.0776,8.0672
+bati_elargi,Larache,placebo,2024Q2,0.0141,1.4224
+bati_elargi,Larache,placebo,2024Q3,0.1393,14.9438
+bati_elargi,Larache,placebo,2024Q4,-0.0245,-2.4226
+bati_elargi,Larache,placebo,2025Q1,0.1165,12.3523
+bati_elargi,Larache,placebo,2025Q2,0.0051,0.51
+bati_elargi,Larache,placebo,2025Q3,-0.1724,-15.8339
+bati_elargi,Larache,placebo,2025Q4,-0.0452,-4.4211
+bati_elargi,Larache,placebo,2026Q1,0.1194,12.677
+bati_elargi,Larache,placebo,2026Q2,-0.0465,-4.5414
+bati_elargi,Larache,placebo,2026Q3,-0.014,-1.3914
+bati_elargi,Lqliaa,placebo,2017Q1,0.7488,111.4459
+bati_elargi,Lqliaa,placebo,2017Q2,0.34,40.4937
+bati_elargi,Lqliaa,placebo,2017Q3,0.8652,137.5577
+bati_elargi,Lqliaa,placebo,2017Q4,0.7131,104.0324
+bati_elargi,Lqliaa,placebo,2018Q1,0.7969,121.8627
+bati_elargi,Lqliaa,placebo,2018Q2,1.0384,182.4676
+bati_elargi,Lqliaa,placebo,2018Q3,0.6932,100.0092
+bati_elargi,Lqliaa,placebo,2018Q4,0.8249,128.1746
+bati_elargi,Lqliaa,placebo,2019Q1,0.8067,124.0544
+bati_elargi,Lqliaa,placebo,2019Q2,0.0555,5.7094
+bati_elargi,Lqliaa,placebo,2019Q3,0.0,0.0
+bati_elargi,Lqliaa,placebo,2019Q4,0.5171,67.7081
+bati_elargi,Lqliaa,placebo,2020Q1,0.6238,86.6074
+bati_elargi,Lqliaa,placebo,2020Q2,0.0737,7.6436
+bati_elargi,Lqliaa,placebo,2020Q3,-0.7006,-50.3723
+bati_elargi,Lqliaa,placebo,2020Q4,0.5416,71.8723
+bati_elargi,Lqliaa,placebo,2021Q1,0.7695,115.878
+bati_elargi,Lqliaa,placebo,2021Q2,0.4379,54.9516
+bati_elargi,Lqliaa,placebo,2021Q3,0.5673,76.3418
+bati_elargi,Lqliaa,placebo,2021Q4,0.3721,45.0722
+bati_elargi,Lqliaa,placebo,2022Q1,0.4932,63.7497
+bati_elargi,Lqliaa,placebo,2022Q2,0.133,14.2279
+bati_elargi,Lqliaa,placebo,2022Q3,0.342,40.774
+bati_elargi,Lqliaa,placebo,2022Q4,0.6204,85.9761
+bati_elargi,Lqliaa,placebo,2023Q1,0.5521,73.6894
+bati_elargi,Lqliaa,placebo,2023Q2,-0.168,-15.4662
+bati_elargi,Lqliaa,placebo,2023Q3,0.4575,58.0116
+bati_elargi,Lqliaa,placebo,2023Q4,0.4708,60.1339
+bati_elargi,Lqliaa,placebo,2024Q1,0.5687,76.6035
+bati_elargi,Lqliaa,placebo,2024Q2,-0.1028,-9.771
+bati_elargi,Lqliaa,placebo,2024Q3,-0.7915,-54.685
+bati_elargi,Lqliaa,placebo,2024Q4,0.3967,48.6973
+bati_elargi,Lqliaa,placebo,2025Q1,0.3925,48.0733
+bati_elargi,Lqliaa,placebo,2025Q2,-0.1689,-15.5402
+bati_elargi,Lqliaa,placebo,2025Q3,0.1758,19.2177
+bati_elargi,Lqliaa,placebo,2025Q4,0.3058,35.7699
+bati_elargi,Lqliaa,placebo,2026Q1,0.8724,139.2598
+bati_elargi,Lqliaa,placebo,2026Q2,1.0182,176.8117
+bati_elargi,Lqliaa,placebo,2026Q3,0.248,28.1464
+bati_elargi,Mehdia,placebo,2017Q1,0.1662,18.0809
+bati_elargi,Mehdia,placebo,2017Q2,0.288,33.3748
+bati_elargi,Mehdia,placebo,2017Q3,0.2933,34.0884
+bati_elargi,Mehdia,placebo,2017Q4,0.2738,31.49
+bati_elargi,Mehdia,placebo,2018Q1,0.258,29.4302
+bati_elargi,Mehdia,placebo,2018Q2,0.1864,20.4953
+bati_elargi,Mehdia,placebo,2018Q3,0.1733,18.9206
+bati_elargi,Mehdia,placebo,2018Q4,0.183,20.0794
+bati_elargi,Mehdia,placebo,2019Q1,0.1679,18.2846
+bati_elargi,Mehdia,placebo,2019Q2,0.0357,3.6359
+bati_elargi,Mehdia,placebo,2019Q3,0.0,0.0
+bati_elargi,Mehdia,placebo,2019Q4,0.1307,13.9623
+bati_elargi,Mehdia,placebo,2020Q1,0.1866,20.5152
+bati_elargi,Mehdia,placebo,2020Q2,0.035,3.5578
+bati_elargi,Mehdia,placebo,2020Q3,0.339,40.3563
+bati_elargi,Mehdia,placebo,2020Q4,0.1213,12.8951
+bati_elargi,Mehdia,placebo,2021Q1,0.1363,14.6079
+bati_elargi,Mehdia,placebo,2021Q2,0.048,4.9176
+bati_elargi,Mehdia,placebo,2021Q3,0.2152,24.0095
+bati_elargi,Mehdia,placebo,2021Q4,0.2723,31.3041
+bati_elargi,Mehdia,placebo,2022Q1,0.2065,22.9421
+bati_elargi,Mehdia,placebo,2022Q2,0.266,30.4707
+bati_elargi,Mehdia,placebo,2022Q3,0.1731,18.9016
+bati_elargi,Mehdia,placebo,2022Q4,0.2189,24.4682
+bati_elargi,Mehdia,placebo,2023Q1,0.2476,28.0885
+bati_elargi,Mehdia,placebo,2023Q2,0.4495,56.7521
+bati_elargi,Mehdia,placebo,2023Q3,0.2852,33.0079
+bati_elargi,Mehdia,placebo,2023Q4,0.2602,29.7156
+bati_elargi,Mehdia,placebo,2024Q1,0.2053,22.7915
+bati_elargi,Mehdia,placebo,2024Q2,0.3571,42.9153
+bati_elargi,Mehdia,placebo,2024Q3,0.6001,82.227
+bati_elargi,Mehdia,placebo,2024Q4,0.2749,31.6388
+bati_elargi,Mehdia,placebo,2025Q1,0.2923,33.953
+bati_elargi,Mehdia,placebo,2025Q2,0.024,2.4288
+bati_elargi,Mehdia,placebo,2025Q3,0.322,37.9871
+bati_elargi,Mehdia,placebo,2025Q4,0.2707,31.0879
+bati_elargi,Mehdia,placebo,2026Q1,0.2268,25.4536
+bati_elargi,Mehdia,placebo,2026Q2,0.3163,37.2086
+bati_elargi,Mehdia,placebo,2026Q3,0.444,55.8868
+bati_elargi,Sidi Bouknadel,placebo,2017Q1,0.1312,14.0168
+bati_elargi,Sidi Bouknadel,placebo,2017Q2,0.1677,18.2585
+bati_elargi,Sidi Bouknadel,placebo,2017Q3,0.1414,15.1931
+bati_elargi,Sidi Bouknadel,placebo,2017Q4,0.1073,11.3292
+bati_elargi,Sidi Bouknadel,placebo,2018Q1,0.0778,8.095
+bati_elargi,Sidi Bouknadel,placebo,2018Q2,0.08,8.3313
+bati_elargi,Sidi Bouknadel,placebo,2018Q3,0.0962,10.094
+bati_elargi,Sidi Bouknadel,placebo,2018Q4,0.1208,12.8385
+bati_elargi,Sidi Bouknadel,placebo,2019Q1,0.2822,32.6
+bati_elargi,Sidi Bouknadel,placebo,2019Q2,0.2094,23.2954
+bati_elargi,Sidi Bouknadel,placebo,2019Q3,0.0,0.0
+bati_elargi,Sidi Bouknadel,placebo,2019Q4,0.0448,4.5801
+bati_elargi,Sidi Bouknadel,placebo,2020Q1,0.319,37.5696
+bati_elargi,Sidi Bouknadel,placebo,2020Q2,0.2296,25.8101
+bati_elargi,Sidi Bouknadel,placebo,2020Q3,0.4102,50.7192
+bati_elargi,Sidi Bouknadel,placebo,2020Q4,0.225,25.2277
+bati_elargi,Sidi Bouknadel,placebo,2021Q1,0.3494,41.8287
+bati_elargi,Sidi Bouknadel,placebo,2021Q2,0.4116,50.9222
+bati_elargi,Sidi Bouknadel,placebo,2021Q3,0.2441,27.6484
+bati_elargi,Sidi Bouknadel,placebo,2021Q4,0.224,25.1082
+bati_elargi,Sidi Bouknadel,placebo,2022Q1,0.2672,30.6268
+bati_elargi,Sidi Bouknadel,placebo,2022Q2,0.3283,38.862
+bati_elargi,Sidi Bouknadel,placebo,2022Q3,0.052,5.3347
+bati_elargi,Sidi Bouknadel,placebo,2022Q4,-0.0414,-4.052
+bati_elargi,Sidi Bouknadel,placebo,2023Q1,0.104,10.9655
+bati_elargi,Sidi Bouknadel,placebo,2023Q2,0.4698,59.9642
+bati_elargi,Sidi Bouknadel,placebo,2023Q3,0.1499,16.1689
+bati_elargi,Sidi Bouknadel,placebo,2023Q4,0.2478,28.1227
+bati_elargi,Sidi Bouknadel,placebo,2024Q1,0.4217,52.4475
+bati_elargi,Sidi Bouknadel,placebo,2024Q2,0.4417,55.5398
+bati_elargi,Sidi Bouknadel,placebo,2024Q3,0.3588,43.1584
+bati_elargi,Sidi Bouknadel,placebo,2024Q4,0.2723,31.2919
+bati_elargi,Sidi Bouknadel,placebo,2025Q1,0.3439,41.0423
+bati_elargi,Sidi Bouknadel,placebo,2025Q2,0.2191,24.5002
+bati_elargi,Sidi Bouknadel,placebo,2025Q3,-0.0294,-2.8934
+bati_elargi,Sidi Bouknadel,placebo,2025Q4,0.0944,9.8965
+bati_elargi,Sidi Bouknadel,placebo,2026Q1,0.113,11.9658
+bati_elargi,Sidi Bouknadel,placebo,2026Q2,0.1097,11.593
+bati_elargi,Sidi Bouknadel,placebo,2026Q3,0.0072,0.7177
+bati_elargi,Sidi Rahal Chatai,placebo,2017Q1,0.0037,0.3681
+bati_elargi,Sidi Rahal Chatai,placebo,2017Q2,-0.0398,-3.9004
+bati_elargi,Sidi Rahal Chatai,placebo,2017Q3,-0.256,-22.5832
+bati_elargi,Sidi Rahal Chatai,placebo,2017Q4,-0.0215,-2.1265
+bati_elargi,Sidi Rahal Chatai,placebo,2018Q1,-0.0549,-5.3391
+bati_elargi,Sidi Rahal Chatai,placebo,2018Q2,0.0085,0.8586
+bati_elargi,Sidi Rahal Chatai,placebo,2018Q3,0.1525,16.4693
+bati_elargi,Sidi Rahal Chatai,placebo,2018Q4,-0.0166,-1.6508
+bati_elargi,Sidi Rahal Chatai,placebo,2019Q1,-0.2144,-19.2954
+bati_elargi,Sidi Rahal Chatai,placebo,2019Q2,-0.0589,-5.7238
+bati_elargi,Sidi Rahal Chatai,placebo,2019Q3,0.0,0.0
+bati_elargi,Sidi Rahal Chatai,placebo,2019Q4,-0.0087,-0.8637
+bati_elargi,Sidi Rahal Chatai,placebo,2020Q1,-0.0838,-8.0369
+bati_elargi,Sidi Rahal Chatai,placebo,2020Q2,-0.0766,-7.3723
+bati_elargi,Sidi Rahal Chatai,placebo,2020Q3,0.0276,2.8027
+bati_elargi,Sidi Rahal Chatai,placebo,2020Q4,-0.0117,-1.1596
+bati_elargi,Sidi Rahal Chatai,placebo,2021Q1,-0.1786,-16.3539
+bati_elargi,Sidi Rahal Chatai,placebo,2021Q2,-0.1549,-14.3535
+bati_elargi,Sidi Rahal Chatai,placebo,2021Q3,-0.0716,-6.9109
+bati_elargi,Sidi Rahal Chatai,placebo,2021Q4,-0.0672,-6.4974
+bati_elargi,Sidi Rahal Chatai,placebo,2022Q1,-0.0764,-7.3585
+bati_elargi,Sidi Rahal Chatai,placebo,2022Q2,-0.1409,-13.1461
+bati_elargi,Sidi Rahal Chatai,placebo,2022Q3,-0.421,-34.3599
+bati_elargi,Sidi Rahal Chatai,placebo,2022Q4,-0.2087,-18.8347
+bati_elargi,Sidi Rahal Chatai,placebo,2023Q1,-0.1457,-13.5566
+bati_elargi,Sidi Rahal Chatai,placebo,2023Q2,-0.1587,-14.6738
+bati_elargi,Sidi Rahal Chatai,placebo,2023Q3,-0.4546,-36.5325
+bati_elargi,Sidi Rahal Chatai,placebo,2023Q4,-0.0547,-5.3262
+bati_elargi,Sidi Rahal Chatai,placebo,2024Q1,-0.1864,-17.0076
+bati_elargi,Sidi Rahal Chatai,placebo,2024Q2,-0.0191,-1.89
+bati_elargi,Sidi Rahal Chatai,placebo,2024Q3,-0.0592,-5.7484
+bati_elargi,Sidi Rahal Chatai,placebo,2024Q4,-0.0736,-7.095
+bati_elargi,Sidi Rahal Chatai,placebo,2025Q1,-0.176,-16.1402
+bati_elargi,Sidi Rahal Chatai,placebo,2025Q2,-0.1334,-12.4859
+bati_elargi,Sidi Rahal Chatai,placebo,2025Q3,-0.1167,-11.0121
+bati_elargi,Sidi Rahal Chatai,placebo,2025Q4,-0.1045,-9.9185
+bati_elargi,Sidi Rahal Chatai,placebo,2026Q1,-0.265,-23.277
+bati_elargi,Sidi Rahal Chatai,placebo,2026Q2,-0.0963,-9.1796
+bati_elargi,Sidi Rahal Chatai,placebo,2026Q3,0.0786,8.1755
+bati_elargi,Skhirate,placebo,2017Q1,0.1455,15.6561
+bati_elargi,Skhirate,placebo,2017Q2,0.2409,27.245
+bati_elargi,Skhirate,placebo,2017Q3,0.2259,25.3443
+bati_elargi,Skhirate,placebo,2017Q4,0.1963,21.6884
+bati_elargi,Skhirate,placebo,2018Q1,0.1181,12.5315
+bati_elargi,Skhirate,placebo,2018Q2,0.0556,5.7167
+bati_elargi,Skhirate,placebo,2018Q3,0.0607,6.2592
+bati_elargi,Skhirate,placebo,2018Q4,0.0797,8.3008
+bati_elargi,Skhirate,placebo,2019Q1,0.0647,6.6856
+bati_elargi,Skhirate,placebo,2019Q2,0.2072,23.0288
+bati_elargi,Skhirate,placebo,2019Q3,0.0,0.0
+bati_elargi,Skhirate,placebo,2019Q4,0.1348,14.4347
+bati_elargi,Skhirate,placebo,2020Q1,0.0271,2.7495
+bati_elargi,Skhirate,placebo,2020Q2,0.1844,20.2443
+bati_elargi,Skhirate,placebo,2020Q3,0.1728,18.8679
+bati_elargi,Skhirate,placebo,2020Q4,0.082,8.5406
+bati_elargi,Skhirate,placebo,2021Q1,0.0562,5.7796
+bati_elargi,Skhirate,placebo,2021Q2,0.1623,17.6175
+bati_elargi,Skhirate,placebo,2021Q3,0.1606,17.4229
+bati_elargi,Skhirate,placebo,2021Q4,0.2108,23.463
+bati_elargi,Skhirate,placebo,2022Q1,0.1171,12.4222
+bati_elargi,Skhirate,placebo,2022Q2,0.2853,33.0216
+bati_elargi,Skhirate,placebo,2022Q3,-0.0232,-2.2935
+bati_elargi,Skhirate,placebo,2022Q4,0.1245,13.2605
+bati_elargi,Skhirate,placebo,2023Q1,0.2806,32.3969
+bati_elargi,Skhirate,placebo,2023Q2,0.3561,42.7768
+bati_elargi,Skhirate,placebo,2023Q3,0.048,4.9196
+bati_elargi,Skhirate,placebo,2023Q4,0.2674,30.6576
+bati_elargi,Skhirate,placebo,2024Q1,0.1869,20.5559
+bati_elargi,Skhirate,placebo,2024Q2,0.3806,46.3102
+bati_elargi,Skhirate,placebo,2024Q3,0.3404,40.5483
+bati_elargi,Skhirate,placebo,2024Q4,0.2843,32.8849
+bati_elargi,Skhirate,placebo,2025Q1,0.2199,24.5938
+bati_elargi,Skhirate,placebo,2025Q2,0.3955,48.5165
+bati_elargi,Skhirate,placebo,2025Q3,0.0455,4.6544
+bati_elargi,Skhirate,placebo,2025Q4,0.2106,23.4436
+bati_elargi,Skhirate,placebo,2026Q1,-0.1126,-10.6521
+bati_elargi,Skhirate,placebo,2026Q2,0.1832,20.102
+bati_elargi,Skhirate,placebo,2026Q3,0.1824,20.0132
+bati_elargi,Fnideq,traitee,2017Q1,0.1778,19.4588
+bati_elargi,Fnideq,traitee,2017Q2,0.2258,25.3343
+bati_elargi,Fnideq,traitee,2017Q3,0.2237,25.0653
+bati_elargi,Fnideq,traitee,2017Q4,0.207,22.9946
+bati_elargi,Fnideq,traitee,2018Q1,0.1828,20.0549
+bati_elargi,Fnideq,traitee,2018Q2,0.152,16.415
+bati_elargi,Fnideq,traitee,2018Q3,0.1468,15.8142
+bati_elargi,Fnideq,traitee,2018Q4,0.155,16.7696
+bati_elargi,Fnideq,traitee,2019Q1,0.1738,18.9862
+bati_elargi,Fnideq,traitee,2019Q2,0.1569,16.993
+bati_elargi,Fnideq,traitee,2019Q3,0.0,0.0
+bati_elargi,Fnideq,traitee,2019Q4,0.1066,11.2471
+bati_elargi,Fnideq,traitee,2020Q1,0.1685,18.3542
+bati_elargi,Fnideq,traitee,2020Q2,0.1357,14.532
+bati_elargi,Fnideq,traitee,2020Q3,0.3019,35.2365
+bati_elargi,Fnideq,traitee,2020Q4,0.0652,6.7351
+bati_elargi,Fnideq,traitee,2021Q1,0.0598,6.1612
+bati_elargi,Fnideq,traitee,2021Q2,0.0997,10.4878
+bati_elargi,Fnideq,traitee,2021Q3,-0.0599,-5.8167
+bati_elargi,Fnideq,traitee,2021Q4,-0.0149,-1.4767
+bati_elargi,Fnideq,traitee,2022Q1,0.1182,12.5481
+bati_elargi,Fnideq,traitee,2022Q2,0.0557,5.7251
+bati_elargi,Fnideq,traitee,2022Q3,-0.2555,-22.5468
+bati_elargi,Fnideq,traitee,2022Q4,-0.0079,-0.7913
+bati_elargi,Fnideq,traitee,2023Q1,0.0121,1.2167
+bati_elargi,Fnideq,traitee,2023Q2,0.3255,38.4717
+bati_elargi,Fnideq,traitee,2023Q3,-0.0878,-8.4086
+bati_elargi,Fnideq,traitee,2023Q4,-0.0233,-2.3057
+bati_elargi,Fnideq,traitee,2024Q1,-0.0399,-3.9157
+bati_elargi,Fnideq,traitee,2024Q2,0.1223,13.0041
+bati_elargi,Fnideq,traitee,2024Q3,0.1412,15.1608
+bati_elargi,Fnideq,traitee,2024Q4,0.0208,2.1062
+bati_elargi,Fnideq,traitee,2025Q1,-0.0476,-4.647
+bati_elargi,Fnideq,traitee,2025Q2,0.126,13.4238
+bati_elargi,Fnideq,traitee,2025Q3,-0.0942,-8.9901
+bati_elargi,Fnideq,traitee,2025Q4,-0.0718,-6.9316
+bati_elargi,Fnideq,traitee,2026Q1,-0.0335,-3.2992
+bati_elargi,Fnideq,traitee,2026Q2,0.0401,4.0942
+bati_elargi,Fnideq,traitee,2026Q3,0.0214,2.1617
+bati_elargi,M'diq,traitee,2017Q1,0.1397,14.9953
+bati_elargi,M'diq,traitee,2017Q2,0.1784,19.5283
+bati_elargi,M'diq,traitee,2017Q3,0.1779,19.4749
+bati_elargi,M'diq,traitee,2017Q4,0.2026,22.453
+bati_elargi,M'diq,traitee,2018Q1,0.188,20.6882
+bati_elargi,M'diq,traitee,2018Q2,0.1626,17.6563
+bati_elargi,M'diq,traitee,2018Q3,0.1571,17.0106
+bati_elargi,M'diq,traitee,2018Q4,0.1274,13.5873
+bati_elargi,M'diq,traitee,2019Q1,0.1704,18.5775
+bati_elargi,M'diq,traitee,2019Q2,0.1579,17.1064
+bati_elargi,M'diq,traitee,2019Q3,0.0,0.0
+bati_elargi,M'diq,traitee,2019Q4,0.0958,10.0522
+bati_elargi,M'diq,traitee,2020Q1,0.1742,19.0265
+bati_elargi,M'diq,traitee,2020Q2,0.1447,15.5748
+bati_elargi,M'diq,traitee,2020Q3,0.3165,37.2281
+bati_elargi,M'diq,traitee,2020Q4,0.092,9.6346
+bati_elargi,M'diq,traitee,2021Q1,0.0955,10.0155
+bati_elargi,M'diq,traitee,2021Q2,0.0531,5.4546
+bati_elargi,M'diq,traitee,2021Q3,0.0553,5.6851
+bati_elargi,M'diq,traitee,2021Q4,0.0594,6.1209
+bati_elargi,M'diq,traitee,2022Q1,0.1563,16.9121
+bati_elargi,M'diq,traitee,2022Q2,0.1086,11.4724
+bati_elargi,M'diq,traitee,2022Q3,-0.1655,-15.2557
+bati_elargi,M'diq,traitee,2022Q4,-0.0988,-9.4092
+bati_elargi,M'diq,traitee,2023Q1,0.0519,5.3306
+bati_elargi,M'diq,traitee,2023Q2,0.3569,42.8953
+bati_elargi,M'diq,traitee,2023Q3,-0.0179,-1.7699
+bati_elargi,M'diq,traitee,2023Q4,-0.0369,-3.619
+bati_elargi,M'diq,traitee,2024Q1,-0.0955,-9.1103
+bati_elargi,M'diq,traitee,2024Q2,0.1807,19.804
+bati_elargi,M'diq,traitee,2024Q3,0.2041,22.6431
+bati_elargi,M'diq,traitee,2024Q4,-0.0444,-4.3425
+bati_elargi,M'diq,traitee,2025Q1,0.0222,2.2494
+bati_elargi,M'diq,traitee,2025Q2,0.1998,22.1181
+bati_elargi,M'diq,traitee,2025Q3,-0.0162,-1.604
+bati_elargi,M'diq,traitee,2025Q4,-0.0171,-1.6915
+bati_elargi,M'diq,traitee,2026Q1,0.0453,4.6357
+bati_elargi,M'diq,traitee,2026Q2,0.1403,15.0652
+bati_elargi,M'diq,traitee,2026Q3,0.0907,9.493
+bati_elargi,Martil,traitee,2017Q1,0.1273,13.5805
+bati_elargi,Martil,traitee,2017Q2,0.1834,20.1301
+bati_elargi,Martil,traitee,2017Q3,0.2142,23.8912
+bati_elargi,Martil,traitee,2017Q4,0.2106,23.4469
+bati_elargi,Martil,traitee,2018Q1,0.186,20.4466
+bati_elargi,Martil,traitee,2018Q2,0.1454,15.6466
+bati_elargi,Martil,traitee,2018Q3,0.1107,11.709
+bati_elargi,Martil,traitee,2018Q4,0.1052,11.0888
+bati_elargi,Martil,traitee,2019Q1,0.1598,17.3327
+bati_elargi,Martil,traitee,2019Q2,0.1702,18.5569
+bati_elargi,Martil,traitee,2019Q3,0.0,0.0
+bati_elargi,Martil,traitee,2019Q4,0.1165,12.3543
+bati_elargi,Martil,traitee,2020Q1,0.2013,22.2971
+bati_elargi,Martil,traitee,2020Q2,0.1397,14.9978
+bati_elargi,Martil,traitee,2020Q3,0.3145,36.9527
+bati_elargi,Martil,traitee,2020Q4,0.1115,11.8006
+bati_elargi,Martil,traitee,2021Q1,0.122,12.9798
+bati_elargi,Martil,traitee,2021Q2,0.0653,6.7477
+bati_elargi,Martil,traitee,2021Q3,0.1081,11.4161
+bati_elargi,Martil,traitee,2021Q4,0.0936,9.8139
+bati_elargi,Martil,traitee,2022Q1,0.2231,24.9982
+bati_elargi,Martil,traitee,2022Q2,0.1477,15.9165
+bati_elargi,Martil,traitee,2022Q3,-0.0867,-8.3022
+bati_elargi,Martil,traitee,2022Q4,0.1173,12.4509
+bati_elargi,Martil,traitee,2023Q1,0.133,14.2233
+bati_elargi,Martil,traitee,2023Q2,0.422,52.5038
+bati_elargi,Martil,traitee,2023Q3,-0.0043,-0.4258
+bati_elargi,Martil,traitee,2023Q4,0.0637,6.5806
+bati_elargi,Martil,traitee,2024Q1,0.1292,13.7866
+bati_elargi,Martil,traitee,2024Q2,0.2288,25.7047
+bati_elargi,Martil,traitee,2024Q3,0.2376,26.8172
+bati_elargi,Martil,traitee,2024Q4,0.0963,10.1055
+bati_elargi,Martil,traitee,2025Q1,0.158,17.1177
+bati_elargi,Martil,traitee,2025Q2,0.2444,27.685
+bati_elargi,Martil,traitee,2025Q3,0.0344,3.4951
+bati_elargi,Martil,traitee,2025Q4,0.1175,12.4672
+bati_elargi,Martil,traitee,2026Q1,0.1621,17.5932
+bati_elargi,Martil,traitee,2026Q2,0.2359,26.6027
+bati_elargi,Martil,traitee,2026Q3,0.1619,17.5786
+bati_base,Al Hoceima,placebo,2017Q1,0.1861,20.4503
+bati_base,Al Hoceima,placebo,2017Q2,0.3184,37.494
+bati_base,Al Hoceima,placebo,2017Q3,0.3716,45.0032
+bati_base,Al Hoceima,placebo,2017Q4,0.3126,36.6908
+bati_base,Al Hoceima,placebo,2018Q1,0.3478,41.5935
+bati_base,Al Hoceima,placebo,2018Q2,0.2328,26.2123
+bati_base,Al Hoceima,placebo,2018Q3,0.1991,22.0243
+bati_base,Al Hoceima,placebo,2018Q4,0.2375,26.8084
+bati_base,Al Hoceima,placebo,2019Q1,0.1971,21.7829
+bati_base,Al Hoceima,placebo,2019Q2,0.3051,35.6726
+bati_base,Al Hoceima,placebo,2019Q3,0.0,0.0
+bati_base,Al Hoceima,placebo,2019Q4,0.3733,45.2568
+bati_base,Al Hoceima,placebo,2020Q1,0.324,38.2636
+bati_base,Al Hoceima,placebo,2020Q2,0.3375,40.1376
+bati_base,Al Hoceima,placebo,2020Q3,0.2372,26.7695
+bati_base,Al Hoceima,placebo,2020Q4,0.1672,18.1986
+bati_base,Al Hoceima,placebo,2021Q1,0.2965,34.52
+bati_base,Al Hoceima,placebo,2021Q2,0.268,30.7299
+bati_base,Al Hoceima,placebo,2021Q3,0.1442,15.5109
+bati_base,Al Hoceima,placebo,2021Q4,0.3697,44.7242
+bati_base,Al Hoceima,placebo,2022Q1,0.4051,49.9435
+bati_base,Al Hoceima,placebo,2022Q2,0.3967,48.6958
+bati_base,Al Hoceima,placebo,2022Q3,0.2632,30.1047
+bati_base,Al Hoceima,placebo,2022Q4,0.6271,87.2201
+bati_base,Al Hoceima,placebo,2023Q1,0.3208,37.8284
+bati_base,Al Hoceima,placebo,2023Q2,0.4264,53.1724
+bati_base,Al Hoceima,placebo,2023Q3,0.1772,19.3855
+bati_base,Al Hoceima,placebo,2023Q4,0.3842,46.8443
+bati_base,Al Hoceima,placebo,2024Q1,0.3471,41.4944
+bati_base,Al Hoceima,placebo,2024Q2,0.4646,59.1327
+bati_base,Al Hoceima,placebo,2024Q3,0.1819,19.9531
+bati_base,Al Hoceima,placebo,2024Q4,0.3594,43.2414
+bati_base,Al Hoceima,placebo,2025Q1,0.4171,51.7538
+bati_base,Al Hoceima,placebo,2025Q2,0.51,66.5297
+bati_base,Al Hoceima,placebo,2025Q3,0.3434,40.9677
+bati_base,Al Hoceima,placebo,2025Q4,0.5063,65.9213
+bati_base,Al Hoceima,placebo,2026Q1,0.405,49.9377
+bati_base,Al Hoceima,placebo,2026Q2,0.3556,42.7024
+bati_base,Al Hoceima,placebo,2026Q3,0.3147,36.9917
+bati_base,Assilah,placebo,2017Q1,0.2634,30.1404
+bati_base,Assilah,placebo,2017Q2,0.2766,31.8628
+bati_base,Assilah,placebo,2017Q3,0.2641,30.2268
+bati_base,Assilah,placebo,2017Q4,0.2542,28.9385
+bati_base,Assilah,placebo,2018Q1,0.1998,22.1149
+bati_base,Assilah,placebo,2018Q2,0.1792,19.6265
+bati_base,Assilah,placebo,2018Q3,0.2085,23.1884
+bati_base,Assilah,placebo,2018Q4,0.2042,22.6585
+bati_base,Assilah,placebo,2019Q1,0.1908,21.0191
+bati_base,Assilah,placebo,2019Q2,0.2321,26.1194
+bati_base,Assilah,placebo,2019Q3,0.0,0.0
+bati_base,Assilah,placebo,2019Q4,0.0555,5.7113
+bati_base,Assilah,placebo,2020Q1,0.1432,15.3929
+bati_base,Assilah,placebo,2020Q2,0.0992,10.4305
+bati_base,Assilah,placebo,2020Q3,0.2377,26.8313
+bati_base,Assilah,placebo,2020Q4,0.1266,13.4959
+bati_base,Assilah,placebo,2021Q1,0.0081,0.8089
+bati_base,Assilah,placebo,2021Q2,0.1653,17.971
+bati_base,Assilah,placebo,2021Q3,0.1888,20.7759
+bati_base,Assilah,placebo,2021Q4,0.2082,23.151
+bati_base,Assilah,placebo,2022Q1,0.2933,34.0787
+bati_base,Assilah,placebo,2022Q2,0.2508,28.5078
+bati_base,Assilah,placebo,2022Q3,0.1254,13.3571
+bati_base,Assilah,placebo,2022Q4,0.3027,35.3538
+bati_base,Assilah,placebo,2023Q1,0.1242,13.2236
+bati_base,Assilah,placebo,2023Q2,0.3178,37.4103
+bati_base,Assilah,placebo,2023Q3,0.0449,4.5958
+bati_base,Assilah,placebo,2023Q4,0.113,11.9657
+bati_base,Assilah,placebo,2024Q1,0.1364,14.6162
+bati_base,Assilah,placebo,2024Q2,0.3751,45.5096
+bati_base,Assilah,placebo,2024Q3,0.3155,37.095
+bati_base,Assilah,placebo,2024Q4,0.2356,26.563
+bati_base,Assilah,placebo,2025Q1,0.253,28.7873
+bati_base,Assilah,placebo,2025Q2,0.4599,58.3937
+bati_base,Assilah,placebo,2025Q3,0.3085,36.1407
+bati_base,Assilah,placebo,2025Q4,0.313,36.7466
+bati_base,Assilah,placebo,2026Q1,0.1659,18.0495
+bati_base,Assilah,placebo,2026Q2,0.2315,26.045
+bati_base,Assilah,placebo,2026Q3,0.2301,25.8736
+bati_base,Azemmour,placebo,2017Q1,-0.1219,-11.4724
+bati_base,Azemmour,placebo,2017Q2,-0.0918,-8.7693
+bati_base,Azemmour,placebo,2017Q3,-0.4746,-37.7856
+bati_base,Azemmour,placebo,2017Q4,-0.2328,-20.7716
+bati_base,Azemmour,placebo,2018Q1,-0.2346,-20.9117
+bati_base,Azemmour,placebo,2018Q2,-0.2826,-24.6169
+bati_base,Azemmour,placebo,2018Q3,0.0107,1.074
+bati_base,Azemmour,placebo,2018Q4,-0.1411,-13.1559
+bati_base,Azemmour,placebo,2019Q1,-0.128,-12.0151
+bati_base,Azemmour,placebo,2019Q2,-0.024,-2.3752
+bati_base,Azemmour,placebo,2019Q3,0.0,0.0
+bati_base,Azemmour,placebo,2019Q4,0.0531,5.4565
+bati_base,Azemmour,placebo,2020Q1,0.1163,12.3318
+bati_base,Azemmour,placebo,2020Q2,0.0475,4.8656
+bati_base,Azemmour,placebo,2020Q3,0.4407,55.3754
+bati_base,Azemmour,placebo,2020Q4,0.0231,2.3333
+bati_base,Azemmour,placebo,2021Q1,0.0267,2.7065
+bati_base,Azemmour,placebo,2021Q2,-0.0439,-4.2985
+bati_base,Azemmour,placebo,2021Q3,0.3624,43.6733
+bati_base,Azemmour,placebo,2021Q4,0.0703,7.2838
+bati_base,Azemmour,placebo,2022Q1,0.2405,27.1921
+bati_base,Azemmour,placebo,2022Q2,-0.0187,-1.8483
+bati_base,Azemmour,placebo,2022Q3,0.3492,41.7877
+bati_base,Azemmour,placebo,2022Q4,0.2522,28.68
+bati_base,Azemmour,placebo,2023Q1,0.1151,12.1998
+bati_base,Azemmour,placebo,2023Q2,0.1178,12.5001
+bati_base,Azemmour,placebo,2023Q3,0.22,24.6072
+bati_base,Azemmour,placebo,2023Q4,0.0979,10.2874
+bati_base,Azemmour,placebo,2024Q1,0.2067,22.9589
+bati_base,Azemmour,placebo,2024Q2,0.101,10.6329
+bati_base,Azemmour,placebo,2024Q3,0.379,46.087
+bati_base,Azemmour,placebo,2024Q4,0.1492,16.0857
+bati_base,Azemmour,placebo,2025Q1,0.3192,37.6038
+bati_base,Azemmour,placebo,2025Q2,0.1924,21.2095
+bati_base,Azemmour,placebo,2025Q3,0.6364,88.9636
+bati_base,Azemmour,placebo,2025Q4,0.2229,24.9655
+bati_base,Azemmour,placebo,2026Q1,0.1647,17.9
+bati_base,Azemmour,placebo,2026Q2,-0.0633,-6.1299
+bati_base,Azemmour,placebo,2026Q3,0.4679,59.6594
+bati_base,Bouznika,placebo,2017Q1,0.3064,35.8531
+bati_base,Bouznika,placebo,2017Q2,0.2771,31.9299
+bati_base,Bouznika,placebo,2017Q3,0.392,47.9986
+bati_base,Bouznika,placebo,2017Q4,0.3039,35.5082
+bati_base,Bouznika,placebo,2018Q1,0.2841,32.8629
+bati_base,Bouznika,placebo,2018Q2,0.3385,40.2772
+bati_base,Bouznika,placebo,2018Q3,0.2493,28.3167
+bati_base,Bouznika,placebo,2018Q4,0.3167,37.2562
+bati_base,Bouznika,placebo,2019Q1,0.2501,28.4154
+bati_base,Bouznika,placebo,2019Q2,0.4594,58.3116
+bati_base,Bouznika,placebo,2019Q3,0.0,0.0
+bati_base,Bouznika,placebo,2019Q4,0.5897,80.351
+bati_base,Bouznika,placebo,2020Q1,0.3746,45.4444
+bati_base,Bouznika,placebo,2020Q2,0.4051,49.9397
+bati_base,Bouznika,placebo,2020Q3,0.2999,34.9681
+bati_base,Bouznika,placebo,2020Q4,0.3922,48.029
+bati_base,Bouznika,placebo,2021Q1,0.3732,45.2336
+bati_base,Bouznika,placebo,2021Q2,0.4914,63.4573
+bati_base,Bouznika,placebo,2021Q3,0.2967,34.5417
+bati_base,Bouznika,placebo,2021Q4,0.4514,57.0483
+bati_base,Bouznika,placebo,2022Q1,0.4501,56.8501
+bati_base,Bouznika,placebo,2022Q2,0.5946,81.2262
+bati_base,Bouznika,placebo,2022Q3,0.2658,30.4421
+bati_base,Bouznika,placebo,2022Q4,0.3409,40.6144
+bati_base,Bouznika,placebo,2023Q1,0.4899,63.2132
+bati_base,Bouznika,placebo,2023Q2,0.538,71.258
+bati_base,Bouznika,placebo,2023Q3,0.1258,13.4012
+bati_base,Bouznika,placebo,2023Q4,0.5869,79.8485
+bati_base,Bouznika,placebo,2024Q1,0.5881,80.054
+bati_base,Bouznika,placebo,2024Q2,0.7927,120.9396
+bati_base,Bouznika,placebo,2024Q3,0.4942,63.9216
+bati_base,Bouznika,placebo,2024Q4,0.6453,90.6486
+bati_base,Bouznika,placebo,2025Q1,0.7258,106.6334
+bati_base,Bouznika,placebo,2025Q2,0.8686,138.3532
+bati_base,Bouznika,placebo,2025Q3,0.5559,74.3485
+bati_base,Bouznika,placebo,2025Q4,0.7828,118.7532
+bati_base,Bouznika,placebo,2026Q1,0.5445,72.3666
+bati_base,Bouznika,placebo,2026Q2,0.6093,83.9104
+bati_base,Bouznika,placebo,2026Q3,0.4073,50.2688
+bati_base,El Jadida,placebo,2017Q1,0.12,12.7445
+bati_base,El Jadida,placebo,2017Q2,0.158,17.1128
+bati_base,El Jadida,placebo,2017Q3,0.0455,4.6597
+bati_base,El Jadida,placebo,2017Q4,0.1524,16.4582
+bati_base,El Jadida,placebo,2018Q1,0.1338,14.3135
+bati_base,El Jadida,placebo,2018Q2,0.102,10.7376
+bati_base,El Jadida,placebo,2018Q3,0.2034,22.5532
+bati_base,El Jadida,placebo,2018Q4,0.11,11.6246
+bati_base,El Jadida,placebo,2019Q1,-0.0089,-0.8898
+bati_base,El Jadida,placebo,2019Q2,0.1033,10.8856
+bati_base,El Jadida,placebo,2019Q3,0.0,0.0
+bati_base,El Jadida,placebo,2019Q4,0.1042,10.9825
+bati_base,El Jadida,placebo,2020Q1,0.063,6.5074
+bati_base,El Jadida,placebo,2020Q2,0.0726,7.5339
+bati_base,El Jadida,placebo,2020Q3,0.2659,30.4582
+bati_base,El Jadida,placebo,2020Q4,0.0512,5.258
+bati_base,El Jadida,placebo,2021Q1,0.0267,2.7081
+bati_base,El Jadida,placebo,2021Q2,-0.0454,-4.4424
+bati_base,El Jadida,placebo,2021Q3,0.215,23.9888
+bati_base,El Jadida,placebo,2021Q4,0.086,8.9801
+bati_base,El Jadida,placebo,2022Q1,0.1297,13.8527
+bati_base,El Jadida,placebo,2022Q2,0.0092,0.9216
+bati_base,El Jadida,placebo,2022Q3,0.0867,9.0546
+bati_base,El Jadida,placebo,2022Q4,0.242,27.3752
+bati_base,El Jadida,placebo,2023Q1,0.0199,2.0088
+bati_base,El Jadida,placebo,2023Q2,0.1101,11.6404
+bati_base,El Jadida,placebo,2023Q3,0.1467,15.7964
+bati_base,El Jadida,placebo,2023Q4,0.0637,6.5775
+bati_base,El Jadida,placebo,2024Q1,0.0596,6.1368
+bati_base,El Jadida,placebo,2024Q2,0.0841,8.7725
+bati_base,El Jadida,placebo,2024Q3,0.2849,32.9689
+bati_base,El Jadida,placebo,2024Q4,0.0697,7.2177
+bati_base,El Jadida,placebo,2025Q1,0.2061,22.8866
+bati_base,El Jadida,placebo,2025Q2,0.2047,22.7126
+bati_base,El Jadida,placebo,2025Q3,0.4974,64.4375
+bati_base,El Jadida,placebo,2025Q4,0.2388,26.9745
+bati_base,El Jadida,placebo,2026Q1,0.0924,9.6808
+bati_base,El Jadida,placebo,2026Q2,0.0373,3.7987
+bati_base,El Jadida,placebo,2026Q3,0.3661,44.2107
+bati_base,Essaouira,placebo,2017Q1,0.148,15.9515
+bati_base,Essaouira,placebo,2017Q2,0.0975,10.2429
+bati_base,Essaouira,placebo,2017Q3,0.1933,21.3264
+bati_base,Essaouira,placebo,2017Q4,0.0933,9.7791
+bati_base,Essaouira,placebo,2018Q1,0.056,5.7641
+bati_base,Essaouira,placebo,2018Q2,0.0941,9.8652
+bati_base,Essaouira,placebo,2018Q3,0.0222,2.2417
+bati_base,Essaouira,placebo,2018Q4,0.1006,10.5805
+bati_base,Essaouira,placebo,2019Q1,-0.0329,-3.2333
+bati_base,Essaouira,placebo,2019Q2,0.0076,0.7641
+bati_base,Essaouira,placebo,2019Q3,0.0,0.0
+bati_base,Essaouira,placebo,2019Q4,0.0688,7.1247
+bati_base,Essaouira,placebo,2020Q1,0.0149,1.5021
+bati_base,Essaouira,placebo,2020Q2,0.1114,11.7821
+bati_base,Essaouira,placebo,2020Q3,-0.0567,-5.5086
+bati_base,Essaouira,placebo,2020Q4,0.0839,8.7468
+bati_base,Essaouira,placebo,2021Q1,-0.0488,-4.7636
+bati_base,Essaouira,placebo,2021Q2,0.0118,1.1914
+bati_base,Essaouira,placebo,2021Q3,0.1901,20.9372
+bati_base,Essaouira,placebo,2021Q4,0.0412,4.2037
+bati_base,Essaouira,placebo,2022Q1,-0.0262,-2.5892
+bati_base,Essaouira,placebo,2022Q2,-0.0771,-7.4223
+bati_base,Essaouira,placebo,2022Q3,0.0267,2.7037
+bati_base,Essaouira,placebo,2022Q4,0.2613,29.8632
+bati_base,Essaouira,placebo,2023Q1,-0.0854,-8.1829
+bati_base,Essaouira,placebo,2023Q2,0.115,12.1835
+bati_base,Essaouira,placebo,2023Q3,-0.0547,-5.3242
+bati_base,Essaouira,placebo,2023Q4,0.0487,4.9854
+bati_base,Essaouira,placebo,2024Q1,-0.082,-7.8759
+bati_base,Essaouira,placebo,2024Q2,0.1552,16.7909
+bati_base,Essaouira,placebo,2024Q3,0.024,2.4281
+bati_base,Essaouira,placebo,2024Q4,0.1122,11.8725
+bati_base,Essaouira,placebo,2025Q1,-0.0956,-9.119
+bati_base,Essaouira,placebo,2025Q2,0.0252,2.5498
+bati_base,Essaouira,placebo,2025Q3,0.3319,39.3565
+bati_base,Essaouira,placebo,2025Q4,0.2089,23.2372
+bati_base,Essaouira,placebo,2026Q1,0.0286,2.9009
+bati_base,Essaouira,placebo,2026Q2,0.1726,18.8388
+bati_base,Essaouira,placebo,2026Q3,-0.1995,-18.0831
+bati_base,Harhoura,placebo,2017Q1,0.3165,37.2296
+bati_base,Harhoura,placebo,2017Q2,0.3693,44.666
+bati_base,Harhoura,placebo,2017Q3,0.4534,57.3729
+bati_base,Harhoura,placebo,2017Q4,0.4713,60.2005
+bati_base,Harhoura,placebo,2018Q1,0.3337,39.6057
+bati_base,Harhoura,placebo,2018Q2,0.2909,33.7568
+bati_base,Harhoura,placebo,2018Q3,0.2304,25.9132
+bati_base,Harhoura,placebo,2018Q4,0.179,19.6043
+bati_base,Harhoura,placebo,2019Q1,0.2329,26.2236
+bati_base,Harhoura,placebo,2019Q2,0.3597,43.2843
+bati_base,Harhoura,placebo,2019Q3,0.0,0.0
+bati_base,Harhoura,placebo,2019Q4,0.5288,69.6857
+bati_base,Harhoura,placebo,2020Q1,-0.0682,-6.5956
+bati_base,Harhoura,placebo,2020Q2,0.2881,33.3865
+bati_base,Harhoura,placebo,2020Q3,0.2627,30.0398
+bati_base,Harhoura,placebo,2020Q4,0.5466,72.7332
+bati_base,Harhoura,placebo,2021Q1,0.2593,29.6044
+bati_base,Harhoura,placebo,2021Q2,0.2736,31.4666
+bati_base,Harhoura,placebo,2021Q3,0.2251,25.242
+bati_base,Harhoura,placebo,2021Q4,0.5325,70.3122
+bati_base,Harhoura,placebo,2022Q1,0.2953,34.3558
+bati_base,Harhoura,placebo,2022Q2,0.3977,48.839
+bati_base,Harhoura,placebo,2022Q3,0.1222,13.0008
+bati_base,Harhoura,placebo,2022Q4,0.0483,4.9465
+bati_base,Harhoura,placebo,2023Q1,0.2699,30.983
+bati_base,Harhoura,placebo,2023Q2,0.3658,44.1598
+bati_base,Harhoura,placebo,2023Q3,-0.0275,-2.7132
+bati_base,Harhoura,placebo,2023Q4,0.5009,65.0156
+bati_base,Harhoura,placebo,2024Q1,0.2744,31.5738
+bati_base,Harhoura,placebo,2024Q2,0.3634,43.8167
+bati_base,Harhoura,placebo,2024Q3,0.1628,17.6822
+bati_base,Harhoura,placebo,2024Q4,0.5939,81.1068
+bati_base,Harhoura,placebo,2025Q1,0.3963,48.6248
+bati_base,Harhoura,placebo,2025Q2,0.4205,52.2778
+bati_base,Harhoura,placebo,2025Q3,0.2104,23.4152
+bati_base,Harhoura,placebo,2025Q4,0.6488,91.3205
+bati_base,Harhoura,placebo,2026Q1,0.2576,29.3809
+bati_base,Harhoura,placebo,2026Q2,0.2788,32.1497
+bati_base,Harhoura,placebo,2026Q3,0.1144,12.1168
+bati_base,Larache,placebo,2017Q1,0.2759,31.7769
+bati_base,Larache,placebo,2017Q2,0.3242,38.294
+bati_base,Larache,placebo,2017Q3,0.3695,44.6975
+bati_base,Larache,placebo,2017Q4,0.3277,38.7782
+bati_base,Larache,placebo,2018Q1,0.2979,34.698
+bati_base,Larache,placebo,2018Q2,0.2574,29.3595
+bati_base,Larache,placebo,2018Q3,0.2338,26.3417
+bati_base,Larache,placebo,2018Q4,0.2563,29.219
+bati_base,Larache,placebo,2019Q1,0.328,38.8207
+bati_base,Larache,placebo,2019Q2,0.2655,30.4109
+bati_base,Larache,placebo,2019Q3,0.0,0.0
+bati_base,Larache,placebo,2019Q4,0.2047,22.7122
+bati_base,Larache,placebo,2020Q1,0.3366,40.013
+bati_base,Larache,placebo,2020Q2,0.2307,25.9459
+bati_base,Larache,placebo,2020Q3,0.2749,31.6405
+bati_base,Larache,placebo,2020Q4,0.2259,25.3442
+bati_base,Larache,placebo,2021Q1,0.3086,36.1576
+bati_base,Larache,placebo,2021Q2,0.156,16.8799
+bati_base,Larache,placebo,2021Q3,0.2014,22.3063
+bati_base,Larache,placebo,2021Q4,0.2285,25.6707
+bati_base,Larache,placebo,2022Q1,0.397,48.7416
+bati_base,Larache,placebo,2022Q2,0.309,36.2092
+bati_base,Larache,placebo,2022Q3,0.1131,11.9756
+bati_base,Larache,placebo,2022Q4,0.1165,12.3599
+bati_base,Larache,placebo,2023Q1,0.2564,29.2237
+bati_base,Larache,placebo,2023Q2,0.2732,31.4177
+bati_base,Larache,placebo,2023Q3,-0.0364,-3.5704
+bati_base,Larache,placebo,2023Q4,0.1671,18.1919
+bati_base,Larache,placebo,2024Q1,0.2852,33.0074
+bati_base,Larache,placebo,2024Q2,0.3154,37.0837
+bati_base,Larache,placebo,2024Q3,0.2145,23.9265
+bati_base,Larache,placebo,2024Q4,0.2447,27.7194
+bati_base,Larache,placebo,2025Q1,0.4091,50.5464
+bati_base,Larache,placebo,2025Q2,0.3622,43.6462
+bati_base,Larache,placebo,2025Q3,0.1937,21.3735
+bati_base,Larache,placebo,2025Q4,0.3286,38.9038
+bati_base,Larache,placebo,2026Q1,0.3302,39.1212
+bati_base,Larache,placebo,2026Q2,0.2068,22.9698
+bati_base,Larache,placebo,2026Q3,0.1095,11.574
+bati_base,Mehdia,placebo,2017Q1,0.2972,34.6131
+bati_base,Mehdia,placebo,2017Q2,0.3552,42.6511
+bati_base,Mehdia,placebo,2017Q3,0.4805,61.6818
+bati_base,Mehdia,placebo,2017Q4,0.4097,50.637
+bati_base,Mehdia,placebo,2018Q1,0.419,52.0467
+bati_base,Mehdia,placebo,2018Q2,0.3994,49.0949
+bati_base,Mehdia,placebo,2018Q3,0.3002,35.0185
+bati_base,Mehdia,placebo,2018Q4,0.3503,41.9448
+bati_base,Mehdia,placebo,2019Q1,0.2732,31.4219
+bati_base,Mehdia,placebo,2019Q2,0.3,34.9828
+bati_base,Mehdia,placebo,2019Q3,0.0,0.0
+bati_base,Mehdia,placebo,2019Q4,0.3036,35.4688
+bati_base,Mehdia,placebo,2020Q1,0.3226,38.0769
+bati_base,Mehdia,placebo,2020Q2,0.3184,37.4876
+bati_base,Mehdia,placebo,2020Q3,0.3821,46.5431
+bati_base,Mehdia,placebo,2020Q4,0.2971,34.6006
+bati_base,Mehdia,placebo,2021Q1,0.2993,34.8944
+bati_base,Mehdia,placebo,2021Q2,0.359,43.1886
+bati_base,Mehdia,placebo,2021Q3,0.3733,45.248
+bati_base,Mehdia,placebo,2021Q4,0.4751,60.8252
+bati_base,Mehdia,placebo,2022Q1,0.3704,44.8302
+bati_base,Mehdia,placebo,2022Q2,0.6083,83.7393
+bati_base,Mehdia,placebo,2022Q3,0.4708,60.1216
+bati_base,Mehdia,placebo,2022Q4,0.385,46.956
+bati_base,Mehdia,placebo,2023Q1,0.3669,44.3193
+bati_base,Mehdia,placebo,2023Q2,0.5798,78.5725
+bati_base,Mehdia,placebo,2023Q3,0.3996,49.117
+bati_base,Mehdia,placebo,2023Q4,0.494,63.8785
+bati_base,Mehdia,placebo,2024Q1,0.4156,51.5212
+bati_base,Mehdia,placebo,2024Q2,0.6653,94.5118
+bati_base,Mehdia,placebo,2024Q3,0.6847,98.309
+bati_base,Mehdia,placebo,2024Q4,0.5501,73.3499
+bati_base,Mehdia,placebo,2025Q1,0.5885,80.1304
+bati_base,Mehdia,placebo,2025Q2,0.3815,46.4446
+bati_base,Mehdia,placebo,2025Q3,0.6981,100.9886
+bati_base,Mehdia,placebo,2025Q4,0.6509,91.7308
+bati_base,Mehdia,placebo,2026Q1,0.4398,55.2335
+bati_base,Mehdia,placebo,2026Q2,0.5769,78.0553
+bati_base,Mehdia,placebo,2026Q3,0.5768,78.0261
+bati_base,Mirleft,placebo,2017Q1,-2.6674,-93.0566
+bati_base,Mirleft,placebo,2017Q2,-3.1882,-95.8755
+bati_base,Mirleft,placebo,2017Q3,-3.1633,-95.7716
+bati_base,Mirleft,placebo,2017Q4,-3.2411,-96.0881
+bati_base,Mirleft,placebo,2018Q1,-3.1054,-95.5194
+bati_base,Mirleft,placebo,2018Q2,-2.6914,-93.2217
+bati_base,Mirleft,placebo,2018Q3,-2.7224,-93.4286
+bati_base,Mirleft,placebo,2018Q4,-2.6581,-92.992
+bati_base,Mirleft,placebo,2019Q1,-2.4202,-91.11
+bati_base,Mirleft,placebo,2019Q2,-3.2131,-95.9767
+bati_base,Mirleft,placebo,2019Q3,0.0,0.0
+bati_base,Mirleft,placebo,2019Q4,-3.0277,-95.1572
+bati_base,Mirleft,placebo,2020Q1,-2.9233,-94.6244
+bati_base,Mirleft,placebo,2020Q2,-3.1489,-95.7102
+bati_base,Mirleft,placebo,2020Q3,-3.7847,-97.7284
+bati_base,Mirleft,placebo,2020Q4,-2.9579,-94.8074
+bati_base,Mirleft,placebo,2021Q1,-2.4907,-91.7148
+bati_base,Mirleft,placebo,2021Q2,-2.7081,-93.3336
+bati_base,Mirleft,placebo,2021Q3,-3.2022,-95.9325
+bati_base,Mirleft,placebo,2021Q4,-3.5395,-97.0972
+bati_base,Mirleft,placebo,2022Q1,-3.8342,-97.8381
+bati_base,Mirleft,placebo,2022Q2,-3.7369,-97.6172
+bati_base,Mirleft,placebo,2022Q3,-1.8131,-83.6857
+bati_base,Mirleft,placebo,2022Q4,-2.986,-94.9512
+bati_base,Mirleft,placebo,2023Q1,-3.0145,-95.0928
+bati_base,Mirleft,placebo,2023Q2,-3.5275,-97.0621
+bati_base,Mirleft,placebo,2023Q3,-1.1484,-68.2858
+bati_base,Mirleft,placebo,2023Q4,-3.4501,-96.8257
+bati_base,Mirleft,placebo,2024Q1,-3.5072,-97.0018
+bati_base,Mirleft,placebo,2024Q2,-4.7733,-99.1548
+bati_base,Mirleft,placebo,2024Q3,-3.8048,-97.7736
+bati_base,Mirleft,placebo,2024Q4,-4.305,-98.6499
+bati_base,Mirleft,placebo,2025Q1,-4.7027,-99.0929
+bati_base,Mirleft,placebo,2025Q2,-4.9124,-99.2645
+bati_base,Mirleft,placebo,2025Q3,-5.0035,-99.3285
+bati_base,Mirleft,placebo,2025Q4,-5.1777,-99.4359
+bati_base,Mirleft,placebo,2026Q1,-2.9861,-94.9515
+bati_base,Mirleft,placebo,2026Q2,-3.3791,-96.5922
+bati_base,Mirleft,placebo,2026Q3,-3.6848,-97.4897
+bati_base,Moulay Bousselham,placebo,2017Q1,0.3356,39.8811
+bati_base,Moulay Bousselham,placebo,2017Q2,0.2539,28.9055
+bati_base,Moulay Bousselham,placebo,2017Q3,0.3425,40.8459
+bati_base,Moulay Bousselham,placebo,2017Q4,0.2854,33.0239
+bati_base,Moulay Bousselham,placebo,2018Q1,0.259,29.5631
+bati_base,Moulay Bousselham,placebo,2018Q2,0.2954,34.3644
+bati_base,Moulay Bousselham,placebo,2018Q3,0.2301,25.8688
+bati_base,Moulay Bousselham,placebo,2018Q4,0.2687,30.8199
+bati_base,Moulay Bousselham,placebo,2019Q1,0.3628,43.7325
+bati_base,Moulay Bousselham,placebo,2019Q2,0.3011,35.1291
+bati_base,Moulay Bousselham,placebo,2019Q3,0.0,0.0
+bati_base,Moulay Bousselham,placebo,2019Q4,0.1212,12.8803
+bati_base,Moulay Bousselham,placebo,2020Q1,0.4083,50.4241
+bati_base,Moulay Bousselham,placebo,2020Q2,0.2491,28.2867
+bati_base,Moulay Bousselham,placebo,2020Q3,0.308,36.0746
+bati_base,Moulay Bousselham,placebo,2020Q4,0.238,26.8688
+bati_base,Moulay Bousselham,placebo,2021Q1,0.1883,20.7183
+bati_base,Moulay Bousselham,placebo,2021Q2,0.4077,50.3305
+bati_base,Moulay Bousselham,placebo,2021Q3,0.208,23.1186
+bati_base,Moulay Bousselham,placebo,2021Q4,0.2738,31.4909
+bati_base,Moulay Bousselham,placebo,2022Q1,0.4295,53.6546
+bati_base,Moulay Bousselham,placebo,2022Q2,0.3793,46.1312
+bati_base,Moulay Bousselham,placebo,2022Q3,0.1114,11.7797
+bati_base,Moulay Bousselham,placebo,2022Q4,-0.0776,-7.4644
+bati_base,Moulay Bousselham,placebo,2023Q1,0.3548,42.5884
+bati_base,Moulay Bousselham,placebo,2023Q2,0.357,42.9054
+bati_base,Moulay Bousselham,placebo,2023Q3,0.0263,2.663
+bati_base,Moulay Bousselham,placebo,2023Q4,0.2486,28.229
+bati_base,Moulay Bousselham,placebo,2024Q1,0.3861,47.1297
+bati_base,Moulay Bousselham,placebo,2024Q2,0.4591,58.2718
+bati_base,Moulay Bousselham,placebo,2024Q3,0.2444,27.6829
+bati_base,Moulay Bousselham,placebo,2024Q4,0.3237,38.2222
+bati_base,Moulay Bousselham,placebo,2025Q1,0.4452,56.0815
+bati_base,Moulay Bousselham,placebo,2025Q2,0.5305,69.9864
+bati_base,Moulay Bousselham,placebo,2025Q3,0.2935,34.1104
+bati_base,Moulay Bousselham,placebo,2025Q4,0.3613,43.5185
+bati_base,Moulay Bousselham,placebo,2026Q1,0.3189,37.5559
+bati_base,Moulay Bousselham,placebo,2026Q2,0.3666,44.2806
+bati_base,Moulay Bousselham,placebo,2026Q3,0.2127,23.7062
+bati_base,Oualidia,placebo,2017Q1,-0.1328,-12.433
+bati_base,Oualidia,placebo,2017Q2,0.1448,15.5795
+bati_base,Oualidia,placebo,2017Q3,-0.2149,-19.3383
+bati_base,Oualidia,placebo,2017Q4,0.1039,10.9491
+bati_base,Oualidia,placebo,2018Q1,0.3445,41.1347
+bati_base,Oualidia,placebo,2018Q2,0.1221,12.9813
+bati_base,Oualidia,placebo,2018Q3,0.3591,43.2017
+bati_base,Oualidia,placebo,2018Q4,0.1625,17.641
+bati_base,Oualidia,placebo,2019Q1,0.2996,34.9337
+bati_base,Oualidia,placebo,2019Q2,0.0479,4.9074
+bati_base,Oualidia,placebo,2019Q3,0.0,0.0
+bati_base,Oualidia,placebo,2019Q4,0.0127,1.2765
+bati_base,Oualidia,placebo,2020Q1,0.3993,49.0829
+bati_base,Oualidia,placebo,2020Q2,0.149,16.0627
+bati_base,Oualidia,placebo,2020Q3,0.5684,76.5364
+bati_base,Oualidia,placebo,2020Q4,0.2234,25.0273
+bati_base,Oualidia,placebo,2021Q1,0.2391,27.012
+bati_base,Oualidia,placebo,2021Q2,-0.0957,-9.1224
+bati_base,Oualidia,placebo,2021Q3,0.2513,28.5704
+bati_base,Oualidia,placebo,2021Q4,0.1757,19.206
+bati_base,Oualidia,placebo,2022Q1,0.3895,47.6186
+bati_base,Oualidia,placebo,2022Q2,-0.0995,-9.4726
+bati_base,Oualidia,placebo,2022Q3,-0.4966,-39.1431
+bati_base,Oualidia,placebo,2022Q4,-0.0409,-4.0087
+bati_base,Oualidia,placebo,2023Q1,0.2129,23.7215
+bati_base,Oualidia,placebo,2023Q2,-0.5806,-44.0448
+bati_base,Oualidia,placebo,2023Q3,-0.0526,-5.1238
+bati_base,Oualidia,placebo,2023Q4,0.0606,6.251
+bati_base,Oualidia,placebo,2024Q1,0.3064,35.8501
+bati_base,Oualidia,placebo,2024Q2,-0.0017,-0.1665
+bati_base,Oualidia,placebo,2024Q3,0.2744,31.5713
+bati_base,Oualidia,placebo,2024Q4,0.192,21.173
+bati_base,Oualidia,placebo,2025Q1,0.258,29.435
+bati_base,Oualidia,placebo,2025Q2,-0.1753,-16.0834
+bati_base,Oualidia,placebo,2025Q3,0.399,49.0359
+bati_base,Oualidia,placebo,2025Q4,0.0396,4.0367
+bati_base,Oualidia,placebo,2026Q1,0.0228,2.311
+bati_base,Oualidia,placebo,2026Q2,-0.123,-11.5711
+bati_base,Oualidia,placebo,2026Q3,0.6553,92.58
+bati_base,Oued Laou,placebo,2017Q1,0.3968,48.7037
+bati_base,Oued Laou,placebo,2017Q2,0.3978,48.851
+bati_base,Oued Laou,placebo,2017Q3,0.5287,69.6747
+bati_base,Oued Laou,placebo,2017Q4,0.4291,53.5949
+bati_base,Oued Laou,placebo,2018Q1,0.3881,47.4207
+bati_base,Oued Laou,placebo,2018Q2,0.3965,48.6541
+bati_base,Oued Laou,placebo,2018Q3,0.2903,33.6782
+bati_base,Oued Laou,placebo,2018Q4,0.3685,44.5604
+bati_base,Oued Laou,placebo,2019Q1,0.2876,33.3246
+bati_base,Oued Laou,placebo,2019Q2,0.3805,46.3044
+bati_base,Oued Laou,placebo,2019Q3,0.0,0.0
+bati_base,Oued Laou,placebo,2019Q4,0.3043,35.563
+bati_base,Oued Laou,placebo,2020Q1,0.3287,38.9223
+bati_base,Oued Laou,placebo,2020Q2,0.3697,44.7309
+bati_base,Oued Laou,placebo,2020Q3,0.3513,42.0918
+bati_base,Oued Laou,placebo,2020Q4,0.3258,38.5093
+bati_base,Oued Laou,placebo,2021Q1,0.2961,34.4586
+bati_base,Oued Laou,placebo,2021Q2,0.2849,32.9609
+bati_base,Oued Laou,placebo,2021Q3,0.2284,25.66
+bati_base,Oued Laou,placebo,2021Q4,0.2148,23.9675
+bati_base,Oued Laou,placebo,2022Q1,0.1808,19.8171
+bati_base,Oued Laou,placebo,2022Q2,0.3584,43.0991
+bati_base,Oued Laou,placebo,2022Q3,0.105,11.075
+bati_base,Oued Laou,placebo,2022Q4,0.2399,27.1143
+bati_base,Oued Laou,placebo,2023Q1,0.1685,18.3563
+bati_base,Oued Laou,placebo,2023Q2,0.4227,52.6029
+bati_base,Oued Laou,placebo,2023Q3,0.0216,2.1885
+bati_base,Oued Laou,placebo,2023Q4,0.1831,20.0887
+bati_base,Oued Laou,placebo,2024Q1,0.1869,20.5448
+bati_base,Oued Laou,placebo,2024Q2,0.3097,36.3068
+bati_base,Oued Laou,placebo,2024Q3,0.1247,13.2831
+bati_base,Oued Laou,placebo,2024Q4,0.2696,30.9388
+bati_base,Oued Laou,placebo,2025Q1,0.2655,30.4054
+bati_base,Oued Laou,placebo,2025Q2,0.3718,45.0357
+bati_base,Oued Laou,placebo,2025Q3,0.1194,12.687
+bati_base,Oued Laou,placebo,2025Q4,0.2862,33.1337
+bati_base,Oued Laou,placebo,2026Q1,0.1223,13.0046
+bati_base,Oued Laou,placebo,2026Q2,0.289,33.5087
+bati_base,Oued Laou,placebo,2026Q3,0.1195,12.6926
+bati_base,Skhirate,placebo,2017Q1,0.2761,31.7934
+bati_base,Skhirate,placebo,2017Q2,0.3072,35.9655
+bati_base,Skhirate,placebo,2017Q3,0.4117,50.9321
+bati_base,Skhirate,placebo,2017Q4,0.3307,39.1897
+bati_base,Skhirate,placebo,2018Q1,0.2763,31.8213
+bati_base,Skhirate,placebo,2018Q2,0.2659,30.4626
+bati_base,Skhirate,placebo,2018Q3,0.1854,20.3687
+bati_base,Skhirate,placebo,2018Q4,0.2449,27.7542
+bati_base,Skhirate,placebo,2019Q1,0.1679,18.2873
+bati_base,Skhirate,placebo,2019Q2,0.475,60.7989
+bati_base,Skhirate,placebo,2019Q3,0.0,0.0
+bati_base,Skhirate,placebo,2019Q4,0.3078,36.0416
+bati_base,Skhirate,placebo,2020Q1,0.1599,17.3429
+bati_base,Skhirate,placebo,2020Q2,0.4708,60.1248
+bati_base,Skhirate,placebo,2020Q3,0.2126,23.6907
+bati_base,Skhirate,placebo,2020Q4,0.257,29.3059
+bati_base,Skhirate,placebo,2021Q1,0.2175,24.3016
+bati_base,Skhirate,placebo,2021Q2,0.4756,60.8928
+bati_base,Skhirate,placebo,2021Q3,0.3176,37.3815
+bati_base,Skhirate,placebo,2021Q4,0.4123,51.0328
+bati_base,Skhirate,placebo,2022Q1,0.2791,32.1978
+bati_base,Skhirate,placebo,2022Q2,0.6281,87.4051
+bati_base,Skhirate,placebo,2022Q3,0.2705,31.0568
+bati_base,Skhirate,placebo,2022Q4,0.2887,33.4682
+bati_base,Skhirate,placebo,2023Q1,0.4006,49.2735
+bati_base,Skhirate,placebo,2023Q2,0.4846,62.3445
+bati_base,Skhirate,placebo,2023Q3,0.1575,17.0634
+bati_base,Skhirate,placebo,2023Q4,0.5013,65.0929
+bati_base,Skhirate,placebo,2024Q1,0.3968,48.7072
+bati_base,Skhirate,placebo,2024Q2,0.6893,99.2269
+bati_base,Skhirate,placebo,2024Q3,0.4197,52.15
+bati_base,Skhirate,placebo,2024Q4,0.5598,75.0243
+bati_base,Skhirate,placebo,2025Q1,0.5146,67.2993
+bati_base,Skhirate,placebo,2025Q2,0.7605,113.94
+bati_base,Skhirate,placebo,2025Q3,0.416,51.5863
+bati_base,Skhirate,placebo,2025Q4,0.5896,80.3307
+bati_base,Skhirate,placebo,2026Q1,0.0935,9.8001
+bati_base,Skhirate,placebo,2026Q2,0.4411,55.4365
+bati_base,Skhirate,placebo,2026Q3,0.3099,36.334
+bati_base,Fnideq,traitee,2017Q1,0.2964,34.4944
+bati_base,Fnideq,traitee,2017Q2,0.2828,32.6889
+bati_base,Fnideq,traitee,2017Q3,0.3919,47.9814
+bati_base,Fnideq,traitee,2017Q4,0.3281,38.8268
+bati_base,Fnideq,traitee,2018Q1,0.3275,38.7457
+bati_base,Fnideq,traitee,2018Q2,0.3462,41.3751
+bati_base,Fnideq,traitee,2018Q3,0.2614,29.881
+bati_base,Fnideq,traitee,2018Q4,0.3069,35.9244
+bati_base,Fnideq,traitee,2019Q1,0.2685,30.7971
+bati_base,Fnideq,traitee,2019Q2,0.4017,49.4304
+bati_base,Fnideq,traitee,2019Q3,0.0,0.0
+bati_base,Fnideq,traitee,2019Q4,0.2647,30.2978
+bati_base,Fnideq,traitee,2020Q1,0.2913,33.8195
+bati_base,Fnideq,traitee,2020Q2,0.3982,48.9123
+bati_base,Fnideq,traitee,2020Q3,0.3355,39.8691
+bati_base,Fnideq,traitee,2020Q4,0.2262,25.3817
+bati_base,Fnideq,traitee,2021Q1,0.2086,23.1902
+bati_base,Fnideq,traitee,2021Q2,0.3876,47.3449
+bati_base,Fnideq,traitee,2021Q3,0.0828,8.6347
+bati_base,Fnideq,traitee,2021Q4,0.1683,18.3315
+bati_base,Fnideq,traitee,2022Q1,0.2665,30.5353
+bati_base,Fnideq,traitee,2022Q2,0.3686,44.5691
+bati_base,Fnideq,traitee,2022Q3,0.0176,1.7783
+bati_base,Fnideq,traitee,2022Q4,0.1422,15.2763
+bati_base,Fnideq,traitee,2023Q1,0.1182,12.5498
+bati_base,Fnideq,traitee,2023Q2,0.4381,54.9708
+bati_base,Fnideq,traitee,2023Q3,0.013,1.3046
+bati_base,Fnideq,traitee,2023Q4,0.1889,20.7879
+bati_base,Fnideq,traitee,2024Q1,0.1514,16.3481
+bati_base,Fnideq,traitee,2024Q2,0.4018,49.446
+bati_base,Fnideq,traitee,2024Q3,0.2084,23.172
+bati_base,Fnideq,traitee,2024Q4,0.2713,31.1625
+bati_base,Fnideq,traitee,2025Q1,0.222,24.8516
+bati_base,Fnideq,traitee,2025Q2,0.4575,58.0047
+bati_base,Fnideq,traitee,2025Q3,0.249,28.2704
+bati_base,Fnideq,traitee,2025Q4,0.2761,31.8034
+bati_base,Fnideq,traitee,2026Q1,0.16,17.3475
+bati_base,Fnideq,traitee,2026Q2,0.2762,31.8055
+bati_base,Fnideq,traitee,2026Q3,0.1364,14.609
+bati_base,M'diq,traitee,2017Q1,0.2583,29.4691
+bati_base,M'diq,traitee,2017Q2,0.2354,26.5422
+bati_base,M'diq,traitee,2017Q3,0.3462,41.3666
+bati_base,M'diq,traitee,2017Q4,0.3236,38.2154
+bati_base,M'diq,traitee,2018Q1,0.3327,39.4776
+bati_base,M'diq,traitee,2018Q2,0.3569,42.8825
+bati_base,M'diq,traitee,2018Q3,0.2717,31.2226
+bati_base,M'diq,traitee,2018Q4,0.2793,32.2201
+bati_base,M'diq,traitee,2019Q1,0.265,30.3479
+bati_base,M'diq,traitee,2019Q2,0.4026,49.5753
+bati_base,M'diq,traitee,2019Q3,0.0,0.0
+bati_base,M'diq,traitee,2019Q4,0.2539,28.8983
+bati_base,M'diq,traitee,2020Q1,0.297,34.5797
+bati_base,M'diq,traitee,2020Q2,0.4073,50.2681
+bati_base,M'diq,traitee,2020Q3,0.3502,41.9289
+bati_base,M'diq,traitee,2020Q4,0.253,28.7876
+bati_base,M'diq,traitee,2021Q1,0.2442,27.6628
+bati_base,M'diq,traitee,2021Q2,0.341,40.6328
+bati_base,M'diq,traitee,2021Q3,0.198,21.9012
+bati_base,M'diq,traitee,2021Q4,0.2426,27.4566
+bati_base,M'diq,traitee,2022Q1,0.3045,35.5968
+bati_base,M'diq,traitee,2022Q2,0.4215,52.428
+bati_base,M'diq,traitee,2022Q3,0.1076,11.3592
+bati_base,M'diq,traitee,2022Q4,0.0513,5.2626
+bati_base,M'diq,traitee,2023Q1,0.1581,17.1242
+bati_base,M'diq,traitee,2023Q2,0.4695,59.9215
+bati_base,M'diq,traitee,2023Q3,0.0829,8.6475
+bati_base,M'diq,traitee,2023Q4,0.1753,19.164
+bati_base,M'diq,traitee,2024Q1,0.0958,10.0581
+bati_base,M'diq,traitee,2024Q2,0.4602,58.4388
+bati_base,M'diq,traitee,2024Q3,0.2714,31.1748
+bati_base,M'diq,traitee,2024Q4,0.206,22.8787
+bati_base,M'diq,traitee,2025Q1,0.2918,33.8816
+bati_base,M'diq,traitee,2025Q2,0.5313,70.1163
+bati_base,M'diq,traitee,2025Q3,0.327,38.6805
+bati_base,M'diq,traitee,2025Q4,0.3309,39.2244
+bati_base,M'diq,traitee,2026Q1,0.2388,26.9766
+bati_base,M'diq,traitee,2026Q2,0.3764,45.6972
+bati_base,M'diq,traitee,2026Q3,0.2057,22.8335
+bati_base,Martil,traitee,2017Q1,0.2459,27.8763
+bati_base,Martil,traitee,2017Q2,0.2404,27.1794
+bati_base,Martil,traitee,2017Q3,0.3825,46.5922
+bati_base,Martil,traitee,2017Q4,0.3317,39.3373
+bati_base,Martil,traitee,2018Q1,0.3307,39.1985
+bati_base,Martil,traitee,2018Q2,0.3396,40.442
+bati_base,Martil,traitee,2018Q3,0.2254,25.2771
+bati_base,Martil,traitee,2018Q4,0.2571,29.3118
+bati_base,Martil,traitee,2019Q1,0.2545,28.9795
+bati_base,Martil,traitee,2019Q2,0.4149,51.4279
+bati_base,Martil,traitee,2019Q3,0.0,0.0
+bati_base,Martil,traitee,2019Q4,0.2746,31.5946
+bati_base,Martil,traitee,2020Q1,0.3241,38.2777
+bati_base,Martil,traitee,2020Q2,0.4022,49.518
+bati_base,Martil,traitee,2020Q3,0.3481,41.6441
+bati_base,Martil,traitee,2020Q4,0.2726,31.332
+bati_base,Martil,traitee,2021Q1,0.2708,31.1026
+bati_base,Martil,traitee,2021Q2,0.3532,42.3572
+bati_base,Martil,traitee,2021Q3,0.2508,28.5117
+bati_base,Martil,traitee,2021Q4,0.2768,31.8921
+bati_base,Martil,traitee,2022Q1,0.3714,44.9751
+bati_base,Martil,traitee,2022Q2,0.4606,58.5048
+bati_base,Martil,traitee,2022Q3,0.1865,20.4966
+bati_base,Martil,traitee,2022Q4,0.2675,30.6631
+bati_base,Martil,traitee,2023Q1,0.2391,27.0126
+bati_base,Martil,traitee,2023Q2,0.5346,70.6748
+bati_base,Martil,traitee,2023Q3,0.0965,10.1341
+bati_base,Martil,traitee,2023Q4,0.2759,31.7747
+bati_base,Martil,traitee,2024Q1,0.3205,37.7838
+bati_base,Martil,traitee,2024Q2,0.5083,66.2424
+bati_base,Martil,traitee,2024Q3,0.3048,35.6393
+bati_base,Martil,traitee,2024Q4,0.3467,41.4381
+bati_base,Martil,traitee,2025Q1,0.4275,53.3495
+bati_base,Martil,traitee,2025Q2,0.5759,77.8713
+bati_base,Martil,traitee,2025Q3,0.3775,45.8672
+bati_base,Martil,traitee,2025Q4,0.4655,59.276
+bati_base,Martil,traitee,2026Q1,0.3556,42.7007
+bati_base,Martil,traitee,2026Q2,0.4719,60.3061
+bati_base,Martil,traitee,2026Q3,0.2769,31.9043
