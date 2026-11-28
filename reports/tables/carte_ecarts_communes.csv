@@ -1,0 +1,14 @@
+mesure,commune,ecart_phase4_pct,rang_unilateral,n_unites,p_unilateral,ecart_pixels_median_pct,n_pixels
+elargi,Fnideq,-49.23,1,21,0.0476,,
+elargi,M'diq,-45.33,1,21,0.0476,,
+elargi,Martil,-43.11,1,21,0.0476,,
+bam_depots,Fnideq,-23.43,2,16,0.125,,
+bam_depots,M'diq,-8.58,3,16,0.1875,,
+bam_depots,Martil,-28.32,2,16,0.125,,
+kalman,Fnideq,-34.78,1,16,0.0625,,
+kalman,M'diq,-20.12,3,16,0.1875,,
+kalman,Martil,-25.9,1,16,0.0625,,
+pixels_lumiere,Alliyene,,,,,20.13,446
+pixels_lumiere,Fnideq,,,,,-40.71,159
+pixels_lumiere,M'diq,,,,,-28.17,295
+pixels_lumiere,Martil,,,,,-41.55,179

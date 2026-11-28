@@ -1025,6 +1025,44 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Fnideq était déjà sous ses niveaux de 2017-2018 avant la rupture** (−17 % face aux donneuses, −10 % seule). C'est cohérent avec le déclin progressif vu en D17 et avec les quotas de 2017-2018, qui touchent aussi l'année de référence.
   - **Le saut nuit par nuit (−9 % à −13 %) est plus petit que la chute mensuelle de D6** (indice NOAA de 102 en octobre à 73 en novembre 2019). Les deux produits diffèrent : Black Marble est corrigé de la lune et de l'angle de visée, et D14 et D18 trouvaient déjà des baisses plus faibles avec Black Marble. **Cette analyse sert à dater la rupture, pas à mesurer son ampleur,** qui reste celle du contrôle synthétique (D15, D18).
 
+## D25 (28/11/2026, Zakariae, tâche 17 d'Adam) : cartes des écarts par commune et pixel par pixel
+
+- **Pourquoi :** c'est un engagement de la fiche de mi-parcours (« cartes des écarts par commune, figures finales », 30/11). Les cartes servent au rapport, aux slides et au tableau de bord.
+- **Nature :** des figures descriptives, construites sur des résultats déjà publiés ou sur des données déjà versionnées. **Aucun nouveau test**, donc aucune règle à pousser avant le calcul.
+- **Carte 1, écart par commune (figure 13) :** trois panneaux, un par mesure de l'activité.
+  - **Lumières :** contrôle synthétique de D15 (20 donneuses).
+  - **Dépôts bancaires :** contrôle synthétique de D16 (15 donneuses).
+  - **Activité fusionnée :** contrôle synthétique sur l'indice du filtre de Kalman (D19).
+  - **Valeur montrée :** l'écart à la synthétique pendant la phase 4 (réouverture et zones d'activités, depuis mai 2022), en % de la synthétique. C'est la question « six ans après ». On y ajoute le rang au test unilatéral, tel que publié.
+  - Fnideq, M'diq et Martil sont colorées. Alliyene (traitée, sans contrôle synthétique) et Tétouan (voisine exclue, D4) sont en gris, marquées « non estimée ».
+  - Les tables `sc_phases_*.csv` et `sc_placebos_*.csv` sont relues, rien n'est recalculé.
+- **Carte 2, pixel par pixel (figure 14) :** les 1 079 pixels éclairés des quatre communes traitées (D21).
+  - Pour chaque pixel : indice de D7 (base 2014-2018, même mois calendaire). Un mois sans observation (`cf_cvg` = 0) est vide.
+  - Ensuite, ln(moyenne de l'indice de mai 2022 à septembre 2026 ÷ moyenne de janvier 2014 à septembre 2019). On retire la médiane de la même quantité chez les 20 donneuses de D15, calculée sur leur indice par commune.
+  - Résultat : l'écart de chaque pixel à l'évolution médiane des donneuses, en %.
+  - **Limite :** un pixel est comparé à des communes entières. La carte montre **où** la lumière a le plus baissé, pas un effet causal par pixel. Le halo de Sebta (D22) et les LED (D20) y sont visibles sans être corrigés.
+- **Couleurs :** palette divergente, orange pour une baisse, bleu pour une hausse, gris au centre (0).
+- **Fichiers :** `src/viz/cartes_ecarts.py` → `reports/figures/13_carte_ecarts_communes.png`, `14_carte_ecarts_pixels.png` et `reports/tables/carte_ecarts_communes.csv`.
+
+**Ce que montrent les cartes** (28/11/2026) :
+
+- **Par commune, phase 4 :** relecture des résultats déjà publiés.
+
+  | Commune | Lumières (D15) | Dépôts (D16) | Activité fusionnée (D19) |
+  |---|---|---|---|
+  | Fnideq | −49 %, 1ʳᵉ sur 21 | −23 %, 2ᵉ sur 16 | −35 %, 1ʳᵉ sur 16 |
+  | M'diq | −45 %, 1ʳᵉ sur 21 | −9 %, 3ᵉ sur 16 | −20 %, 3ᵉ sur 16 |
+  | Martil | −43 %, 1ʳᵉ sur 21 | −28 %, 2ᵉ sur 16 | −26 %, 1ʳᵉ sur 16 |
+
+  - Fnideq est la plus touchée dans les lumières et dans l'activité fusionnée. Martil la dépasse dans les dépôts.
+  - M'diq est la moins touchée dès qu'on sort de la lumière seule. C'est la lecture de H2 retenue en D16 et D17.
+- **Pixel par pixel :** la lumière médiane des 20 donneuses progresse de 35 % entre 2014-2019 et mai 2022-septembre 2026.
+  - Face à cette évolution, le pixel médian recule de 41 % à Fnideq, de 42 % à Martil et de 28 % à M'diq.
+  - **Il progresse de 20 % à Alliyene**, la commune rurale de l'intérieur. La cause n'est pas connue.
+  - **À Fnideq, les baisses les plus fortes sont dans le centre et le sud de la ville.** Le nord, près de la ZAEF et de la frontière, mêle baisses et hausses, comme en D21 et D22.
+  - À M'diq, la baisse suit la côte. À Martil, elle couvre toute la ville.
+- **Reste de la tâche 17 :** la validation du contour de Haidara (`validee = false`) revient à l'équipe. Sur l'image Sentinel-2 de l'été 2025 (figure 04), les bâtiments sont à l'intérieur du contour.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

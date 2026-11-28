@@ -165,6 +165,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **28/11 : halo de Sebta (D22).** Sans les pixels à moins de 2 km de la frontière, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart plus grand (−46 % contre −42 %). La bande frontalière, elle, ne baisse que de 15 %. Le décrochage n'est pas un effet de la lumière de Sebta.
 - **28/11 : H4 (D23).** La pauvreté multidimensionnelle de Fnideq baisse presque comme celle des donneuses (−30 %, 8ᵉ sur 21) : H4 n'est pas confirmée par cet indicateur. Sa population stagne (−0,2 % en dix ans, 3ᵉ plus faible sur 21) et sa vulnérabilité baisse peu (3ᵉ sur 21), sans être significatives (p = 0,14). L'emploi par commune reste à obtenir.
 - **28/11 : date de la rupture (D24).** Black Marble nuit par nuit : la lumière de Fnideq décroche fin octobre 2019 (le 26, intervalle à 90 % du 25 septembre au 12 décembre), quelques semaines après la fermeture du passage le 9 octobre, et pas fin août. La date de D5 est confirmée.
+- **28/11 : cartes des écarts (D25).** Par commune (lumières, dépôts, activité fusionnée) et pixel par pixel. À Fnideq, la lumière baisse surtout dans le centre et le sud de la ville ; Alliyene, commune rurale de l'intérieur, progresse.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -201,7 +202,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 14 | Camions détectés sur Sentinel-2 (méthode Fisser 2022) sur la N13, la N16 et l'accès à Bab Sebta | Un flux, pas un stock : vrai test face aux LED |
 | 15 | NO₂ TROPOMI, 2018-2019 contre 2022-2025, par préfecture | Description complémentaire |
 | 16 | Dater le passage aux LED dans la presse locale (Fnideq, M'diq, Martil, Tétouan) | Trancher la piste LED, surtout pour M'diq. **Fait (D20, par Zakariae)** : LED à Fnideq à partir de novembre 2022, à Martil à partir de juin 2023, rien pour M'diq |
-| 17 | Contour de Haidara à valider ; cartes des écarts par commune ; figures finales | Engagements de la fiche |
+| 17 | Contour de Haidara à valider ; cartes des écarts par commune ; figures finales | Engagements de la fiche. **Cartes faites (D25, par Zakariae)** : figures 13 (par commune, trois mesures) et 14 (pixel par pixel) ; le contour de Haidara reste à valider par l'équipe |
 | 32 | Choisir le masque par les données, comme Roberts (2021) : comparer le masque des pixels éclairés (D2) à un masque de bâti (Dynamic World) et à un masque de population (GHS-POP), et garder celui qui colle le mieux aux dépôts et au RGPH | Moins de bruit ; un masque de bâti retire l'éclairage des routes, là où Martil est passé aux LED (D20) |
 | 35 | Effet de proximité de la zone d'activités (idée de Muhwezi et al. 2021) : évolution de la lumière pixel par pixel dans Fnideq après 2022, selon la distance à la ZAEF et à Haidara | Premier test direct de la reconversion (H3) à l'intérieur de Fnideq ; à faire avec la tâche 9. **Fait (D21, par Zakariae)** : aucun gain de lumière autour de Haidara (p = 0,63) ; +29 % autour de la ZAEF (p = 0,10), mêlé à la réouverture de Bab Sebta à 0,95 km |
 

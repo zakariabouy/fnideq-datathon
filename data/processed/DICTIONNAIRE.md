@@ -542,3 +542,18 @@ Produits par `python -m src.causal.rupture_quotidienne` (docs/DECISIONS.md, D24)
 | `saut_pct` | réel | 100 × (e^(`moyenne_apres` − `moyenne_avant`) − 1). |
 | `ssr_min` | réel | Somme des carrés des résidus à la date estimée. |
 | `ssr_2019-08-31_rel`, `ssr_2019-10-09_rel`, `ssr_2019-10-16_rel` | réel | Somme des carrés des résidus si la rupture est placée aux dates des sources, divisée par `ssr_min` (1 = aussi bien que la meilleure date). |
+
+---
+
+## `reports/tables/carte_ecarts_communes.csv` : écarts par commune, pour les cartes et le tableau de bord
+
+Produit par `python -m src.viz.cartes_ecarts` (docs/DECISIONS.md, D25). Une ligne par mesure et par commune.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `mesure` | texte | `elargi` (lumières, contrôle synthétique de D15), `bam_depots` (dépôts, D16), `kalman` (activité fusionnée, D19) ou `pixels_lumiere` (carte pixel par pixel). |
+| `commune` | texte | Commune traitée (et Alliyene pour `pixels_lumiere`). |
+| `ecart_phase4_pct` | réel | Écart à la synthétique pendant la phase 4 (depuis mai 2022), en % de la synthétique (tables `sc_phases_*.csv`). |
+| `rang_unilateral`, `n_unites`, `p_unilateral` | entier, entier, réel | Rang au test unilatéral, nombre d'unités et p, tels que publiés (`sc_placebos_*.csv`). |
+| `ecart_pixels_median_pct` | réel | Pour `pixels_lumiere` : écart médian des pixels éclairés de la commune à l'évolution médiane des 20 donneuses de D15 (indice de D7, mai 2022-septembre 2026 face à 2014-2019), en %. |
+| `n_pixels` | entier | Pour `pixels_lumiere` : nombre de pixels éclairés de la commune. |
