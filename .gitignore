@@ -38,4 +38,5 @@ data/raw/viirs/_pixels/
 
 # Black Marble : cache mois par mois et rasters découpés (copiés dans le bucket du projet)
 data/raw/blackmarble/_mois/
+data/raw/blackmarble/_quotidien/
 data/raw/blackmarble/rasters/

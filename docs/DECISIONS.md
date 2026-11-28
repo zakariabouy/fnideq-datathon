@@ -967,6 +967,64 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Deux signes vont dans le sens de H4, sans être significatifs :** une population qui stagne en dix ans, à rebours de ses voisines et de presque toutes les donneuses, et une vulnérabilité qui baisse deux fois moins que la médiane.
   - Pour conclure sur l'impact social, il faut l'emploi et le chômage par commune du RGPH 2024, demandés au HCP.
 
+## D24 (28/11/2026, Zakariae, tâche 12 d'Adam) : dater la rupture avec Black Marble quotidien, règle fixée avant le calcul
+
+- **Pourquoi :**
+  - C'est un engagement de la fiche de mi-parcours.
+  - D5 date le traitement à octobre 2019, d'après la presse : le passage Tarajal II est fermé le **9 octobre 2019**, l'entrée de produits alimentaires à Sebta bloquée le **16 octobre** ([Arnet Rodríguez 2024, e-RIPS](https://revistascientificas.us.es/index.php/erips/article/download/24988/22888/125155)).
+  - Une autre source parle d'une suspension du commerce « dès fin août 2019 » ([Bladi, 24/04/2021](https://en.bladi.net/ceuta-economy-plummets-drop-imports-amid-border-closure-and-pandemic,82128.html)). Elle pourrait confondre la rupture avec la fin de l'opération Marhaba.
+  - La lumière nuit par nuit peut trancher.
+- **Source :** `NASA/VIIRS/002/VNP46A2` dans Earth Engine (Black Marble quotidien, 500 m, de 2012-01-19 à 2026-11-02 ; vérifié dans le catalogue le 28/11/2026). Citation : Román et al. (2018), *Remote Sensing of Environment* 210, 113-143, doi:10.1016/j.rse.2018.03.017.
+  - **Bande :** `DNB_BRDF_Corrected_NTL`, corrigée de la lune. On n'utilise **pas** la bande comblée (`Gap_Filled_…`) : elle recopie des valeurs passées et peut masquer une rupture, comme noté en D14.
+  - **Pixels gardés chaque nuit :** `Mandatory_Quality_Flag` à 0 ou 1 (haute qualité), et bits 6-7 de `QF_Cloud_Mask` à 0 ou 1 (« confident clear » ou « probably clear »).
+- **Communes et nuits extraites :**
+  - Fnideq, M'diq, Martil et les 20 donneuses de D15.
+  - Trois fenêtres : du 20 juillet au 20 mars de 2017-2018, de 2018-2019 et de 2019-2020.
+  - Pour chaque commune et chaque nuit : la radiance moyenne des pixels valides et la part de pixels valides.
+  - Une nuit compte si au moins la moitié des pixels de la commune sont valides.
+- **Série analysée, nuit par nuit, du 1ᵉʳ août 2019 au 12 mars 2020 :** la veille de la fermeture totale de la frontière, le 13 ou le 14 mars 2020 selon les sources ([autre article e-RIPS](https://revistascientificas.us.es/index.php/erips/article/download/21163/20197/97045)).
+  1. **Comparaison aux années d'avant :** pour chaque commune, ln(radiance de la nuit) − ln(moyenne des nuits valides à ±7 jours de la même date en 2017 et en 2018). Il faut au moins 5 nuits de référence. Ce calcul retire la saisonnalité propre à la commune, dont le pic de l'été (Marhaba).
+  2. **Spécification principale :** cet écart pour Fnideq, moins la **médiane** du même écart parmi les donneuses valides cette nuit-là, avec au moins 10 donneuses. La médiane retire les variations communes au capteur et au pays.
+  3. **Variante fixée d'avance :** l'écart de Fnideq seul, sans les donneuses.
+- **Date de rupture :** un modèle avec une seule rupture de la moyenne, estimée par les moindres carrés.
+  - Dates candidates : chaque jour du 15 août au 31 décembre 2019, avec au moins 14 nuits valides de chaque côté.
+  - **Incertitude :** bootstrap par blocs mobiles de 7 nuits valides sur les résidus, 999 tirages, graine 42. On donne l'intervalle à 90 % de la date.
+  - On donne aussi la somme des carrés des résidus aux trois dates des sources (31 août, 9 octobre, 16 octobre 2019), et l'ampleur du saut en %.
+- **Lecture fixée d'avance, sur la spécification principale :**
+  - **Date estimée en octobre 2019, et intervalle sans aucun jour d'août :** la lumière date la rupture de la fermeture du passage (9 et 16 octobre). D5 est confirmée.
+  - **Date estimée avant octobre, et intervalle sans aucun jour d'octobre :** la rupture précède la fermeture officielle, ce qui va dans le sens de la source « fin août ». Nos estimations par trimestre (début en 2019T4) seraient alors prudentes, puisque 2019T3 serait déjà touché. On le notera.
+  - **Intervalle couvrant à la fois août et octobre :** les nuits sont trop bruitées pour dater mieux que D5. On gardera la date de D5 et on le dira.
+- **Limites :**
+  - le pixel de 500 m mêle Fnideq et le halo de Sebta (voir D22) ;
+  - les nuits nuageuses de l'automne réduisent le nombre de nuits valides ;
+  - un seul saut est cherché : une baisse en deux temps (9 octobre puis janvier 2020) serait résumée par une seule date.
+- **Fichiers :**
+  - `src/collect/blackmarble_quotidien_gee.py` → `data/raw/blackmarble/blackmarble_quotidien.csv` ;
+  - `src/causal/rupture_quotidienne.py` → `reports/tables/rupture_quotidienne_serie.csv`, `rupture_quotidienne_resultats.csv`, figure `12_rupture_quotidienne_fnideq.png`.
+
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `1446f25`, poussé sur GitHub avant le calcul) :
+
+- **Données :** 733 nuits extraites et 23 communes. Selon le mois, 47 à 80 % des commune-nuits ont au moins la moitié de leurs pixels valides. Sur la période analysée, il reste 120 nuits valides pour la spécification principale et 136 pour Fnideq seule.
+- **Date de rupture :**
+
+  | Spécification | Rupture estimée | Intervalle à 90 % | Avant la rupture* | Après* | Saut |
+  |---|---|---|---|---|---|
+  | **Principale** (Fnideq − médiane des donneuses) | **26 octobre 2019** | 25 septembre – 12 décembre 2019 | −17 % | −25 % | **−9 %** |
+  | Fnideq seule (variante) | 30 octobre 2019 | 2 octobre – 30 novembre 2019 | −10 % | −22 % | −13 % |
+
+  \* Écart moyen de Fnideq aux mêmes dates de 2017-2018.
+
+  - **Somme des carrés des résidus aux dates des sources, rapportée au minimum (spécification principale) :** 1,021 au 9 octobre, 1,027 au 16 octobre, 1,058 au 31 août. Les deux dates d'octobre ajustent presque aussi bien que la meilleure date ; la « fin août » est la moins bonne des trois.
+- **Selon la lecture fixée d'avance, D5 est confirmée.** La date estimée tombe en octobre 2019, et l'intervalle à 90 % ne contient aucun jour d'août, dans les deux spécifications.
+- **Ce que montre la figure 12 :**
+  - De début août à fin octobre 2019, la lumière de Fnideq reste stable, déjà sous son niveau de 2017-2018 (−17 % face aux donneuses).
+  - Elle descend d'un cran entre la fin octobre et début novembre, puis reste basse jusqu'en février 2020.
+  - **La rupture suit donc la fermeture du passage avec deux à trois semaines de retard,** pas la fin de l'été. Un effet progressif est plausible : blocage des produits alimentaires le 16 octobre, épuisement des stocks. Mais l'intervalle est trop large pour séparer le 9 octobre, le 16 octobre et la fin octobre.
+  - Début mars 2020, juste avant la fermeture totale, la lumière de Fnideq remonte dans les deux spécifications. Ce n'est pas expliqué.
+- **Deux nuances à dire dans le rapport :**
+  - **Fnideq était déjà sous ses niveaux de 2017-2018 avant la rupture** (−17 % face aux donneuses, −10 % seule). C'est cohérent avec le déclin progressif vu en D17 et avec les quotas de 2017-2018, qui touchent aussi l'année de référence.
+  - **Le saut nuit par nuit (−9 % à −13 %) est plus petit que la chute mensuelle de D6** (indice NOAA de 102 en octobre à 73 en novembre 2019). Les deux produits diffèrent : Black Marble est corrigé de la lune et de l'angle de visée, et D14 et D18 trouvaient déjà des baisses plus faibles avec Black Marble. **Cette analyse sert à dater la rupture, pas à mesurer son ampleur,** qui reste celle du contrôle synthétique (D15, D18).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

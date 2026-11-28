@@ -502,3 +502,43 @@ Produit par `python -m src.causal.h4` (docs/DECISIONS.md, D23). Une ligne par gr
 | `valeur` | réel | Variation de 2014 à 2024. |
 | `mediane_donneuses`, `ecart_mediane` | réel | Pour les traitées : médiane des donneuses du groupe, et écart de la traitée à cette médiane. |
 | `rang`, `n_unites`, `p_unilateral` | entier, entier, réel | Pour les traitées : rang parmi elle-même et les donneuses, dans le sens prédit par H4 (1 = la pauvreté qui baisse le moins, ou la population qui croît le moins), nombre d'unités, et p = `rang` ÷ `n_unites`. |
+
+---
+
+## `data/raw/blackmarble/blackmarble_quotidien.csv` : lumières nocturnes nuit par nuit (Black Marble)
+
+Une ligne par commune et par nuit, dans trois fenêtres : du 20 juillet au 20 mars de 2017-2018, 2018-2019 et 2019-2020. Fnideq, M'diq, Martil et les 20 donneuses de D15. Produit par `python -m src.collect.blackmarble_quotidien_gee` (docs/DECISIONS.md, D24). Source : NASA Black Marble VNP46A2 (`NASA/VIIRS/002/VNP46A2`, 500 m), via Google Earth Engine ; Román et al. (2018), *Remote Sensing of Environment* 210, 113-143.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `commune`, `statut` | texte | | Commune et statut (`traitee` ou `donneuse_elargie`). |
+| `date` | texte | `AAAA-MM-JJ` | Nuit. |
+| `rad_moy` | réel | nW/cm²/sr | Radiance moyenne `DNB_BRDF_Corrected_NTL` (corrigée de la lune, non comblée) des pixels valides : `Mandatory_Quality_Flag` à 0 ou 1, bits 6-7 de `QF_Cloud_Mask` à 0 ou 1. Vide si aucun pixel valide. |
+| `part_valide` | réel | part (0 à 1) | Part des pixels de la commune valides cette nuit-là. Une nuit compte dans l'analyse si elle vaut au moins 0,5. |
+
+---
+
+## `reports/tables/rupture_quotidienne_*.csv` : date de la rupture de 2019, nuit par nuit
+
+Produits par `python -m src.causal.rupture_quotidienne` (docs/DECISIONS.md, D24).
+
+**`rupture_quotidienne_serie.csv`** : une ligne par nuit du 1er août 2019 au 12 mars 2020 où Fnideq est valide.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `date` | texte | Nuit, `AAAA-MM-JJ`. |
+| `ecart_fnideq` | réel | ln(radiance de Fnideq) − ln(moyenne de ses nuits valides à ±7 jours de la même date en 2017 et 2018). |
+| `mediane_donneuses`, `n_donneuses` | réel, entier | Médiane du même écart parmi les donneuses de D15 valides cette nuit-là, et leur nombre. |
+| `principale` | réel | `ecart_fnideq` − `mediane_donneuses`, si au moins 10 donneuses sont valides ; vide sinon. |
+
+**`rupture_quotidienne_resultats.csv`** : une ligne par spécification (`principale`, `ecart_fnideq`).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `n_nuits` | entier | Nuits valides utilisées. |
+| `date_rupture` | texte | Date de rupture de la moyenne qui minimise la somme des carrés des résidus (candidates : 15 août – 31 décembre 2019). |
+| `ic90_debut`, `ic90_fin` | texte | Intervalle à 90 % de la date (bootstrap par blocs mobiles de 7 nuits, 999 tirages, graine 42). |
+| `moyenne_avant`, `moyenne_apres` | réel | Moyenne de la série avant et après la rupture (log). |
+| `saut_pct` | réel | 100 × (e^(`moyenne_apres` − `moyenne_avant`) − 1). |
+| `ssr_min` | réel | Somme des carrés des résidus à la date estimée. |
+| `ssr_2019-08-31_rel`, `ssr_2019-10-09_rel`, `ssr_2019-10-16_rel` | réel | Somme des carrés des résidus si la rupture est placée aux dates des sources, divisée par `ssr_min` (1 = aussi bien que la meilleure date). |

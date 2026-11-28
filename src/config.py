@@ -57,6 +57,10 @@ DW_ELARGI_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_elargi.csv"
 DW_ZONES_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_zones.csv"
 VIIRS_PIXELS_CSV = DATA_RAW / "viirs" / "viirs_pixels_traitees.csv"  # src.collect.viirs_pixels_gee
 
+# Black Marble quotidien (D24) : dater la rupture de 2019 nuit par nuit.
+BM_QUOTIDIEN = "NASA/VIIRS/002/VNP46A2"  # vérifié dans le catalogue Earth Engine le 28/11/2026
+BM_QUOTIDIEN_CSV = DATA_RAW / "blackmarble" / "blackmarble_quotidien.csv"
+
 # H4 (D23) : population et pauvreté des 20 donneuses de D15.
 HCP_ELARGI_CSV = DATA_PROCESSED / "hcp_communes_elargi.csv"  # src.collect.hcp --jeu elargi
 
