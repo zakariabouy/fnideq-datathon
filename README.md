@@ -190,6 +190,14 @@ python -m src.causal.rupture_quotidienne
 
 Sorties : `data/raw/blackmarble/blackmarble_quotidien.csv`, `reports/tables/rupture_quotidienne_serie.csv`, `rupture_quotidienne_resultats.csv` et `reports/figures/12_rupture_quotidienne_fnideq.png`.
 
+**13. Cartes des écarts** (voir `docs/DECISIONS.md`, D25). Demande les étapes 5, 6 et 8 (contrôles synthétiques élargi, dépôts et Kalman) et l'étape 9 (pixels VIIRS) :
+
+```powershell
+python -m src.viz.cartes_ecarts
+```
+
+Sorties : `reports/figures/13_carte_ecarts_communes.png`, `14_carte_ecarts_pixels.png` et `reports/tables/carte_ecarts_communes.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
