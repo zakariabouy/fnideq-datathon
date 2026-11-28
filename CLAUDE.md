@@ -171,7 +171,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | # | Tâche | Ce qu'elle apporte | État |
 |---|---|---|---|
 | 1 | Différence-de-différences sur les lumières et sur les dépôts, avec intervalles de confiance | Le résultat de secours promis, lisible par le jury | **Fait (D17)** |
-| 2 | Contrôle synthétique sur Black Marble (D14) | Engagement de la fiche ; robustesse au traitement NASA ; dit quelle série de lumière entre dans le filtre de Kalman | En cours |
+| 2 | Contrôle synthétique sur Black Marble (D14) | Engagement de la fiche ; robustesse au traitement NASA ; dit quelle série de lumière entre dans le filtre de Kalman | **Fait (D18)** : date et ampleur confirmées (−33 % contre −38 %), significativité non (5ᵉ et 2ᵉ sur 16, série non masquée) |
 | 28 | **Filtre de Kalman** (modèle espace-état) : un indice d'activité latent par commune, qui fusionne lumières et dépôts, gère les mois manquants et sépare une composante propre à la lumière | Mesure débruitée ; test de la piste LED (composante « lumière seule ») ; outil de temps réel pour le tableau de bord (thème 05) ; contrôle synthétique et DiD refaits sur l'indice filtré | À faire |
 | 29 | Élargir les donneuses bancaires au-delà du littoral, avec une règle fixée avant le calcul | Permettre p < 0,05 sur les dépôts et sur l'indice de Kalman | À faire |
 | 3 | Réplication Melilla : Nador et Beni Ansar, lumières et dépôts, avec la date du choc de Melilla | Le choc est-il détecté là où il a eu lieu ailleurs ? Validité externe | À faire |
@@ -189,6 +189,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 10 | Bâti annuel Esri LULC 2017-2025 | Contrôle de Dynamic World |
 | 11 | Radar Sentinel-1 : rétrodiffusion annuelle par commune et autour des zones | La mesure la plus indépendante de l'éclairage |
 | 12 | Black Marble quotidien, septembre à décembre 2019 | Dater la rupture au jour près |
+| 30 | Black Marble mensuel avec le masque des pixels éclairés de D2, appliqué aux rasters conservés (D14), puis contrôle synthétique refait (exploratoire) | Vérifier que la perte de significativité de D18 vient de l'absence de masque |
 | 13 | Indices Sentinel-2 (NDBI, sol nu) sur les zones d'activités | Suivi des chantiers (H3) |
 | 14 | Camions détectés sur Sentinel-2 (méthode Fisser 2022) sur la N13, la N16 et l'accès à Bab Sebta | Un flux, pas un stock : vrai test face aux LED |
 | 15 | NO₂ TROPOMI, 2018-2019 contre 2022-2025, par préfecture | Description complémentaire |
