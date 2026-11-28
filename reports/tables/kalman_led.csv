@@ -1,0 +1,20 @@
+commune,statut,delta_composante_lumiere,delta_activite,rang_composante,rang_activite,n_unites
+Ain Harrouda,donneuse,0.9176,32.083,,,16
+Al Hoceima,donneuse,6.8978,17.7093,,,16
+Assilah,donneuse,-4.141,31.2,,,16
+Azemmour,donneuse,-11.3554,20.5569,,,16
+Bouznika,donneuse,0.0207,45.3715,,,16
+Dar Bouazza,donneuse,-30.2981,72.5572,,,16
+El Jadida,donneuse,-6.5602,25.9612,,,16
+Essaouira,donneuse,-35.9165,15.7913,,,16
+Fnideq,traitee,-38.547,-2.5536,1,1,16
+Harhoura,donneuse,-14.0345,52.9757,,,16
+Larache,donneuse,-20.9975,23.5306,,,16
+Lqliaa,donneuse,1.773,25.406,,,16
+M'diq,traitee,-43.1761,12.7148,1,1,16
+Martil,traitee,-49.3525,21.6752,1,4,16
+Sidi Bouknadel,donneuse,5.7444,52.3568,,,16
+Sidi Ifni,donneuse,-3.5284,23.7651,,,16
+Sidi Rahal Chatai,donneuse,-22.641,56.0612,,,16
+Skhirate,donneuse,0.3676,40.8831,,,16
+Tétouan,voisine,-46.8305,-0.6513,,,16

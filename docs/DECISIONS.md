@@ -651,6 +651,38 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - `reports/figures/06_kalman_fnideq_mdiq.png` ;
   - les tables `reports/tables/sc_*_kalman.csv`.
 
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `9b0b14f`, poussé sur GitHub avant le calcul) :
+
+- **Paramètres :** les 16 estimations convergent, et elles sont stables d'une donneuse retirée à l'autre. Avec toutes les donneuses :
+  - le bruit de mesure de la lumière est grand (écart-type d'environ 10 points de log par mois), celui des dépôts petit (0,6). D'un mois à l'autre, le filtre fait donc surtout confiance aux dépôts ;
+  - ρ = 0,985 : les dépôts rejoignent l'activité très lentement, avec une demi-vie d'environ 4 ans. À court terme, c'est la lumière qui informe l'activité ; à long terme, ce sont les dépôts ;
+  - λ = 2,2 : un point d'activité correspond à 2,2 points de dépôts à long terme. Une partie de ce chiffre vient sans doute de la croissance nominale des dépôts, en dirhams courants (D16), alors que la lumière n'a pas d'inflation.
+- **Contrôle synthétique sur l'activité filtrée** (15 donneuses de D16, p minimum = 0,0625) :
+
+  | Commune | RMSPE avant | Écart phase 2 / 3 / 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+  |---|---|---|---|---|
+  | **Fnideq** | 3,7 | −19 % / −31 % / **−35 %** | 2/16 (0,125) | **1/16 (0,0625)** |
+  | M'diq | 3,5 | −8 % / −13 % / −20 % | 5/16 (0,31) | 3/16 (0,19) |
+  | **Martil** | 2,4 | −8 % / −15 % / **−26 %** | **1/16 (0,0625)** | **1/16 (0,0625)** |
+
+  - Au test bilatéral, seule Dar Bouazza, placebo en forte **hausse**, passe devant Fnideq.
+  - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 3,6, écart standardisé de −2,7 contre −12,6 après le vrai choc. Petit, sans être nul, comme pour les dépôts (D16).
+  - La Fnideq synthétique repose sur Aïn Harrouda (0,80) et Sidi Ifni (0,15).
+- **Test de la piste LED, tel que fixé à l'avance :**
+  - la composante propre à la lumière baisse davantage dans les trois traitées que dans toutes les donneuses : Martil −49, M'diq −43, Fnideq −38 points de log, contre −36 pour la donneuse la plus basse (Essaouira). Les trois sont 1ʳᵉ sur 16. Tétouan fait −47 ;
+  - **mais la figure 06 montre que cette composante baisse régulièrement depuis 2014** dans les traitées, d'environ −4 à −6 points par an, avant comme après le choc. Ce n'est pas une rupture en 2019 : la lumière de la zone de Tétouan croît moins vite que ses dépôts depuis le début de la série.
+- **Variante exploratoire, ajoutée après avoir vu la figure :** l'écart de la composante lumière à sa propre tendance d'avant 2019, pendant la réouverture.
+  - M'diq −14,5 (2ᵉ sur 16), Fnideq −10,1 (3ᵉ), Martil −7,1 (3ᵉ). Une donneuse, Sidi Rahal Chatai, fait −19,5.
+  - **Après le choc, il n'y a donc pas de chute nette propre à la lumière.**
+- **Conclusion à reprendre dans le rapport :**
+  - **la fusion des deux mesures confirme le décrochage de Fnideq (−35 %) et de Martil (−26 %)**, avec le meilleur rang possible à 15 donneuses au test unilatéral (p = 0,0625). M'diq reste moins touchée (−20 %), comme en D16 et D17 ;
+  - **l'ampleur fusionnée (−35 %) se place entre la lumière (−38 % à −49 %) et les dépôts (−23 %)** ;
+  - **la lumière de la zone de Tétouan décroche de ses dépôts depuis 2014, pas depuis 2019.** C'est ce qui gonfle l'ampleur mesurée par la lumière, dans les trois traitées et à Tétouan. Trois causes possibles, que ce test ne départage pas :
+    - un passage progressif aux LED ;
+    - des dépôts portés par autre chose que l'activité locale (MRE, bancarisation) ;
+    - une économie peu bancarisée : la contrebande se payait en espèces, et les dépôts en voient mal la perte ;
+  - **la lecture fixée à l'avance ne se vérifie pas.** On attendait une composante lumière en baisse à M'diq seulement. On trouve une dérive qui touche toute la zone, et qui commence avant le choc.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
