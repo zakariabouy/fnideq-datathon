@@ -1,0 +1,146 @@
+gid_4,commune,nom_gadm,province_gadm,region_gadm,dist_cote_km,nom_hcp,code_hcp_2014,population_2014,donneuse_d4,c2_hors_zone,c3_urbaine,c4_taille,retenue,motif_exclusion
+MAR.1.1.4.1_1,Bouznika,Bouznika,BenSlimane,Chaouia-Ouardigha,0.0,Bouznika,61110103,37238,True,True,True,True,True,
+MAR.1.1.2.3_1,El Mansouria,ElMansouria,BenSlimane,Chaouia-Ouardigha,0.0,El Mansouria,61110105,19853,False,True,True,True,True,
+MAR.1.3.2.9_1,Sidi Rahal Chatai,SidiRahalChatai,Settat,Chaouia-Ouardigha,0.0,Sidi Rahal Chatai,61170113,20628,False,True,True,True,True,
+MAR.2.1.3.1_1,Azemmour,Azemmour,ElJadida,Doukkala-Abda,0.28,Azemmour,61810101,40920,True,True,True,True,True,
+MAR.2.1.4.1_1,El Jadida,ElJadida,ElJadida,Doukkala-Abda,0.0,El Jadida,61810103,194934,True,True,True,True,True,
+MAR.4.1.4.1_1,Mehdia,Mehdia,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Mehdya,42810105,28636,True,True,True,True,True,
+MAR.5.1.5.1_1,Ain Harrouda,AinHarrouda,Casablanca,GrandCasablanca,0.0,Ain Harrouda,63710103,62420,False,True,True,True,True,
+MAR.5.1.1.2_1,Dar Bouazza,DarBouazza,Casablanca,GrandCasablanca,0.0,Dar Bouazza,63850102,151373,False,True,True,True,True,
+MAR.6.3.2.1_1,El Ouatia,ElOuatia,Tan-Tan,Guelmim-Es-Semara,0.0,El Ouatia,105210103,9295,False,True,True,True,True,
+MAR.8.4.4.1_1,Essaouira,Essaouira,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Essaouira,72110105,77966,True,True,True,True,True,
+MAR.11.3.6.2_1,Sidi Bouknadel,SidiBouknadel,Salé,Rabat-Salé-Zemmour-Zaer,0.0,Sidi Bouknadel,44410108,25255,False,True,True,True,True,
+MAR.11.4.6.1_1,Ain Attig,AinAttig,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,0.0,Ain Attig,45010109,25078,False,True,True,True,True,
+MAR.11.4.3.1_1,Harhoura,Harhoura,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,0.0,Harhoura,45010103,15361,True,True,True,True,True,
+MAR.11.4.4.1_1,Skhirate,Skhirate,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,0.0,Skhirate,45010105,59775,True,True,True,True,True,
+MAR.12.3.1.1_1,Lqliaa,Lgliaa,Inezgane-AïtMelloul,Souss-Massa-Draâ,0.0,Lqliaa,92730117,83235,False,True,True,True,True,
+MAR.12.6.5.1_1,Sidi Ifni,SidiIfni,Tiznit,Souss-Massa-Draâ,0.0,Sidi Ifni,104730103,21618,True,True,True,True,True,
+MAR.14.3.4.1_1,Larache,Larache,Larache,Tanger-Tétouan,0.0,Larache,13310103,125008,True,True,True,True,True,
+MAR.14.4.3.1_1,Assilah,Assilah,Tanger-Assilah,Tanger-Tétouan,0.0,Assilah,15110101,31147,True,True,True,True,True,
+MAR.14.4.2.1_1,Gueznaia,Boukhalef,Tanger-Assilah,Tanger-Tétouan,0.0,Gueznaia,15110109,23601,False,True,True,True,True,
+MAR.15.1.3.1_1,Al Hoceima,AlHoceima,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Al Hoceima,10510101,56716,True,True,True,True,True,
+MAR.1.1.2.2_1,Bni Yakhlef,BniYakhlef,BenSlimane,Chaouia-Ouardigha,0.0,Bni Yakhlef,63710301,48338,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.1.1.2.5_1,Charrate,SidiKhdim,BenSlimane,Chaouia-Ouardigha,0.0,Charrate,61110505,9754,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.1.3.2.10_1,Soualem Trifiya,Soualem,Settat,Chaouia-Ouardigha,0.0,Soualem Trifiya,61170533,33079,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.1.1_1,Chtouka,Chtouka,ElJadida,Doukkala-Abda,0.0,Chtouka,61810301,33170,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.1.2_1,Haouzia,Haouzia,ElJadida,Doukkala-Abda,0.0,Haouzia,61810703,28821,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.1.4_1,Lamharza Essahel,LamharzaEssahel,ElJadida,Doukkala-Abda,0.0,Lamharza Essahel,61810307,17766,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.2.1_1,My Abdellah,MoulayAbdellah,ElJadida,Doukkala-Abda,0.0,My Abdellah,61810501,74671,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.10.3_1,Oualidia,Loualidia,ElJadida,Doukkala-Abda,0.0,Loualidia,64671105,18616,True,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.2.2_1,Oulad Aissa,OuladAissa,ElJadida,Doukkala-Abda,0.0,Oulad Aissa,61810503,23370,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.2.3_1,Ouled Ghanem,OuladGhanem,ElJadida,Doukkala-Abda,0.0,Ouled Ghanem,61810505,24775,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.2.5_1,Sidi Abed,SidiAbed,ElJadida,Doukkala-Abda,0.0,Sidi Abed,61810509,22980,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.1.1.6_1,Sidi Ali Ben Hamdouche,SidiAliBenHamdouche,ElJadida,Doukkala-Abda,0.0,Sidi Ali Ben Hamdouche,61810311,35182,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.4.1_1,Ayir,Ayir,Safi,Doukkala-Abda,0.0,Ayir,74310901,27608,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.4.3_1,El Beddouza,ElBeddouza,Safi,Doukkala-Abda,0.0,El Beddouza,74310905,14084,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.4.4_1,Hrara,Hrara,Safi,Doukkala-Abda,0.0,Hrara,74310907,26103,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.3.3_1,Khatazakane,Khatazakane,Safi,Doukkala-Abda,0.0,Khatazakane,74310705,16014,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.3.5_1,Lamaachate,Lamaachate,Safi,Doukkala-Abda,0.0,Lamaachate,74310709,15389,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.3.7_1,Ouled Salmane,OuladSalmane,Safi,Doukkala-Abda,0.0,Ouled Salmane,74310713,16979,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.2.2.5.1_1,Safi (AsfiBiyada),AsfiBiyada,Safi,Doukkala-Abda,0.0,Safi,74310103,308508,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.2.2.6.1_1,Safi (AsfiBoudheb),AsfiBoudheb,Safi,Doukkala-Abda,0.0,Safi,74310103,308508,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.2.2.7.1_1,Safi (AsfiZaouia),AsfiZaouia,Safi,Doukkala-Abda,0.0,Safi,74310103,308508,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.4.1.10.1_1,Bahhara Ouled Ayad,BahharaOuladAyad,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Bahhara Ouled Ayad,42810901,31860,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.4.1.1.2_1,Ben Mansour,BenMansour,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Ben Mansour,42810503,43822,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.4.1.10.2_1,Chouafaa,Chouafaa,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Chouafaa,42811103,18436,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.4.1.3.1_1,Kénitra (KenitraSaknia),KenitraSaknia,Kénitra,Gharb-Chrarda-BéniHssen,0.29,Kénitra,42810101,431282,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.4.1.10.3_1,Lalla Mimouna,LallaMimouna,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Lalla Mimouna,42811105,29479,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.4.1.1.4_1,Mnasra,Mnasra,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Mnasra,42810507,34429,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.4.1.10.4_1,Moulay Bousselham,MoulayBousselham,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Moulay Bousselham,42811107,26608,True,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.4.1.1.7_1,Sidi Taibi,SidiTaibi,Kénitra,Gharb-Chrarda-BéniHssen,0.0,Sidi Taibi,42810313,53449,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.5.1.6.1_1,Casablanca (AinSebaa),AinSebaa,Casablanca,GrandCasablanca,0.0,Casablanca,6141,3359818,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.5.1.9.1_1,Casablanca (Anfa),Anfa,Casablanca,GrandCasablanca,0.0,Casablanca,6141,3359818,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.5.1.10.1_1,Casablanca (AssoukhourAssawda),AssoukhourAssawda,Casablanca,GrandCasablanca,0.0,Casablanca,6141,3359818,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.5.1.21.1_1,Casablanca (MoulayYoussef),MoulayYoussef,Casablanca,GrandCasablanca,0.0,Casablanca,6141,3359818,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.5.1.25.1_1,Casablanca (SidiBelyout),SidiBelyout,Casablanca,GrandCasablanca,0.0,Casablanca,6141,3359818,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.5.1.26.1_1,Casablanca (SidiBernoussi),SidiBernoussi,Casablanca,GrandCasablanca,0.0,Casablanca,6141,3359818,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.5.2.1.1_1,Mohammadia,Mohammedia,Mohammedia,GrandCasablanca,0.0,Mohammadia,63710101,208612,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.6.2.2.4_1,Echatea El Abied,EchateaElAbied,Guelmim,Guelmim-Es-Semara,0.0,Echatea El Abied,102610707,1158,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.6.2.2.8_1,Rass Oumlil,RasOumlil,Guelmim,Guelmim-Es-Semara,0.0,Rass Oumlil,102610715,1172,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.6.3.4.2_1,Ben Khlil,BenKhlil,Tan-Tan,Guelmim-Es-Semara,0.0,Ben Khlil,105210503,752,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.6.3.4.3_1,Chbika,Chbika,Tan-Tan,Guelmim-Es-Semara,0.0,Chbika,105210505,324,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.7.1.1.1_1,Akhfennir,Akhfennir,Laâyoune,Laâyoune-Boujdour-SakiaElH,0.0,Akhfennir,115370501,2280,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.7.1.1.2_1,Tah,Tah,Laâyoune,Laâyoune-Boujdour-SakiaElH,0.0,Tah,115370507,1516,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.8.4.1.2_1,Aquermoud,Aqermoud,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Aquermoud,72110303,15662,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.8.4.1.13_1,Moulay Bouzarqtoune,MoulayBouZarqtoune,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Moulay Bouzarqtoune,72110321,6069,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.8.4.1.16_1,Ounagha,Ounagha,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Ounagha,72110331,12461,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.8.4.7.14_1,Sidi Ahmed Essayeh,SidiAhmedEssayeh,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Sidi Ahmed Essayeh,72110527,6198,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.8.4.1.21_1,Sidi Ishaq,SidiIshaq,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Sidi Ishaq,72110341,9773,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.8.4.7.19_1,Sidi Kaouki,SidiKaouki,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Sidi Kaouki,72110537,4625,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.8.4.7.21_1,Tafedna,Tafedna,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Tafedna,72110541,5617,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.8.4.7.26_1,Timizguida-Ouftas,TimizguidaOuftas,Essaouira,Marrakech-Tensift-AlHaouz,0.0,Timizguida-Ouftas,72110551,5189,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.10.1.1.3_1,Laatamna,Laatamna,BerkaneTaourirt,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière algérienne
+MAR.10.1.1.4_1,Madagh,Madagh,BerkaneTaourirt,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière algérienne
+MAR.10.1.9.1_1,Saidia,Saidia,BerkaneTaourirt,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière algérienne
+MAR.10.4.3.2_1,AlBarkanyene,AlBarkanyene,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.1.3_1,Amejjaou,Amejjaou,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.3.3_1,Arekmane,Arekmane,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.5.1_1,Beni Ansar,BniAnsar,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.2.2_1,BniChiker,BniChiker,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.9.3_1,BniMarghnine,BniMarghnine,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.2.5_1,Bouarg,Bouarg,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.9.4_1,Boudinar,Boudinar,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.1.4_1,DarElKebdani,DarElKebdani,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.2.6_1,Farkhana,Farkhana,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.2.7_1,Iaazzanene,Iaazzanene,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.9.7_1,M'Hajer,M'Hajer,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.6.1_1,Nador,Nador,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.9.10_1,OuladAmghar,OuladAmghar,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.3.8_1,RasElMa,RasElMa,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.9.12_1,Talilit,Talilit,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.1.7_1,Tazaghine,Tazaghine,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.10.4.9.14_1,Trougout,Trougout,Nador,Oriental,0.0,,,,False,False,,,False,2. province exclue : frontière de Melilla (inclut Driouch)
+MAR.11.2.1.1_1,Rabat (AgdalRiyad),AgdalRiyad,Rabat,Rabat-Salé-Zemmour-Zaer,0.66,Rabat,4421,577827,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.11.2.3.1_1,Rabat (RabatHassan),RabatHassan,Rabat,Rabat-Salé-Zemmour-Zaer,0.0,Rabat,4421,577827,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.11.2.5.1_1,Rabat (YacoubElMansour),YacoubElMansour,Rabat,Rabat-Salé-Zemmour-Zaer,0.0,Rabat,4421,577827,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.11.2.4.1_1,Touarga,Touarga,Rabat,Rabat-Salé-Zemmour-Zaer,0.75,Touarga,44210107,3932,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.11.3.2.1_1,Salé (SaleBabLamrissa),SaleBabLamrissa,Salé,Rabat-Salé-Zemmour-Zaer,0.0,Salé,4441,982163,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.11.3.4.1_1,Salé (SaleLaayayda),SaleLaayayda,Salé,Rabat-Salé-Zemmour-Zaer,0.0,Salé,4441,982163,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.11.4.6.3_1,Sabbah,Sabbah,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,0.73,Sabbah,45010505,15029,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.11.4.5.1_1,Témara,Temara,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,0.99,Témara,45010107,313510,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.12.1.2.1_1,Agadir (Agadir),Agadir,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Agadir,90010101,421844,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.12.1.3.1_1,Agadir (Anza),Anza,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Agadir,90010101,421844,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.12.1.4.1_1,Agadir (Bensergao),Bensergao,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Agadir,90010101,421844,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.12.1.1.2_1,Aourir,Aourir,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Aourir,90010703,36948,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.1.1.8_1,Imsouane,Imsouane,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Imsouane,90010715,8866,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.1.1.10_1,Taghazout,Taghazout,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Taghazout,90010723,5260,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.12.1.1.11_1,Tamri,Tamri,Agadir-IdaouTanane,Souss-Massa-Draâ,0.0,Tamri,90010725,18577,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.2.2.3_1,Inchaden,Inchaden,Chtouka-AïtBaha,Souss-Massa-Draâ,0.0,Inchaden,91630519,28806,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.2.2.4_1,Massa,Massa,Chtouka-AïtBaha,Souss-Massa-Draâ,0.0,Massa,91630521,17579,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.2.3.4_1,Sidi Bibi,SidiBibi,Chtouka-AïtBaha,Souss-Massa-Draâ,0.0,Sidi Bibi,91630727,39042,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.2.2.5_1,Sidi Ouassay,SidiOuassay,Chtouka-AïtBaha,Souss-Massa-Draâ,0.0,Sidi Ouassay,91630531,9087,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.6.9.2_1,Arbaa Sahel,ArbaaSahel,Tiznit,Souss-Massa-Draâ,0.0,Arbaa Sahel,95811103,10705,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.6.9.4_1,El Maader El Kabir,ElMaaderElKabir,Tiznit,Souss-Massa-Draâ,0.0,El Maader El Kabir,95811107,6885,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.12.6.2.3_1,Mesti,Mesti,Tiznit,Souss-Massa-Draâ,0.0,Mesti,104730505,2931,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.12.6.2.4_1,Mirleft,Mirleft,Tiznit,Souss-Massa-Draâ,0.0,Mirleft,104730507,8162,True,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.6.2.5_1,Sbouya,Sbouya,Tiznit,Souss-Massa-Draâ,0.0,Sbouya,104730509,3944,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.12.6.2.7_1,Tioughza,Tioughza,Tiznit,Souss-Massa-Draâ,0.0,Tioughza,104730513,10577,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.12.6.9.8_1,Tnine Aglou,TnineAglou,Tiznit,Souss-Massa-Draâ,0.0,Tnine Aglou,95811115,10240,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.1.1.1_1,Amtar,Amtar,Chefchaouen,Tanger-Tétouan,0.0,Amtar,11510901,10574,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.1.3.1_1,Bni Bouzra,BniBouzra,Chefchaouen,Tanger-Tétouan,0.0,Bni Bouzra,11510701,16568,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.1.1.6_1,Bni Smih,BniSmih,Chefchaouen,Tanger-Tétouan,0.0,Bni Smih,11510911,16987,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.1.1.9_1,M'tioua,Mtioua,Chefchaouen,Tanger-Tétouan,0.0,M'tioua,11510917,12812,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.1.3.4_1,Steha,Steha,Chefchaouen,Tanger-Tétouan,0.0,Steha,11510707,12034,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.1.3.7_1,Tizgane,Tizgane,Chefchaouen,Tanger-Tétouan,0.0,Tizgane,11510713,12773,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.2.1.1_1,AlBahraoyine,AlBahraoyine,FahsAnjra,Tanger-Tétouan,0.0,,,,False,False,,,False,2. province exclue : frontière de Sebta
+MAR.14.2.1.2_1,KsarSghir,KsarSghir,FahsAnjra,Tanger-Tétouan,0.0,,,,False,False,,,False,2. province exclue : frontière de Sebta
+MAR.14.3.1.3_1,Laouamra,Laouamra,Larache,Tanger-Tétouan,0.0,Laouamra,13310705,40605,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.3.2.6_1,Sahel,Sahel,Larache,Tanger-Tétouan,0.0,Sahel,13311111,17496,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.14.4.1.2_1,Aquouass Briech,AqouassBriech,Tanger-Assilah,Tanger-Tétouan,0.0,Aquouass Briech,15110303,4993,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.14.4.1.6_1,Sahel Chamali,SahelChamali,Tanger-Assilah,Tanger-Tétouan,0.0,Sahel Chamali,15110311,5358,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.14.4.4.1_1,Tanger (Charf),Charf,Tanger-Assilah,Tanger-Tétouan,0.0,Tanger,1511,1065601,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.14.4.5.1_1,Tanger (Tanger),Tanger,Tanger-Assilah,Tanger-Tétouan,0.0,Tanger,1511,1065601,False,True,True,False,False,4. population 2014 hors de la fourchette
+MAR.14.5.8.4_1,Azla,Azla,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.2.1_1,Fnideq,Fnidq,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.1.7_1,KsarElMajaz,KsarElMajaz,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.3.1_1,M'diq,M'Diq,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.4.1_1,Martil,Martil,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.5.1_1,Oued Laou,OuadLaou,Tétouan,Tanger-Tétouan,0.0,,,,True,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.1.11_1,Taghramt,Taghramt,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.14.5.8.13_1,ZaouiatSidiKacem,ZaouiatSidiKacem,Tétouan,Tanger-Tétouan,0.0,,,,False,False,,,False,"2. province exclue : zone du choc (Tétouan et M'diq-Fnideq, frontière de Sebta)"
+MAR.15.1.2.2_1,Ait Youssef Ou Ali,AitYoussefOuali,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Ait Youssef Ou Ali,10510503,12673,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.15.1.1.1_1,Bni Boufrah,BniBoufrah,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Bni Boufrah,10510301,9653,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.15.1.1.2_1,Bni Gmil,BniGmil,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Bni Gmil,10510303,9513,False,True,False,True,False,3. commune rurale au RGPH 2014
+MAR.15.1.2.8_1,Izemmouren,Izemmouren,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Izemmouren,10510515,5153,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.15.1.2.11_1,Rouadi,Rouadi,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Rouadi,10510521,7131,False,True,False,False,False,3. commune rurale au RGPH 2014
+MAR.15.1.1.4_1,Senada,Senada,AlHoceïma,Taza-AlHoceima-Taounate,0.0,Senada,10510307,9176,False,True,False,True,False,3. commune rurale au RGPH 2014

@@ -132,16 +132,34 @@ Tiens à jour `docs/DECISIONS.md` : chaque choix méthodologique, daté et justi
 - Garder la cohérence avec le dossier projet et les réponses de candidature ci-dessous. Si on s'en écarte, le noter dans `DECISIONS.md`.
 - Priorité au livrable qui marche avant le livrable parfait. Les analyses doivent être gelées le **1er décembre**.
 
-## 9. État d'avancement au 22 novembre 2026 (À REMPLIR PAR ZAKARIAE)
+## 9. État d'avancement et engagements (fiche de mi-parcours du 25/11/2026)
 
-> Le mi-parcours a lieu le 23 novembre. Complète cette section avant de lancer Claude Code.
-- Données déjà récupérées : …
-- Indicateur d'activité : …
-- Modèle causal : …
-- Tableau de bord : …
-- Retours des mentors / ateliers : …
-- Lien du repo GitHub : …
-- Blocages actuels : …
+La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datathon_corrigee.pdf`. Ses chiffres viennent du repo (D7 à D14). Les résultats définitifs doivent rester cohérents avec elle, ou l'écart doit être expliqué dans `docs/DECISIONS.md`.
+
+- **Fait :** cadrage, lumières NOAA (2014-01 → 2026-09) et Black Marble, bâti Dynamic World, contours des zones d'activités, tables HCP, validation partielle face au RGPH (D10), contrôle synthétique avec placebos et robustesse (D8, D11), vérification automatique.
+- **Pas encore produit :** tableau de bord, rapport, slides.
+- **Point à traiter avant le gel :** le test placebo ne peut pas descendre sous p = 1/16 = 0,0625 avec 15 donneuses, et le rang de Fnideq dépend d'Oued Laou. Pistes annoncées : élargir les donneuses, ou présenter le résultat comme « le plus grand écart possible avec 15 donneuses », avec les deux tests et les trois spécifications.
+- **Demandé au HCP et aux mentors :** emploi et chômage du RGPH 2024 par commune ; cartographie des établissements économiques 2023/2024 par commune.
+
+**Engagements pris dans la fiche :**
+
+| Action | Échéance | Responsable |
+|---|---|---|
+| Confirmer le contour de Haidara | 27/11 | Adam |
+| Croiser lumières et bâti (piste LED) ; test du halo de Sebta | 28/11 | Adam |
+| Black Marble quotidien, septembre à décembre 2019, pour dater la rupture | 28/11 | Adam |
+| Contrôle synthétique avec Black Marble ; DiD en secours | 30/11 | Zakariae |
+| Validation avec l'emploi du RGPH ; H4 avec la pauvreté 2014-2024 | 30/11 | Zakariae, Mouad |
+| Cartes des écarts par commune, figures finales | 30/11 | Adam |
+| **Gel des analyses** | **01/12** | Équipe |
+| Tableau de bord Streamlit | 03/12 | Mouad |
+| Rapport, slides, dataset final, dictionnaire, README ; dépôt | 04/12 | Zakariae, équipe |
+| Pitch (finale à la FST Tanger) | 14/12 | Équipe |
+
+- **Lien du repo GitHub :** `zakariabouy/fnideq-datathon`.
+
+**Suivi depuis la fiche :**
+- **27/11 : p-valeur traitée (D15).** Avec la règle de donneuses fixée à l'avance (20 communes urbaines du littoral), Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048). Écart de −38 % (base) à −49 % (élargie) depuis la réouverture.
 
 ## 10. Réponses envoyées dans le formulaire de candidature (référence de cohérence)
 

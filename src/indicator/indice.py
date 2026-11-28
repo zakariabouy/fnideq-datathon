@@ -2,6 +2,7 @@
 
 Entrée : data/raw/viirs/viirs_mensuel_communes.csv (produit par src.collect.viirs_gee)
 Sortie : data/processed/indice_mensuel.csv, une ligne par commune et par mois
+Avec --jeu elargi (donneuses élargies, D15) : viirs_mensuel_elargi.csv -> indice_mensuel_elargi.csv
 
 Calcul (docs/DECISIONS.md, D2 et D7) :
 1. Variable de base : sol_masque, la somme des radiances sur les pixels éclairés.
@@ -17,16 +18,19 @@ exactement le même calcul.
 
 Usage (depuis la racine du repo) :
     python -m src.indicator.indice
+    python -m src.indicator.indice --jeu elargi
 """
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import pandas as pd
 
-from src.config import INDICE_CSV, VIIRS_CSV
+from src.config import INDICE_CSV, INDICE_ELARGI_CSV, VIIRS_CSV, VIIRS_ELARGI_CSV
 
 SEUIL_SANS_OBS = 0.5
+JEUX = {"base": (VIIRS_CSV, INDICE_CSV), "elargi": (VIIRS_ELARGI_CSV, INDICE_ELARGI_CSV)}
 BASE = ("2014-01", "2018-12")
 
 
@@ -65,12 +69,16 @@ def indice_long(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    sortie = indice_long(charger_viirs())
-    INDICE_CSV.parent.mkdir(parents=True, exist_ok=True)
-    sortie.to_csv(INDICE_CSV, index=False, encoding="utf-8", lineterminator="\n")
+    parser = argparse.ArgumentParser(description="Indice d'activité mensuel par commune")
+    parser.add_argument("--jeu", choices=JEUX, default="base",
+                        help="base : les 23 communes ; elargi : les donneuses élargies de D15")
+    entree, chemin_sortie = JEUX[parser.parse_args().jeu]
+    sortie = indice_long(charger_viirs(entree))
+    chemin_sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.to_csv(chemin_sortie, index=False, encoding="utf-8", lineterminator="\n")
     print(
         f"{len(sortie)} lignes, {sortie['commune'].nunique()} communes, "
-        f"{sortie['mois'].min()} -> {sortie['mois'].max()}  ->  {INDICE_CSV}"
+        f"{sortie['mois'].min()} -> {sortie['mois'].max()}  ->  {chemin_sortie}"
     )
 
 

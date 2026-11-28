@@ -25,6 +25,13 @@ HCP_DIR = DATA_RAW / "hcp"                             # fichiers Excel du HCP (
 CORRESPONDANCE_HCP_CSV = CONFIG_DIR / "correspondance_hcp.csv"
 HCP_CSV = DATA_PROCESSED / "hcp_communes.csv"          # src.collect.hcp
 
+# Donneuses élargies (docs/DECISIONS.md, D15) : jeu séparé, les fichiers de base ne changent pas.
+CORRESPONDANCE_LITTORAL_CSV = CONFIG_DIR / "correspondance_hcp_littoral.csv"
+SELECTION_CSV = DATA_PROCESSED / "selection_donneuses.csv"            # src.collect.donneuses_elargies
+COMMUNES_ELARGI_GEOJSON = DATA_PROCESSED / "communes_elargi.geojson"  # gitignoré (licence GADM)
+VIIRS_ELARGI_CSV = DATA_RAW / "viirs" / "viirs_mensuel_elargi.csv"
+INDICE_ELARGI_CSV = DATA_PROCESSED / "indice_mensuel_elargi.csv"
+
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
 VIIRS_MONTHLY = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"

@@ -105,6 +105,17 @@ $env:BLACKMARBLE_TOKEN = "TON-JETON"          # Mac/Linux : export BLACKMARBLE_T
 
 Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D14.
 
+**5. Donneuses élargies** (règle fixée à l'avance, voir `docs/DECISIONS.md`, D15). Avec 15 donneuses, la p-valeur des placebos ne descend pas sous 0,0625 ; la règle en retient 20. Les fichiers de base ne changent pas.
+
+```powershell
+python -m src.collect.donneuses_elargies                                         # applique la règle (sans lumière)
+python -m src.collect.viirs_gee --project TON-ID-PROJET --jeu elargi --fin 2026-09
+python -m src.indicator.indice --jeu elargi
+python -m src.causal.controle_synthetique --donneuses elargies
+```
+
+Sorties : `data/processed/selection_donneuses.csv` (la règle, critère par critère), `data/raw/viirs/viirs_mensuel_elargi.csv`, `data/processed/indice_mensuel_elargi.csv`, puis `reports/tables/sc_*_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_elargi.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
