@@ -597,6 +597,92 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **conséquence pour le filtre de Kalman :** la lumière NOAA y entre comme mesure principale. Black Marble pourra entrer comme seconde mesure bruitée : le filtre lui donnera un poids plus faible s'il est moins fiable ;
   - **suite à donner :** appliquer le masque de D2 aux rasters mensuels de Black Marble, conservés par Adam (D14), puis refaire ce test (exploratoire, puisque ajouté après ce résultat).
 
+## D19 (28/11/2026, Zakariae) : filtre de Kalman, un indice d'activité qui fusionne lumières et dépôts
+
+- **Pourquoi :**
+  - On a deux mesures bruitées de la même activité, chacune avec ses défauts. Les lumières sont exposées aux LED et au bruit (D10, D18). Les dépôts forment un stock, qui réagit lentement, et il leur manque des mois (D16).
+  - Le filtre de Kalman, utilisé en navigation (GPS, centrales inertielles), estime un **état caché** à partir de plusieurs mesures, en donnant à chacune un poids qui dépend de sa fiabilité.
+  - Il permet aussi de séparer ce que la lumière fait « en plus » de l'activité : passage aux LED, halo, capteur.
+  - Il se met à jour chaque mois, quand une nouvelle donnée arrive : c'est l'outil du « temps quasi réel » de la thématique 05.
+- **Communes :**
+  - Fnideq, M'diq, Martil, et les **15 donneuses de D16**, les seules qui ont à la fois lumières et dépôts.
+  - Tétouan est ajoutée pour la description seulement.
+- **Séries mensuelles,** de 2014-01 à 2026-09 :
+  - lumière : y₁ = 100 × ln(indice VIIRS NOAA ÷ 100). L'indice est celui de D7 ; la série NOAA masquée est retenue d'après D18 ;
+  - dépôts : y₂ = 100 × ln(indice des dépôts ÷ 100), l'indice de D16 ;
+  - les mois sans dépôts (2015, novembre 2020, après juin 2026) restent vides : le filtre les traite sans interpolation.
+- **Le modèle :** le même pour chaque commune, avec **les mêmes paramètres pour toutes**.
+
+  | Équation | Lecture |
+  |---|---|
+  | aₜ = aₜ₋₁ + bruit | Activité, état caché, marche aléatoire |
+  | sₜ = sₜ₋₁ + bruit | Composante propre à la lumière (LED, halo, capteur) |
+  | dₜ = ρ dₜ₋₁ + (1 − ρ) λ aₜ₋₁ + bruit | Dépôts : un stock qui rejoint lentement le niveau d'activité, à la vitesse 1 − ρ |
+  | y₁ = aₜ + sₜ + bruit | Mesure de la lumière |
+  | y₂ = dₜ + bruit | Mesure des dépôts |
+
+  - Il y a sept paramètres : cinq variances, ρ entre 0 et 1, et λ.
+  - Ils sont estimés en maximisant la somme des vraisemblances **des donneuses**, qui n'ont pas subi le choc. Chaque commune est toujours estimée sans elle-même : les traitées et Tétouan avec les 15 donneuses, chaque donneuse avec les 14 autres. Le traitement est donc le même pour toutes, placebos compris.
+  - On part de trois points de départ, et on garde la meilleure vraisemblance (statsmodels et scipy).
+  - **Pourquoi des paramètres communs :** un premier essai sur des données simulées, avec des paramètres propres à chaque commune, a échoué. On avait injecté une fausse baisse « propre à la lumière » à M'diq, et le modèle l'a attribuée à l'activité : une commune pouvait « détacher » ses dépôts de son activité, et la séparation n'était plus identifiable.
+  - **Avec des paramètres communs, le test sur données simulées réussit** (valeurs inventées, aucun calcul sur les vraies données) :
+    - la fausse baisse propre à la lumière de M'diq (−30) est retrouvée à −16, 1ʳᵉ sur 16. Le test est donc prudent : il en voit environ la moitié ;
+    - la fausse baisse d'activité de Fnideq (−25) est attribuée à l'activité, 1ʳᵉ sur 16, et sa composante lumière reste banale ;
+    - Martil, sans choc simulé, se classe au milieu.
+  - **Pourquoi cette équation des dépôts :** si on les reliait directement à l'activité du mois, leur lenteur ferait passer la chute brutale de la lumière en octobre 2019 pour un effet « propre à la lumière ».
+- **Les trois usages :**
+  1. **Indice d'activité filtré,** aₜ|ₜ. Il n'utilise que les mois passés : l'après-choc ne remonte pas dans l'avant. Il est remis en base 100 : 100 × exp(a ÷ 100). C'est aussi l'indicateur de temps réel du tableau de bord.
+  2. **Contrôle synthétique sur cet indice,** avec les mêmes règles que D8 et D11 et les 15 donneuses de D16 (p minimum = 0,0625) : `--indicateur kalman`.
+  3. **Test de la piste LED :** pour chaque commune, la variation de la composante propre à la lumière, lissée (sₜ|T), entre l'avant (2014-01 → 2019-09) et la réouverture (2022-05 → 2026-06). Rang des traitées parmi les donneuses, du plus négatif.
+- **Lecture fixée à l'avance :**
+  - si le contrôle synthétique sur l'indice filtré trouve un décrochage de Fnideq du même ordre que D8 et D16, avec un rang élevé, la fusion confirme les deux résultats ;
+  - si la composante propre à la lumière baisse parmi les plus fortement à M'diq, mais pas à Fnideq, la baisse de lumière de M'diq vient en partie d'un facteur qui touche la lumière sans toucher les dépôts. Le test ne dit pas lequel : LED, ou une activité peu bancarisée (tourisme, dépôts des MRE). On le dira ;
+  - si une estimation ne converge pas, ou donne un ρ collé à 0 ou à 1, on le signale, et toutes les communes restent dans l'analyse : pas de tri après coup.
+- **Limites :**
+  - les paramètres sont estimés sur toute la période : les états sont filtrés sans regarder l'avenir, mais pas l'estimation des variances ;
+  - la séparation entre activité et composante propre à la lumière repose entièrement sur les dépôts et sur la forme d'ajustement choisie ;
+  - la composante lissée utilise les mois d'avant et d'après : elle étale une rupture brutale sur un ou deux ans, des deux côtés. On ne lit donc pas la date d'un passage aux LED sur cette courbe, seulement l'écart entre les deux périodes ;
+  - le filtre part d'un état connu : la première lumière et le premier dépôt observés. Un départ « diffus » créait un pic artificiel sur les premiers mois, constaté sur les données simulées ;
+  - les dépôts gardent leurs propres biais (D16).
+- **Fichiers :**
+  - `src/indicator/kalman.py` ;
+  - `data/processed/indice_kalman.csv` ;
+  - `reports/tables/kalman_parametres.csv` et `kalman_led.csv` ;
+  - `reports/figures/06_kalman_fnideq_mdiq.png` ;
+  - les tables `reports/tables/sc_*_kalman.csv`.
+
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `9b0b14f`, poussé sur GitHub avant le calcul) :
+
+- **Paramètres :** les 16 estimations convergent, et elles sont stables d'une donneuse retirée à l'autre. Avec toutes les donneuses :
+  - le bruit de mesure de la lumière est grand (écart-type d'environ 10 points de log par mois), celui des dépôts petit (0,6). D'un mois à l'autre, le filtre fait donc surtout confiance aux dépôts ;
+  - ρ = 0,985 : les dépôts rejoignent l'activité très lentement, avec une demi-vie d'environ 4 ans. À court terme, c'est la lumière qui informe l'activité ; à long terme, ce sont les dépôts ;
+  - λ = 2,2 : un point d'activité correspond à 2,2 points de dépôts à long terme. Une partie de ce chiffre vient sans doute de la croissance nominale des dépôts, en dirhams courants (D16), alors que la lumière n'a pas d'inflation.
+- **Contrôle synthétique sur l'activité filtrée** (15 donneuses de D16, p minimum = 0,0625) :
+
+  | Commune | RMSPE avant | Écart phase 2 / 3 / 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+  |---|---|---|---|---|
+  | **Fnideq** | 3,7 | −19 % / −31 % / **−35 %** | 2/16 (0,125) | **1/16 (0,0625)** |
+  | M'diq | 3,5 | −8 % / −13 % / −20 % | 5/16 (0,31) | 3/16 (0,19) |
+  | **Martil** | 2,4 | −8 % / −15 % / **−26 %** | **1/16 (0,0625)** | **1/16 (0,0625)** |
+
+  - Au test bilatéral, seule Dar Bouazza, placebo en forte **hausse**, passe devant Fnideq.
+  - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 3,6, écart standardisé de −2,7 contre −12,6 après le vrai choc. Petit, sans être nul, comme pour les dépôts (D16).
+  - La Fnideq synthétique repose sur Aïn Harrouda (0,80) et Sidi Ifni (0,15).
+- **Test de la piste LED, tel que fixé à l'avance :**
+  - la composante propre à la lumière baisse davantage dans les trois traitées que dans toutes les donneuses : Martil −49, M'diq −43, Fnideq −38 points de log, contre −36 pour la donneuse la plus basse (Essaouira). Les trois sont 1ʳᵉ sur 16. Tétouan fait −47 ;
+  - **mais la figure 06 montre que cette composante baisse régulièrement depuis 2014** dans les traitées, d'environ −4 à −6 points par an, avant comme après le choc. Ce n'est pas une rupture en 2019 : la lumière de la zone de Tétouan croît moins vite que ses dépôts depuis le début de la série.
+- **Variante exploratoire, ajoutée après avoir vu la figure :** l'écart de la composante lumière à sa propre tendance d'avant 2019, pendant la réouverture.
+  - M'diq −14,5 (2ᵉ sur 16), Fnideq −10,1 (3ᵉ), Martil −7,1 (3ᵉ). Une donneuse, Sidi Rahal Chatai, fait −19,5.
+  - **Après le choc, il n'y a donc pas de chute nette propre à la lumière.**
+- **Conclusion à reprendre dans le rapport :**
+  - **la fusion des deux mesures confirme le décrochage de Fnideq (−35 %) et de Martil (−26 %)**, avec le meilleur rang possible à 15 donneuses au test unilatéral (p = 0,0625). M'diq reste moins touchée (−20 %), comme en D16 et D17 ;
+  - **l'ampleur fusionnée (−35 %) se place entre la lumière (−38 % à −49 %) et les dépôts (−23 %)** ;
+  - **la lumière de la zone de Tétouan décroche de ses dépôts depuis 2014, pas depuis 2019.** C'est ce qui gonfle l'ampleur mesurée par la lumière, dans les trois traitées et à Tétouan. Trois causes possibles, que ce test ne départage pas :
+    - un passage progressif aux LED ;
+    - des dépôts portés par autre chose que l'activité locale (MRE, bancarisation) ;
+    - une économie peu bancarisée : la contrebande se payait en espèces, et les dépôts en voient mal la perte ;
+  - **la lecture fixée à l'avance ne se vérifie pas.** On attendait une composante lumière en baisse à M'diq seulement. On trouve une dérive qui touche toute la zone, et qui commence avant le choc.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -1,0 +1,20 @@
+commune,type,rmspe_avant,rmspe_apres,ratio,ecart_moyen_apres,ecart_standardise,rang,p_valeur,rang_unilateral,p_unilateral
+Ain Harrouda,placebo,2.8671,15.3171,5.3423,10.2066,3.5599,,,,
+Al Hoceima,placebo,4.1366,24.9632,6.0348,-18.405,-4.4493,,,,
+Assilah,placebo,3.6936,14.7369,3.9899,1.2202,0.3304,,,,
+Azemmour,placebo,7.1012,32.1137,4.5223,-26.7768,-3.7707,,,,
+Bouznika,placebo,3.8313,6.09,1.5895,3.7754,0.9854,,,,
+Dar Bouazza,placebo,4.0863,54.2971,13.2875,45.1331,11.0449,,,,
+El Jadida,placebo,3.269,17.5179,5.3587,-8.3971,-2.5687,,,,
+Essaouira,placebo,6.3414,15.5767,2.4563,-14.4408,-2.2772,,,,
+Harhoura,placebo,4.7579,21.8234,4.5867,-13.8803,-2.9173,,,,
+Larache,placebo,2.2429,23.2499,10.3661,-21.0028,-9.3642,,,,
+Lqliaa,placebo,3.6935,35.1638,9.5206,-29.9693,-8.1142,,,,
+Sidi Bouknadel,placebo,3.8309,15.4095,4.0224,8.3355,2.1759,,,,
+Sidi Ifni,placebo,6.2903,12.9679,2.0616,2.2714,0.3611,,,,
+Sidi Rahal Chatai,placebo,11.4404,24.2944,2.1236,-19.1798,-1.6765,,,,
+Skhirate,placebo,2.2673,18.2278,8.0393,8.5793,3.7839,,,,
+Fnideq,traitee,3.7081,47.8066,12.8925,-46.6797,-12.5886,2.0,0.125,1.0,0.0625
+M'diq,traitee,3.5126,25.9767,7.3952,-24.3417,-6.9297,5.0,0.3125,3.0,0.1875
+Martil,traitee,2.3595,39.0505,16.55,-35.692,-15.1266,1.0,0.0625,1.0,0.0625
+Fnideq,placebo_temps_2017Q4,2.1612,7.8549,3.6345,-5.8024,-2.6848,,,,

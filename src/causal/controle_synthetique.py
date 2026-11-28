@@ -34,6 +34,7 @@ Usage (depuis la racine du repo) :
     python -m src.causal.controle_synthetique --indicateur bam_depots   # D16
     python -m src.causal.controle_synthetique --indicateur bam_credits  # D16
     python -m src.causal.controle_synthetique --indicateur blackmarble  # D18
+    python -m src.causal.controle_synthetique --indicateur kalman       # D19
 
 Avec --exclure, les donneuses citées sont retirées et les sorties prennent le
 suffixe « _sans_<nom> ». Durée : environ 5 minutes (19 ajustements).
@@ -72,6 +73,7 @@ from src.config import (
     INDICE_BM_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
+    INDICE_KALMAN_CSV,
     TABLES_DIR,
 )
 
@@ -83,6 +85,7 @@ INDICATEURS = {
     "bam_depots": (INDICE_BAM_CSV, "indice_depots"),   # D16
     "bam_credits": (INDICE_BAM_CSV, "indice_credits"),  # D16
     "blackmarble": (INDICE_BM_CSV, "indice"),           # D18 : 15 donneuses de D4
+    "kalman": (INDICE_KALMAN_CSV, "indice_activite"),   # D19 : 15 donneuses de D16
 }
 SOURCE_BAM = ("Indice trimestriel corrigé de la saisonnalité, en dirhams courants ; 2015 et novembre 2020 "
               "absents. Source : Bank Al-Maghrib ; calculs de l'équipe (pysyncon).")
@@ -99,6 +102,10 @@ TEXTES = {
                     "axe": "Indice (100 = 2014-2018)",
                     "source": "Indice trimestriel corrigé de la saisonnalité. Source : NASA Black Marble "
                               "VNP46A3, GADM 4.1 ; calculs de l'équipe (pysyncon)."},
+    "kalman": {"titre": "Activité filtrée (Kalman) : Fnideq face à sa « jumelle » sans le choc",
+               "axe": "Indice d'activité filtré\n(100 = niveau 2014-2018)",
+               "source": "Indice trimestriel de l'activité filtrée (lumières NOAA et dépôts Bank "
+                         "Al-Maghrib, modèle de D19) ; calculs de l'équipe (statsmodels, pysyncon)."},
 }
 DEBUT = pd.Period(DATE_FIN_CONTREBANDE, freq="Q")  # 2019Q4
 FAUX_DEBUT = pd.Period("2017Q4", freq="Q")
@@ -350,8 +357,8 @@ def main() -> None:
                            else charger_trimestriel())
     else:
         if args.donneuses == "elargies":
-            parser.error("avec Bank Al-Maghrib (D16) ou Black Marble (D18), les donneuses sont "
-                         "fixées par la décision : ne pas ajouter --donneuses")
+            parser.error("avec Bank Al-Maghrib (D16), Black Marble (D18) ou Kalman (D19), les "
+                         "donneuses sont fixées par la décision : ne pas ajouter --donneuses")
         chemin, colonne = INDICATEURS[args.indicateur]
         trim, donneuses = charger_trimestriel(chemin, statut="donneuse", colonne=colonne)
     inconnues = [n for n in args.exclure if n not in donneuses]
