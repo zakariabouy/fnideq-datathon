@@ -36,9 +36,19 @@ Calcul, pour chaque commune et chaque mois :
 
 Prérequis : un projet Google Cloud enregistré pour Earth Engine, puis
     earthengine authenticate
+
+Autres jeux de polygones (docs/DECISIONS.md, D21) :
+- --jeu elargi : les donneuses élargies de D15 (communes_elargi.geojson)
+                 -> dynamicworld_mensuel_elargi.csv, cache _mois_elargi/
+- --jeu zones  : ZAEF, Haidara, leurs anneaux de 0-1 et 1-2 km et le reste de
+                 Fnideq (anneaux_zones.geojson, src.collect.anneaux_zones)
+                 -> dynamicworld_mensuel_zones.csv, cache _mois_zones/
+
 Usage (depuis la racine du repo) :
     python -m src.collect.dynamicworld_gee --project fnideq-datathon --debut 2019-10 --fin 2019-10   # test
     python -m src.collect.dynamicworld_gee --project fnideq-datathon                                 # tout
+    python -m src.collect.dynamicworld_gee --project fnideq-datathon --jeu elargi --debut 2017-01 --fin 2026-09
+    python -m src.collect.dynamicworld_gee --project fnideq-datathon --jeu zones --debut 2017-01 --fin 2026-09
 """
 from __future__ import annotations
 
@@ -46,11 +56,19 @@ import argparse
 import json
 import os
 import time
+from pathlib import Path
 
 import ee
 import pandas as pd
 
-from src.config import COMMUNES_GEOJSON, DATA_RAW
+from src.config import (
+    ANNEAUX_GEOJSON,
+    COMMUNES_ELARGI_GEOJSON,
+    COMMUNES_GEOJSON,
+    DATA_RAW,
+    DW_ELARGI_CSV,
+    DW_ZONES_CSV,
+)
 
 DYNAMIC_WORLD = "GOOGLE/DYNAMICWORLD/V1"
 DATE_DEBUT_DW = "2015-07"  # première image Dynamic World
@@ -61,11 +79,17 @@ DOSSIER = DATA_RAW / "dynamicworld"
 SORTIE_CSV = DOSSIER / "dynamicworld_mensuel_communes.csv"
 DOSSIER_MOIS = DOSSIER / "_mois"
 COLONNES_ID = ["gid_4", "commune", "statut"]
+# Jeu de polygones -> (contours en entrée, CSV en sortie, cache mois par mois).
+JEUX = {
+    "base": (COMMUNES_GEOJSON, SORTIE_CSV, DOSSIER_MOIS),
+    "elargi": (COMMUNES_ELARGI_GEOJSON, DW_ELARGI_CSV, DOSSIER / "_mois_elargi"),
+    "zones": (ANNEAUX_GEOJSON, DW_ZONES_CSV, DOSSIER / "_mois_zones"),
+}
 
 
-def communes_ee() -> ee.FeatureCollection:
+def communes_ee(chemin: Path = COMMUNES_GEOJSON) -> ee.FeatureCollection:
     """Charge le GeoJSON local et l'envoie à Earth Engine (une vingtaine de polygones)."""
-    geojson = json.loads(COMMUNES_GEOJSON.read_text(encoding="utf-8"))
+    geojson = json.loads(chemin.read_text(encoding="utf-8"))
     return ee.FeatureCollection([
         ee.Feature(ee.Geometry(f["geometry"]), {k: f["properties"][k] for k in COLONNES_ID})
         for f in geojson["features"]
@@ -114,21 +138,25 @@ def main() -> None:
                         help="ID du projet Google Cloud enregistré pour Earth Engine (ou variable EE_PROJECT).")
     parser.add_argument("--debut", default=DATE_DEBUT_DW, help="premier mois, AAAA-MM")
     parser.add_argument("--fin", default=None, help="dernier mois, AAAA-MM (défaut : mois précédent)")
+    parser.add_argument("--jeu", choices=JEUX, default="base",
+                        help="base : communes.geojson ; elargi : donneuses de D15 ; "
+                             "zones : zones d'activités et anneaux (D21)")
     args = parser.parse_args()
     if not args.project:
         parser.error("indique --project ou la variable d'environnement EE_PROJECT")
 
+    entree, sortie, dossier_mois = JEUX[args.jeu]
     ee.Initialize(project=args.project)
-    communes = communes_ee()
+    communes = communes_ee(entree)
     # Par défaut, on s'arrête au dernier mois complet.
     fin = args.fin or (pd.Timestamp.today().normalize().replace(day=1) - pd.DateOffset(months=1)).strftime("%Y-%m")
     mois_liste = pd.date_range(f"{args.debut}-01", f"{fin}-01", freq="MS")
     print(f"{len(mois_liste)} mois demandés ({args.debut} -> {fin})")
 
-    DOSSIER_MOIS.mkdir(parents=True, exist_ok=True)
+    dossier_mois.mkdir(parents=True, exist_ok=True)
     colonnes = COLONNES_ID + ["mois", "part_bati", "proba_bati_moy", "part_observee", "n_images"]
     for mois in mois_liste:
-        cache = DOSSIER_MOIS / f"{mois:%Y-%m}.csv"
+        cache = dossier_mois / f"{mois:%Y-%m}.csv"
         if cache.exists():
             continue
         lignes = extraire_avec_relances(mois, communes)
@@ -136,13 +164,13 @@ def main() -> None:
         df_mois.to_csv(cache, index=False, encoding="utf-8", lineterminator="\n")
         print(f"{mois:%Y-%m} : ok ({df_mois['part_bati'].notna().sum()} communes observées)")
 
-    df = pd.concat([pd.read_csv(f, dtype={"gid_4": str}) for f in sorted(DOSSIER_MOIS.glob("*.csv"))],
+    df = pd.concat([pd.read_csv(f, dtype={"gid_4": str}) for f in sorted(dossier_mois.glob("*.csv"))],
                    ignore_index=True)
     df = df.sort_values(["commune", "mois"]).reset_index(drop=True)
     # Fins de ligne LF sur tous les systèmes : même fichier, même empreinte SHA-256.
-    df.to_csv(SORTIE_CSV, index=False, encoding="utf-8", lineterminator="\n")
-    print(f"\n{len(df)} lignes, {df['commune'].nunique()} communes, "
-          f"{df['mois'].min()} -> {df['mois'].max()}  ->  {SORTIE_CSV}")
+    df.to_csv(sortie, index=False, encoding="utf-8", lineterminator="\n")
+    print(f"\n{len(df)} lignes, {df['commune'].nunique()} polygones, "
+          f"{df['mois'].min()} -> {df['mois'].max()}  ->  {sortie}")
 
 
 if __name__ == "__main__":

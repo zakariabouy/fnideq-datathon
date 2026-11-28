@@ -706,6 +706,78 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Pour M'diq, rien ne documente un passage aux LED.** Une absence de trace n'est pas une preuve d'absence, mais la piste LED n'y a aucun appui documentaire.
 - **Limite :** seules les sources publiées en ligne ont été consultées. Les dates d'achèvement et l'étendue réelle des chantiers ne sont pas connues. Les services d'éclairage des communes pourraient les donner ; ce serait une demande à faire via la préfecture.
 
+## D21 (28/11/2026, Zakariae, tâches 9 et 35 d'Adam) : la zone d'activités a-t-elle relancé l'activité (H3) ? Règle fixée avant le calcul
+
+- **Pourquoi :** H3 n'a pas encore été testée.
+  - À l'échelle de la commune, D17 montre que l'écart de Fnideq se creuse après 2022 au lieu de se refermer : lumières −34 % puis −52 %, dépôts −14 % puis −29 % (phase 3 puis phase 4). La commune entière ne s'est donc pas redressée.
+  - Mais la zone a pu créer de l'activité **sur place**, trop petite pour changer le total de la commune. D'où trois analyses, de la plus large à la plus locale.
+- **A. Bâti par commune (tâche 9) : Fnideq a-t-elle continué à construire au rythme de ses donneuses après 2019 ?**
+  - **Données :** Dynamic World de D12, variable `part_bati`.
+    - Traitées : fichier de base.
+    - Témoins : les **20 donneuses de D15**, extraites avec le même script (`--jeu elargi`) jusqu'en 2026-09. C'est le même groupe que la DiD des lumières (D17), et il permet p < 0,05.
+    - Variante : les 15 donneuses de D4, déjà extraites.
+  - **Nettoyage, d'après les constats de D12 :** un mois est mis à vide si `part_observee` < 0,5. La période va de 2017-01 à 2026-09.
+  - **Indice, avec la formule de D7 :** 100 × `part_bati` du mois ÷ moyenne du même mois calendaire en 2017-2018 (mois valides seulement).
+    - Le trimestre est la moyenne des mois valides, avec au moins un mois valide.
+    - Panel cylindré : une donneuse à qui il manque un trimestre est retirée, et le script le signale. Au 28/11/2026, les 23 communes du fichier de base ont tous leurs trimestres.
+  - **Test :** la DiD et l'étude d'événement de D17, avec le même code.
+    - On calcule β après 2019T4, β par phase et la pente d'avant.
+    - Le test est par permutation, unilatéral : le choc prédit une construction plus lente, donc un β négatif.
+  - **Lecture fixée d'avance, d'après D12 :**
+    - β de Fnideq négatif avec p ≤ 0,05 : Fnideq construit moins que ses donneuses après 2019. Le choc est alors visible dans la structure de la ville, indépendamment de l'éclairage.
+    - Sinon : pas de décrochage détectable du bâti. Ce n'est **pas** une preuve que la baisse de la lumière vient des LED, car l'activité par bâtiment peut avoir baissé (locaux vides).
+    - Le creux commun de 2022 (D12) s'annule dans la comparaison, grâce à l'effet trimestre.
+- **B. Bâti des zones et de leurs abords : quand se sont-ils construits ?** Analyse descriptive, sans test.
+  - **Polygones :**
+    - la ZAEF et Haidara (D13) ;
+    - un anneau de 0 à 1 km et un anneau de 1 à 2 km autour de chaque zone, sans la zone, découpés dans la commune de Fnideq (la mer et Sebta sont donc exclues) ;
+    - le reste de Fnideq, à plus de 2 km des deux zones.
+    - Les deux zones sont à 4,6 km l'une de l'autre : leurs anneaux ne se chevauchent pas.
+  - **Calcul :** le même que D12, de 2017-01 à 2026-09. On présente `part_bati` par trimestre et par polygone.
+  - **Haidara :** son contour n'est pas validé (`validee = false`). Ses résultats restent provisoires.
+- **C. Lumière selon la distance aux zones (tâche 35) : la lumière a-t-elle augmenté autour des zones, plus qu'ailleurs, après leur ouverture ?**
+  - **Données :** les pixels VIIRS natifs de D1 (environ 375 × 463 m, soit 17 ha). On garde ceux dont le centre est dans une des quatre communes traitées de D4 : Fnideq, M'diq, Martil, Alliyene.
+    - Masque des pixels éclairés de D2.
+    - `avg_rad`, avec les valeurs négatives mises à 0, et `cf_cvg`.
+    - Période : 2014-01 à 2026-09.
+    - Une zone (11 à 13 ha) est plus petite qu'un pixel. On compare donc des **bandes** de pixels.
+  - **Bandes, pour une zone Z :**
+    - **proche :** pixels dont le centre est à 1 km ou moins du contour de Z ;
+    - **loin :** pixels de la même commune à plus de 2 km de Z, sans ceux qui sont à 1 km ou moins de l'autre zone ;
+    - les pixels entre 1 et 2 km sont écartés : la lumière d'un pixel déborde sur 1 à 2 km.
+  - **Série de chaque bande :**
+    - somme des radiances ;
+    - un mois est mis à vide si plus de la moitié des pixels de la bande n'ont aucune observation (`cf_cvg` = 0), comme en D7 ;
+    - indice de D7 : base 2014-2018, même mois calendaire.
+  - **Statistique :** G = [moyenne de ln(indice proche) − ln(indice loin)] **après** − [même moyenne] **avant**.
+    - **Après :** 2022-05 à 2026-09 (réouverture et zones).
+    - **Avant :** 2019-10 à 2022-03. C'est la période après la contrebande et avant les zones : la situation que la zone devait corriger.
+    - **Variante fixée d'avance :** « avant » = 2014-01 à 2019-09.
+    - H3 prédit G > 0 : la lumière progresse plus près de la zone.
+  - **Inférence : placebos dans l'espace.** Chaque pixel des quatre communes devient le centre d'une fausse zone : un disque de 11 ha, de rayon 187 m. Ses bandes sont mesurées depuis le disque, avec les mêmes règles. Une fausse zone n'est gardée que si :
+    - son centre est à plus de 3 km des deux vraies zones ;
+    - sa bande proche a au moins 5 pixels et sa bande loin au moins 10 pixels, dans la même commune.
+    - Les pixels à 1 km ou moins des vraies zones sont retirés de toutes ses bandes.
+    - p unilatéral = rang de G de la vraie zone, en partant du plus grand, ÷ (nombre de placebos + 1).
+  - **Ce qui brouille le test, fixé d'avance :**
+    - **Haidara est le test principal :** elle est à 6,2 km de la frontière de Sebta (contour GADM).
+    - **La ZAEF est à 0,95 km de la frontière.** Sa période « après » mêle l'ouverture de la zone (avril 2022) et la réouverture de Bab Sebta (mai 2022). Un G positif à la ZAEF ne pourra donc pas être attribué à la zone seule.
+    - **Les LED de Fnideq** (novembre 2022 : avenues Hassan II et Mohammed V, corniche, D20) sont en ville. Si ces rues tombent dans la bande « loin », les LED y font baisser la lumière après 2022, donc gonflent G : ce serait un biais **en faveur** de H3.
+    - **Variante fixée d'avance contre ce biais :** « après » = 2022-05 à 2022-10, avant les LED documentées. Elle est courte (6 mois) et se lit avec prudence.
+  - **Lecture fixée d'avance :**
+    - G > 0 à Haidara avec p ≤ 0,05 : gain local de lumière autour de la zone. C'est compatible avec une reconversion partielle (H3).
+    - Sinon : pas de gain local détectable à la résolution de VIIRS.
+- **Ce qu'on présentera, quel que soit le résultat :**
+  - A : β, intervalle indicatif, rang et p pour les trois communes traitées, avec les deux groupes de donneuses, et l'étude d'événement de Fnideq ;
+  - B : les séries de bâti des zones et de leurs anneaux ;
+  - C : G et p pour les deux zones, avec la période de base et les deux variantes.
+- **Fichiers :**
+  - `src/collect/anneaux_zones.py` → `data/processed/anneaux_zones.geojson` (gitignoré, car découpé dans GADM) ;
+  - `src/collect/dynamicworld_gee.py`, options `--jeu elargi` et `--jeu zones` ;
+  - `src/collect/viirs_pixels_gee.py` → `data/raw/viirs/viirs_pixels_traitees.csv` ;
+  - `src/causal/bati.py` (A) et `src/causal/proximite.py` (B et C) ;
+  - figures `07_bati_etude_evenement_fnideq.png`, `08_bati_zones_fnideq.png`, `09_lumiere_distance_zones.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -16,6 +16,7 @@ desktop.ini
 data/raw/boundaries/
 data/processed/communes.geojson
 data/processed/communes_elargi.geojson
+data/processed/anneaux_zones.geojson
 
 # Bank Al-Maghrib : PDF mensuels (adresse et empreinte dans data/raw/bam/bam_fichiers.csv)
 data/raw/bam/pdf/
@@ -29,8 +30,11 @@ docs/litterature/
 data/raw/**/*.tif
 data/raw/**/*.zip
 
-# Dynamic World : cache mois par mois
-data/raw/dynamicworld/_mois/
+# Dynamic World : cache mois par mois (un dossier par jeu de polygones)
+data/raw/dynamicworld/_mois*/
+
+# VIIRS pixel par pixel : cache année par année
+data/raw/viirs/_pixels/
 
 # Black Marble : cache mois par mois et rasters découpés (copiés dans le bucket du projet)
 data/raw/blackmarble/_mois/
