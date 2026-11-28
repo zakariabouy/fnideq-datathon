@@ -162,6 +162,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **27/11 : p-valeur traitée (D15).** Avec la règle de donneuses fixée à l'avance (20 communes urbaines du littoral), Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048). Écart de −38 % (base) à −49 % (élargie) depuis la réouverture.
 - **28/11 : deuxième indicateur sans lumière (D16).** Dépôts bancaires de Bank Al-Maghrib : Fnideq −23 % et Martil −28 % depuis la réouverture, toutes deux 2ᵉ sur 16 (p = 0,125). M'diq −9 % seulement, donc H2 est à revoir. Crédits : rien d'inhabituel.
 - **28/11 : H3 testée (D21).** Les zones d'activités sont construites à partir de fin 2021, mais aucun effet d'entraînement n'est mesurable autour d'elles : pas de construction dans leurs abords, pas de gain de lumière autour de Haidara. Le gain autour de la ZAEF (+29 %, p = 0,10) se confond avec la réouverture de la frontière. H3 n'est soutenue que dans sa version la plus faible.
+- **28/11 : halo de Sebta (D22).** Sans les pixels à moins de 2 km de la frontière, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart plus grand (−46 % contre −42 %). La bande frontalière, elle, ne baisse que de 15 %. Le décrochage n'est pas un effet de la lumière de Sebta.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -178,7 +179,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 29 | Élargir les donneuses bancaires au-delà du littoral, avec une règle fixée avant le calcul | Permettre p < 0,05 sur les dépôts et sur l'indice de Kalman | À faire |
 | 3 | Réplication Melilla : Nador et Beni Ansar, lumières et dépôts, avec la date du choc de Melilla | Le choc est-il détecté là où il a eu lieu ailleurs ? Validité externe | À faire |
 | 4 | H4 : pauvreté et ménages 2014 → 2024, Fnideq face aux donneuses | Impact social | À faire |
-| 5 | Test du halo de Sebta : retirer une bande de 2 km autour de la frontière | Le biais va-t-il dans le sens conservateur ? | À faire |
+| 5 | Test du halo de Sebta : retirer une bande de 2 km autour de la frontière | Le biais va-t-il dans le sens conservateur ? | **Fait (D22)** : sans la bande de 2 km, Fnideq reste 1ʳᵉ sur 21 aux deux tests, écart −46 % contre −42 % ; le biais est conservateur |
 | 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période | À faire |
 | 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts | À faire |
 | 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter | À faire |

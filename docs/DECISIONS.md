@@ -879,11 +879,33 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Ce qu'on présentera, quel que soit le résultat :** pour les cinq variantes, le nombre de pixels, l'écart moyen après 2019T4 et par phase (en % de la synthétique), les deux rangs et les deux p.
 - **Fichiers :** `src/causal/halo.py` → `reports/tables/halo_effets.csv`, `halo_trajectoires.csv`, figure `10_halo_sebta.png`.
 
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `253acc7`, poussé sur GitHub avant le calcul) :
+
+- **Contrôles :** la Fnideq de D15, réajustée, retrouve exactement son ratio publié (12,7856). La variante « toute la commune, pixel par pixel » retrouve le résultat de D15 : −41,9 % contre −42,2 %, mêmes rangs.
+- **Écart à la synthétique, en % de la synthétique :**
+
+  | Variante | Pixels | Depuis 2019T4 | Phase 2 | Phase 3 | Phase 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+  |---|---|---|---|---|---|---|---|
+  | Fnideq de D15 (contour pondéré) | — | −42 % | −17 % | −29 % | −49 % | 1/21 (0,048) | 1/21 (0,048) |
+  | Toute la commune, pixel par pixel | 159 | −42 % | −17 % | −29 % | −49 % | 1/21 (0,048) | 1/21 (0,048) |
+  | **Sans la bande de 2 km** | 119 | **−46 %** | −18 % | −31 % | −55 % | **1/21 (0,048)** | **1/21 (0,048)** |
+  | Sans la bande de 1 km | 140 | −44 % | −17 % | −29 % | −51 % | 1/21 (0,048) | 1/21 (0,048) |
+  | Sans la bande de 3 km | 100 | −48 % | −20 % | −32 % | −56 % | 1/21 (0,048) | 1/21 (0,048) |
+  | Bande de 2 km seule | 40 | −15 % | −8 % | −16 % | −16 % | 7/21 (0,33) | 3/21 (0,14) |
+
+- **Selon la lecture fixée d'avance, le résultat principal résiste au halo :** sans la bande de 2 km, Fnideq reste 1ʳᵉ sur 21 aux deux tests.
+- **Son écart est même plus grand** (−46 % contre −42 %), et il grandit à mesure qu'on s'éloigne de la frontière : −44 % sans 1 km, −46 % sans 2 km, −48 % sans 3 km.
+  - La bande frontalière amortissait donc la chute mesurée : **notre estimation principale était prudente**.
+  - L'écart plus grand se voit dès la phase 2 (−18 % contre −17 %), avant la fermeture et avant les LED de novembre 2022 (D20). Il ne vient donc pas seulement des LED du centre-ville, qui sont hors de la bande.
+- **La bande de 2 km a moins baissé** (−15 %, 7ᵉ sur 21), et elle suit la frontière elle-même. Son écart est faible à la fin de la contrebande (−2 % en 2019T4). Il se creuse pendant la fermeture (−20 à −24 % en 2020T3-T4), puis se resserre au trimestre de la réouverture (−3 % en 2022T2), avant de revenir entre −12 et −20 %. La série est bruitée.
+  - Comme prévu, **on ne peut pas dire si cette moindre baisse vient de la lumière de Sebta ou de l'activité du côté marocain** : le poste de Bab Sebta, la ZAEF (+29 % de lumière autour d'elle, D21) et les dépôts sont dans la bande.
+- **Conclusion à reprendre dans le rapport :** le décrochage de Fnideq n'est pas un effet de la lumière de Sebta. Il est même plus fort dans la ville, à plus de 2 km de la frontière, que dans la bande frontalière. La lumière de Sebta, si elle déborde, rend notre mesure prudente.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
   - Effet probable : un écart Fnideq-synthétique sous-estimé, donc un biais conservateur.
-  - Test prévu : retirer une bande tampon de 2 km autour de Sebta.
+  - **Fait (D22) :** sans la bande de 2 km, Fnideq reste 1ʳᵉ sur 21 aux deux tests, avec un écart plus grand (−46 % contre −42 %). Le biais est bien conservateur.
 - **Validation de l'indicateur :** faite avec la population et les ménages (D10). Reste à la refaire avec les actifs occupés et le chômage du RGPH par commune, pas encore récupérés.
 - **Passage à l'éclairage LED (confusion possible) :** le capteur VIIRS DNB capte mal la lumière bleue des LED blanches (Kyba et al., 2017, *Science Advances*). Remplacer l'éclairage public au sodium par des LED fait donc baisser la radiance mesurée, même à activité égale.
   - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
