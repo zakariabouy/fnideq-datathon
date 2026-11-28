@@ -1,0 +1,25 @@
+indicateur,commune,specification,beta_log,effet_pct,ic95_bas_pct_indicatif,ic95_haut_pct_indicatif,rang_permutation,n_unites,p_permutation,pente_avant_pct_an,rang_pente_avant
+viirs,Fnideq,apres,-0.6151,-45.9418,-50.1563,-41.3709,1,21,0.0476,-4.5316,6
+viirs,Fnideq,"2. Fin contrebande, frontière ouverte",-0.3267,-27.8681,-32.0482,-23.4309,,21,,,
+viirs,Fnideq,3. Frontière fermée,-0.4177,-34.1461,-38.5226,-29.458,,21,,,
+viirs,Fnideq,4. Réouverture + zone d'activités,-0.7349,-52.0438,-56.4113,-47.2386,,21,,,
+viirs,M'diq,apres,-0.5083,-39.8485,-44.538,-34.7624,1,21,0.0476,-1.2597,18
+viirs,M'diq,"2. Fin contrebande, frontière ouverte",-0.1722,-15.8161,-20.6946,-10.6375,,21,,,
+viirs,M'diq,3. Frontière fermée,-0.3245,-27.7132,-32.5172,-22.5672,,21,,,
+viirs,M'diq,4. Réouverture + zone d'activités,-0.6273,-46.5984,-51.4618,-41.2476,,21,,,
+viirs,Martil,apres,-0.4836,-38.347,-43.1536,-33.1339,2,21,0.0952,-2.074,14
+viirs,Martil,"2. Fin contrebande, frontière ouverte",-0.2087,-18.8334,-23.537,-13.8404,,21,,,
+viirs,Martil,3. Frontière fermée,-0.306,-26.3606,-31.2545,-21.1183,,21,,,
+viirs,Martil,4. Réouverture + zone d'activités,-0.5932,-44.7422,-49.7747,-39.2054,,21,,,
+bam_depots,Fnideq,apres,-0.2727,-23.8652,-31.1144,-15.8531,2,16,0.125,-1.8683,10
+bam_depots,Fnideq,"2. Fin contrebande, frontière ouverte",-0.081,-7.7787,-11.6822,-3.7028,,16,,,
+bam_depots,Fnideq,3. Frontière fermée,-0.1497,-13.9072,-19.4119,-8.0265,,16,,,
+bam_depots,Fnideq,4. Réouverture + zone d'activités,-0.3458,-29.2367,-37.41,-19.9962,,16,,,
+bam_depots,M'diq,apres,-0.0522,-5.0883,-14.1253,4.8998,8,16,0.5,0.5073,13
+bam_depots,M'diq,"2. Fin contrebande, frontière ouverte",-0.0089,-0.883,-5.0783,3.4977,,16,,,
+bam_depots,M'diq,3. Frontière fermée,-0.0341,-3.3517,-9.5313,3.2501,,16,,,
+bam_depots,M'diq,4. Réouverture + zone d'activités,-0.0648,-6.2735,-17.0991,5.9657,,16,,,
+bam_depots,Martil,apres,0.0644,6.6515,-3.5033,17.875,12,16,0.75,3.4967,3
+bam_depots,Martil,"2. Fin contrebande, frontière ouverte",0.0785,8.1615,3.5834,12.942,,16,,,
+bam_depots,Martil,3. Frontière fermée,0.0451,4.6091,-2.0795,11.7546,,16,,,
+bam_depots,Martil,4. Réouverture + zone d'activités,0.0707,7.3264,-5.0699,21.3416,,16,,,

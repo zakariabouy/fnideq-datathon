@@ -489,6 +489,70 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **L'effet est plus faible et plus tardif dans les dépôts que dans les lumières :** −2 % contre −15 % dans la phase 2, et −23 % contre −38 % (base) ou −49 % (élargie) depuis la réouverture. On l'attend d'un stock d'épargne, qui réagit avec retard à une perte de revenu, alors que la lumière suit l'activité au jour le jour.
   - **M'diq décroche dans les lumières (−45 %) mais à peine dans les dépôts (−9 %, rang 6/16).** Pour M'diq, la baisse de lumière n'est pas confirmée : la piste LED, ou un effet propre au tourisme et aux MRE, y gagne du poids. **H2 est à revoir :** Fnideq et Martil sont touchées, M'diq beaucoup moins.
 
+## D17 (28/11/2026, Zakariae) : différence-de-différences et étude d'événement, sur les lumières et les dépôts
+
+- **Pourquoi :**
+  - C'est le résultat « de secours » promis dans la fiche de mi-parcours.
+  - C'est aussi la version la plus lisible : un seul coefficient, « Fnideq face à la moyenne des donneuses », avec un intervalle de confiance.
+  - L'étude d'événement montre, trimestre par trimestre, si Fnideq et les donneuses évoluaient en parallèle avant le choc. C'est la condition de validité de la DiD.
+- **Données :** les mêmes que les contrôles synthétiques, au pas trimestriel (trimestres complets seulement).
+  - **Lumières :** indice VIIRS de D7. Traitées : fichier de base. Témoins : les **20 donneuses élargies de D15** (statut `donneuse_elargie`).
+  - **Dépôts :** indice Bank Al-Maghrib de D16. Témoins : les **15 donneuses de D16**.
+- **Le modèle**, pour une commune traitée à la fois, face à toutes les donneuses :
+  - ln(indice) = effet commune + effet trimestre + β × (commune traitée × après le choc) + erreur.
+  - « Après le choc » commence en 2019T4.
+  - β est en points de log ; on le traduit en pourcentage : 100 × (e^β − 1).
+  - Une variante remplace β par trois coefficients, un par phase de D8 (fin de la contrebande, frontière fermée, réouverture).
+- **L'étude d'événement :**
+  - un coefficient par trimestre, avec 2019T3 (dernier trimestre avant le choc) comme référence ;
+  - avant le choc, les coefficients doivent rester proches de 0.
+  - **Test des tendances d'avant :** la pente de l'écart traitée − donneuses avant 2019T4, en % par an, comparée à la même pente pour chaque donneuse traitée à tort. Si la pente de Fnideq est parmi les plus extrêmes, la DiD n'est pas crédible pour Fnideq, et on le dira.
+- **L'inférence :**
+  - Avec une seule commune traitée, les écarts-types groupés par commune sous-estiment l'incertitude (Conley et Taber, 2011, *Review of Economics and Statistics* 93(1), 113-125). On donne l'intervalle de confiance à 95 % qu'ils produisent, **à titre indicatif seulement**.
+  - **Le test retenu est par permutation, comme les placebos de D8.** On ré-estime β en traitant à tort chaque donneuse, avec les autres donneuses comme témoins.
+  - p-valeur unilatérale, puisque H1 prédit une baisse : rang du β de la commune traitée, en partant du plus négatif, divisé par le nombre d'unités.
+  - Le minimum est 1/21 ≈ 0,048 pour les lumières, et 1/16 = 0,0625 pour les dépôts.
+- **Ce que la DiD ajoute, et sa limite :**
+  - Le témoin est la moyenne simple des donneuses, sans pondération : c'est simple à expliquer, et cela ne dépend d'aucune optimisation.
+  - Mais si Fnideq avait déjà une tendance différente avant 2019, la DiD prend cette tendance pour un effet. L'étude d'événement le montrera.
+  - **Le contrôle synthétique reste la référence pour l'ampleur** (D8, D15, D16).
+- **Ce qu'on présentera, quel que soit le résultat :**
+  - pour Fnideq, M'diq et Martil, sur les lumières et sur les dépôts : β en %, l'intervalle indicatif, la p-valeur de permutation et les coefficients par phase ;
+  - l'étude d'événement de Fnideq pour les deux indicateurs, avec le test des tendances d'avant.
+- **Fichiers :**
+  - `src/causal/did.py` ;
+  - `reports/tables/did_effets.csv`, `did_placebos.csv` et `did_evenements.csv` ;
+  - `reports/figures/05_did_etude_evenement_fnideq.png`.
+
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `b01890e`, poussé sur GitHub avant le calcul) :
+
+- **Effet moyen depuis 2019T4** (IC à 95 % indicatif ; test par permutation) :
+
+  | Indicateur | Commune | Effet | IC indicatif | Rang (p) | Pente d'avant | Rang de la pente |
+  |---|---|---|---|---|---|---|
+  | Lumières | **Fnideq** | **−46 %** | −50 à −41 % | **1/21 (0,048)** | −4,5 % par an | 6/21 |
+  | Lumières | M'diq | −40 % | −45 à −35 % | 1/21 (0,048) | −1,3 % par an | 18/21 |
+  | Lumières | Martil | −38 % | −43 à −33 % | 2/21 (0,095) | −2,1 % par an | 14/21 |
+  | Dépôts | **Fnideq** | **−24 %** | −31 à −16 % | 2/16 (0,125) | −1,9 % par an | 10/16 |
+  | Dépôts | M'diq | −5 % | −14 à +5 % | 8/16 (0,50) | +0,5 % par an | 13/16 |
+  | Dépôts | Martil | +7 % | −4 à +18 % | 12/16 (0,75) | +3,5 % par an | 3/16 |
+
+- **Par phase, pour Fnideq :** lumières −28 %, −34 % puis −52 % ; dépôts −8 %, −14 % puis −29 %.
+- **Les tendances d'avant, d'après l'étude d'événement (figure 05) :**
+  - **Lumières de Fnideq :** l'écart aux donneuses baisse déjà avant le choc, de +23 % en 2014-2016 à +8 % en 2017-2018, puis −3 % en 2019. Fnideq croissait moins vite que la moyenne des donneuses. Le recul de 2017 coïncide avec les quotas du Tarajal (D15), mais ce lien n'est pas démontré.
+  - Après 2019T4, la chute s'accélère nettement : −21 % en 2020, puis −55 % en 2026.
+  - **La DiD des lumières (−46 %) gonfle donc l'effet**, puisqu'elle prend une partie de la tendance d'avant pour un effet. Le contrôle synthétique, qui reproduit cette tendance, reste la référence pour l'ampleur : −38 % (D8) à −49 % (D15). La pente de Fnideq (6ᵉ sur 21) n'est pas parmi les plus extrêmes : la DiD reste lisible, mais pas pour l'ampleur.
+  - **Dépôts de Fnideq :** une légère pente avant (−1,9 % par an, 10ᵉ sur 16, pas extrême), puis une baisse qui s'accélère à partir de 2021. L'effet (−24 %) rejoint celui du contrôle synthétique (−23 %, D16). Seule Al Hoceima, placebo, fait plus bas (−25 %, avec sa propre pente de −4,4 % par an).
+  - **Dépôts de Martil : la DiD n'est pas crédible.** Martil croissait plus vite que les donneuses avant le choc (+3,5 % par an, 3ᵉ pente sur 16), puis cette avance s'arrête. La DiD, qui compare à une moyenne simple, trouve +7 %. Le contrôle synthétique, qui reproduit la pente (Dar Bouazza pèse 0,66), trouve −28 % (D16). On retient le contrôle synthétique.
+- **Variante exploratoire, ajoutée après avoir vu les résultats :** retirer à chaque unité sa propre tendance linéaire d'avant, prolongée après le choc.
+  - Lumières : Fnideq −28 %, M'diq −35 %, Martil −30 %, toutes 2ᵉ sur 21.
+  - Dépôts : Fnideq −15 % (2ᵉ sur 16), M'diq −8 %, Martil −14 % (3ᵉ sur 16).
+  - **L'effet survit au retrait des tendances, avec une ampleur plus faible.** Cette variante reste fragile : prolonger une droite sur sept ans exagère les placebos à forte pente (Sidi Rahal Chatai, +11 % par an avant, tombe à −47 %).
+- **Conclusion à reprendre dans le rapport :**
+  - **la DiD confirme la rupture de fin 2019** dans les deux indicateurs. Fnideq a le plus fort décrochage des lumières sur 21 (p = 0,048), et le 2ᵉ des dépôts sur 16 ;
+  - **pour l'ampleur, on retient le contrôle synthétique**, qui tient compte des tendances d'avant. La DiD sert de présentation simple et de contrôle ;
+  - **pour M'diq, les deux méthodes concordent** : forte baisse des lumières (−40 %), faible baisse des dépôts (−5 % à −9 %). Cela renforce la lecture de D16 sur H2.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

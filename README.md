@@ -127,6 +127,14 @@ python -m src.causal.controle_synthetique --indicateur bam_credits
 
 Sorties : `data/raw/bam/bam_localites_mensuel.csv`, `data/raw/bam/bam_fichiers.csv`, `data/processed/indice_bam.csv`, puis `reports/tables/sc_*_bam_depots.csv`, `sc_*_bam_credits.csv` et les figures `02_controle_synthetique_fnideq_bam_*.png`.
 
+**7. Différence-de-différences et étude d'événement** (lumières et dépôts, voir `docs/DECISIONS.md`, D17). Demande les étapes 2, 5 et 6 :
+
+```powershell
+python -m src.causal.did
+```
+
+Sorties : `reports/tables/did_effets.csv`, `did_placebos.csv`, `did_evenements.csv` et `reports/figures/05_did_etude_evenement_fnideq.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
