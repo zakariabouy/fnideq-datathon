@@ -161,6 +161,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 **Suivi depuis la fiche :**
 - **27/11 : p-valeur traitée (D15).** Avec la règle de donneuses fixée à l'avance (20 communes urbaines du littoral), Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048). Écart de −38 % (base) à −49 % (élargie) depuis la réouverture.
 - **28/11 : deuxième indicateur sans lumière (D16).** Dépôts bancaires de Bank Al-Maghrib : Fnideq −23 % et Martil −28 % depuis la réouverture, toutes deux 2ᵉ sur 16 (p = 0,125). M'diq −9 % seulement, donc H2 est à revoir. Crédits : rien d'inhabituel.
+- **28/11 : H3 testée (D21).** Les zones d'activités sont construites à partir de fin 2021, mais aucun effet d'entraînement n'est mesurable autour d'elles : pas de construction dans leurs abords, pas de gain de lumière autour de Haidara. Le gain autour de la ZAEF (+29 %, p = 0,10) se confond avec la réouverture de la frontière. H3 n'est soutenue que dans sa version la plus faible.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -188,7 +189,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 
 | # | Tâche | Ce qu'elle apporte |
 |---|---|---|
-| 9 | Analyse du bâti Dynamic World : tendances avant et après 2019 par commune, et autour de la ZAEF et de Haidara | H3 ; données déjà collectées |
+| 9 | Analyse du bâti Dynamic World : tendances avant et après 2019 par commune, et autour de la ZAEF et de Haidara | H3 ; données déjà collectées. **Fait (D21, par Zakariae)** : pas de rupture du bâti de Fnideq en 2019 (−11 %, 2ᵉ sur 20, p = 0,10), mais une croissance plus lente que les donneuses depuis 2017 ; ZAEF et Haidara construites à partir de fin 2021, leurs abords non |
 | 10 | Bâti annuel Esri LULC 2017-2025 | Contrôle de Dynamic World |
 | 11 | Radar Sentinel-1 : rétrodiffusion annuelle par commune et autour des zones | La mesure la plus indépendante de l'éclairage |
 | 12 | Black Marble quotidien, septembre à décembre 2019 | Dater la rupture au jour près |
@@ -199,7 +200,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 16 | Dater le passage aux LED dans la presse locale (Fnideq, M'diq, Martil, Tétouan) | Trancher la piste LED, surtout pour M'diq. **Fait (D20, par Zakariae)** : LED à Fnideq à partir de novembre 2022, à Martil à partir de juin 2023, rien pour M'diq |
 | 17 | Contour de Haidara à valider ; cartes des écarts par commune ; figures finales | Engagements de la fiche |
 | 32 | Choisir le masque par les données, comme Roberts (2021) : comparer le masque des pixels éclairés (D2) à un masque de bâti (Dynamic World) et à un masque de population (GHS-POP), et garder celui qui colle le mieux aux dépôts et au RGPH | Moins de bruit ; un masque de bâti retire l'éclairage des routes, là où Martil est passé aux LED (D20) |
-| 35 | Effet de proximité de la zone d'activités (idée de Muhwezi et al. 2021) : évolution de la lumière pixel par pixel dans Fnideq après 2022, selon la distance à la ZAEF et à Haidara | Premier test direct de la reconversion (H3) à l'intérieur de Fnideq ; à faire avec la tâche 9 |
+| 35 | Effet de proximité de la zone d'activités (idée de Muhwezi et al. 2021) : évolution de la lumière pixel par pixel dans Fnideq après 2022, selon la distance à la ZAEF et à Haidara | Premier test direct de la reconversion (H3) à l'intérieur de Fnideq ; à faire avec la tâche 9. **Fait (D21, par Zakariae)** : aucun gain de lumière autour de Haidara (p = 0,63) ; +29 % autour de la ZAEF (p = 0,10), mêlé à la réouverture de Bab Sebta à 0,95 km |
 
 **3. Données, scraping et tableau de bord (Mouad)**
 

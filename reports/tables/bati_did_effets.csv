@@ -1,0 +1,25 @@
+indicateur,commune,specification,beta_log,effet_pct,ic95_bas_pct_indicatif,ic95_haut_pct_indicatif,rang_permutation,n_unites,p_permutation,pente_avant_pct_an,rang_pente_avant
+bati_elargi,Fnideq,apres,-0.1215,-11.4409,-15.8989,-6.7466,2,20,0.1,-5.2866,11
+bati_elargi,Fnideq,"2. Fin contrebande, frontière ouverte",-0.0262,-2.5898,-6.871,1.8883,,20,,,
+bati_elargi,Fnideq,3. Frontière fermée,-0.0756,-7.2795,-11.9238,-2.3903,,20,,,
+bati_elargi,Fnideq,4. Réouverture + zone d'activités,-0.1525,-14.1435,-19.0038,-8.9917,,20,,,
+bati_elargi,M'diq,apres,-0.0743,-7.1577,-11.8313,-2.2364,5,20,0.25,-3.5795,15
+bati_elargi,M'diq,"2. Fin contrebande, frontière ouverte",-0.0161,-1.5985,-5.9233,2.9252,,20,,,
+bati_elargi,M'diq,3. Frontière fermée,-0.0295,-2.9073,-7.7706,2.2124,,20,,,
+bati_elargi,M'diq,4. Réouverture + zone d'activités,-0.1006,-9.5727,-14.6917,-4.1466,,20,,,
+bati_elargi,Martil,apres,-0.0004,-0.0404,-5.0723,5.2582,10,20,0.5,-4.1414,14
+bati_elargi,Martil,"2. Fin contrebande, frontière ouverte",0.0123,1.2326,-3.2167,5.8864,,20,,,
+bati_elargi,Martil,3. Frontière fermée,0.0006,0.0608,-4.9512,5.3371,,20,,,
+bati_elargi,Martil,4. Réouverture + zone d'activités,-0.0023,-0.2257,-5.8739,5.7613,,20,,,
+bati_base,Fnideq,apres,-0.0517,-5.0415,-17.1266,8.806,3,15,0.2,-5.4002,13
+bati_base,Fnideq,"2. Fin contrebande, frontière ouverte",-0.014,-1.3861,-8.0479,5.7583,,15,,,
+bati_base,Fnideq,3. Frontière fermée,-0.0327,-3.2203,-12.0153,6.4539,,15,,,
+bati_base,Fnideq,4. Réouverture + zone d'activités,-0.0644,-6.2342,-20.5084,10.6033,,15,,,
+bati_base,M'diq,apres,-0.0045,-0.4488,-13.1184,14.0684,5,15,0.3333,-3.6931,14
+bati_base,M'diq,"2. Fin contrebande, frontière ouverte",-0.0038,-0.3826,-7.1122,6.8346,,15,,,
+bati_base,M'diq,3. Frontière fermée,0.0133,1.3432,-7.8665,11.4736,,15,,,
+bati_base,M'diq,4. Réouverture + zone d'activités,-0.0125,-1.2423,-16.2764,16.4915,,15,,,
+bati_base,Martil,apres,0.0694,7.1829,-6.458,22.8129,10,15,0.6667,-4.255,14
+bati_base,Martil,"2. Fin contrebande, frontière ouverte",0.0245,2.4835,-4.4397,9.9083,,15,,,
+bati_base,Martil,3. Frontière fermée,0.0435,4.4413,-5.05,14.8814,,15,,,
+bati_base,Martil,4. Réouverture + zone d'activités,0.0859,8.9658,-7.6224,28.5327,,15,,,

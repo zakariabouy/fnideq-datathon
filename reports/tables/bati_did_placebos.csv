@@ -1,0 +1,34 @@
+indicateur,commune,beta_log,effet_pct,pente_avant_pct_an
+bati_elargi,Ain Attig,0.0528,5.423,-0.9811
+bati_elargi,Ain Harrouda,-0.0453,-4.4281,-2.0662
+bati_elargi,Al Hoceima,0.0254,2.5766,-6.3172
+bati_elargi,Assilah,-0.0721,-6.9584,-6.3186
+bati_elargi,Azemmour,0.2633,30.124,8.4917
+bati_elargi,Bouznika,0.1361,14.5812,-4.2919
+bati_elargi,Dar Bouazza,0.0822,8.5691,4.7692
+bati_elargi,El Jadida,-0.0408,-3.9955,-3.4334
+bati_elargi,El Mansouria,0.0005,0.0519,-3.5908
+bati_elargi,El Ouatia,-0.0033,-0.333,74.2368
+bati_elargi,Essaouira,-0.0974,-9.2807,-6.2867
+bati_elargi,Gueznaia,0.028,2.8446,-4.8182
+bati_elargi,Harhoura,-0.0631,-6.1108,-10.4665
+bati_elargi,Larache,-0.0985,-9.3839,-6.8147
+bati_elargi,Lqliaa,-0.3036,-26.1865,-17.9544
+bati_elargi,Mehdia,0.0632,6.521,-9.0275
+bati_elargi,Sidi Bouknadel,0.0996,10.4709,-0.0786
+bati_elargi,Sidi Rahal Chatai,-0.0776,-7.4624,0.8975
+bati_elargi,Skhirate,0.0505,5.1779,-5.9492
+bati_base,Al Hoceima,0.1011,10.6378,-6.5675
+bati_base,Assilah,0.0016,0.1555,-6.5689
+bati_base,Azemmour,0.3438,41.0276,8.5412
+bati_base,Bouznika,0.214,23.863,-4.5012
+bati_base,El Jadida,0.0335,3.4106,-3.6253
+bati_base,Essaouira,-0.0242,-2.3943,-6.5364
+bati_base,Harhoura,0.0108,1.0864,-10.8008
+bati_base,Larache,-0.0254,-2.5076,-7.075
+bati_base,Mehdia,0.1396,14.98,-9.3327
+bati_base,Mirleft,-0.8404,-56.8471,61.8759
+bati_base,Moulay Bousselham,0.0252,2.5481,-5.4218
+bati_base,Oualidia,0.0006,0.0553,7.0965
+bati_base,Oued Laou,-0.1067,-10.1181,-10.8921
+bati_base,Skhirate,0.1266,13.5011,-6.192

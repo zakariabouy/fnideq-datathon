@@ -92,6 +92,33 @@ Une ligne par commune et par mois, de 2015-07 à 2026-10 (3 128 lignes). Produit
 
 ---
 
+## `data/raw/dynamicworld/dynamicworld_mensuel_elargi.csv` et `data/raw/dynamicworld/dynamicworld_mensuel_zones.csv` : bâti des donneuses élargies et des zones d'activités
+
+Mêmes variables et même calcul que `dynamicworld_mensuel_communes.csv`, de 2017-01 à 2026-09 (docs/DECISIONS.md, D21). Produits par `python -m src.collect.dynamicworld_gee --jeu elargi` et `--jeu zones`.
+
+- **`_elargi`** : les 20 donneuses de D15. `statut` vaut `donneuse_elargie`.
+- **`_zones`** : 7 polygones de `data/processed/anneaux_zones.geojson`.
+  - `gid_4` : `ZAEF`, `ZAEF_0-1km`, `ZAEF_1-2km`, `Haidara`, `Haidara_0-1km`, `Haidara_1-2km`, `Fnideq_reste`.
+  - `commune` : nom lisible du polygone.
+  - `statut` : `zone`, `anneau_1km` (0 à 1 km de la zone), `anneau_2km` (1 à 2 km) ou `reste` (Fnideq à plus de 2 km des deux zones).
+  - Les anneaux et le reste sont découpés dans la commune de Fnideq : la mer et Sebta sont exclues.
+
+---
+
+## `data/raw/viirs/viirs_pixels_traitees.csv` : lumières nocturnes pixel par pixel
+
+Une ligne par pixel et par mois, de 2014-01 à 2026-09 : 1 079 pixels éclairés (masque de D2) de Fnideq (159), M'diq (295), Martil (179) et Alliyene (446). Produit par `python -m src.collect.viirs_pixels_gee --fin 2026-09` (docs/DECISIONS.md, D21). Même collection que `viirs_mensuel_communes.csv`, dans sa grille native.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `commune` | texte | | Commune qui contient le centre du pixel. Si deux contours GADM se chevauchent, la commune qui couvre la plus grande part du pixel. |
+| `lon`, `lat` | réel | degrés (WGS 84) | Centre du pixel (pixel de 15 secondes d'arc, environ 375 × 463 m). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `avg_rad` | réel | nW/cm²/sr | Radiance moyenne du mois, brute (valeurs négatives comprises ; mises à 0 dans l'analyse). |
+| `cf_cvg` | réel | observations | Nombre d'observations sans nuage du pixel dans le mois. 0 = pas d'observation. |
+
+---
+
 ## `data/processed/zones_activites.geojson` : contours des zones d'activités
 
 Une entité par zone (2 zones), en longitude et latitude (WGS84). Produit par `python -m src.collect.zones_activites --project <ID>` (docs/DECISIONS.md, D13).
@@ -390,3 +417,46 @@ Produits par `python -m src.indicator.kalman` (docs/DECISIONS.md, D19).
 | `delta_activite` | réel | Même calcul sur `activite_lissee`. |
 | `rang_composante`, `rang_activite` | entier | Pour les traitées : rang parmi elles-même et les 15 donneuses, du plus négatif (1) au plus positif. |
 | `n_unites` | entier | Nombre d'unités du classement (16). |
+
+---
+
+## `reports/tables/bati_did_*.csv` : bâti par commune, différence-de-différences
+
+Produits par `python -m src.causal.bati` (docs/DECISIONS.md, D21, partie A). Mêmes colonnes et mêmes définitions que `reports/tables/did_*.csv` (D17), sur l'indice de bâti Dynamic World (formule de D7, base 2017-2018). `indicateur` vaut `bati_elargi` (19 donneuses de D15, référence) ou `bati_base` (14 donneuses de D4, variante).
+
+---
+
+## `reports/tables/proximite_*.csv` : bâti des zones d'activités et lumière selon la distance aux zones
+
+Produits par `python -m src.causal.proximite` (docs/DECISIONS.md, D21, parties B et C).
+
+**`proximite_bati_zones.csv`** : une ligne par polygone et par trimestre, de 2017T1 à 2026T3.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | Polygone (voir `dynamicworld_mensuel_zones.csv`). |
+| `trimestre` | texte | Trimestre, `AAAAQn`. |
+| `part_bati` | réel | Moyenne des `part_bati` mensuelles du trimestre (part de 0 à 1), mois avec `part_observee` < 0,5 écartés. |
+| `n_mois` | entier | Nombre de mois valides dans le trimestre. |
+
+**`proximite_effets.csv`** : une ligne par vraie zone et par fenêtre.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `zone` | texte | `ZAEF` ou `Haidara`. |
+| `fenetre` | texte | `base`, `avant_2014_2019` ou `apres_avant_led` (variantes fixées par D21). |
+| `avant`, `apres` | texte | Mois de début et de fin de chaque fenêtre. |
+| `G_log` | réel | G = [moyenne de ln(indice proche) − ln(indice loin)] après − [même moyenne] avant. |
+| `effet_pct` | réel | 100 × (e^`G_log` − 1). |
+| `n_proche`, `n_loin` | entier | Nombre de pixels de la bande proche (1 km ou moins de la zone) et de la bande loin (plus de 2 km). |
+| `rang`, `n_placebos`, `p_unilateral` | entier, entier, réel | Rang de G parmi la vraie zone et les fausses zones (1 = le plus grand), nombre de fausses zones, p unilatéral = `rang` ÷ (`n_placebos` + 1). |
+
+**`proximite_placebos.csv`** : une ligne par fausse zone : `commune`, `lon`, `lat` (centre du pixel choisi comme centre), `n_proche`, `n_loin`, et `G_base`, `G_avant_2014_2019`, `G_apres_avant_led` (G pour chaque fenêtre, en log).
+
+**`proximite_ecarts_annuels.csv`** : une ligne par année, de 2014 à 2026.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `annee` | entier | Année. |
+| `ZAEF`, `Haidara` | réel | Moyenne annuelle de ln(indice proche) − ln(indice loin), moins sa moyenne d'octobre 2019 à mars 2022 (log). |
+| `placebos_p05`, `placebos_p50`, `placebos_p95` | réel | Quantiles 5 %, 50 % et 95 % de la même quantité parmi les fausses zones. |

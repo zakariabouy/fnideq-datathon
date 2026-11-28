@@ -123,8 +123,12 @@ def pct(beta: float) -> float:
     return 100 * (np.exp(beta) - 1)
 
 
-def analyser(indicateur: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    panel, donneuses = charger(indicateur)
+def analyser(indicateur: str, panel: pd.DataFrame | None = None,
+             donneuses: list[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """DiD, placebos et étude d'événement. Un panel déjà construit (commune, trimestre,
+    y = ln de l'indice) peut être passé directement : c'est ce que fait src.causal.bati (D21)."""
+    if panel is None:
+        panel, donneuses = charger(indicateur)
     n_unites = len(donneuses) + 1
     effets, placebos, evenements = [], [], []
 
@@ -171,11 +175,12 @@ def analyser(indicateur: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]
 
 # --- Figure --------------------------------------------------------------------
 
-def tracer(evenements: pd.DataFrame, effets: pd.DataFrame) -> None:
+def tracer(evenements: pd.DataFrame, effets: pd.DataFrame, libelles: dict[str, str] = LIBELLES,
+           figure=FIGURE, sources: str = "NOAA VIIRS, Bank Al-Maghrib") -> None:
     fig, axes = plt.subplots(2, 1, figsize=(10, 8.4), dpi=200, sharex=True)
     fig.patch.set_facecolor("#fcfcfb")
     fig.subplots_adjust(left=0.09, right=0.86, top=0.87, bottom=0.11, hspace=0.32)
-    for ax, indicateur in zip(axes, LIBELLES):
+    for ax, indicateur in zip(axes, libelles):
         ax.set_facecolor("#fcfcfb")
         contexte(ax)
         ev = evenements[evenements["indicateur"] == indicateur]
@@ -189,7 +194,7 @@ def tracer(evenements: pd.DataFrame, effets: pd.DataFrame) -> None:
         ax.axhline(0, color=TEXTE_2, lw=0.6, zorder=1)
         ligne = effets[(effets["indicateur"] == indicateur) & (effets["commune"] == "Fnideq")
                        & (effets["specification"] == "apres")].iloc[0]
-        ax.set_title(f"{LIBELLES[indicateur]} : effet moyen {fr(ligne['effet_pct'], 0, True)} %, "
+        ax.set_title(f"{libelles[indicateur]} : effet moyen {fr(ligne['effet_pct'], 0, True)} %, "
                      f"rang {int(ligne['rang_permutation'])} sur {int(ligne['n_unites'])} "
                      f"(p = {fr(ligne['p_permutation'], 3)})",
                      loc="left", fontsize=9, color=TEXTE)
@@ -206,10 +211,10 @@ def tracer(evenements: pd.DataFrame, effets: pd.DataFrame) -> None:
              fontsize=12, fontweight="bold", color=TEXTE)
     fig.text(0.09, 0.925, "Chaque point : écart en log entre Fnideq et la moyenne des donneuses, "
              "moins sa valeur au trimestre avant le choc (2019T3).", fontsize=8.5, color=TEXTE_2)
-    fig.text(0.09, 0.01, "Indices trimestriels corrigés de la saisonnalité. Sources : NOAA VIIRS, "
-             "Bank Al-Maghrib ; calculs de l'équipe (statsmodels).", fontsize=7, color=TEXTE_2)
-    FIGURE.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURE, facecolor=fig.get_facecolor())
+    fig.text(0.09, 0.01, f"Indices trimestriels corrigés de la saisonnalité. Sources : {sources} ; "
+             "calculs de l'équipe (statsmodels).", fontsize=7, color=TEXTE_2)
+    figure.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(figure, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 

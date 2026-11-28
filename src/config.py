@@ -49,6 +49,14 @@ INDICE_BM_CSV = DATA_PROCESSED / "indice_blackmarble.csv"  # src.indicator.indic
 # Filtre de Kalman (D19) : indice d'activité latent qui fusionne lumières et dépôts.
 INDICE_KALMAN_CSV = DATA_PROCESSED / "indice_kalman.csv"   # src.indicator.kalman
 
+# Zones d'activités et H3 (D21) : bâti Dynamic World et lumière pixel par pixel.
+ZONES_GEOJSON = DATA_PROCESSED / "zones_activites.geojson"     # src.collect.zones_activites
+ANNEAUX_GEOJSON = DATA_PROCESSED / "anneaux_zones.geojson"     # gitignoré (découpé dans GADM)
+DW_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_communes.csv"
+DW_ELARGI_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_elargi.csv"
+DW_ZONES_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_zones.csv"
+VIIRS_PIXELS_CSV = DATA_RAW / "viirs" / "viirs_pixels_traitees.csv"  # src.collect.viirs_pixels_gee
+
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
 VIIRS_MONTHLY = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"

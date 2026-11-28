@@ -706,6 +706,140 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Pour M'diq, rien ne documente un passage aux LED.** Une absence de trace n'est pas une preuve d'absence, mais la piste LED n'y a aucun appui documentaire.
 - **Limite :** seules les sources publiées en ligne ont été consultées. Les dates d'achèvement et l'étendue réelle des chantiers ne sont pas connues. Les services d'éclairage des communes pourraient les donner ; ce serait une demande à faire via la préfecture.
 
+## D21 (28/11/2026, Zakariae, tâches 9 et 35 d'Adam) : la zone d'activités a-t-elle relancé l'activité (H3) ? Règle fixée avant le calcul
+
+- **Pourquoi :** H3 n'a pas encore été testée.
+  - À l'échelle de la commune, D17 montre que l'écart de Fnideq se creuse après 2022 au lieu de se refermer : lumières −34 % puis −52 %, dépôts −14 % puis −29 % (phase 3 puis phase 4). La commune entière ne s'est donc pas redressée.
+  - Mais la zone a pu créer de l'activité **sur place**, trop petite pour changer le total de la commune. D'où trois analyses, de la plus large à la plus locale.
+- **A. Bâti par commune (tâche 9) : Fnideq a-t-elle continué à construire au rythme de ses donneuses après 2019 ?**
+  - **Données :** Dynamic World de D12, variable `part_bati`.
+    - Traitées : fichier de base.
+    - Témoins : les **20 donneuses de D15**, extraites avec le même script (`--jeu elargi`) jusqu'en 2026-09. C'est le même groupe que la DiD des lumières (D17), et il permet p < 0,05.
+    - Variante : les 15 donneuses de D4, déjà extraites.
+  - **Nettoyage, d'après les constats de D12 :** un mois est mis à vide si `part_observee` < 0,5. La période va de 2017-01 à 2026-09.
+  - **Indice, avec la formule de D7 :** 100 × `part_bati` du mois ÷ moyenne du même mois calendaire en 2017-2018 (mois valides seulement).
+    - Le trimestre est la moyenne des mois valides, avec au moins un mois valide.
+    - Panel cylindré : une donneuse à qui il manque un trimestre est retirée, et le script le signale. Au 28/11/2026, les 23 communes du fichier de base ont tous leurs trimestres.
+    - **Ajout du 28/11/2026, après l'extraction et avant tout résultat** (le script s'est arrêté sur un logarithme impossible). Deux cas que la règle n'avait pas prévus :
+      - **Référence nulle :** si la moyenne 2017-2018 d'un mois calendaire vaut 0, l'indice de ce mois n'est pas défini (division par 0). Le mois est mis à vide. Cas trouvé : **El Ouatia** (donneuse de D15), dont la part bâtie de juillet vaut 0 en 2018 (juillet 2017 est nuageux). Ses mois de juillet sont donc vides ; elle reste donneuse.
+      - **Trimestre d'indice nul :** un indice de 0 n'a pas de logarithme. Le trimestre compte comme manquant, et la règle du panel cylindré s'applique. Cas trouvé : **Sidi Ifni** (donneuse de D4 et de D15), dont la part bâtie mesurée vaut 0 % sur 6 trimestres entiers. Elle est retirée des deux groupes ; elle était déjà signalée comme bruitée (Points ouverts).
+      - Ces deux communes ont une part bâtie très basse (médianes de 0,9 % et 4,9 %) : au seuil de 0,5, Dynamic World y classe parfois toute la commune en non bâti.
+      - Écarté : ajouter une petite constante avant le log, ce qui serait arbitraire.
+      - **Conséquence :** 19 donneuses de D15 (le plus petit p possible est 1/20 = 0,05, atteint seulement au 1ᵉʳ rang) et 14 donneuses de D4 (plus petit p : 1/15 ≈ 0,067).
+  - **Test :** la DiD et l'étude d'événement de D17, avec le même code.
+    - On calcule β après 2019T4, β par phase et la pente d'avant.
+    - Le test est par permutation, unilatéral : le choc prédit une construction plus lente, donc un β négatif.
+  - **Lecture fixée d'avance, d'après D12 :**
+    - β de Fnideq négatif avec p ≤ 0,05 : Fnideq construit moins que ses donneuses après 2019. Le choc est alors visible dans la structure de la ville, indépendamment de l'éclairage.
+    - Sinon : pas de décrochage détectable du bâti. Ce n'est **pas** une preuve que la baisse de la lumière vient des LED, car l'activité par bâtiment peut avoir baissé (locaux vides).
+    - Le creux commun de 2022 (D12) s'annule dans la comparaison, grâce à l'effet trimestre.
+- **B. Bâti des zones et de leurs abords : quand se sont-ils construits ?** Analyse descriptive, sans test.
+  - **Polygones :**
+    - la ZAEF et Haidara (D13) ;
+    - un anneau de 0 à 1 km et un anneau de 1 à 2 km autour de chaque zone, sans la zone, découpés dans la commune de Fnideq (la mer et Sebta sont donc exclues) ;
+    - le reste de Fnideq, à plus de 2 km des deux zones.
+    - Les deux zones sont à 4,6 km l'une de l'autre : leurs anneaux ne se chevauchent pas.
+  - **Calcul :** le même que D12, de 2017-01 à 2026-09. On présente `part_bati` par trimestre et par polygone.
+  - **Haidara :** son contour n'est pas validé (`validee = false`). Ses résultats restent provisoires.
+- **C. Lumière selon la distance aux zones (tâche 35) : la lumière a-t-elle augmenté autour des zones, plus qu'ailleurs, après leur ouverture ?**
+  - **Données :** les pixels VIIRS natifs de D1 (environ 375 × 463 m, soit 17 ha). On garde ceux dont le centre est dans une des quatre communes traitées de D4 : Fnideq, M'diq, Martil, Alliyene.
+    - Masque des pixels éclairés de D2.
+    - `avg_rad`, avec les valeurs négatives mises à 0, et `cf_cvg`.
+    - Période : 2014-01 à 2026-09.
+    - Une zone (11 à 13 ha) est plus petite qu'un pixel. On compare donc des **bandes** de pixels.
+    - **Ajout du 28/11/2026, à l'extraction, avant tout résultat :** les contours GADM de communes voisines se chevauchent par endroits (11 ha entre Alliyene et M'diq, 4,5 ha entre M'diq et Martil). Un pixel dont le centre tombe dans un chevauchement va à la commune qui couvre la plus grande part de sa surface. Cela concerne 2 pixels sur 1 079, tous deux à plus de 10 km des zones : ils ne servent qu'aux fausses zones. Pixels éclairés retenus : Fnideq 159, M'diq 295, Martil 179, Alliyene 446.
+  - **Bandes, pour une zone Z :**
+    - **proche :** pixels dont le centre est à 1 km ou moins du contour de Z ;
+    - **loin :** pixels de la même commune à plus de 2 km de Z, sans ceux qui sont à 1 km ou moins de l'autre zone ;
+    - les pixels entre 1 et 2 km sont écartés : la lumière d'un pixel déborde sur 1 à 2 km.
+  - **Série de chaque bande :**
+    - somme des radiances ;
+    - un mois est mis à vide si plus de la moitié des pixels de la bande n'ont aucune observation (`cf_cvg` = 0), comme en D7 ;
+    - indice de D7 : base 2014-2018, même mois calendaire.
+  - **Statistique :** G = [moyenne de ln(indice proche) − ln(indice loin)] **après** − [même moyenne] **avant**.
+    - **Après :** 2022-05 à 2026-09 (réouverture et zones).
+    - **Avant :** 2019-10 à 2022-03. C'est la période après la contrebande et avant les zones : la situation que la zone devait corriger.
+    - **Variante fixée d'avance :** « avant » = 2014-01 à 2019-09.
+    - H3 prédit G > 0 : la lumière progresse plus près de la zone.
+  - **Inférence : placebos dans l'espace.** Chaque pixel des quatre communes devient le centre d'une fausse zone : un disque de 11 ha, de rayon 187 m. Ses bandes sont mesurées depuis le disque, avec les mêmes règles. Une fausse zone n'est gardée que si :
+    - son centre est à plus de 3 km des deux vraies zones ;
+    - sa bande proche a au moins 5 pixels et sa bande loin au moins 10 pixels, dans la même commune.
+    - Les pixels à 1 km ou moins des vraies zones sont retirés de toutes ses bandes.
+    - p unilatéral = rang de G de la vraie zone, en partant du plus grand, ÷ (nombre de placebos + 1).
+  - **Ce qui brouille le test, fixé d'avance :**
+    - **Haidara est le test principal :** elle est à 6,2 km de la frontière de Sebta (contour GADM).
+    - **La ZAEF est à 0,95 km de la frontière.** Sa période « après » mêle l'ouverture de la zone (avril 2022) et la réouverture de Bab Sebta (mai 2022). Un G positif à la ZAEF ne pourra donc pas être attribué à la zone seule.
+    - **Les LED de Fnideq** (novembre 2022 : avenues Hassan II et Mohammed V, corniche, D20) sont en ville. Si ces rues tombent dans la bande « loin », les LED y font baisser la lumière après 2022, donc gonflent G : ce serait un biais **en faveur** de H3.
+    - **Variante fixée d'avance contre ce biais :** « après » = 2022-05 à 2022-10, avant les LED documentées. Elle est courte (6 mois) et se lit avec prudence.
+  - **Lecture fixée d'avance :**
+    - G > 0 à Haidara avec p ≤ 0,05 : gain local de lumière autour de la zone. C'est compatible avec une reconversion partielle (H3).
+    - Sinon : pas de gain local détectable à la résolution de VIIRS.
+- **Ce qu'on présentera, quel que soit le résultat :**
+  - A : β, intervalle indicatif, rang et p pour les trois communes traitées, avec les deux groupes de donneuses, et l'étude d'événement de Fnideq ;
+  - B : les séries de bâti des zones et de leurs anneaux ;
+  - C : G et p pour les deux zones, avec la période de base et les deux variantes.
+- **Fichiers :**
+  - `src/collect/anneaux_zones.py` → `data/processed/anneaux_zones.geojson` (gitignoré, car découpé dans GADM) ;
+  - `src/collect/dynamicworld_gee.py`, options `--jeu elargi` et `--jeu zones` ;
+  - `src/collect/viirs_pixels_gee.py` → `data/raw/viirs/viirs_pixels_traitees.csv` ;
+  - `src/causal/bati.py` (A) et `src/causal/proximite.py` (B et C) ;
+  - figures `07_bati_etude_evenement_fnideq.png`, `08_bati_zones_fnideq.png`, `09_lumiere_distance_zones.png`.
+
+**Résultats** (calcul du 28/11/2026). La règle a été poussée sur GitHub avant le calcul (commit `38c07a8`), ainsi que ses deux ajouts (`ef427d7` et `d9d8fb8`) :
+
+- **A. Bâti par commune : pas de décrochage détectable en 2019, mais une dérive depuis 2017.**
+
+  | Donneuses | Commune | Effet depuis 2019T4 | IC indicatif | Rang (p) | Pente d'avant | Rang de la pente |
+  |---|---|---|---|---|---|---|
+  | 19 de D15 (référence) | **Fnideq** | **−11 %** | −16 à −7 % | 2/20 (0,10) | −5,3 % par an | 11/20 |
+  | 19 de D15 | M'diq | −7 % | −12 à −2 % | 5/20 (0,25) | −3,6 % par an | 15/20 |
+  | 19 de D15 | Martil | 0 % | −5 à +5 % | 10/20 (0,50) | −4,1 % par an | 14/20 |
+  | 14 de D4 (variante) | Fnideq | −5 % | −17 à +9 % | 3/15 (0,20) | −5,4 % par an | 13/15 |
+
+  - **Selon la lecture fixée d'avance, il n'y a pas de décrochage détectable du bâti** : p = 0,10 avec les donneuses de D15, 0,20 avec celles de D4.
+  - **Ce que montre l'étude d'événement (figure 07) :**
+    - L'écart de Fnideq aux donneuses baisse **dès 2017**, sans rupture en 2019. En moyenne annuelle, face à 2019T3, il passe de +23 % en 2017 à +12 % en 2019, puis +2 % en 2021 et −2 % en 2025.
+    - Fnideq construit donc un peu moins vite que ses donneuses depuis 2017, de façon continue. Cela rappelle la dérive de la lumière face aux dépôts, elle aussi antérieure à 2019 (D19).
+    - La DiD transforme cette pente en « effet », d'où les −11 %. La pente de Fnideq n'est pas parmi les plus extrêmes (11ᵉ sur 20), car le bâti des petites donneuses est très bruité.
+  - **Placebos :** devant Fnideq, seule Lqliaa fait plus bas (−26 %, avec une pente d'avant de −18 % par an). Avec les donneuses de D4, Mirleft (−57 %) et Oued Laou (−10 %) font plus bas.
+  - **Par phase, pour Fnideq (donneuses de D15) :** −3 %, puis −7 %, puis −14 %. L'écart grandit avec le temps, comme une pente, pas comme une marche.
+  - **Rappel de D12 :** ce n'est pas une preuve que la baisse de la lumière vient des LED. L'activité par bâtiment peut avoir baissé, avec des locaux vides.
+- **B. Les zones sont construites, leurs abords non.** Part bâtie annuelle moyenne (tableau `proximite_bati_zones.csv`, figure 08) :
+
+  | Polygone | 2017-2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+  |---|---|---|---|---|---|---|
+  | ZAEF | 1 à 5 % | 15 % | 40 % | 55 % | 50 % | 44 % |
+  | Haidara | 0 % | 3 % | 8 % | 22 % | 30 % | 22 % |
+  | Anneau ZAEF 0-1 km | 23 à 25 % | 23 % | 22 % | 25 % | 24 % | 24 % |
+  | Anneau Haidara 0-1 km | 9 à 12 % | 10 % | 10 % | 11 % | 11 % | 9 % |
+  | Reste de Fnideq | 20 % | 20 % | 18 % | 20 % | 20 % | 20 % |
+
+  - **ZAEF :** le bâti apparaît au 4ᵉ trimestre 2021 (52 %), avant la création officielle d'avril 2022.
+  - **Haidara :** le bâti apparaît au 4ᵉ trimestre 2021 (7 %) et surtout à partir de 2023. C'est cohérent avec des travaux lancés fin 2021 (D13). Le terrassement visible dès 2020 compte comme sol nu, pas comme bâti.
+  - **Forte saisonnalité dans les zones :** le bâti détecté est haut en hiver et bas en été. Pour la ZAEF, 58 à 87 % aux 1ᵉʳ et 4ᵉ trimestres de 2023-2024, contre 21 à 40 % aux 2ᵉ et 3ᵉ. La baisse des moyennes annuelles après 2023 n'est donc pas une démolition : l'image Sentinel-2 de l'été 2025 (figure 04) montre les bâtiments en place.
+  - **Aucune construction autour des zones :** les anneaux de 0-1 km et de 1-2 km restent au même niveau de 2017 à 2026. Le reste de Fnideq reste autour de 20 %.
+- **C. Lumière selon la distance aux zones** (913 fausses zones, figure 09) :
+
+  | Zone | Fenêtres | G | Rang (p) |
+  |---|---|---|---|
+  | **Haidara** (test principal) | base | **−4 %** | 579/914 (0,63) |
+  | Haidara | avant = 2014-2019 | +5 % | 496/914 (0,54) |
+  | Haidara | après = mai-oct. 2022 | +1 % | 480/914 (0,53) |
+  | ZAEF | base | +29 % | 92/914 (0,10) |
+  | ZAEF | avant = 2014-2019 | +48 % | 82/914 (0,09) |
+  | ZAEF | après = mai-oct. 2022 | +25 % | 56/914 (0,06) |
+
+  - **Haidara : pas de gain local de lumière.** Selon la lecture fixée d'avance, aucun effet n'est détectable à la résolution de VIIRS, dans aucune variante.
+  - **ZAEF :** la lumière à moins d'1 km progresse de 25 à 48 % de plus qu'à plus de 2 km, mais le test n'atteint pas le seuil de 5 % (p de 0,06 à 0,10).
+    - Comme fixé d'avance, ce gain ne peut pas être attribué à la zone seule : il commence au moment de la réouverture de Bab Sebta, à 0,95 km.
+    - La carte va dans ce sens : les plus fortes hausses sont au nord de la commune, y compris à l'ouest de la ZAEF, à plus d'1 km d'elle et près de la frontière. Le centre et le sud de la commune perdent de la lumière.
+    - Le gain tient avant les LED documentées (+25 % de mai à octobre 2022) : il ne vient donc pas seulement des LED de la bande « loin ».
+- **Conclusion pour H3, à reprendre dans le rapport :**
+  - **Les zones ont bien été construites**, à partir de fin 2021 : l'investissement physique est visible depuis l'espace.
+  - **Mais aucun effet d'entraînement n'est mesurable autour d'elles** : pas de construction dans leurs abords, pas de gain de lumière autour de Haidara. Autour de la ZAEF, le gain de lumière se confond avec la réouverture de la frontière.
+  - **À l'échelle de la commune, l'écart se creuse après 2022** dans les lumières, les dépôts (D17) et l'activité fusionnée (D19). Le bâti de Fnideq, lui, croît un peu moins vite que celui des donneuses depuis 2017.
+  - **H3 n'est donc soutenue que dans sa version la plus faible.** Les zones existent, mais elles n'ont pas refermé l'écart, et leur effet ne se voit pas au-delà de leur périmètre avec nos capteurs. Une mesure de l'activité dans les zones elles-mêmes (emplois, entreprises installées, électricité) reste à obtenir : c'est la demande d'établissements économiques et d'électricité faite au HCP et à la préfecture.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
@@ -715,7 +849,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Passage à l'éclairage LED (confusion possible) :** le capteur VIIRS DNB capte mal la lumière bleue des LED blanches (Kyba et al., 2017, *Science Advances*). Remplacer l'éclairage public au sodium par des LED fait donc baisser la radiance mesurée, même à activité égale.
   - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
   - **Fait (D20) :** les seuls passages aux LED documentés datent de novembre 2022 (Fnideq) et de juin 2023 (Martil), après la rupture de 2019. Rien n'est documenté pour M'diq.
-  - **Bâti Dynamic World :** la série mensuelle par commune existe (D12). Règle de lecture du test : voir les constats de D12. Reste à écrire le script d'analyse.
+  - **Bâti Dynamic World : fait (D21).** Pas de décrochage du bâti de Fnideq en 2019 (p = 0,10), mais une croissance un peu plus lente que celle des donneuses depuis 2017.
 - **Opération Marhaba (confusion propre à Fnideq, signalée par Adam) :** chaque été, les Marocains résidant à l'étranger transitent par Bab Sebta. Les étés 2020 et 2021, il n'y a eu aucun transit par Bab Sebta, puisque la frontière était fermée. Cela touche les étés de Fnideq, mais pas ceux des donneuses : à prendre en compte dans l'interprétation de la phase « frontière fermée ».
 - **Tétouan baisse autant que les traitées.** Moyenne annuelle de `sol_masque`, base 100 = 2014-2018, calcul du 22/11/2026 :
 

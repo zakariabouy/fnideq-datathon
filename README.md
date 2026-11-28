@@ -151,6 +151,19 @@ python -m src.causal.controle_synthetique --indicateur kalman
 
 Sorties : `data/processed/indice_kalman.csv`, `reports/tables/kalman_parametres.csv`, `kalman_led.csv`, `reports/figures/06_kalman_fnideq_mdiq.png`, puis `reports/tables/sc_*_kalman.csv`.
 
+**9. Zone d'activités (H3) : bâti et lumière selon la distance aux zones** (voir `docs/DECISIONS.md`, D21). Demande Earth Engine, `communes.geojson` (étape 1) et `communes_elargi.geojson` (étape 5). Les extractions prennent de quelques minutes à une heure ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.anneaux_zones
+python -m src.collect.dynamicworld_gee --project fnideq-datathon --jeu elargi --debut 2017-01 --fin 2026-09
+python -m src.collect.dynamicworld_gee --project fnideq-datathon --jeu zones --debut 2017-01 --fin 2026-09
+python -m src.collect.viirs_pixels_gee --project fnideq-datathon --fin 2026-09
+python -m src.causal.bati
+python -m src.causal.proximite
+```
+
+Sorties : `data/raw/dynamicworld/dynamicworld_mensuel_elargi.csv` et `dynamicworld_mensuel_zones.csv`, `data/raw/viirs/viirs_pixels_traitees.csv`, `reports/tables/bati_did_*.csv` et `proximite_*.csv`, figures `07_bati_etude_evenement_fnideq.png`, `08_bati_zones_fnideq.png` et `09_lumiere_distance_zones.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
