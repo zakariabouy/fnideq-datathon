@@ -46,6 +46,9 @@ INDICE_BAM_CSV = DATA_PROCESSED / "indice_bam.csv"       # src.indicator.indice_
 BLACKMARBLE_CSV = DATA_RAW / "blackmarble" / "blackmarble_mensuel_communes.csv"
 INDICE_BM_CSV = DATA_PROCESSED / "indice_blackmarble.csv"  # src.indicator.indice --jeu blackmarble
 
+# Filtre de Kalman (D19) : indice d'activité latent qui fusionne lumières et dépôts.
+INDICE_KALMAN_CSV = DATA_PROCESSED / "indice_kalman.csv"   # src.indicator.kalman
+
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
 VIIRS_MONTHLY = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"

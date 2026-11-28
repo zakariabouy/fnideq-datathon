@@ -142,6 +142,15 @@ python -m src.causal.did
 
 Sorties : `reports/tables/did_effets.csv`, `did_placebos.csv`, `did_evenements.csv` et `reports/figures/05_did_etude_evenement_fnideq.png`.
 
+**8. Filtre de Kalman : activité commune aux lumières et aux dépôts** (voir `docs/DECISIONS.md`, D19). Demande les étapes 2, 5 et 6. Environ 3 minutes :
+
+```powershell
+python -m src.indicator.kalman
+python -m src.causal.controle_synthetique --indicateur kalman
+```
+
+Sorties : `data/processed/indice_kalman.csv`, `reports/tables/kalman_parametres.csv`, `kalman_led.csv`, `reports/figures/06_kalman_fnideq_mdiq.png`, puis `reports/tables/sc_*_kalman.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

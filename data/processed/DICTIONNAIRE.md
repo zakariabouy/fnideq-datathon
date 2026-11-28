@@ -345,3 +345,48 @@ Une ligne par commune et par mois (3 473 lignes, 23 communes, 2014-01 à 2026-07
 | `mois` | texte | `AAAA-MM` | Mois. |
 | `sol_bm` | réel | nW/cm²/sr (somme) | Repris tel quel du fichier brut Black Marble. |
 | `indice` | réel | base 100 | 100 × `sol_bm` du mois ÷ moyenne de `sol_bm` du même mois calendaire sur 2014-2018, pour la commune. Arrondi à 4 décimales. |
+
+---
+
+## `data/processed/indice_kalman.csv` : activité estimée par le filtre de Kalman
+
+Une ligne par commune et par mois (19 communes : Fnideq, M'diq, Martil, Tétouan et les 15 donneuses de D16 ; 2014-01 à 2026-09). Produit par `python -m src.indicator.kalman` (docs/DECISIONS.md, D19). Toutes les grandeurs en « points de log » sont 100 × ln(indice ÷ 100) : environ l'écart en % au niveau habituel de 2014-2018.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `commune`, `statut` | texte | | Commune ; `traitee`, `voisine` (Tétouan) ou `donneuse` (D16). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `y_lumiere` | réel | points de log | Mesure de la lumière : indice VIIRS de D7. Pour Tétouan, somme des deux unités GADM. |
+| `y_depots` | réel | points de log | Mesure des dépôts : indice de D16. Vide les mois sans dépôts. |
+| `activite_filtree` | réel | points de log | Activité estimée avec les seuls mois passés (filtre de Kalman). |
+| `activite_lissee` | réel | points de log | Activité estimée avec tous les mois (lisseur de Kalman). |
+| `composante_lumiere` | réel | points de log | Composante propre à la lumière, lissée : ce que la lumière fait en plus de l'activité. |
+| `ecart_type_composante` | réel | points de log | Écart-type de `composante_lumiere`. |
+| `indice_activite` | réel | base 100 | 100 × exp(`activite_filtree` ÷ 100). Indicateur du contrôle synthétique (`--indicateur kalman`) et du tableau de bord. |
+
+---
+
+## `reports/tables/kalman_*.csv` : paramètres du filtre et test de la piste LED
+
+Produits par `python -m src.indicator.kalman` (docs/DECISIONS.md, D19).
+
+**`kalman_parametres.csv`** : une ligne par estimation des paramètres communs : `toutes les donneuses` (utilisée pour les traitées et Tétouan), puis `sans <donneuse>` (utilisée pour cette donneuse).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `estimation` | texte | Communes utilisées pour l'estimation. |
+| `var_activite`, `var_lumiere`, `var_depots_etat` | réel | Variances des chocs mensuels de l'activité, de la composante lumière et des dépôts (points de log au carré). |
+| `var_mesure_lumiere`, `var_mesure_depots` | réel | Variances du bruit de mesure de la lumière et des dépôts. |
+| `rho` | réel (0 à 1) | Inertie des dépôts : les dépôts rejoignent le niveau d'activité à la vitesse 1 − `rho` par mois. |
+| `lambda` | réel | Niveau de long terme des dépôts pour un point d'activité. |
+| `log_vraisemblance`, `converge` | réel, booléen | Somme des log-vraisemblances ; convergence de l'optimiseur. |
+
+**`kalman_led.csv`** : une ligne par commune.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `commune`, `statut` | texte | Commune et statut. |
+| `delta_composante_lumiere` | réel | Moyenne de `composante_lumiere` sur 2022-05 → 2026-06, moins sa moyenne sur 2014-01 → 2019-09 (points de log). Très négatif : la lumière a baissé plus que l'activité. |
+| `delta_activite` | réel | Même calcul sur `activite_lissee`. |
+| `rang_composante`, `rang_activite` | entier | Pour les traitées : rang parmi elles-même et les 15 donneuses, du plus négatif (1) au plus positif. |
+| `n_unites` | entier | Nombre d'unités du classement (16). |
