@@ -840,6 +840,45 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **À l'échelle de la commune, l'écart se creuse après 2022** dans les lumières, les dépôts (D17) et l'activité fusionnée (D19). Le bâti de Fnideq, lui, croît un peu moins vite que celui des donneuses depuis 2017.
   - **H3 n'est donc soutenue que dans sa version la plus faible.** Les zones existent, mais elles n'ont pas refermé l'écart, et leur effet ne se voit pas au-delà de leur périmètre avec nos capteurs. Une mesure de l'activité dans les zones elles-mêmes (emplois, entreprises installées, électricité) reste à obtenir : c'est la demande d'établissements économiques et d'électricité faite au HCP et à la préfecture.
 
+## D22 (28/11/2026, Zakariae, tâche 5) : test du halo de Sebta, règle fixée avant le calcul
+
+- **Pourquoi :** c'est un engagement de la fiche de mi-parcours, et un point ouvert depuis D2.
+  - Un pixel VIIRS fait environ 375 × 463 m, et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
+  - Le jury peut demander si la chute de Fnideq vient en partie de Sebta.
+  - **Le sens du biais n'est pas connu d'avance.** Si la lumière de Sebta est restée stable, elle a pu amortir la chute mesurée à Fnideq : l'estimation serait alors prudente. Mais le quartier du Tarajal, côté Sebta, était le centre du commerce de la contrebande, et sa lumière a pu baisser aussi.
+- **Frontière :** le segment de la limite GADM de Fnideq (D3) qui n'est partagé avec aucune commune marocaine et qui n'est pas sur la côte.
+  - GADM le trace comme une seule ligne droite de 3,4 km, entre deux sommets du contour de Fnideq : environ (−5,3764 ; 35,8833) et (−5,3412 ; 35,8743).
+  - Le script recale ces deux points sur les sommets du contour GADM (tolérance de 150 m) et affiche le décalage.
+  - La vraie clôture n'est pas droite : l'erreur sur la distance est de l'ordre de quelques centaines de mètres, plus petite qu'un pixel.
+- **Données :** les pixels éclairés de Fnideq du fichier pixel par pixel de D21 (159 pixels, 2014-01 à 2026-09).
+  - Une variante de Fnideq est la somme des radiances (valeurs négatives mises à 0) d'un sous-ensemble de ses pixels.
+  - Un mois est mis à vide si plus de la moitié des pixels n'ont aucune observation. Ensuite, indice de D7 (base 2014-2018) et trimestres complets.
+- **Variantes, fixées d'avance :**
+
+  | Variante | Pixels gardés | Rôle |
+  |---|---|---|
+  | Toute la commune, pixel par pixel | 159 | Contrôle de construction : doit retrouver le résultat de D15 |
+  | **Sans la bande de 2 km** | 119 | **Test principal** (plan, tâche 5) |
+  | Sans la bande de 1 km | 140 | Sensibilité |
+  | Sans la bande de 3 km | 100 | Sensibilité |
+  | La bande de 2 km seule | 40 | Description : où la lumière a-t-elle baissé ? |
+
+  - Un pixel est dans la bande si son centre est à la distance indiquée ou moins de la frontière.
+  - La bande de 2 km contient la ZAEF (à 0,95 km) et le poste de Bab Sebta.
+- **Méthode : le contrôle synthétique de D15, sans changement.**
+  - Mêmes 20 donneuses, même début du traitement (2019T4), même ajustement.
+  - Mêmes deux tests : le ratio RMSPE après/avant (bilatéral) et l'écart moyen après ÷ RMSPE avant (unilatéral).
+  - **Les placebos sont ceux de D15** (`reports/tables/sc_placebos_elargi.csv`). Fnideq n'étant pas une donneuse, ils ne dépendent pas d'elle. Le script le vérifie en réajustant d'abord la Fnideq de D15 : il doit retrouver exactement son ratio.
+  - Rang sur 21, donc p minimum = 1/21 ≈ 0,048.
+- **Lecture fixée d'avance, pour la variante « sans la bande de 2 km » :**
+  - **Si elle reste 1ʳᵉ sur 21 aux deux tests,** le résultat principal résiste au halo.
+  - On compare ensuite son écart moyen après 2019T4 (en % de la synthétique) à celui de la variante « toute la commune, pixel par pixel » :
+    - un écart plus grand veut dire que le halo amortissait la chute : notre estimation était prudente ;
+    - un écart plus petit veut dire que la chute est plus forte près de la frontière. **On ne pourra pas dire si cela vient de la lumière de Sebta ou de l'économie frontalière de Fnideq elle-même**, puisque la bande contient le poste de Bab Sebta et les dépôts de la contrebande. On le dira tel quel.
+  - Si elle perd le 1ᵉʳ rang, on le dira, avec son rang et son p.
+- **Ce qu'on présentera, quel que soit le résultat :** pour les cinq variantes, le nombre de pixels, l'écart moyen après 2019T4 et par phase (en % de la synthétique), les deux rangs et les deux p.
+- **Fichiers :** `src/causal/halo.py` → `reports/tables/halo_effets.csv`, `halo_trajectoires.csv`, figure `10_halo_sebta.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
