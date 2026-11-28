@@ -1,0 +1,307 @@
+variante,trimestre,observe,synthetique,ecart
+"Fnideq (D15, contour pondéré)",2014Q1,85.3754,84.4916,0.8838
+"Fnideq (D15, contour pondéré)",2014Q2,97.7602,92.14,5.6202
+"Fnideq (D15, contour pondéré)",2014Q3,92.0592,93.2966,-1.2374
+"Fnideq (D15, contour pondéré)",2014Q4,88.5484,94.726,-6.1775
+"Fnideq (D15, contour pondéré)",2015Q1,94.3102,102.7334,-8.4232
+"Fnideq (D15, contour pondéré)",2015Q2,100.0418,97.9933,2.0485
+"Fnideq (D15, contour pondéré)",2015Q3,104.345,104.4182,-0.0732
+"Fnideq (D15, contour pondéré)",2015Q4,110.7128,105.2871,5.4256
+"Fnideq (D15, contour pondéré)",2016Q1,110.4205,106.0741,4.3464
+"Fnideq (D15, contour pondéré)",2016Q2,110.0599,110.3604,-0.3005
+"Fnideq (D15, contour pondéré)",2016Q3,94.0872,101.9376,-7.8504
+"Fnideq (D15, contour pondéré)",2016Q4,99.6084,95.4015,4.2069
+"Fnideq (D15, contour pondéré)",2017Q1,103.3992,105.34,-1.9408
+"Fnideq (D15, contour pondéré)",2017Q2,90.5133,96.6068,-6.0935
+"Fnideq (D15, contour pondéré)",2017Q3,108.802,103.2807,5.5213
+"Fnideq (D15, contour pondéré)",2017Q4,102.5022,103.6845,-1.1823
+"Fnideq (D15, contour pondéré)",2018Q1,106.4947,101.361,5.1337
+"Fnideq (D15, contour pondéré)",2018Q2,101.6249,102.8996,-1.2747
+"Fnideq (D15, contour pondéré)",2018Q3,100.7066,97.067,3.6396
+"Fnideq (D15, contour pondéré)",2018Q4,98.6282,100.9009,-2.2727
+"Fnideq (D15, contour pondéré)",2019Q1,110.5126,112.8594,-2.3469
+"Fnideq (D15, contour pondéré)",2019Q2,100.6221,106.4134,-5.7914
+"Fnideq (D15, contour pondéré)",2019Q3,98.4008,98.8,-0.3992
+"Fnideq (D15, contour pondéré)",2019Q4,83.2953,98.1711,-14.8758
+"Fnideq (D15, contour pondéré)",2020Q1,85.7721,104.9878,-19.2157
+"Fnideq (D15, contour pondéré)",2020Q2,86.127,100.0555,-13.9285
+"Fnideq (D15, contour pondéré)",2020Q3,74.7007,108.8195,-34.1188
+"Fnideq (D15, contour pondéré)",2020Q4,77.1077,111.2532,-34.1455
+"Fnideq (D15, contour pondéré)",2021Q1,84.548,115.552,-31.0041
+"Fnideq (D15, contour pondéré)",2021Q2,73.0378,105.1142,-32.0763
+"Fnideq (D15, contour pondéré)",2021Q3,72.8347,110.9848,-38.1501
+"Fnideq (D15, contour pondéré)",2021Q4,78.7855,117.9915,-39.206
+"Fnideq (D15, contour pondéré)",2022Q1,76.6329,112.5249,-35.892
+"Fnideq (D15, contour pondéré)",2022Q2,85.1757,122.286,-37.1103
+"Fnideq (D15, contour pondéré)",2022Q3,64.1737,109.5024,-45.3287
+"Fnideq (D15, contour pondéré)",2022Q4,66.3876,123.1537,-56.7661
+"Fnideq (D15, contour pondéré)",2023Q1,66.2681,124.0532,-57.7851
+"Fnideq (D15, contour pondéré)",2023Q2,74.5591,132.6041,-58.045
+"Fnideq (D15, contour pondéré)",2023Q3,61.9904,130.3933,-68.4029
+"Fnideq (D15, contour pondéré)",2023Q4,65.4128,126.1916,-60.7788
+"Fnideq (D15, contour pondéré)",2024Q1,66.4201,138.3768,-71.9567
+"Fnideq (D15, contour pondéré)",2024Q2,74.8958,133.2301,-58.3343
+"Fnideq (D15, contour pondéré)",2024Q3,62.7721,123.5722,-60.8001
+"Fnideq (D15, contour pondéré)",2024Q4,63.2978,129.8832,-66.5854
+"Fnideq (D15, contour pondéré)",2025Q1,72.6819,141.5127,-68.8309
+"Fnideq (D15, contour pondéré)",2025Q2,67.8052,127.6671,-59.8619
+"Fnideq (D15, contour pondéré)",2025Q3,62.3128,134.6233,-72.3105
+"Fnideq (D15, contour pondéré)",2025Q4,58.527,129.5655,-71.0386
+"Fnideq (D15, contour pondéré)",2026Q1,64.3419,147.955,-83.6131
+"Fnideq (D15, contour pondéré)",2026Q2,58.7038,135.2517,-76.5479
+"Fnideq (D15, contour pondéré)",2026Q3,58.0525,141.472,-83.4195
+Toute la commune (pixels),2014Q1,85.5796,84.8852,0.6944
+Toute la commune (pixels),2014Q2,98.0535,92.5651,5.4884
+Toute la commune (pixels),2014Q3,92.4151,93.7587,-1.3436
+Toute la commune (pixels),2014Q4,88.7369,95.1192,-6.3823
+Toute la commune (pixels),2015Q1,94.244,103.2491,-9.0051
+Toute la commune (pixels),2015Q2,100.0641,98.2138,1.8502
+Toute la commune (pixels),2015Q3,104.2763,104.8962,-0.6199
+Toute la commune (pixels),2015Q4,110.9717,105.5262,5.4455
+Toute la commune (pixels),2016Q1,110.6141,105.9686,4.6455
+Toute la commune (pixels),2016Q2,110.2524,110.1571,0.0954
+Toute la commune (pixels),2016Q3,94.0431,101.4528,-7.4098
+Toute la commune (pixels),2016Q4,99.6832,95.2282,4.455
+Toute la commune (pixels),2017Q1,103.4892,105.0041,-1.5149
+Toute la commune (pixels),2017Q2,90.2099,96.3518,-6.1418
+Toute la commune (pixels),2017Q3,108.6917,102.9452,5.7465
+Toute la commune (pixels),2017Q4,102.0467,103.2906,-1.2439
+Toute la commune (pixels),2018Q1,106.0731,100.8931,5.18
+Toute la commune (pixels),2018Q2,101.42,102.7122,-1.2922
+Toute la commune (pixels),2018Q3,100.5738,96.9471,3.6267
+Toute la commune (pixels),2018Q4,98.5616,100.8359,-2.2743
+Toute la commune (pixels),2019Q1,110.2799,112.3587,-2.0788
+Toute la commune (pixels),2019Q2,100.5716,106.1171,-5.5456
+Toute la commune (pixels),2019Q3,98.4107,98.6757,-0.265
+Toute la commune (pixels),2019Q4,83.1896,97.9179,-14.7283
+Toute la commune (pixels),2020Q1,85.6112,104.3754,-18.7642
+Toute la commune (pixels),2020Q2,85.9091,99.67,-13.7608
+Toute la commune (pixels),2020Q3,74.5634,108.2312,-33.6677
+Toute la commune (pixels),2020Q4,76.7837,110.5148,-33.7311
+Toute la commune (pixels),2021Q1,84.2421,114.4571,-30.215
+Toute la commune (pixels),2021Q2,72.6148,104.3846,-31.7698
+Toute la commune (pixels),2021Q3,72.5152,110.0266,-37.5114
+Toute la commune (pixels),2021Q4,78.5571,116.9489,-38.3918
+Toute la commune (pixels),2022Q1,76.3898,111.1516,-34.7618
+Toute la commune (pixels),2022Q2,84.7816,121.1245,-36.3429
+Toute la commune (pixels),2022Q3,63.7599,108.8783,-45.1184
+Toute la commune (pixels),2022Q4,66.1482,121.9655,-55.8173
+Toute la commune (pixels),2023Q1,66.0141,122.3922,-56.3781
+Toute la commune (pixels),2023Q2,74.2868,130.958,-56.6712
+Toute la commune (pixels),2023Q3,61.7734,128.9014,-67.128
+Toute la commune (pixels),2023Q4,65.0871,124.8378,-59.7508
+Toute la commune (pixels),2024Q1,65.7357,136.7169,-70.9812
+Toute la commune (pixels),2024Q2,74.2457,131.915,-57.6693
+Toute la commune (pixels),2024Q3,62.3513,122.4075,-60.0562
+Toute la commune (pixels),2024Q4,62.7585,128.5137,-65.7552
+Toute la commune (pixels),2025Q1,71.9375,139.5054,-67.5679
+Toute la commune (pixels),2025Q2,67.0696,126.1454,-59.0758
+Toute la commune (pixels),2025Q3,61.7004,133.1286,-71.4283
+Toute la commune (pixels),2025Q4,58.2207,127.9516,-69.731
+Toute la commune (pixels),2026Q1,63.7572,145.7135,-81.9562
+Toute la commune (pixels),2026Q2,58.1354,133.362,-75.2266
+Toute la commune (pixels),2026Q3,57.5715,139.9282,-82.3567
+Sans la bande de 2 km,2014Q1,83.263,83.4889,-0.2259
+Sans la bande de 2 km,2014Q2,95.1516,91.0867,4.0649
+Sans la bande de 2 km,2014Q3,89.8006,92.4092,-2.6086
+Sans la bande de 2 km,2014Q4,86.7417,94.1067,-7.365
+Sans la bande de 2 km,2015Q1,92.2964,102.6499,-10.3535
+Sans la bande de 2 km,2015Q2,100.1943,97.9049,2.2894
+Sans la bande de 2 km,2015Q3,106.0401,104.0153,2.0247
+Sans la bande de 2 km,2015Q4,113.0823,105.1138,7.9685
+Sans la bande de 2 km,2016Q1,111.4785,105.6963,5.7822
+Sans la bande de 2 km,2016Q2,110.9261,109.8934,1.0326
+Sans la bande de 2 km,2016Q3,93.8567,101.6643,-7.8076
+Sans la bande de 2 km,2016Q4,99.3134,95.5492,3.7642
+Sans la bande de 2 km,2017Q1,104.9945,105.7816,-0.7871
+Sans la bande de 2 km,2017Q2,91.1252,97.7124,-6.5873
+Sans la bande de 2 km,2017Q3,111.4064,104.0278,7.3786
+Sans la bande de 2 km,2017Q4,103.1968,104.127,-0.9302
+Sans la bande de 2 km,2018Q1,107.9675,102.3833,5.5842
+Sans la bande de 2 km,2018Q2,102.6029,103.4025,-0.7996
+Sans la bande de 2 km,2018Q3,98.8963,97.8834,1.0129
+Sans la bande de 2 km,2018Q4,97.6658,101.1033,-3.4375
+Sans la bande de 2 km,2019Q1,109.7257,113.4569,-3.7312
+Sans la bande de 2 km,2019Q2,98.2669,106.483,-8.2161
+Sans la bande de 2 km,2019Q3,96.6412,99.3273,-2.6861
+Sans la bande de 2 km,2019Q4,80.8241,97.458,-16.6339
+Sans la bande de 2 km,2020Q1,84.5038,104.9184,-20.4146
+Sans la bande de 2 km,2020Q2,84.4195,100.3103,-15.8907
+Sans la bande de 2 km,2020Q3,73.3152,108.2185,-34.9033
+Sans la bande de 2 km,2020Q4,76.1272,110.3895,-34.2623
+Sans la bande de 2 km,2021Q1,83.8034,115.7395,-31.9361
+Sans la bande de 2 km,2021Q2,71.9311,105.5211,-33.59
+Sans la bande de 2 km,2021Q3,70.6345,110.942,-40.3075
+Sans la bande de 2 km,2021Q4,77.1297,117.0392,-39.9095
+Sans la bande de 2 km,2022Q1,72.7693,113.9143,-41.1449
+Sans la bande de 2 km,2022Q2,79.6811,122.8635,-43.1825
+Sans la bande de 2 km,2022Q3,59.2128,110.6629,-51.45
+Sans la bande de 2 km,2022Q4,61.1333,123.6661,-62.5329
+Sans la bande de 2 km,2023Q1,61.5195,125.7974,-64.2778
+Sans la bande de 2 km,2023Q2,69.8104,133.9545,-64.1441
+Sans la bande de 2 km,2023Q3,57.3374,130.6125,-73.2751
+Sans la bande de 2 km,2023Q4,59.7869,126.964,-67.1771
+Sans la bande de 2 km,2024Q1,58.9386,139.2951,-80.3565
+Sans la bande de 2 km,2024Q2,67.781,134.2687,-66.4877
+Sans la bande de 2 km,2024Q3,57.2384,123.9294,-66.691
+Sans la bande de 2 km,2024Q4,57.6958,130.3706,-72.6748
+Sans la bande de 2 km,2025Q1,63.9351,143.1189,-79.1838
+Sans la bande de 2 km,2025Q2,58.9031,128.449,-69.5459
+Sans la bande de 2 km,2025Q3,54.9243,134.5427,-79.6184
+Sans la bande de 2 km,2025Q4,50.8376,129.0228,-78.1852
+Sans la bande de 2 km,2026Q1,54.2767,148.675,-94.3983
+Sans la bande de 2 km,2026Q2,50.9116,135.9492,-85.0377
+Sans la bande de 2 km,2026Q3,48.3492,141.0829,-92.7337
+Sans la bande de 1 km,2014Q1,83.7507,83.5339,0.2167
+Sans la bande de 1 km,2014Q2,95.6015,91.1328,4.4687
+Sans la bande de 1 km,2014Q3,90.0904,92.4371,-2.3467
+Sans la bande de 1 km,2014Q4,87.1717,94.1188,-6.947
+Sans la bande de 1 km,2015Q1,92.9653,102.6029,-9.6376
+Sans la bande de 1 km,2015Q2,100.3344,97.8893,2.4451
+Sans la bande de 1 km,2015Q3,104.9937,103.9998,0.9939
+Sans la bande de 1 km,2015Q4,112.4073,105.1036,7.3037
+Sans la bande de 1 km,2016Q1,111.1758,105.7399,5.4359
+Sans la bande de 1 km,2016Q2,110.7624,109.955,0.8074
+Sans la bande de 1 km,2016Q3,94.1808,101.7388,-7.558
+Sans la bande de 1 km,2016Q4,99.674,95.5547,4.1194
+Sans la bande de 1 km,2017Q1,104.9002,105.7789,-0.8786
+Sans la bande de 1 km,2017Q2,91.2101,97.644,-6.4339
+Sans la bande de 1 km,2017Q3,110.5257,103.9987,6.527
+Sans la bande de 1 km,2017Q4,102.7916,104.1303,-1.3387
+Sans la bande de 1 km,2018Q1,107.208,102.3444,4.8636
+Sans la bande de 1 km,2018Q2,102.0916,103.3789,-1.2873
+Sans la bande de 1 km,2018Q3,100.2094,97.8257,2.3837
+Sans la bande de 1 km,2018Q4,97.9554,101.0927,-3.1373
+Sans la bande de 1 km,2019Q1,110.1216,113.4581,-3.3364
+Sans la bande de 1 km,2019Q2,100.2472,106.5081,-6.261
+Sans la bande de 1 km,2019Q3,98.1281,99.2949,-1.1668
+Sans la bande de 1 km,2019Q4,82.6625,97.546,-14.8834
+Sans la bande de 1 km,2020Q1,85.887,104.9887,-19.1017
+Sans la bande de 1 km,2020Q2,86.0736,100.3288,-14.2552
+Sans la bande de 1 km,2020Q3,75.05,108.3321,-33.2821
+Sans la bande de 1 km,2020Q4,77.8389,110.5415,-32.7026
+Sans la bande de 1 km,2021Q1,85.4951,115.8383,-30.3432
+Sans la bande de 1 km,2021Q2,73.4762,105.5627,-32.0866
+Sans la bande de 1 km,2021Q3,72.4935,111.0464,-38.5528
+Sans la bande de 1 km,2021Q4,78.801,117.2307,-38.4297
+Sans la bande de 1 km,2022Q1,76.3338,113.9389,-37.6051
+Sans la bande de 1 km,2022Q2,83.9644,122.9358,-38.9714
+Sans la bande de 1 km,2022Q3,62.5039,110.6285,-48.1246
+Sans la bande de 1 km,2022Q4,64.914,123.7468,-58.8328
+Sans la bande de 1 km,2023Q1,65.5463,125.8216,-60.2753
+Sans la bande de 1 km,2023Q2,74.0323,134.0111,-59.9788
+Sans la bande de 1 km,2023Q3,60.886,130.7503,-69.8644
+Sans la bande de 1 km,2023Q4,63.9514,127.0397,-63.0883
+Sans la bande de 1 km,2024Q1,63.8314,139.3904,-75.5589
+Sans la bande de 1 km,2024Q2,72.3927,134.3174,-61.9247
+Sans la bande de 1 km,2024Q3,60.7101,124.021,-63.3109
+Sans la bande de 1 km,2024Q4,61.6729,130.4725,-68.7996
+Sans la bande de 1 km,2025Q1,69.2219,143.1915,-73.9696
+Sans la bande de 1 km,2025Q2,65.0783,128.5415,-63.4632
+Sans la bande de 1 km,2025Q3,59.7334,134.7066,-74.9733
+Sans la bande de 1 km,2025Q4,55.8928,129.2391,-73.3463
+Sans la bande de 1 km,2026Q1,60.8765,148.8485,-87.972
+Sans la bande de 1 km,2026Q2,56.0391,136.0877,-80.0485
+Sans la bande de 1 km,2026Q3,53.8394,141.2785,-87.4392
+Sans la bande de 3 km,2014Q1,83.4839,83.2214,0.2625
+Sans la bande de 3 km,2014Q2,95.4877,90.8092,4.6786
+Sans la bande de 3 km,2014Q3,89.7763,92.2061,-2.4297
+Sans la bande de 3 km,2014Q4,86.7653,93.9859,-7.2206
+Sans la bande de 3 km,2015Q1,91.1471,102.7705,-11.6234
+Sans la bande de 3 km,2015Q2,99.9886,97.9362,2.0524
+Sans la bande de 3 km,2015Q3,106.5645,104.0025,2.562
+Sans la bande de 3 km,2015Q4,112.7109,105.1181,7.5928
+Sans la bande de 3 km,2016Q1,111.8886,105.5204,6.3682
+Sans la bande de 3 km,2016Q2,109.905,109.6545,0.2505
+Sans la bande de 3 km,2016Q3,92.7058,101.4163,-8.7105
+Sans la bande de 3 km,2016Q4,98.5253,95.5544,2.9708
+Sans la bande de 3 km,2017Q1,104.7957,105.8514,-1.0557
+Sans la bande de 3 km,2017Q2,91.1929,98.0604,-6.8674
+Sans la bande de 3 km,2017Q3,111.994,104.2146,7.7794
+Sans la bande de 3 km,2017Q4,104.1858,104.18,0.0059
+Sans la bande de 3 km,2018Q1,108.6848,102.6364,6.0484
+Sans la bande de 3 km,2018Q2,103.4257,103.5397,-0.114
+Sans la bande de 3 km,2018Q3,98.9595,98.1606,0.7988
+Sans la bande de 3 km,2018Q4,97.8126,101.1616,-3.3489
+Sans la bande de 3 km,2019Q1,109.7767,113.5376,-3.7609
+Sans la bande de 3 km,2019Q2,98.4266,106.4219,-7.9953
+Sans la bande de 3 km,2019Q3,95.4851,99.4924,-4.0072
+Sans la bande de 3 km,2019Q4,79.145,97.11,-17.965
+Sans la bande de 3 km,2020Q1,82.9592,104.7108,-21.7516
+Sans la bande de 3 km,2020Q2,83.3515,100.2938,-16.9423
+Sans la bande de 3 km,2020Q3,71.438,107.8143,-36.3763
+Sans la bande de 3 km,2020Q4,73.7436,109.8404,-36.0968
+Sans la bande de 3 km,2021Q1,81.475,115.4874,-34.0123
+Sans la bande de 3 km,2021Q2,70.4393,105.4612,-35.0219
+Sans la bande de 3 km,2021Q3,68.7396,110.6422,-41.9026
+Sans la bande de 3 km,2021Q4,74.5792,116.366,-41.7869
+Sans la bande de 3 km,2022Q1,70.4191,114.04,-43.6209
+Sans la bande de 3 km,2022Q2,77.5147,122.7411,-45.2264
+Sans la bande de 3 km,2022Q3,55.9217,110.9227,-55.001
+Sans la bande de 3 km,2022Q4,59.0787,123.5108,-64.4322
+Sans la bande de 3 km,2023Q1,57.9029,125.9739,-68.071
+Sans la bande de 3 km,2023Q2,67.8348,133.9846,-66.1498
+Sans la bande de 3 km,2023Q3,55.1597,130.2551,-75.0954
+Sans la bande de 3 km,2023Q4,57.7796,126.8593,-69.0797
+Sans la bande de 3 km,2024Q1,56.5635,139.1557,-82.5922
+Sans la bande de 3 km,2024Q2,66.811,134.2774,-67.4664
+Sans la bande de 3 km,2024Q3,55.7424,123.7217,-67.9793
+Sans la bande de 3 km,2024Q4,55.4363,130.1522,-74.7159
+Sans la bande de 3 km,2025Q1,62.375,143.1402,-80.7653
+Sans la bande de 3 km,2025Q2,57.2967,128.2982,-71.0016
+Sans la bande de 3 km,2025Q3,53.2471,134.0696,-80.8224
+Sans la bande de 3 km,2025Q4,49.0863,128.3375,-79.2512
+Sans la bande de 3 km,2026Q1,51.6327,148.2876,-96.6549
+Sans la bande de 3 km,2026Q2,49.7663,135.6573,-85.891
+Sans la bande de 3 km,2026Q3,47.0155,140.4771,-93.4617
+Bande de 2 km seule,2014Q1,98.0375,95.2537,2.7838
+Bande de 2 km seule,2014Q2,113.3663,102.0652,11.3011
+Bande de 2 km seule,2014Q3,106.9242,101.4652,5.459
+Bande de 2 km seule,2014Q4,99.3434,98.4275,0.9159
+Bande de 2 km seule,2015Q1,104.5719,105.4126,-0.8407
+Bande de 2 km seule,2015Q2,99.3461,98.4217,0.9244
+Bande de 2 km seule,2015Q3,94.2401,103.2197,-8.9795
+Bande de 2 km seule,2015Q4,99.6997,106.0512,-6.3515
+Bande de 2 km seule,2016Q1,105.8647,99.419,6.4458
+Bande de 2 km seule,2016Q2,106.6867,101.0641,5.6225
+Bande de 2 km seule,2016Q3,95.222,95.114,0.108
+Bande de 2 km seule,2016Q4,101.6586,92.3428,9.3159
+Bande de 2 km seule,2017Q1,95.4095,98.1543,-2.7447
+Bande de 2 km seule,2017Q2,85.4709,95.2794,-9.8085
+Bande de 2 km seule,2017Q3,93.3276,98.1819,-4.8543
+Bande de 2 km seule,2017Q4,95.937,102.116,-6.179
+Bande de 2 km seule,2018Q1,96.1164,101.7605,-5.6442
+Bande de 2 km seule,2018Q2,95.13,103.1696,-8.0395
+Bande de 2 km seule,2018Q3,110.286,102.0192,8.2668
+Bande de 2 km seule,2018Q4,103.3613,101.0626,2.2988
+Bande de 2 km seule,2019Q1,113.5683,115.176,-1.6078
+Bande de 2 km seule,2019Q2,112.8096,106.904,5.9056
+Bande de 2 km seule,2019Q3,108.6558,107.487,1.1687
+Bande de 2 km seule,2019Q4,95.8971,98.2842,-2.3871
+Bande de 2 km seule,2020Q1,91.7385,106.0593,-14.3208
+Bande de 2 km seule,2020Q2,93.8585,100.5352,-6.6767
+Bande de 2 km seule,2020Q3,81.5048,106.5276,-25.0228
+Bande de 2 km seule,2020Q4,80.3043,100.6323,-20.328
+Bande de 2 km seule,2021Q1,86.5878,99.8606,-13.2727
+Bande de 2 km seule,2021Q2,76.2594,92.6383,-16.3789
+Bande de 2 km seule,2021Q3,83.154,99.0353,-15.8813
+Bande de 2 km seule,2021Q4,86.2789,104.6805,-18.4016
+Bande de 2 km seule,2022Q1,95.8769,108.9101,-13.0331
+Bande de 2 km seule,2022Q2,111.9285,115.367,-3.4385
+Bande de 2 km seule,2022Q3,89.5926,111.9003,-22.3077
+Bande de 2 km seule,2022Q4,93.1005,107.0414,-13.9409
+Bande de 2 km seule,2023Q1,90.1094,102.028,-11.9186
+Bande de 2 km seule,2023Q2,98.0694,112.4223,-14.3528
+Bande de 2 km seule,2023Q3,86.6807,120.5133,-33.8326
+Bande de 2 km seule,2023Q4,93.6448,120.8316,-27.1868
+Bande de 2 km seule,2024Q1,102.2047,121.8283,-19.6237
+Bande de 2 km seule,2024Q2,108.5577,121.9462,-13.3885
+Bande de 2 km seule,2024Q3,91.1911,111.4597,-20.2686
+Bande de 2 km seule,2024Q4,90.0691,119.6108,-29.5417
+Bande de 2 km seule,2025Q1,114.7689,131.0205,-16.2517
+Bande de 2 km seule,2025Q2,110.3279,118.2582,-7.9303
+Bande de 2 km seule,2025Q3,99.3314,129.3573,-30.026
+Bande de 2 km seule,2025Q4,98.0635,114.4737,-16.4102
+Bande de 2 km seule,2026Q1,114.5032,127.5193,-13.0161
+Bande de 2 km seule,2026Q2,96.4808,114.8602,-18.3794
+Bande de 2 km seule,2026Q3,109.4522,129.7903,-20.3381

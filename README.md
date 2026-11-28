@@ -164,6 +164,14 @@ python -m src.causal.proximite
 
 Sorties : `data/raw/dynamicworld/dynamicworld_mensuel_elargi.csv` et `dynamicworld_mensuel_zones.csv`, `data/raw/viirs/viirs_pixels_traitees.csv`, `reports/tables/bati_did_*.csv` et `proximite_*.csv`, figures `07_bati_etude_evenement_fnideq.png`, `08_bati_zones_fnideq.png` et `09_lumiere_distance_zones.png`.
 
+**10. Test du halo de Sebta** (voir `docs/DECISIONS.md`, D22). Demande les étapes 5 (contrôle synthétique élargi) et 9 (pixels VIIRS). Quelques minutes :
+
+```powershell
+python -m src.causal.halo
+```
+
+Sorties : `reports/tables/halo_effets.csv`, `halo_trajectoires.csv` et `reports/figures/10_halo_sebta.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

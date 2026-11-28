@@ -460,3 +460,24 @@ Produits par `python -m src.causal.proximite` (docs/DECISIONS.md, D21, parties B
 | `annee` | entier | Année. |
 | `ZAEF`, `Haidara` | réel | Moyenne annuelle de ln(indice proche) − ln(indice loin), moins sa moyenne d'octobre 2019 à mars 2022 (log). |
 | `placebos_p05`, `placebos_p50`, `placebos_p95` | réel | Quantiles 5 %, 50 % et 95 % de la même quantité parmi les fausses zones. |
+
+---
+
+## `reports/tables/halo_*.csv` : test du halo de Sebta
+
+Produits par `python -m src.causal.halo` (docs/DECISIONS.md, D22). Contrôle synthétique de D15 (20 donneuses, début en 2019T4) refait sur des sous-ensembles des pixels éclairés de Fnideq, selon leur distance à la frontière de Sebta (segment GADM). Les trimestres s'écrivent `AAAAQn`.
+
+**`halo_effets.csv`** : une ligne par variante.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `variante` | texte | `Fnideq (D15, contour pondéré)` (référence de D15), `Toute la commune (pixels)`, `Sans la bande de 1 km`, `Sans la bande de 2 km` (test principal), `Sans la bande de 3 km`, `Bande de 2 km seule`. |
+| `n_pixels` | entier | Nombre de pixels gardés (vide pour la référence de D15). |
+| `rmspe_avant`, `ratio` | réel | RMSPE avant 2019T4 (points d'indice) et ratio RMSPE après / avant. |
+| `rang`, `p_valeur` | entier, réel | Test bilatéral : rang du ratio parmi la variante et les 20 placebos de D15 (1 = le plus grand), et p = `rang` ÷ `n_unites`. |
+| `ecart_standardise`, `rang_unilateral`, `p_unilateral` | réel, entier, réel | Test unilatéral : écart moyen après 2019T4 ÷ RMSPE avant, son rang (1 = le plus négatif) et p. |
+| `n_unites` | entier | Nombre d'unités du classement (21). |
+| `ecart_apres_pct` | réel | Écart moyen (observé − synthétique) depuis 2019T4, en % de la synthétique moyenne. |
+| `ecart_phase2_pct`, `ecart_phase3_pct`, `ecart_phase4_pct` | réel | Même calcul par phase de D8 : fin de la contrebande, frontière fermée, réouverture. |
+
+**`halo_trajectoires.csv`** : une ligne par variante et par trimestre : `variante`, `trimestre`, `observe` (indice de la variante), `synthetique` (sa Fnideq synthétique), `ecart` (`observe` − `synthetique`, en points d'indice).
