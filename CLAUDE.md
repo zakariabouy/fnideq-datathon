@@ -181,6 +181,8 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période | À faire |
 | 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts | À faire |
 | 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter | À faire |
+| 33 | Variante sans les mois de juin (lumière parasite du solstice, Roberts 2021), puis sans tout l'été (tourisme de M'diq et Martil, opération Marhaba à Fnideq) | Robustesse aux effets saisonniers propres à la zone | À faire |
+| 34 | Concordance des retournements lumière / dépôts, commune par commune : même trimestre au-dessus ou au-dessous de la tendance (méthode de Roberts 2021, 43,5 % avec le PIB national) | Valider « la direction, pas l'ampleur » sur nos propres données | À faire |
 
 **2. Satellite (Adam)**
 
@@ -196,6 +198,8 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 15 | NO₂ TROPOMI, 2018-2019 contre 2022-2025, par préfecture | Description complémentaire |
 | 16 | Dater le passage aux LED dans la presse locale (Fnideq, M'diq, Martil, Tétouan) | Trancher la piste LED, surtout pour M'diq. **Fait (D20, par Zakariae)** : LED à Fnideq à partir de novembre 2022, à Martil à partir de juin 2023, rien pour M'diq |
 | 17 | Contour de Haidara à valider ; cartes des écarts par commune ; figures finales | Engagements de la fiche |
+| 32 | Choisir le masque par les données, comme Roberts (2021) : comparer le masque des pixels éclairés (D2) à un masque de bâti (Dynamic World) et à un masque de population (GHS-POP), et garder celui qui colle le mieux aux dépôts et au RGPH | Moins de bruit ; un masque de bâti retire l'éclairage des routes, là où Martil est passé aux LED (D20) |
+| 35 | Effet de proximité de la zone d'activités (idée de Muhwezi et al. 2021) : évolution de la lumière pixel par pixel dans Fnideq après 2022, selon la distance à la ZAEF et à Haidara | Premier test direct de la reconversion (H3) à l'intérieur de Fnideq ; à faire avec la tâche 9 |
 
 **3. Données, scraping et tableau de bord (Mouad)**
 
