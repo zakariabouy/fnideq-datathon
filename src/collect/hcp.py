@@ -14,14 +14,22 @@ Jointure (docs/DECISIONS.md, D9) :
   Tétouan Sidi Al Mandri). Les deux lignes reçoivent les chiffres de toute la
   commune, avec unite_hcp_partagee = True : ne pas les additionner.
 
+Avec --jeu elargi (docs/DECISIONS.md, D23) : les 20 donneuses retenues par D15
+(data/processed/selection_donneuses.csv), avec leur code HCP 2014, qui est le même
+dans les trois fichiers pour ces communes urbaines (le contrôle du nom le vérifie)
+-> data/processed/hcp_communes_elargi.csv, statut « donneuse_elargie ».
+
 Usage (depuis la racine du repo) :
     python -m src.collect.hcp
+    python -m src.collect.hcp --jeu elargi
 """
 from __future__ import annotations
 
+import argparse
+
 import pandas as pd
 
-from src.config import COMMUNES_CSV, CORRESPONDANCE_HCP_CSV, HCP_CSV, HCP_DIR
+from src.config import COMMUNES_CSV, CORRESPONDANCE_HCP_CSV, HCP_CSV, HCP_DIR, HCP_ELARGI_CSV, SELECTION_CSV
 
 POP_2014 = HCP_DIR / "population_legale_rgph2014.xlsx"
 POP_2024 = HCP_DIR / "population_legale_rgph2024.xlsx"
@@ -68,9 +76,28 @@ def ligne_unique(df: pd.DataFrame, code: int, nom_hcp: str, source: str) -> pd.S
     return ligne
 
 
+def correspondance_elargie() -> tuple[pd.DataFrame, pd.Series]:
+    """Les 20 donneuses de D15 : même code HCP dans les trois fichiers (communes urbaines)."""
+    selection = pd.read_csv(SELECTION_CSV)
+    retenues = selection[selection["retenue"]].copy()
+    for col in ("code_pop_2014", "code_pop_2024", "code_pauvrete"):
+        retenues[col] = retenues["code_hcp_2014"].astype("int64")
+    statuts = pd.Series("donneuse_elargie", index=retenues["gid_4"])
+    return retenues[["gid_4", "commune", "nom_hcp", "code_pop_2014", "code_pop_2024", "code_pauvrete"]], statuts
+
+
 def main() -> None:
-    correspondance = pd.read_csv(CORRESPONDANCE_HCP_CSV)
-    statuts = pd.read_csv(COMMUNES_CSV).set_index("gid_4")["statut"]
+    parser = argparse.ArgumentParser(description="Données officielles du HCP pour nos communes")
+    parser.add_argument("--jeu", choices=["base", "elargi"], default="base",
+                        help="base : les 23 communes de D4 ; elargi : les 20 donneuses de D15 (D23)")
+    jeu = parser.parse_args().jeu
+    if jeu == "base":
+        correspondance = pd.read_csv(CORRESPONDANCE_HCP_CSV)
+        statuts = pd.read_csv(COMMUNES_CSV).set_index("gid_4")["statut"]
+        chemin = HCP_CSV
+    else:
+        correspondance, statuts = correspondance_elargie()
+        chemin = HCP_ELARGI_CSV
     pop14, pop24, pauvrete = lire_population_2014(), lire_population_2024(), lire_pauvrete()
     pauv14 = pauvrete[pauvrete["annee"] == 2014]
     pauv24 = pauvrete[pauvrete["annee"] == 2024]
@@ -107,9 +134,9 @@ def main() -> None:
     for col in sortie.select_dtypes("float").columns:
         sortie[col] = sortie[col].round(4)
 
-    HCP_CSV.parent.mkdir(parents=True, exist_ok=True)
-    sortie.to_csv(HCP_CSV, index=False, encoding="utf-8", lineterminator="\n")
-    print(f"{len(sortie)} communes, toutes retrouvées dans les trois fichiers  ->  {HCP_CSV}\n")
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    sortie.to_csv(chemin, index=False, encoding="utf-8", lineterminator="\n")
+    print(f"{len(sortie)} communes, toutes retrouvées dans les trois fichiers  ->  {chemin}\n")
     apercu = sortie[["commune", "statut", "population_2014", "population_2024",
                      "var_population_pct", "taux_pauvrete_2014", "taux_pauvrete_2024"]]
     print(apercu.round(1).to_string(index=False))

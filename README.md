@@ -172,6 +172,15 @@ python -m src.causal.halo
 
 Sorties : `reports/tables/halo_effets.csv`, `halo_trajectoires.csv` et `reports/figures/10_halo_sebta.png`.
 
+**11. H4 : pauvreté et population 2014 → 2024 face aux donneuses** (voir `docs/DECISIONS.md`, D23). Demande les fichiers Excel du HCP (`data/raw/hcp/`, voir `SOURCE.md`) et `selection_donneuses.csv` (étape 5) :
+
+```powershell
+python -m src.collect.hcp --jeu elargi
+python -m src.causal.h4
+```
+
+Sorties : `data/processed/hcp_communes_elargi.csv`, `reports/tables/h4_pauvrete_population.csv` et `reports/figures/11_h4_pauvrete_population.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
