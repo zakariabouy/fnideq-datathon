@@ -481,3 +481,24 @@ Produits par `python -m src.causal.halo` (docs/DECISIONS.md, D22). Contrôle syn
 | `ecart_phase2_pct`, `ecart_phase3_pct`, `ecart_phase4_pct` | réel | Même calcul par phase de D8 : fin de la contrebande, frontière fermée, réouverture. |
 
 **`halo_trajectoires.csv`** : une ligne par variante et par trimestre : `variante`, `trimestre`, `observe` (indice de la variante), `synthetique` (sa Fnideq synthétique), `ecart` (`observe` − `synthetique`, en points d'indice).
+
+---
+
+## `data/processed/hcp_communes_elargi.csv` : population et pauvreté officielles des donneuses élargies
+
+Mêmes variables, mêmes sources et même calcul que `hcp_communes.csv`, pour les 20 donneuses retenues par D15 (docs/DECISIONS.md, D23). Produit par `python -m src.collect.hcp --jeu elargi`. `statut` vaut `donneuse_elargie` et `unite_hcp_partagee` vaut toujours `False`. Le code HCP (`code_hcp_2024`) est le code de 2014, identique dans les trois fichiers pour ces communes urbaines.
+
+---
+
+## `reports/tables/h4_pauvrete_population.csv` : H4, variations 2014 → 2024 face aux donneuses
+
+Produit par `python -m src.causal.h4` (docs/DECISIONS.md, D23). Une ligne par groupe de donneuses, variable et commune.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `groupe` | texte | `elargi` (20 donneuses de D15, référence) ou `base` (15 donneuses de D4, variante). |
+| `variable` | texte | `var_pauvrete_pct` (variation relative du taux de pauvreté multidimensionnelle, %, principale), `var_pauvrete_pts` (en points), `var_vulnerabilite_pct`, `var_mpi_pct`, `var_population_pct`, `var_menages_pct` (%). |
+| `commune`, `type` | texte | Commune ; `traitee`, `donneuse` ou `voisine` (Tétouan, sans rang). |
+| `valeur` | réel | Variation de 2014 à 2024. |
+| `mediane_donneuses`, `ecart_mediane` | réel | Pour les traitées : médiane des donneuses du groupe, et écart de la traitée à cette médiane. |
+| `rang`, `n_unites`, `p_unilateral` | entier, entier, réel | Pour les traitées : rang parmi elle-même et les donneuses, dans le sens prédit par H4 (1 = la pauvreté qui baisse le moins, ou la population qui croît le moins), nombre d'unités, et p = `rang` ÷ `n_unites`. |

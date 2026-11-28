@@ -901,6 +901,72 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - Comme prévu, **on ne peut pas dire si cette moindre baisse vient de la lumière de Sebta ou de l'activité du côté marocain** : le poste de Bab Sebta, la ZAEF (+29 % de lumière autour d'elle, D21) et les dépôts sont dans la bande.
 - **Conclusion à reprendre dans le rapport :** le décrochage de Fnideq n'est pas un effet de la lumière de Sebta. Il est même plus fort dans la ville, à plus de 2 km de la frontière, que dans la bande frontalière. La lumière de Sebta, si elle déborde, rend notre mesure prudente.
 
+## D23 (28/11/2026, Zakariae, tâche 4) : H4, pauvreté et population 2014 → 2024 face aux donneuses, règle fixée avant le calcul
+
+- **Pourquoi :** H4 dit que le choc doit se voir dans la pauvreté multidimensionnelle et dans l'emploi entre les deux recensements. C'est un engagement de la fiche de mi-parcours (30/11).
+  - **L'emploi par commune n'est pas disponible :** il est demandé au HCP. Cette décision ne traite donc que la pauvreté et la démographie.
+  - **Ce qui était déjà connu :** les valeurs 2014 et 2024 de nos communes sont dans `hcp_communes.csv` depuis D9, et D10 a utilisé la population et les ménages. **Ce qui est nouveau :** la comparaison avec les 20 donneuses de D15, qu'on n'a pas encore extraites.
+- **Données :** les trois fichiers du HCP de D9 (population légale RGPH 2014 et 2024, cartographie de la pauvreté multidimensionnelle 2014 et 2024).
+  - Les 20 donneuses de D15 sont extraites par le même script (`python -m src.collect.hcp --jeu elargi`), avec le code HCP 2014 de `selection_donneuses.csv`.
+  - Vérifié le 28/11/2026, sans regarder les valeurs : ce code et le nom attendu se retrouvent dans les trois fichiers pour les 20 communes, toutes urbaines.
+- **Variables, de 2014 à 2024 :**
+  - **Principale : la variation relative du taux de pauvreté multidimensionnelle**, ln(taux 2024 ÷ taux 2014), présentée en %. On prend la variation relative plutôt qu'en points, parce que la pauvreté baisse partout. Une commune partie de plus haut perd mécaniquement plus de points.
+  - **Secondaires, fixées d'avance :**
+    - la variation du taux en points ;
+    - la variation relative du taux de vulnérabilité et celle du MPI ;
+    - la croissance de la population et celle du nombre de ménages, en %.
+- **Test :** le rang de Fnideq parmi les 21 unités (Fnideq et les 20 donneuses). Cela revient à traiter à tort chaque donneuse, comme les placebos de D8. p unilatéral = rang ÷ 21, donc 0,048 au minimum.
+  - **Sens prédit par H4 :** la pauvreté baisse moins (ou monte), donc la variation est la plus grande, rang 1. La population et les ménages croissent moins, donc la croissance est la plus faible, rang 1.
+  - Même calcul pour M'diq et Martil (H2), chacune face aux 20 donneuses.
+  - On donne aussi l'écart de chaque traitée à la médiane des donneuses.
+  - **Variante :** les 15 donneuses de D4 (fichier `hcp_communes.csv`), rang sur 16.
+  - Tétouan est montrée pour comparaison, sans rang.
+- **Lecture fixée d'avance :**
+  - **Pauvreté, rang 1 avec p ≤ 0,05 :** le choc se voit dans la pauvreté multidimensionnelle.
+  - **Sinon : on ne détecte rien dans la pauvreté multidimensionnelle.** Ce n'est pas une preuve d'absence de choc social.
+    - Le MPI mesure des privations durables (éducation, logement, accès à l'eau et à l'électricité), pas le revenu ni l'emploi. Une perte de revenu de contrebande peut ne pas y apparaître en cinq ans.
+    - La différence 2014 → 2024 contient cinq années d'avant le choc (2014-2019). Le recensement ne permet pas de les séparer.
+  - **Population et ménages :** même lecture. Une croissance la plus faible des 21 serait compatible avec des départs ou moins d'arrivées après le choc, sans prouver la cause.
+  - **Les deux tests principaux sont lus séparément.** Avec deux tests, un seul p de 0,048 se lit avec prudence.
+- **Limites :**
+  - deux points dans le temps seulement ;
+  - les limites communales ont pu changer entre 2014 et 2024 : le HCP publie chaque recensement dans les limites de son année ;
+  - un rang ne dit rien sur la cause.
+- **Fichiers :**
+  - `src/collect/hcp.py`, option `--jeu elargi` → `data/processed/hcp_communes_elargi.csv` ;
+  - `src/causal/h4.py` → `reports/tables/h4_pauvrete_population.csv` et figure `11_h4_pauvrete_population.png`.
+
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `f3041e5`, poussé sur GitHub avant le calcul). Les 20 donneuses de D15 se retrouvent toutes dans les trois fichiers du HCP.
+
+- **Variations de 2014 à 2024 et rang dans le sens de H4, face aux 20 donneuses de D15** (rang 1 = la pauvreté qui baisse le moins, ou la population qui croît le moins) :
+
+  | Variable | Fnideq | M'diq | Martil | Médiane des donneuses | Rang de Fnideq (p) |
+  |---|---|---|---|---|---|
+  | **Taux de pauvreté, en % (principale)** | **−30 %** | −30 % | −27 % | −37 % | **8/21 (0,38)** |
+  | Taux de pauvreté, en points | −2,0 | −2,0 | −1,2 | −1,6 | 15/21 (0,71) |
+  | Taux de vulnérabilité, en % | −34 % | −62 % | −55 % | −55 % | 3/21 (0,14) |
+  | MPI, en % | −33 % | −32 % | −29 % | −39 % | 8/21 (0,38) |
+  | Population, en % | −0,2 % | +20 % | +49 % | +42 % | 3/21 (0,14) |
+  | Ménages, en % | +8 % | +30 % | +62 % | +58 % | 3/21 (0,14) |
+
+  - Avec les 15 donneuses de D4 (variante) : pauvreté 9ᵉ sur 16 (p = 0,56), population et ménages 2ᵉ sur 16 (p = 0,125).
+  - M'diq et Martil ne sortent dans aucune variable : leurs meilleurs rangs sont 6ᵉ (Martil, pauvreté) et 8ᵉ (M'diq).
+  - Tétouan, pour comparaison : pauvreté −38 %, population +11 %.
+  - Les variations de pauvreté de Fnideq et de M'diq sont presque identiques (−30,4 % et −30,3 %). Ce sont bien les chiffres du HCP pour deux communes distinctes, aux niveaux très proches en 2014 et en 2024 (`hcp_communes.csv`).
+- **Pauvreté multidimensionnelle : selon la lecture fixée d'avance, on ne détecte rien.**
+  - La pauvreté de Fnideq a baissé d'un tiers, un peu moins que la médiane des donneuses (−30 % contre −37 %). Fnideq est 8ᵉ sur 21, loin du seuil.
+  - Comme prévu, ce n'est pas une preuve d'absence de choc social : le MPI mesure l'éducation, le logement et les services, pas le revenu ni l'emploi.
+  - **La vulnérabilité de Fnideq a beaucoup moins baissé** que celle des donneuses (−34 % contre −55 %, 3ᵉ sur 21 derrière Sidi Ifni et Sidi Rahal Chatai). C'est une variable secondaire et p = 0,14 : c'est une piste, pas un résultat.
+- **Population et ménages : Fnideq stagne, sans être significative.**
+  - De 2014 à 2024, sa population ne bouge pas (−0,2 %), alors que celle de M'diq croît de 20 % et celle de Martil de 49 %, dans la même préfecture.
+  - Parmi les 21 unités, seules Al Hoceima (−11 %) et Ain Harrouda (−3 %) font moins bien. Ain Harrouda est une anomalie à vérifier, dans la banlieue de Casablanca où presque toutes les communes croissent ; un changement de limites communales est possible.
+  - **Limite propre à la population :** plusieurs donneuses de D15 sont des banlieues en forte croissance (Ain Attig +195 %, Gueznaia +276 %, Dar Bouazza, Skhirate et Mehdia autour de +100 %). Leur médiane (+42 %) n'est pas un bon contrefactuel démographique pour une ville frontalière. Les donneuses de D4, moins périurbaines, donnent une médiane de +20 %, et Fnideq y est 2ᵉ sur 16.
+  - Comme fixé d'avance, cette stagnation est compatible avec des départs ou moins d'arrivées après le choc, sans prouver la cause. Le recensement ne dit pas si elle date d'avant ou d'après 2019.
+- **Conclusion pour H4, à reprendre dans le rapport :**
+  - **H4 n'est pas confirmée par la pauvreté multidimensionnelle** : elle a baissé à Fnideq presque autant qu'ailleurs.
+  - **Deux signes vont dans le sens de H4, sans être significatifs :** une population qui stagne en dix ans, à rebours de ses voisines et de presque toutes les donneuses, et une vulnérabilité qui baisse deux fois moins que la médiane.
+  - Pour conclure sur l'impact social, il faut l'emploi et le chômage par commune du RGPH 2024, demandés au HCP.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
