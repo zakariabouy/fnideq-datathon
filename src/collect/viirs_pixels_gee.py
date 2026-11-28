@@ -18,7 +18,8 @@ Cache   : data/raw/viirs/_pixels/, une année par fichier (gitignoré).
 Calcul :
 - même collection que l'indicateur (NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG, D1),
   dans sa grille native : aucun rééchantillonnage ;
-- un pixel appartient à la commune qui contient son centre ;
+- un pixel appartient à la commune qui contient son centre ; si deux contours GADM
+  se chevauchent à cet endroit, à celle qui couvre la plus grande part du pixel ;
 - avg_rad est gardé brut (négatifs compris) : la mise à 0 se fait dans l'analyse
   (src.causal.proximite).
 
@@ -37,12 +38,14 @@ import re
 import ee
 import geopandas as gpd
 import pandas as pd
+from shapely.geometry import box
 
 from src.collect.viirs_gee import masque_eclaire
 from src.config import COMMUNES_GEOJSON, DATA_RAW, DATE_DEBUT, VIIRS_MONTHLY, VIIRS_PIXELS_CSV
 
 FIN_D21 = "2026-09"  # dernier mois fixé par D21, comme pour les lumières de D15
 DOSSIER_CACHE = DATA_RAW / "viirs" / "_pixels"
+PIXEL_DEG = 15 / 3600  # taille d'un pixel VIIRS
 MARGE_DEG = 0.01  # marge autour des communes pour la demande à Earth Engine
 # Nom des bandes après toBands() : « AAAAMMJJ_avg_rad » (identifiant de l'image + bande).
 BANDE = re.compile(r"^(\d{4})(\d{2})\d{2}_(avg_rad|cf_cvg)$")
@@ -91,6 +94,29 @@ def en_long(large: pd.DataFrame, communes: gpd.GeoDataFrame) -> pd.DataFrame:
     return df.rename(columns={"longitude": "lon", "latitude": "lat"})
 
 
+def resoudre_chevauchements(df: pd.DataFrame, communes: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Les contours GADM de communes voisines se chevauchent par endroits (quelques hectares).
+    Un pixel dont le centre tombe dans un chevauchement va à la commune qui couvre la plus
+    grande part de sa surface."""
+    pixels = df[["commune", "lon", "lat"]].drop_duplicates()
+    doubles = pixels[pixels.duplicated(["lon", "lat"], keep=False)]
+    if doubles.empty:
+        return df
+    communes_utm = communes.set_index("commune").to_crs(32630).geometry
+    garder = []
+    for (lon, lat), groupe in doubles.groupby(["lon", "lat"]):
+        carre = gpd.GeoSeries([box(lon - PIXEL_DEG / 2, lat - PIXEL_DEG / 2, lon + PIXEL_DEG / 2,
+                                   lat + PIXEL_DEG / 2)], crs=4326).to_crs(32630).iloc[0]
+        parts = {c: carre.intersection(communes_utm[c]).area for c in groupe["commune"]}
+        choix = max(parts, key=parts.get)
+        print(f"Pixel ({lon:.4f}, {lat:.4f}) dans {' et '.join(parts)} : rattaché à {choix}")
+        garder.append((lon, lat, choix))
+    a_retirer = doubles.merge(pd.DataFrame(garder, columns=["lon", "lat", "choix"]), on=["lon", "lat"])
+    a_retirer = a_retirer[a_retirer["commune"] != a_retirer["choix"]][["commune", "lon", "lat"]]
+    cle = df.set_index(["commune", "lon", "lat"]).index
+    return df[~cle.isin(a_retirer.set_index(["commune", "lon", "lat"]).index)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--project", default=os.environ.get("EE_PROJECT"),
@@ -123,7 +149,7 @@ def main() -> None:
               f"{morceau.groupby(['lon', 'lat']).ngroups} pixels éclairés")
         morceaux.append(morceau)
 
-    df = pd.concat(morceaux, ignore_index=True)
+    df = resoudre_chevauchements(pd.concat(morceaux, ignore_index=True), communes)
     df["lon"] = df["lon"].round(6)
     df["lat"] = df["lat"].round(6)
     df["avg_rad"] = df["avg_rad"].round(4)

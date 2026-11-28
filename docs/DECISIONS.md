@@ -747,6 +747,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
     - `avg_rad`, avec les valeurs négatives mises à 0, et `cf_cvg`.
     - Période : 2014-01 à 2026-09.
     - Une zone (11 à 13 ha) est plus petite qu'un pixel. On compare donc des **bandes** de pixels.
+    - **Ajout du 28/11/2026, à l'extraction, avant tout résultat :** les contours GADM de communes voisines se chevauchent par endroits (11 ha entre Alliyene et M'diq, 4,5 ha entre M'diq et Martil). Un pixel dont le centre tombe dans un chevauchement va à la commune qui couvre la plus grande part de sa surface. Cela concerne 2 pixels sur 1 079, tous deux à plus de 10 km des zones : ils ne servent qu'aux fausses zones. Pixels éclairés retenus : Fnideq 159, M'diq 295, Martil 179, Alliyene 446.
   - **Bandes, pour une zone Z :**
     - **proche :** pixels dont le centre est à 1 km ou moins du contour de Z ;
     - **loin :** pixels de la même commune à plus de 2 km de Z, sans ceux qui sont à 1 km ou moins de l'autre zone ;
