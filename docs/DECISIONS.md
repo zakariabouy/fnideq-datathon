@@ -553,6 +553,50 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **pour l'ampleur, on retient le contrôle synthétique**, qui tient compte des tendances d'avant. La DiD sert de présentation simple et de contrôle ;
   - **pour M'diq, les deux méthodes concordent** : forte baisse des lumières (−40 %), faible baisse des dépôts (−5 % à −9 %). Cela renforce la lecture de D16 sur H2.
 
+## D18 (28/11/2026, Zakariae) : contrôle synthétique sur Black Marble
+
+- **Pourquoi :**
+  - C'est un engagement de la fiche de mi-parcours.
+  - Black Marble (D14) vient du même capteur que NOAA, mais avec un traitement NASA indépendant : correction de la lune, de l'atmosphère et de la neige. Si le contrôle synthétique trouve le même résultat, il ne vient pas du traitement NOAA.
+  - **Rappel :** cela ne lève pas le doute sur les LED, puisque c'est le même capteur. Ce test-là revient au filtre de Kalman (tâche 28 du plan).
+  - Le résultat dit aussi quelle série de lumière faire entrer dans le filtre de Kalman.
+- **Données :**
+  - `sol_bm`, la somme des radiances Black Marble par commune, de 2014-01 à 2026-07 (D14). Mêmes 23 communes que NOAA.
+  - **Pas de filtre de qualité**, comme le tableau de D14. Les 24 commune-mois comblés par la NASA (`part_comblee` > 0,5) sont gardés et signalés.
+  - Indice de D7 : 100 × `sol_bm` ÷ moyenne du même mois sur 2014-2018. Fichier `data/processed/indice_blackmarble.csv` (`python -m src.indicator.indice --jeu blackmarble`).
+- **Donneuses :** les **15 donneuses de D4**. Black Marble n'a été extrait que pour elles. La comparaison se fait donc directement avec D8 (NOAA, mêmes donneuses), et le p minimum est 1/16 = 0,0625.
+- **Méthode :** identique à D8 et D11.
+  - Pas trimestriel (trimestres complets : jusqu'à 2026T2), début du traitement en 2019T4.
+  - Mêmes prédicteurs, deux tests (ratio RMSPE et écart standardisé), placebo dans le temps en 2017T4.
+  - Commande : `python -m src.causal.controle_synthetique --indicateur blackmarble`.
+- **Lecture fixée à l'avance :**
+  - si Fnideq garde le 1ᵉʳ rang et un écart du même ordre que D8 (−38 % depuis la réouverture), le résultat ne dépend pas du traitement NOAA ;
+  - un écart moins profond pendant la fermeture de la frontière est attendu, puisque D14 le montrait déjà en moyenne par phase (88 contre 78,5) ;
+  - si le rang ou l'écart change nettement, on le dira, et on cherchera d'où vient la différence entre les deux traitements.
+- **Ce qu'on savait déjà (transparence) :** les moyennes par phase de Fnideq et de la médiane des donneuses sous Black Marble (D14). Aucun contrôle synthétique n'avait été calculé.
+- **Fichiers :** `data/processed/indice_blackmarble.csv` ; `reports/tables/sc_*_blackmarble.csv` ; `reports/figures/02_controle_synthetique_fnideq_blackmarble.png`.
+
+**Résultats** (calcul du 28/11/2026, après le commit de la règle `20a1231`, poussé sur GitHub avant le calcul) :
+
+| Commune | RMSPE avant (NOAA) | Écart phase 2 / 3 / 4, Black Marble | Même écart, NOAA (D8) | Rang bilatéral (p) | Rang unilatéral (p) |
+|---|---|---|---|---|---|
+| **Fnideq** | 7,2 (4,8) | −13 % / −15 % / **−33 %** | −15 % / −21 % / −38 % | 5/16 (0,31) | 2/16 (0,125) |
+| M'diq | 5,3 (4,8) | −4 % / −7 % / −34 % | −10 % / −20 % / −45 % | 3/16 (0,19) | 2/16 (0,125) |
+| Martil | 7,8 (4,0) | −10 % / −19 % / −41 % | −9 % / −15 % / −34 % | 4/16 (0,25) | 2/16 (0,125) |
+
+- **L'ampleur et la date tiennent.** Avec le traitement NASA, Fnideq perd 13 % dès la fin de la contrebande (15 % avec NOAA), puis 33 % depuis la réouverture (38 % avec NOAA). Comme D14 l'annonçait, la baisse est moins profonde pendant la fermeture de la frontière.
+- **Placebo dans le temps** (faux choc en 2017T4) : ratio de 1,5 et écart standardisé de +0,1. Aucun effet avant le vrai choc.
+- **La significativité, elle, ne tient pas :** Fnideq passe 5ᵉ au test bilatéral et 2ᵉ au test unilatéral. **Le changement est net, et on le dit, comme D18 le prévoyait.** D'où vient la différence :
+  - **Fnideq est moins bien reproduite avant le choc :** RMSPE de 7,2 points avec Black Marble, contre 4,8 avec NOAA. Pour un écart du même ordre après le choc, l'écart standardisé tombe de −7,0 à −3,9, et le ratio de 7,4 à 4,3. Les placebos, eux, ne sont pas plus bruités (RMSPE avant médian de 6,5 contre 7,4).
+  - **Une explication probable : la série Black Marble n'a pas de masque des pixels éclairés** (D14). Elle additionne aussi le bruit des pixels sombres, alors que NOAA ne garde que les pixels éclairés (D2). La Banque mondiale (Roberts, 2021, tableau 1) trouve justement qu'une lumière non masquée n'a aucun lien significatif avec le PIB, et qu'une lumière masquée en a un. Corrélation mensuelle entre les deux indices de Fnideq : 0,80.
+  - **Au test unilatéral, seul Larache passe devant les trois traitées** (écart standardisé −5,7). C'était déjà le placebo le plus fort avec NOAA (D11) : sa lumière baisse sans cause connue. À examiner, avec la piste LED.
+  - **Au test bilatéral,** Skhirate et Moulay Bousselham passent devant, avec des hausses (+28 et +52 points).
+- **Conclusion à reprendre dans le rapport :**
+  - le traitement NASA confirme **la date et l'ampleur** de la rupture (−33 % contre −38 %) ;
+  - il ne confirme pas **la significativité**, sans doute parce que la série Black Marble n'est pas masquée. C'est la série NOAA masquée, la seule nettoyée comme le recommande la Banque mondiale, qui reste l'indicateur principal ;
+  - **conséquence pour le filtre de Kalman :** la lumière NOAA y entre comme mesure principale. Black Marble pourra entrer comme seconde mesure bruitée : le filtre lui donnera un poids plus faible s'il est moins fiable ;
+  - **suite à donner :** appliquer le masque de D2 aux rasters mensuels de Black Marble, conservés par Adam (D14), puis refaire ce test (exploratoire, puisque ajouté après ce résultat).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
