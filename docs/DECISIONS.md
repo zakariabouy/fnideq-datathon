@@ -683,6 +683,29 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
     - une économie peu bancarisée : la contrebande se payait en espèces, et les dépôts en voient mal la perte ;
   - **la lecture fixée à l'avance ne se vérifie pas.** On attendait une composante lumière en baisse à M'diq seulement. On trouve une dérive qui touche toute la zone, et qui commence avant le choc.
 
+## D20 (28/11/2026, Zakariae, tâche 16 d'Adam) : dater le passage aux LED, ce que documentent les sources publiques
+
+- **Pourquoi :** les lumières peuvent baisser sans baisse d'activité quand l'éclairage public passe aux LED, que le capteur VIIRS voit mal (D10, D18, D19). Il faut savoir **quand** nos communes ont changé leur éclairage, pour savoir quelles phases ce biais peut toucher.
+- **Nature :** un constat documentaire, pas un test statistique. Il n'y a donc pas de règle à fixer avant le calcul.
+- **Méthode :** recherche le 28/11/2026, en français et en arabe, dans la presse locale et sur les sites des communes, pour Fnideq, M'diq, Martil et Tétouan, et pour deux donneuses dont la lumière baisse (Essaouira, Larache). Les pages retenues ont été ouvertes et lues.
+- **Ce qui est documenté :**
+
+  | Commune | Date | Ce qui est fait | Statut | Source |
+  |---|---|---|---|---|
+  | **Fnideq** | 1ᵉʳ novembre 2022 | Lancement du renouvellement de l'éclairage en **LED** sur les avenues Hassan II et Mohammed V et sur la corniche. Environ 5,7 MDH, convention entre la commune et le conseil préfectoral de M'diq-Fnideq | Travaux lancés ; fin non rapportée | [Halainfo, 02/11/2022](https://halainfo.ma/2022/11/02/%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B4%D8%A8%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%AE%D9%81%D8%B6%D8%A9/) |
+  | **Martil** | Juin 2023 | Toutes les lampes de la route nationale 13 et de plusieurs grands axes remplacées par des **LED**, avec un financement du ministère de l'Intérieur | En cours : « jusqu'à présent » les grands axes | [Commune de Martil, 30/06/2023](https://martil.gov.ma/2023/06/30/%D8%AC%D9%85%D8%A7%D8%B9%D8%A9-%D9%85%D8%B1%D8%AA%D9%8A%D9%84-%D8%AA%D8%B3%D8%AA%D8%A8%D8%AF%D9%84-%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D8%AD-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%88%D8%B7/) |
+  | **Martil** | Août 2024 | Plus de 120 points lumineux à renouveler dans les quartiers Rmilat et Souani, par des lampes « à basse consommation » (le texte écrit « LEED », probablement LED) | Annoncé | [Press Tétouan, 23/08/2024](https://presstetouan.com/%D9%85%D8%B1%D8%AA%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A8%D8%B7-%D9%8A%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D8%B3%D8%A7%D9%83%D9%86%D8%A9-%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D9%84%D8%A7/) |
+  | **Tétouan** | Août 2016 | Projet de réduire la facture d'éclairage public (26 MDH par an) avec des lampes « à basse consommation ». Le mot LED n'apparaît pas, et aucun chantier n'est décrit | Intention seulement | [Aujourd'hui le Maroc, 04/08/2016](https://aujourdhui.ma/economie/eclairage-public-a-tetouan-le-defi-de-la-ville-pour-reduire-sa-consommation) |
+  | **M'diq** | — | Aucun programme LED daté trouvé | — | — |
+  | **Essaouira, Larache** (donneuses) | — | Aucun programme LED trouvé. Pour Larache, seulement des lampadaires solaires dans des zones mal équipées, sans date | — | — |
+
+- **Ce que cela implique :**
+  - **La rupture de fin 2019 ne vient pas des LED.** Les premiers changements documentés datent de novembre 2022 (Fnideq) et de juin 2023 (Martil), après les phases 2 et 3. Or Fnideq perd déjà 15 % de lumière face à sa synthétique en octobre 2019-février 2020, et 21 % pendant la fermeture (D8).
+  - **La phase 4 (depuis mai 2022) peut être en partie gonflée par les LED à Fnideq et à Martil.** C'est une raison de plus de lire son ampleur dans les dépôts (−23 %, D16) ou dans l'activité fusionnée (−35 %, D19), plutôt que dans la lumière seule.
+  - **Ces dates n'expliquent pas la dérive de la lumière face aux dépôts constatée en D19,** qui commence dès 2014. Cette dérive reste à expliquer : autres changements d'éclairage non documentés, dépôts portés par les MRE ou la bancarisation, ou économie en espèces.
+  - **Pour M'diq, rien ne documente un passage aux LED.** Une absence de trace n'est pas une preuve d'absence, mais la piste LED n'y a aucun appui documentaire.
+- **Limite :** seules les sources publiées en ligne ont été consultées. Les dates d'achèvement et l'étendue réelle des chantiers ne sont pas connues. Les services d'éclairage des communes pourraient les donner ; ce serait une demande à faire via la préfecture.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
@@ -691,7 +714,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Validation de l'indicateur :** faite avec la population et les ménages (D10). Reste à la refaire avec les actifs occupés et le chômage du RGPH par commune, pas encore récupérés.
 - **Passage à l'éclairage LED (confusion possible) :** le capteur VIIRS DNB capte mal la lumière bleue des LED blanches (Kyba et al., 2017, *Science Advances*). Remplacer l'éclairage public au sodium par des LED fait donc baisser la radiance mesurée, même à activité égale.
   - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
-  - **À faire :** chercher les programmes d'éclairage LED de Fnideq, M'diq, Martil et Tétouan, avec leurs dates, et croiser avec le bâti (GHSL) et Ookla, que la technologie d'éclairage n'affecte pas.
+  - **Fait (D20) :** les seuls passages aux LED documentés datent de novembre 2022 (Fnideq) et de juin 2023 (Martil), après la rupture de 2019. Rien n'est documenté pour M'diq.
   - **Bâti Dynamic World :** la série mensuelle par commune existe (D12). Règle de lecture du test : voir les constats de D12. Reste à écrire le script d'analyse.
 - **Opération Marhaba (confusion propre à Fnideq, signalée par Adam) :** chaque été, les Marocains résidant à l'étranger transitent par Bab Sebta. Les étés 2020 et 2021, il n'y a eu aucun transit par Bab Sebta, puisque la frontière était fermée. Cela touche les étés de Fnideq, mais pas ceux des donneuses : à prendre en compte dans l'interprétation de la phase « frontière fermée ».
 - **Tétouan baisse autant que les traitées.** Moyenne annuelle de `sol_masque`, base 100 = 2014-2018, calcul du 22/11/2026 :

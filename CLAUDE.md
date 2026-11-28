@@ -194,7 +194,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 13 | Indices Sentinel-2 (NDBI, sol nu) sur les zones d'activités | Suivi des chantiers (H3) |
 | 14 | Camions détectés sur Sentinel-2 (méthode Fisser 2022) sur la N13, la N16 et l'accès à Bab Sebta | Un flux, pas un stock : vrai test face aux LED |
 | 15 | NO₂ TROPOMI, 2018-2019 contre 2022-2025, par préfecture | Description complémentaire |
-| 16 | Dater le passage aux LED dans la presse locale (Fnideq, M'diq, Martil, Tétouan) | Trancher la piste LED, surtout pour M'diq |
+| 16 | Dater le passage aux LED dans la presse locale (Fnideq, M'diq, Martil, Tétouan) | Trancher la piste LED, surtout pour M'diq. **Fait (D20, par Zakariae)** : LED à Fnideq à partir de novembre 2022, à Martil à partir de juin 2023, rien pour M'diq |
 | 17 | Contour de Haidara à valider ; cartes des écarts par commune ; figures finales | Engagements de la fiche |
 
 **3. Données, scraping et tableau de bord (Mouad)**
