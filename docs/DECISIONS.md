@@ -553,6 +553,29 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **pour l'ampleur, on retient le contrôle synthétique**, qui tient compte des tendances d'avant. La DiD sert de présentation simple et de contrôle ;
   - **pour M'diq, les deux méthodes concordent** : forte baisse des lumières (−40 %), faible baisse des dépôts (−5 % à −9 %). Cela renforce la lecture de D16 sur H2.
 
+## D18 (28/11/2026, Zakariae) : contrôle synthétique sur Black Marble
+
+- **Pourquoi :**
+  - C'est un engagement de la fiche de mi-parcours.
+  - Black Marble (D14) vient du même capteur que NOAA, mais avec un traitement NASA indépendant : correction de la lune, de l'atmosphère et de la neige. Si le contrôle synthétique trouve le même résultat, il ne vient pas du traitement NOAA.
+  - **Rappel :** cela ne lève pas le doute sur les LED, puisque c'est le même capteur. Ce test-là revient au filtre de Kalman (tâche 28 du plan).
+  - Le résultat dit aussi quelle série de lumière faire entrer dans le filtre de Kalman.
+- **Données :**
+  - `sol_bm`, la somme des radiances Black Marble par commune, de 2014-01 à 2026-07 (D14). Mêmes 23 communes que NOAA.
+  - **Pas de filtre de qualité**, comme le tableau de D14. Les 24 commune-mois comblés par la NASA (`part_comblee` > 0,5) sont gardés et signalés.
+  - Indice de D7 : 100 × `sol_bm` ÷ moyenne du même mois sur 2014-2018. Fichier `data/processed/indice_blackmarble.csv` (`python -m src.indicator.indice --jeu blackmarble`).
+- **Donneuses :** les **15 donneuses de D4**. Black Marble n'a été extrait que pour elles. La comparaison se fait donc directement avec D8 (NOAA, mêmes donneuses), et le p minimum est 1/16 = 0,0625.
+- **Méthode :** identique à D8 et D11.
+  - Pas trimestriel (trimestres complets : jusqu'à 2026T2), début du traitement en 2019T4.
+  - Mêmes prédicteurs, deux tests (ratio RMSPE et écart standardisé), placebo dans le temps en 2017T4.
+  - Commande : `python -m src.causal.controle_synthetique --indicateur blackmarble`.
+- **Lecture fixée à l'avance :**
+  - si Fnideq garde le 1ᵉʳ rang et un écart du même ordre que D8 (−38 % depuis la réouverture), le résultat ne dépend pas du traitement NOAA ;
+  - un écart moins profond pendant la fermeture de la frontière est attendu, puisque D14 le montrait déjà en moyenne par phase (88 contre 78,5) ;
+  - si le rang ou l'écart change nettement, on le dira, et on cherchera d'où vient la différence entre les deux traitements.
+- **Ce qu'on savait déjà (transparence) :** les moyennes par phase de Fnideq et de la médiane des donneuses sous Black Marble (D14). Aucun contrôle synthétique n'avait été calculé.
+- **Fichiers :** `data/processed/indice_blackmarble.csv` ; `reports/tables/sc_*_blackmarble.csv` ; `reports/figures/02_controle_synthetique_fnideq_blackmarble.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

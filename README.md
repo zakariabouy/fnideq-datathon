@@ -105,6 +105,13 @@ $env:BLACKMARBLE_TOKEN = "TON-JETON"          # Mac/Linux : export BLACKMARBLE_T
 
 Sortie : `data/raw/blackmarble/blackmarble_mensuel_communes.csv`. Les rasters mensuels découpés (`data/raw/blackmarble/rasters/`) ne sont pas versionnés. Voir `docs/DECISIONS.md`, D14.
 
+Contrôle synthétique sur Black Marble (D18), dans la venv du projet :
+
+```powershell
+python -m src.indicator.indice --jeu blackmarble
+python -m src.causal.controle_synthetique --indicateur blackmarble
+```
+
 **5. Donneuses élargies** (règle fixée à l'avance, voir `docs/DECISIONS.md`, D15). Avec 15 donneuses, la p-valeur des placebos ne descend pas sous 0,0625 ; la règle en retient 20. Les fichiers de base ne changent pas.
 
 ```powershell

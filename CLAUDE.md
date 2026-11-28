@@ -166,18 +166,20 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 
 **Règle d'équipe : on n'écarte aucune tâche faute de temps.** Chaque membre travaille avec Claude Code. Les sources, et la raison de chaque choix, sont dans `docs/SOURCES_DONNEES.md`. Chaque nouvelle analyse a sa décision dans `docs/DECISIONS.md`, écrite et commitée **avant** le calcul quand elle produit un test, comme D15 et D16. Les dates du concours ordonnent le travail : gel des analyses le 1/12, dépôt le 4/12.
 
-**1. Inférence causale (Zakariae)**
+**1. Inférence causale (Zakariae)** : les lignes sont dans l'ordre logique de travail. Chaque tâche garde son numéro.
 
-| # | Tâche | Ce qu'elle apporte |
-|---|---|---|
-| 1 | Différence-de-différences sur les lumières et sur les dépôts, avec intervalles de confiance | Le résultat de secours promis, lisible par le jury |
-| 2 | Contrôle synthétique sur Black Marble (D14) | Engagement de la fiche ; robustesse au traitement NASA |
-| 3 | Réplication Melilla : Nador et Beni Ansar, lumières et dépôts, avec la date du choc de Melilla | Le choc est-il détecté là où il a eu lieu ailleurs ? Validité externe |
-| 4 | H4 : pauvreté et ménages 2014 → 2024, Fnideq face aux donneuses | Impact social |
-| 5 | Test du halo de Sebta : retirer une bande de 2 km autour de la frontière | Le biais va-t-il dans le sens conservateur ? |
-| 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période |
-| 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts |
-| 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter |
+| # | Tâche | Ce qu'elle apporte | État |
+|---|---|---|---|
+| 1 | Différence-de-différences sur les lumières et sur les dépôts, avec intervalles de confiance | Le résultat de secours promis, lisible par le jury | **Fait (D17)** |
+| 2 | Contrôle synthétique sur Black Marble (D14) | Engagement de la fiche ; robustesse au traitement NASA ; dit quelle série de lumière entre dans le filtre de Kalman | En cours |
+| 28 | **Filtre de Kalman** (modèle espace-état) : un indice d'activité latent par commune, qui fusionne lumières et dépôts, gère les mois manquants et sépare une composante propre à la lumière | Mesure débruitée ; test de la piste LED (composante « lumière seule ») ; outil de temps réel pour le tableau de bord (thème 05) ; contrôle synthétique et DiD refaits sur l'indice filtré | À faire |
+| 29 | Élargir les donneuses bancaires au-delà du littoral, avec une règle fixée avant le calcul | Permettre p < 0,05 sur les dépôts et sur l'indice de Kalman | À faire |
+| 3 | Réplication Melilla : Nador et Beni Ansar, lumières et dépôts, avec la date du choc de Melilla | Le choc est-il détecté là où il a eu lieu ailleurs ? Validité externe | À faire |
+| 4 | H4 : pauvreté et ménages 2014 → 2024, Fnideq face aux donneuses | Impact social | À faire |
+| 5 | Test du halo de Sebta : retirer une bande de 2 km autour de la frontière | Le biais va-t-il dans le sens conservateur ? | À faire |
+| 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période | À faire |
+| 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts | À faire |
+| 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter | À faire |
 
 **2. Satellite (Adam)**
 

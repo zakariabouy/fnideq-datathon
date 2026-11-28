@@ -42,6 +42,10 @@ BAM_FICHIERS_CSV = BAM_DIR / "bam_fichiers.csv"          # src.collect.bam
 CORRESPONDANCE_BAM_CSV = CONFIG_DIR / "correspondance_bam.csv"
 INDICE_BAM_CSV = DATA_PROCESSED / "indice_bam.csv"       # src.indicator.indice_bam
 
+# Black Marble (D14) : indice de D7 sur sol_bm, pour le contrôle synthétique de D18.
+BLACKMARBLE_CSV = DATA_RAW / "blackmarble" / "blackmarble_mensuel_communes.csv"
+INDICE_BM_CSV = DATA_PROCESSED / "indice_blackmarble.csv"  # src.indicator.indice --jeu blackmarble
+
 # --- Earth Engine ---------------------------------------------------------
 # Vérifié dans le catalogue GEE le 22/11/2026 : 2014-01 -> 2026-09, bandes avg_rad, cf_cvg.
 VIIRS_MONTHLY = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"

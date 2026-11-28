@@ -332,3 +332,16 @@ Produits par `python -m src.causal.did` (docs/DECISIONS.md, D17). `indicateur` v
 | `type` | texte | `traitee` ou `placebo`. |
 | `coef_log` | réel | ln(commune) − moyenne des ln(témoins) au trimestre, moins sa valeur en 2019T3. |
 | `coef_pct` | réel | 100 × (e^`coef_log` − 1). |
+
+---
+
+## `data/processed/indice_blackmarble.csv` : indice d'activité mensuel, Black Marble
+
+Une ligne par commune et par mois (3 473 lignes, 23 communes, 2014-01 à 2026-07). Produit par `python -m src.indicator.indice --jeu blackmarble` à partir de `data/raw/blackmarble/blackmarble_mensuel_communes.csv` (docs/DECISIONS.md, D18). Même calcul que `indice_mensuel.csv`, sans filtre de qualité.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_bm` | réel | nW/cm²/sr (somme) | Repris tel quel du fichier brut Black Marble. |
+| `indice` | réel | base 100 | 100 × `sol_bm` du mois ÷ moyenne de `sol_bm` du même mois calendaire sur 2014-2018, pour la commune. Arrondi à 4 décimales. |
