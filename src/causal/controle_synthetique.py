@@ -70,6 +70,7 @@ from src.config import (
     DATE_ZAE,
     FIGURES_DIR,
     INDICE_BAM_CSV,
+    INDICE_BAM_ELARGI_CSV,
     INDICE_BM_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
@@ -84,6 +85,7 @@ INDICATEURS = {
     "viirs": (INDICE_CSV, "indice"),
     "bam_depots": (INDICE_BAM_CSV, "indice_depots"),   # D16
     "bam_credits": (INDICE_BAM_CSV, "indice_credits"),  # D16
+    "bam_depots_elargi": (INDICE_BAM_ELARGI_CSV, "indice_depots"),  # D27 : donneuses de tout le pays
     "blackmarble": (INDICE_BM_CSV, "indice"),           # D18 : 15 donneuses de D4
     "kalman": (INDICE_KALMAN_CSV, "indice_activite"),   # D19 : 15 donneuses de D16
 }
@@ -98,6 +100,8 @@ TEXTES = {
                    "axe": "Indice des dépôts\n(100 = 2014, 2016-2018)", "source": SOURCE_BAM},
     "bam_credits": {"titre": "Crédits bancaires : Fnideq face à sa « jumelle » sans le choc",
                     "axe": "Indice des crédits\n(100 = 2014, 2016-2018)", "source": SOURCE_BAM},
+    "bam_depots_elargi": {"titre": "Dépôts bancaires, donneuses de tout le pays : Fnideq face à sa « jumelle »",
+                          "axe": "Indice des dépôts\n(100 = 2014, 2016-2018)", "source": SOURCE_BAM},
     "blackmarble": {"titre": "Black Marble (NASA) : Fnideq face à sa « jumelle » sans le choc",
                     "axe": "Indice (100 = 2014-2018)",
                     "source": "Indice trimestriel corrigé de la saisonnalité. Source : NASA Black Marble "

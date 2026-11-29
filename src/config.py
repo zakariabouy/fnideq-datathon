@@ -41,6 +41,9 @@ BAM_CSV = BAM_DIR / "bam_localites_mensuel.csv"          # src.collect.bam
 BAM_FICHIERS_CSV = BAM_DIR / "bam_fichiers.csv"          # src.collect.bam
 CORRESPONDANCE_BAM_CSV = CONFIG_DIR / "correspondance_bam.csv"
 INDICE_BAM_CSV = DATA_PROCESSED / "indice_bam.csv"       # src.indicator.indice_bam
+# Donneuses bancaires de tout le pays (D27).
+SELECTION_BAM_CSV = DATA_PROCESSED / "selection_donneuses_bam.csv"  # src.collect.donneuses_bam
+INDICE_BAM_ELARGI_CSV = DATA_PROCESSED / "indice_bam_elargi.csv"   # src.indicator.indice_bam --jeu elargi
 
 # Black Marble (D14) : indice de D7 sur sol_bm, pour le contrôle synthétique de D18.
 BLACKMARBLE_CSV = DATA_RAW / "blackmarble" / "blackmarble_mensuel_communes.csv"

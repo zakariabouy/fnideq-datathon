@@ -581,3 +581,26 @@ Produits par `python -m src.causal.melilla` (docs/DECISIONS.md, D26). Contrôle 
 **`melilla_trajectoires.csv`** : une ligne par indicateur, date, commune et trimestre : `observe`, `synthetique`, `ecart` (points d'indice).
 
 **`melilla_placebos.csv`** : une ligne par indicateur, date et donneuse traitée à tort : `ratio` et `ecart_standardise` (mêmes définitions).
+
+---
+
+## `data/processed/selection_donneuses_bam.csv` : application de la règle des donneuses bancaires de tout le pays
+
+Une ligne par localité de Bank Al-Maghrib, sauf les trois traitées (243 lignes). Produit par `python -m src.collect.donneuses_bam` (docs/DECISIONS.md, D27). Ne contient que des dépôts d'avant 2019.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `code_localite`, `localite` | texte | Code et nom de la localité dans les PDF de Bank Al-Maghrib. |
+| `rattachement` | texte | `manuel (D16)` (correspondance de `config/correspondance_bam.csv`), `nom identique` (nom sans accents ni signes égal à celui d'une seule commune GADM) ou vide. |
+| `gid_4`, `nom_gadm`, `province_gadm`, `region_gadm`, `type_gadm` | texte | Commune GADM 4.1 rattachée, sa province, sa région et son type (`CommuneUrbaine` ou `CommuneRural`). |
+| `depots_moy_2014_2018_kdh` | réel | Dépôts mensuels moyens de 2014 à 2018, en milliers de DH. |
+| `mois_manquants` | entier | Mois où les trois traitées ont dépôts et crédits, mais pas cette localité. |
+| `c1_rattachee` … `c5_complete` | booléen | Critères 1 à 5 de D27 : rattachement, commune urbaine, hors zone frontalière, taille entre min(traitées) ÷ 1,5 et max(traitées) × 1,5, série complète. |
+| `retenue` | booléen | Vrai si les cinq critères sont remplis. |
+| `motif_exclusion` | texte | Premier critère manqué. |
+
+---
+
+## `data/processed/indice_bam_elargi.csv` : indices bancaires avec les donneuses de tout le pays
+
+Mêmes variables, même formule et même période que `indice_bam.csv` (D16), pour Fnideq, M'diq, Martil et les 37 donneuses retenues par D27 (`selection_donneuses_bam.csv`). Produit par `python -m src.indicator.indice_bam --jeu elargi`. `commune` est le nom de la localité BAM, en minuscules avec une majuscule à chaque mot (« Ain Harrouda »), `gid_4` la commune GADM rattachée. Pas de Tétouan dans ce fichier.

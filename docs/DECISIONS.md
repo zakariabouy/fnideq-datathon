@@ -488,6 +488,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Ce n'est pas significatif au seuil de 5 %** (p = 0,125, rang 2/16) : c'est une corroboration indépendante, comme D16 l'avait prévu, pas une preuve.
   - **L'effet est plus faible et plus tardif dans les dépôts que dans les lumières :** −2 % contre −15 % dans la phase 2, et −23 % contre −38 % (base) ou −49 % (élargie) depuis la réouverture. On l'attend d'un stock d'épargne, qui réagit avec retard à une perte de revenu, alors que la lumière suit l'activité au jour le jour.
   - **M'diq décroche dans les lumières (−45 %) mais à peine dans les dépôts (−9 %, rang 6/16).** Pour M'diq, la baisse de lumière n'est pas confirmée : la piste LED, ou un effet propre au tourisme et aux MRE, y gagne du poids. **H2 est à revoir :** Fnideq et Martil sont touchées, M'diq beaucoup moins.
+- **Mise à jour du 29/11/2026 (D27) :** avec 37 donneuses de même taille dans tout le pays, l'écart des dépôts depuis la réouverture n'est plus que de −8 % pour Fnideq (9ᵉ sur 38) et de −5 % pour Martil (19ᵉ sur 38). L'ampleur de D16 dépend donc du groupe côtier ; seule la direction tient. Voir D27.
 
 ## D17 (28/11/2026, Zakariae) : différence-de-différences et étude d'événement, sur les lumières et les dépôts
 
@@ -1114,6 +1115,65 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - la fin du portage s'est confondue avec la fermeture Covid.
 - **Lecture ajoutée après le calcul, à présenter comme telle :** le décrochage de la lumière n'est pas un trait de toutes les villes frontalières. Deux communes voisines d'une autre enclave, avec des chocs réels mais d'une autre forme, ne décrochent pas dans les lumières. Le décrochage de Fnideq tient donc à son choc à elle, pas à sa seule situation frontalière.
   - **Mais la réplication échoue comme test de validité externe :** on ne peut pas dire que la méthode retrouverait un choc semblable ailleurs.
+
+## D27 (29/11/2026, Zakariae, tâche 29) : donneuses bancaires au-delà du littoral, règle fixée avant le calcul
+
+- **Pourquoi :** avec les 15 donneuses de D16, le test placebo des dépôts ne descend pas sous p = 1/16 = 0,0625. Fnideq et Martil y sont 2ᵉ (p = 0,125). Bank Al-Maghrib publie 246 localités : on peut choisir les donneuses dans tout le pays, avec une règle écrite avant le calcul, comme D15 l'a fait pour les lumières.
+- **Candidates :** les 246 localités de `bam_localites_mensuel.csv`, sauf les trois traitées.
+- **Critères, appliqués dans cet ordre :**
+  1. **Rattachement à une commune GADM**, pour connaître sa province et son type. On prend la correspondance manuelle de `config/correspondance_bam.csv` (D16) si elle existe. Sinon, le nom de la localité, sans accents ni signes, doit être identique au nom d'une seule commune GADM.
+     - Les localités non rattachées sont écartées. Ce sont surtout les grandes villes découpées en arrondissements dans GADM (Fès, Marrakech, Meknès) et des noms écrits autrement.
+  2. **Commune urbaine** dans GADM (`TYPE_4` = `CommuneUrbaine`).
+  3. **Hors des zones frontalières à contrebande :** on écarte la région de l'Oriental (frontières de Melilla et de l'Algérie) et les provinces GADM de Tétouan et de Fahs-Anjra (voisines de Sebta).
+  4. **Même taille bancaire que les traitées, à 50 % près :** dépôts mensuels moyens de 2014 à 2018 entre le plus petit des trois traités divisé par 1,5 et le plus grand multiplié par 1,5.
+     - Mesuré seulement sur 2014-2018, avant le choc.
+     - Les dépôts moyens de ces années vont de 0,80 à 1,45 milliard de DH pour les traitées (M'diq, Martil, Fnideq) ; la bande va donc d'environ 0,53 à 2,17 milliards de DH.
+  5. **Série complète :** une ligne avec dépôts et crédits chaque mois où les traitées en ont une (137 mois), comme D16.
+- **Liste des donneuses, fixée avant tout résultat :** la règle retient **37 localités**, dans 13 régions. Elles sont dans `data/processed/selection_donneuses_bam.csv`, poussé avec cette règle. Ce fichier ne contient que des dépôts d'avant 2019.
+  - Écartées, au premier critère manqué : 69 non rattachées à GADM, 58 rurales, 12 en zone frontalière, 67 hors de la bande de taille.
+  - Avec 37 donneuses, le plus petit p possible est 1/38 ≈ 0,026.
+  - Le calcul est plus long : compter environ une heure pour tous les placebos.
+- **Indice :** la formule de D16 (base 2014, 2016-2018), calculée par `src/indicator/indice_bam.py --jeu elargi` → `data/processed/indice_bam_elargi.csv`. Le fichier de D16 ne change pas.
+- **Test :** le contrôle synthétique de D16 sur les dépôts, avec ces donneuses (`--indicateur bam_depots_elargi`).
+  - Début en 2019T4, mêmes deux tests, mêmes phases.
+  - Placebos : chaque donneuse traitée à tort, face aux autres.
+- **Lecture fixée d'avance :**
+  - Fnideq, Martil ou M'diq avec un p ≤ 0,05 au test unilatéral : le décrochage des dépôts est significatif avec des donneuses de tout le pays.
+  - Sinon, on garde la lecture de D16 : décrochage de Fnideq et de Martil, 2ᵉ sur 16, non significatif. On donnera le nouveau rang.
+  - **Si l'ampleur change nettement par rapport à D16** (écart de phase 4 de −23 % pour Fnideq et −28 % pour Martil), on le dira, avec les poids des nouvelles donneuses.
+- **Ce qui n'est pas fait ici :** refaire le filtre de Kalman (D19) avec ces donneuses demande leurs lumières, donc une nouvelle extraction Earth Engine. Ce sera une décision séparée.
+- **Limites :**
+  - Les villes de l'intérieur ont d'autres moteurs économiques que les villes côtières : on gagne en puissance de test, on perd en ressemblance.
+  - Les provinces frontalières de l'Algérie hors de l'Oriental (Tata, Assa-Zag) ne sont pas écartées.
+- **Fichiers :**
+  - `src/collect/donneuses_bam.py` → `data/processed/selection_donneuses_bam.csv` (toutes les candidates, avec chaque critère) ;
+  - `src/indicator/indice_bam.py --jeu elargi` → `data/processed/indice_bam_elargi.csv` ;
+  - `src/causal/controle_synthetique.py --indicateur bam_depots_elargi` → `reports/tables/sc_*_bam_depots_elargi.csv` et figure `02_controle_synthetique_fnideq_bam_depots_elargi.png`.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle et de la liste `18240fe`, poussé sur GitHub avant le calcul) :
+
+- **Écart à la synthétique, en % de la synthétique, et rangs sur 38 :**
+
+  | Commune | Depuis 2019T4 | Phase 2 | Phase 3 | Phase 4 | Rang bilatéral (p) | Rang unilatéral (p) | D16 (15 donneuses côtières), phase 4 |
+  |---|---|---|---|---|---|---|---|
+  | Fnideq | −5 % | +0,5 % | +2 % | **−8 %** | 13 (0,34) | **9 (0,24)** | −23 %, 2ᵉ sur 16 |
+  | M'diq | −4 % | −0,4 % | −2 % | −5 % | 28 (0,74) | 14 (0,37) | −9 %, 3ᵉ sur 16 |
+  | Martil | −4 % | +4 % | −2 % | −5 % | 34 (0,89) | 19 (0,50) | −28 %, 2ᵉ sur 16 |
+
+  - Placebo dans le temps (faux choc en 2017T4, Fnideq) : ratio de 4,6 et écart standardisé de −2,6, contre −9,1 après le vrai choc.
+- **Selon la lecture fixée d'avance, rien n'est significatif :** aucune commune n'a un p ≤ 0,05. Fnideq est 9ᵉ sur 38 au test unilatéral.
+- **L'ampleur change nettement**, comme la règle demandait de le signaler. Depuis la réouverture, l'écart des dépôts passe de −23 % à −8 % pour Fnideq, et de −28 % à −5 % pour Martil.
+  - **Poids des nouvelles donneuses :**
+    - **Fnideq** synthétique : Bni Bouayach (72 %), Tit Mellil (8 %), Mediouna (7 %), El Hajeb (7 %), Nouaceur (6 %). Une seule petite ville du Rif porte la comparaison.
+    - **Martil** : Biougra (59 %), Tit Mellil (26 %), El Borouj (15 %).
+  - **Ce que montre la figure :** les dépôts de Fnideq suivent leur synthétique jusqu'en 2022, un peu au-dessus pendant la fermeture. Ils décrochent ensuite peu à peu (−16 points d'indice en 2026).
+  - **Les placebos classés devant Fnideq sont des villes de l'intérieur** (Errachidia, Khénifra, Tiflet, Kasba Tadla, Sidi Bennour, Bejaad, El Borouj, Ben Slimane). Beaucoup de villes de l'intérieur décrochent aussi de leur synthétique après 2022 : avec ce groupe, l'écart de Fnideq n'a rien d'exceptionnel.
+- **Conclusion à reprendre dans le rapport :**
+  - **Le décrochage des dépôts dépend du groupe de comparaison.** Face aux villes côtières (D16), il est net (−23 %, 2ᵉ sur 16). Face à des villes de même taille de tout le pays (D27), il est faible (−8 %) et ordinaire (9ᵉ sur 38).
+  - **Ce qui tient dans les deux cas :** les dépôts de Fnideq passent sous leur trajectoire attendue après la réouverture de 2022, pas avant.
+  - **Les dépôts confirment donc la direction, pas l'ampleur.** Le résultat principal reste celui des lumières (D15 : 1ʳᵉ sur 21, confirmé sans la bande frontalière en D22).
+  - **Le filtre de Kalman (D19) a été estimé avec les donneuses côtières de D16.** Son ampleur (−35 %) est à lire avec la même prudence tant qu'il n'est pas refait avec ces donneuses.
+- **Lecture ajoutée après le calcul :** les villes côtières de D16 et les villes de l'intérieur de D27 n'ont pas eu la même évolution bancaire après 2022. On ne sait pas lequel des deux groupes est le meilleur contrefactuel d'une ville côtière et frontalière comme Fnideq. Le choix côtier de D15-D16 reste défendable, mais l'ampleur des dépôts doit être donnée comme une fourchette (−8 % à −23 %).
 
 ## Points ouverts
 
