@@ -172,6 +172,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **29/11 : équivalent PIB (D29).** Avec l'élasticité de la Banque mondiale pour le Maroc (Roberts 2021 : 0,262 à 0,36), l'écart de lumière de Fnideq correspond à une activité 13 à 20 % plus basse que sa trajectoire depuis fin 2019. C'est dans la fourchette des dépôts (−8 % à −23 %).
 - **29/11 : concordance lumière / dépôts (D30).** Dans les communes sans choc, les fluctuations trimestrielles de la lumière ne suivent pas celles des dépôts plus qu'au hasard (56 % contre 54 %, p = 0,10). Seul un choc grand et durable, comme à Fnideq, se retrouve dans les deux. Le projet s'appuie donc sur des écarts moyens pluriannuels, pas sur un trimestre isolé.
 - **29/11 : le choc vu de Sebta (D31).** Le trafic de camions (Ro-Ro) du port de Ceuta chute dès octobre 2019 (−24 % à −33 % sur un an de novembre à février, avant le Covid), quand Melilla et les ports espagnols progressent. Il reste 40 % sous son niveau d'avant en 2022. Le choc se voit des deux côtés de la frontière.
+- **29/11 : avant les LED (D32).** Arrêté en 2022T3, avant les premiers passages aux LED documentés, le contrôle synthétique laisse Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −28 % au lieu de −42 %. Martil aussi est 1ʳᵉ. Les LED ne peuvent toucher que l'ampleur d'après 2022 : on présentera −28 % avant les LED et −42 % sur toute la période.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -194,6 +195,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter | À faire |
 | 33 | Variante sans les mois de juin (lumière parasite du solstice, Roberts 2021), puis sans tout l'été (tourisme de M'diq et Martil, opération Marhaba à Fnideq) | Robustesse aux effets saisonniers propres à la zone | **Fait (D28)** : sans juin et sans l'été, Fnideq reste 1ʳᵉ sur 21 aux deux tests (écart −44 % et −45 %) |
 | 34 | Concordance des retournements lumière / dépôts, commune par commune : même trimestre au-dessus ou au-dessous de la tendance (méthode de Roberts 2021, 43,5 % avec le PIB national) | Valider « la direction, pas l'ampleur » sur nos propres données | **Fait (D30)** : chez les donneuses, lumière et dépôts du même côté de leur tendance 56 % des trimestres contre 54 % au hasard (p = 0,10) ; seuls les grands chocs durables se retrouvent dans les deux séries |
+| 36 | Contrôle synthétique arrêté avant les LED (2022T3) et avant la fermeture de la frontière (2020T1) | Lever le doute LED sur le résultat principal | **Fait (D32)** : jusqu'en 2022T3, Fnideq 1ʳᵉ sur 21 aux deux tests, écart −28 % ; jusqu'en 2020T1, −17 %, 2ᵉ au test bilatéral et 1ʳᵉ au test unilatéral |
 
 **2. Satellite (Adam)**
 

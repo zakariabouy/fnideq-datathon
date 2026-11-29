@@ -1340,6 +1340,43 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - Le port donne le « premier étage » de la chaîne causale : le flux s'arrête, puis l'économie de Fnideq décroche.
   - **Les deux enclaves ont perdu durablement un tiers à 40 % de leur trafic de camions,** alors que les ports espagnols ont dépassé leur niveau d'avant la crise.
 
+## D32 (29/11/2026, Zakariae) : le décrochage existe-t-il avant les LED ? Contrôle synthétique arrêté en 2022T3, règle fixée avant le calcul
+
+- **Pourquoi :** le capteur VIIRS voit mal la lumière des LED blanches (Kyba et al., 2017, *Science Advances*, Points ouverts). Les seuls passages aux LED documentés datent de novembre 2022 à Fnideq et de juin 2023 à Martil (D20).
+  - Les tests de D15 et de D28 vont jusqu'en 2026. Ils comptent donc des trimestres où les LED peuvent gonfler l'écart.
+  - D20 note que l'écart existe dès les phases 2 et 3 (D8), mais sans rang ni p-valeur sur cette seule fenêtre.
+  - C'est le principal doute ouvert du rapport d'étape du 29/11/2026.
+- **Méthode :** le contrôle synthétique de D15 sans aucun autre changement : 20 donneuses, début en 2019T4, mêmes prédicteurs, deux tests, placebos dans l'espace et dans le temps. Seule la fin de la période change, avec l'option `--fin` de D28.
+  - L'ajustement sur les trimestres d'avant 2019T4 ne change pas, donc les poids des donneuses non plus. Seuls les écarts, les ratios RMSPE et les rangs sont calculés sur une fenêtre plus courte.
+  - **Variante principale, avant les LED :** fin en 2022T3 (septembre 2022), dernier trimestre complet avant les LED de Fnideq. Soit 12 trimestres après le choc : la fin de la contrebande, la fermeture de la frontière et les cinq premiers mois de la réouverture.
+  - **Variante secondaire, avant la fermeture de la frontière :** fin en 2020T1. Soit 2 trimestres après le choc, la fin de la contrebande seule. À lire avec prudence : deux trimestres seulement, et 2020T1 contient la fin de mars 2020 (confinement, commun aux donneuses).
+- **Lecture fixée d'avance,** sur le moins bon des deux rangs de Fnideq (test bilatéral et test unilatéral), pour la variante principale :
+  - **1ᵉʳ sur 21 (p = 0,048) :** le décrochage et sa significativité ne doivent rien aux LED documentées.
+  - **2ᵉ sur 21 (p = 0,095) :** la direction tient avant les LED, mais la significativité à 5 % dépend en partie des trimestres d'après novembre 2022. On le dira.
+  - **3ᵉ ou au-delà :** le doute LED pèse sur le résultat principal, et le rapport le présentera ainsi.
+  - La même lecture vaut pour la variante secondaire, avec la prudence dite plus haut.
+  - On donne aussi l'écart en % depuis 2019T4 et par phase, à comparer à D15 (−42 % depuis 2019T4).
+  - M'diq et Martil sont présentées de la même façon. Pour M'diq, aucun passage aux LED n'est documenté (D20).
+- **Biais possible, dans le sens prudent :** si des donneuses sont passées aux LED avant 2022T3, leur lumière baisse, et la synthétique de Fnideq avec elle. L'écart serait alors sous-estimé. D20 n'a rien trouvé pour Essaouira ni pour Larache.
+- **Fichiers :** aucun code nouveau. `python -m src.causal.controle_synthetique --donneuses elargies --fin 2022Q3`, puis `--fin 2020Q1` → tables `sc_*_elargi_fin-2022T3.csv` et `sc_*_elargi_fin-2020T1.csv`, et les figures `02_controle_synthetique_fnideq_elargi_fin-…` correspondantes.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `d42e431`, poussé sur GitHub avant le calcul). Les poids des donneuses, le RMSPE d'avant et le placebo dans le temps sont identiques à ceux de D15, à la décimale près : seule la fenêtre d'après change.
+
+| Variante | Trimestres après le choc | Fnideq depuis 2019T4 | Rangs de Fnideq sur 21 (p) | M'diq : écart, rangs | Martil : écart, rangs |
+|---|---|---|---|---|---|
+| D15 (référence, jusqu'en 2026T3) | 28 | −42 % | 1 et 1 (0,048) | −37 % ; 2 et 1 | −37 % ; 1 et 1 |
+| **Avant les LED (jusqu'en 2022T3)** | 12 | **−28 %** | **1 et 1 (0,048)** | −22 % ; 2 et 1 | −24 % ; 1 et 1 |
+| Avant la fermeture (jusqu'en 2020T1) | 2 | −17 % | 2 (0,095) et 1 (0,048) | −10 % ; 7 et 4 | −15 % ; 1 et 1 |
+
+Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardisé).
+
+- **Selon la lecture fixée d'avance, le décrochage et sa significativité ne doivent rien aux LED documentées.** Arrêtée en septembre 2022, avant les LED de Fnideq et de Martil, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048). Son écart moyen vaut −28 % (−31 points d'indice).
+- **L'écart grandit avec le temps, et les LED peuvent en porter une partie :** phase 2 −17 %, phase 3 −29 %, puis −36 % sur les deux premiers trimestres de la réouverture (2022T2-2022T3). Sur toute la phase 4 (jusqu'en 2026), D15 donne −49 %. La hausse d'après 2022T3 peut venir des LED, ou d'un décrochage qui continue : ce test ne sépare pas les deux. **Pour l'ampleur, le chiffre le plus prudent est donc −28 % (2019T4-2022T3)** ; −42 % reste le chiffre de la période entière.
+- **Avant la fermeture de la frontière (2 trimestres) :** l'écart de Fnideq est déjà de −17 %, 1ᵉʳ au test unilatéral (p = 0,048). Au test bilatéral, Fnideq est 2ᵉ (p = 0,095) : seule Dar Bouazza la devance, de très peu (ratio 3,964 contre 3,959), et par une **hausse** de sa lumière (écart standardisé +4,0). Selon la lecture fixée d'avance, la direction tient avant la fermeture, mais la significativité à 5 % au test bilatéral demande les trimestres suivants. Deux trimestres seulement : à lire avec prudence.
+- **Martil décroche dès la fin de 2019 :** 1ʳᵉ aux deux tests dans les deux variantes, même sur deux trimestres (−15 %).
+- **M'diq décroche plus tard :** rien de détecté avant la fermeture (7ᵉ et 4ᵉ sur 21, −10 %), puis 2ᵉ et 1ʳᵉ jusqu'en 2022T3 (−22 %). C'est la chronologie de D8 : son écart se creuse surtout avec la fermeture de la frontière.
+- **Conclusion à reprendre dans le rapport :** le doute LED ne touche pas l'existence du décrochage, ni sa date, ni sa significativité ; il touche seulement son ampleur après 2022. On présentera −28 % avant les LED et −42 % sur toute la période.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
@@ -1350,6 +1387,7 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - Si les communes du nord ont changé leur éclairage public entre 2019 et 2025, une partie de la baisse observée viendrait de là.
   - **Fait (D20) :** les seuls passages aux LED documentés datent de novembre 2022 (Fnideq) et de juin 2023 (Martil), après la rupture de 2019. Rien n'est documenté pour M'diq.
   - **Bâti Dynamic World : fait (D21).** Pas de décrochage du bâti de Fnideq en 2019 (p = 0,10), mais une croissance un peu plus lente que celle des donneuses depuis 2017.
+  - **Contrôle synthétique arrêté avant les LED : fait (D32).** Jusqu'en 2022T3, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −28 % au lieu de −42 %. Les LED ne peuvent toucher que l'ampleur d'après 2022.
 - **Opération Marhaba (confusion propre à Fnideq, signalée par Adam) :** chaque été, les Marocains résidant à l'étranger transitent par Bab Sebta. Les étés 2020 et 2021, il n'y a eu aucun transit par Bab Sebta, puisque la frontière était fermée. Cela touche les étés de Fnideq, mais pas ceux des donneuses : à prendre en compte dans l'interprétation de la phase « frontière fermée ».
 - **Tétouan baisse autant que les traitées.** Moyenne annuelle de `sol_masque`, base 100 = 2014-2018, calcul du 22/11/2026 :
 
