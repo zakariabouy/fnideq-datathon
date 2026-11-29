@@ -198,7 +198,7 @@ def page_accueil() -> None:
         "- **Les habitants sont restés** : population, bâti et présence ne baissent pas. **C'est l'activité qui a baissé.**\n"
         "- **Les zones d'activités sont construites** (ZAEF en 2021-2022, Haidara de 2022 à 2024), "
         "mais rien n'a bougé autour d'elles (D21, D35).")
-    st.info("Chaque chiffre renvoie à sa décision (D1 à D38) dans `docs/DECISIONS.md`. "
+    st.info("Chaque chiffre renvoie à sa décision dans `docs/DECISIONS.md`. "
             "Chaque test a sa règle écrite et publiée sur GitHub avant le calcul.", icon=":material/verified:")
 
 
