@@ -289,6 +289,15 @@ python -m src.causal.controle_synthetique --indicateur kalman_elargi
 
 Sorties : `data/raw/viirs/viirs_mensuel_bam.csv`, `data/processed/indice_mensuel_bam.csv`, `indice_kalman_elargi.csv`, `reports/tables/kalman_parametres_elargi.csv`, `kalman_led_elargi.csv`, `sc_*_kalman_elargi.csv`, et les figures `06_kalman_fnideq_mdiq_elargi.png` et `02_controle_synthetique_fnideq_kalman_elargi.png`.
 
+**23. Radar Sentinel-1 : le bâti, sans rapport avec l'éclairage** (voir `docs/DECISIONS.md`, D35). Demande Earth Engine, l'étape 5 (masque de D2, donneuses de D15) et les contours des zones de l'étape 9. L'extraction prend une quinzaine de minutes ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.sentinel1_gee --project fnideq-datathon --fin 2026-09
+python -m src.causal.radar
+```
+
+Sorties : `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `sentinel1_mensuel_elargi.csv`, `sentinel1_mensuel_zones.csv`, `reports/tables/radar_did_*.csv`, `radar_zones_trimestriel.csv` et `reports/figures/18_radar_etude_evenement_fnideq.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

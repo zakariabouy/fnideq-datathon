@@ -1518,6 +1518,35 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites :** la rétrodiffusion bouge aussi avec l'humidité des surfaces (pluie) et l'orientation des rues ; la correction par le même mois calendaire de 2015-2018 retire la saison, pas une année particulièrement humide dans une seule région. VH est extraite aussi, mais n'est pas testée.
 - **Fichiers :** `src/collect/sentinel1_gee.py` → `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `sentinel1_mensuel_elargi.csv` et `sentinel1_mensuel_zones.csv` ; `src/causal/radar.py` → tables `reports/tables/radar_did_*.csv`, `radar_zones_trimestriel.csv` et figure `reports/figures/18_radar_etude_evenement_fnideq.png`.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `f2b658e`, poussé sur GitHub avant le calcul).
+
+- **Extraction :** 2015-01 à 2026-09, 39 polygones. Environ un mois sans image par polygone, surtout au début de 2015 (un seul satellite). Fnideq est suivie par l'orbite 74 (ascendante). Quelques erreurs passagères d'Earth Engine (« trop de calculs simultanés ») ont toutes réussi au nouvel essai.
+- **Panel :** El Ouatia sort par la règle du panel cylindré (45 trimestres sur 47), comme elle était déjà fragile en D21. Restent **19 donneuses de D15** (p minimum 1/20 = 0,05) et 15 de D4.
+
+| Commune | β après 2019T4, 19 donneuses de D15 | Rang (p) | β, 15 donneuses de D4 | Rang (p) | Pente d'avant (% par an, rang) |
+|---|---|---|---|---|---|
+| **Fnideq** | **−3,7 %** (IC indicatif −7,3 à −0,1) | 8 sur 20 (0,40) | −1,2 % | 9 sur 16 (0,56) | +0,7 (16ᵉ sur 20) |
+| M'diq | −1,0 % | 11 sur 20 (0,55) | +1,6 % | 11 sur 16 (0,69) | +0,8 (14ᵉ) |
+| Martil | +13,0 % | 19 sur 20 (0,95) | +16,0 % | 15 sur 16 (0,94) | +4,6 (1ʳᵉ) |
+
+- **Par phase, Fnideq (donneuses de D15) :** −6 % (fin de la contrebande), −2 % (frontière fermée), −4 % (réouverture).
+- **Selon la lecture fixée d'avance : pas de décrochage détectable du bâti au radar.** Fnideq est 8ᵉ sur 20. Ce n'est pas une preuve que la baisse de la lumière vient des LED : l'activité par bâtiment peut avoir baissé (locaux vides).
+  - **Le radar confirme D21** (Dynamic World : −11 %, 2ᵉ sur 20, p = 0,10), avec un écart encore plus faible. Fnideq construisait déjà lentement avant 2019 (pente d'avant 16ᵉ sur 20).
+  - **Martil** construit plus vite que ses donneuses, avant comme après 2019 (pente d'avant 1ʳᵉ sur 20) : son β positif prolonge cette tendance, ce n'est pas un effet du choc.
+- **Zones d'activités (descriptif, indice annuel, base 100 = 2015-2018) :**
+
+  | Polygone | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+  |---|---|---|---|---|---|---|---|
+  | **ZAEF** | 92 | 97 | **222** | **465** | 495 | 465 | 448 |
+  | **Haidara** (contour non validé) | 89 | 106 | 113 | **144** | **193** | **314** | 323 |
+  | Anneaux de 0 à 2 km (4 polygones) | 89 à 92 | 95 à 99 | 96 à 106 | 90 à 95 | 92 à 96 | 91 à 94 | 95 à 100 |
+  | Reste de Fnideq | 90 | 94 | 97 | 92 | 93 | 91 | 95 |
+
+  - **La ZAEF se construit en 2021-2022, Haidara de 2022 à 2024** : le radar date les chantiers comme Dynamic World (D21, B), avec un signal beaucoup plus net (×4,6 pour la ZAEF).
+  - **Leurs abords ne bougent pas :** les anneaux de 0 à 2 km restent au niveau du reste de Fnideq. Il n'y a pas de construction autour des zones, comme en D21.
+  - **En 2026, tous les polygones montent** (104 à 116) : l'année est partielle (janvier à septembre, sans correction de la saison dans ce tableau) et Sentinel-1C est en service. À ne pas lire comme une construction.
+- **Conclusion à reprendre dans le rapport :** une mesure qui ne doit rien à l'éclairage ni aux nuages confirme deux constats de D21. Le bâti de Fnideq n'a pas décroché en 2019 : la ville n'a pas été « démolie », c'est son activité qui a baissé. Les zones d'activités ont bien été construites, mais rien ne s'est construit autour d'elles (H3 dans sa version faible).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

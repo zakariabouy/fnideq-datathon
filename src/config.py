@@ -85,6 +85,13 @@ PUERTOS_XLSX_DIR = PUERTOS_DIR / "xlsx"                      # gitignoré : adre
 PUERTOS_FICHIERS_CSV = PUERTOS_DIR / "puertos_fichiers.csv"  # src.collect.puertos
 PUERTOS_CSV = PUERTOS_DIR / "puertos_mensuel.csv"            # src.collect.puertos
 
+# Radar Sentinel-1 (D35) : rétrodiffusion mensuelle, par commune et autour des zones.
+S1_GRD = "COPERNICUS/S1_GRD"  # vérifié dans le catalogue Earth Engine le 29/11/2026
+SENTINEL1_DIR = DATA_RAW / "sentinel1"
+SENTINEL1_CSV = SENTINEL1_DIR / "sentinel1_mensuel_communes.csv"
+SENTINEL1_ELARGI_CSV = SENTINEL1_DIR / "sentinel1_mensuel_elargi.csv"
+SENTINEL1_ZONES_CSV = SENTINEL1_DIR / "sentinel1_mensuel_zones.csv"
+
 # H4 (D23) : population et pauvreté des 20 donneuses de D15.
 HCP_ELARGI_CSV = DATA_PROCESSED / "hcp_communes_elargi.csv"  # src.collect.hcp --jeu elargi
 

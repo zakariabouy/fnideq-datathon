@@ -730,3 +730,24 @@ Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.c
 ## `data/processed/indice_kalman_elargi.csv` : activité estimée par le filtre de Kalman, donneuses de tout le pays
 
 Mêmes variables et même modèle que `indice_kalman.csv` (D19), avec les donneuses bancaires de D27 au lieu de celles de D16, et sans Tétouan (docs/DECISIONS.md, D34). Une ligne par commune et par mois : Fnideq, M'diq, Martil et 36 donneuses (Tan Tan retirée, lumière vide), de 2014-01 à 2026-09. Produit par `python -m src.indicator.kalman --jeu elargi`. `y_lumiere` vient de `indice_mensuel.csv` (traitées) et de `indice_mensuel_bam.csv` (donneuses), `y_depots` de `indice_bam_elargi.csv`. Les tables `reports/tables/kalman_parametres_elargi.csv` et `kalman_led_elargi.csv` ont les mêmes colonnes que leurs équivalents de D19.
+
+---
+
+## `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `data/raw/sentinel1/sentinel1_mensuel_elargi.csv` et `data/raw/sentinel1/sentinel1_mensuel_zones.csv` : rétrodiffusion radar Sentinel-1
+
+Une ligne par polygone et par mois, de 2015-01 à 2026-09 : les 23 communes de `communes.geojson`, les 20 donneuses de D15 (`communes_elargi.geojson`) et les 7 polygones des zones de D21 (`anneaux_zones.geojson`). Produits par `python -m src.collect.sentinel1_gee --fin 2026-09` (docs/DECISIONS.md, D35). Source : Copernicus Sentinel-1 GRD (`COPERNICUS/S1_GRD`, signal calibré, débruité et corrigé du relief), mode IW, 10 m, via Google Earth Engine. Pour les communes, la moyenne porte sur la zone éclairée de D2 ; pour les zones, sur tout le polygone. Calcul à 20 m.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (pour les zones : `zone`, `anneau_1km`, `anneau_2km`, `reste`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `orbite`, `passage` | entier, texte | | Orbite relative fixe du polygone (celle qui a le plus d'images sur son centre ; celle de Fnideq pour les zones) et son sens (`ASCENDING` ou `DESCENDING`). |
+| `n_images` | entier | images | Nombre d'images de cette orbite dans le mois. |
+| `vv`, `vh` | réel | σ⁰ linéaire (sans unité) | Rétrodiffusion moyenne en polarisation VV et VH : moyenne des images du mois en unités linéaires (10^(dB ÷ 10)), puis moyenne des pixels. Vide si aucune image. |
+| `part_valide` | réel | part (0 à 1) | Part de la surface mesurée qui a une valeur ce mois-là. Un mois compte dans l'analyse si elle vaut au moins 0,5. |
+
+---
+
+## `reports/tables/radar_*.csv` : test du bâti au radar et zones d'activités
+
+Produits par `python -m src.causal.radar` (D35). `radar_did_effets.csv`, `radar_did_placebos.csv` et `radar_did_evenements.csv` ont les colonnes de `bati_did_*.csv` (D21) ; `indicateur` vaut `radar_elargi` (19 donneuses de D15) ou `radar_base` (15 donneuses de D4). `radar_zones_trimestriel.csv` : une ligne par polygone des zones et par trimestre, avec `vv` moyen et `indice` (base 100 = moyenne 2015-2018, sans correction de la saison).
