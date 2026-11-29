@@ -1243,6 +1243,30 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Phrase à reprendre dans le rapport :** avec l'élasticité mesurée pour le Maroc par la Banque mondiale, l'écart de lumière de Fnideq correspond à une activité environ **13 à 20 % plus basse** que sa trajectoire attendue depuis fin 2019. C'est un ordre de grandeur, pas une mesure.
 - **Cohérence avec les dépôts :** cet ordre de grandeur se situe dans la fourchette des dépôts bancaires depuis la réouverture (−8 % avec les donneuses de tout le pays en D27, −23 % avec les donneuses côtières en D16). Deux mesures indépendantes de l'éclairage aboutissent ainsi à la même zone.
 
+## D30 (29/11/2026, Zakariae, tâche 34) : la lumière et les dépôts vont-ils dans le même sens ? Concordance des retournements, règle fixée avant le calcul
+
+- **Pourquoi :** le rapport répète, après Roberts (2021), que la lumière donne la **direction** de l'activité mieux que son **ampleur**. Roberts l'a montré au niveau national avec le PIB. On le vérifie à l'échelle de nos communes, avec la seule autre mesure locale qu'on a pour chaque trimestre : les dépôts bancaires.
+- **Méthode de Roberts (2021, *Development Engineering* 6, 100067, p. 5) :** retirer séparément la tendance du log du PIB et du log de la lumière (tendance linéaire ou effets d'année), puis compter les passages « au-dessus → en dessous » de la tendance (ou l'inverse).
+  - Avec le masque EOG, un passage du PIB est accompagné d'un passage de la lumière **le même trimestre dans 10 cas sur 23 (43,5 %)**, et à un trimestre près dans les 13 autres.
+  - Avec le masque cluster : 7 sur 23 (30,4 %).
+- **Données :** les indices trimestriels déjà publiés, trimestres complets seulement.
+  - Lumières : indice de D7 (`indice_mensuel.csv` pour les traitées, `indice_mensuel_elargi.csv` pour les donneuses).
+  - Dépôts : indice de D16 (`indice_bam.csv`).
+  - Communes : les 15 donneuses de D16, qui ont les deux séries, et les trois traitées.
+  - Trimestres communs aux deux séries, de 2014 à 2026T2 (BAM ne publie pas 2015, et novembre 2020 manque).
+- **Écart à la tendance :** pour chaque commune et chaque série, le résidu de ln(indice) sur une tendance linéaire du temps.
+  - **Variante :** le résidu sur des effets d'année (écart à la moyenne de l'année).
+- **Mesures :**
+  - **Principale, C, la concordance des signes :** la part des trimestres où la lumière et les dépôts sont du même côté de leur tendance, sur les 15 donneuses regroupées.
+  - **Secondaire, S, la mesure de Roberts :** parmi les passages des dépôts d'un côté à l'autre de leur tendance (entre deux trimestres consécutifs disponibles), la part accompagnée d'un passage de la lumière le même trimestre (S0) ou à un trimestre près (S1).
+  - Les traitées sont présentées à part : leur rupture de 2019 touche les deux séries à la fois et gonflerait la concordance.
+- **Test : est-ce plus que le hasard ?** On apparie la lumière d'une donneuse aux dépôts d'une autre (permutation sans point fixe des 15 donneuses), 999 fois, graine 42. p = part des appariements au hasard dont C (ou S0) est au moins aussi grand que l'observé.
+- **Lecture fixée d'avance :**
+  - **C avec p ≤ 0,05 :** dans nos communes, la lumière et les dépôts vont dans le même sens plus souvent que par hasard. C'est notre propre appui à « la direction, pas l'ampleur ».
+  - **Sinon :** on ne peut pas dire, avec nos données, que la lumière suit la direction des dépôts. On le dira tel quel.
+  - On compare S0 aux 43,5 % et 30,4 % de Roberts. La comparaison reste indicative : les dépôts sont un stock qui réagit avec retard, pas un flux comme le PIB.
+- **Fichiers :** `src/causal/concordance.py` → `reports/tables/concordance_communes.csv`, `concordance_test.csv` et figure `16_concordance_lumiere_depots.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -234,6 +234,14 @@ python -m src.causal.equivalent_pib
 
 Sortie : `reports/tables/equivalent_pib.csv`.
 
+**18. Concordance des retournements lumière / dépôts** (voir `docs/DECISIONS.md`, D30). Demande les étapes 5 et 6. Environ deux minutes :
+
+```powershell
+python -m src.causal.concordance
+```
+
+Sorties : `reports/tables/concordance_communes.csv`, `concordance_test.csv` et `reports/figures/16_concordance_lumiere_depots.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
