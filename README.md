@@ -298,6 +298,15 @@ python -m src.causal.radar
 
 Sorties : `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `sentinel1_mensuel_elargi.csv`, `sentinel1_mensuel_zones.csv`, `reports/tables/radar_did_*.csv`, `radar_zones_trimestriel.csv` et `reports/figures/18_radar_etude_evenement_fnideq.png`.
 
+**24. Présence mesurée par Ookla** (voir `docs/DECISIONS.md`, D37). Demande GADM (étapes 1 et 5) et `pyarrow`. Le script télécharge 31 fichiers Parquet d'Ookla (environ 6 Go en tout, dans un dossier temporaire hors du projet, effacés au fur et à mesure) ; compter environ une heure. Une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.ookla --fin 2026Q3
+python -m src.causal.presence
+```
+
+Sorties : `data/raw/ookla/ookla_fichiers.csv`, `ookla_trimestriel_communes.csv`, `reports/tables/presence_ookla_ecarts.csv`, `presence_ookla_series.csv` et `reports/figures/19_presence_ookla.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

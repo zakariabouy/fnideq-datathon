@@ -92,6 +92,11 @@ SENTINEL1_CSV = SENTINEL1_DIR / "sentinel1_mensuel_communes.csv"
 SENTINEL1_ELARGI_CSV = SENTINEL1_DIR / "sentinel1_mensuel_elargi.csv"
 SENTINEL1_ZONES_CSV = SENTINEL1_DIR / "sentinel1_mensuel_zones.csv"
 
+# Présence mesurée par Ookla (D37) : appareils et tests Speedtest mobiles, par commune et par trimestre.
+OOKLA_DIR = DATA_RAW / "ookla"
+OOKLA_FICHIERS_CSV = OOKLA_DIR / "ookla_fichiers.csv"              # src.collect.ookla
+OOKLA_CSV = OOKLA_DIR / "ookla_trimestriel_communes.csv"           # src.collect.ookla
+
 # H4 (D23) : population et pauvreté des 20 donneuses de D15.
 HCP_ELARGI_CSV = DATA_PROCESSED / "hcp_communes_elargi.csv"  # src.collect.hcp --jeu elargi
 

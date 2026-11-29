@@ -176,6 +176,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **29/11 : Black Marble masqué (D33).** Refait dans Earth Engine à partir du quotidien, avec le masque des pixels éclairés de D2, Black Marble (NASA) met Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −34 % (−42 % avec NOAA). Il confirme désormais la date, la direction et la significativité, plus seulement la date et l'ampleur (D18). Résultat exploratoire, décidé après D18.
 - **29/11 : Kalman avec les donneuses de tout le pays (D34).** Lumières et dépôts fusionnés, face à 36 villes de même taille de tout le pays : Fnideq et M'diq sont 1ʳᵉˢ sur 37 au test unilatéral (p = 0,027), Martil 2ᵉ. L'ampleur baisse : Fnideq −22 % depuis la réouverture, contre −35 % face aux villes côtières (D19). La dérive lumière / dépôts de la zone de Tétouan est propre à la zone (rangs 1 et 2 sur 37).
 - **29/11 : radar Sentinel-1 (D35).** Une mesure du bâti qui ne dépend ni de l'éclairage ni des nuages confirme D21 : le bâti de Fnideq n'a pas décroché après 2019 (−4 %, 8ᵉ sur 20, p = 0,40). La ZAEF se construit en 2021-2022 et Haidara de 2022 à 2024, sans construction dans leurs abords.
+- **29/11 : annonces et présence (D36, D37).** Le scraping d'annonces promis n'est pas fait : les conditions des sites l'interdisent, et OpenStreetMap est trop clairsemé (22 commerces cartographiés à Fnideq). Ookla (appareils Speedtest) ne montre pas de baisse de présence à Fnideq depuis la réouverture (+1 % face aux donneuses, 11ᵉ sur 18) : les habitants sont là, c'est l'activité qui a baissé.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -228,7 +229,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 22 | Pêche par port (ONP), M'diq face aux ports méditerranéens | Placebo sectoriel |
 | 23 | Tableau de bord de l'Observatoire du tourisme (inscription gratuite) : Tétouan, M'diq | H2 |
 | 24 | ACLED, manifestations (compte gratuit) | H4, angle social |
-| 25 | Ookla, historique d'OpenStreetMap, consultations Wikipédia, Meta RWI | Situation actuelle et attention, pour le tableau de bord |
+| 25 | Ookla, historique d'OpenStreetMap, consultations Wikipédia, Meta RWI | Situation actuelle et attention, pour le tableau de bord. **Ookla fait (D37, par Zakariae)** : pas de baisse de présence à Fnideq depuis la réouverture (+1 % face aux donneuses, 11ᵉ sur 18) ; OSM trop clairsemé (D36) |
 | 26 | IPC de Tétouan par produit, notes depuis 2020 ; archives d'avant 2020 à demander au HCP | Test de prix sur les biens de contrebande |
 | 27 | Tableau de bord Streamlit | Livrable |
 

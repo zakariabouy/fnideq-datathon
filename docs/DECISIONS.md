@@ -1579,6 +1579,24 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites :** les utilisateurs de Speedtest ne sont pas un échantillon représentatif ; leur nombre dépend de la popularité de l'application. Les tuiles de Fnideq proches de la frontière peuvent capter des appareils de Sebta. 2019T1 à T3 est déjà l'année des quotas de la contrebande (D31).
 - **Fichiers :** `src/collect/ookla.py` → `data/raw/ookla/ookla_fichiers.csv` et `ookla_trimestriel_communes.csv` ; `src/causal/presence.py` → `reports/tables/presence_ookla_*.csv` et `reports/figures/19_presence_ookla.png`.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `c616793`, poussé sur GitHub avant le calcul).
+
+- **Téléchargement :** 31 fichiers, 6,05 Go, 2019T1 à 2026T3, effacés après extraction (adresses, tailles et empreintes dans `ookla_fichiers.csv`). Lecture avec `pyarrow`, ajouté à `requirements.txt`.
+- **Volumes faibles :** Fnideq compte 42 appareils en 2019T1, 50 en 2019T2 et 143 en 2019T3 ; M'diq 47 à 300, Martil 120 à 491. Le bruit d'échantillonnage est donc fort.
+- **Trou de données en 2022T1, constaté après l'extraction :** ce trimestre, nos communes n'ont que 165 tuiles et 195 appareils, contre environ 1 100 tuiles et 3 900 appareils les trimestres voisins, alors que le fichier mondial a une taille normale (191 Mo). Le creux touche toutes les communes. Il n'entre pas dans la statistique principale (la phase 4 commence en 2022T2), mais il fait sortir Sidi Bouknadel selon la règle (aucun appareil ce trimestre-là).
+- **Panel :** sortent Azemmour, Mehdia et Sidi Bouknadel (donneuses de D15) ; Azemmour, Mehdia, Mirleft et Moulay Bousselham (D4). Restent **17 donneuses de D15** (p minimum 1/18 ≈ 0,056) et 11 de D4.
+
+| Commune | Phase 4 (réouverture), appareils, D15 | Rang (p) | Phase 3 (fermeture), appareils, D15 | Rang (p) | Phase 4, appareils, D4 | Phase 4, tests, D15 |
+|---|---|---|---|---|---|---|
+| **Fnideq** | **+1 %** | 11 sur 18 (0,61) | −1 % | 8 sur 18 (0,44) | +9 % (8 sur 12) | +7 % (11 sur 18) |
+| M'diq | +6 % | 12 sur 18 (0,67) | −11 % | 7 sur 18 (0,39) | +15 % (8 sur 12) | +51 % (14 sur 18) |
+| Martil | −2 % | 10 sur 18 (0,56) | −29 % | 3 sur 18 (0,17) | +6 % (8 sur 12) | +5 % (11 sur 18) |
+
+- **Selon la lecture fixée d'avance : pas de différence de présence détectable.** Depuis la réouverture, le nombre d'appareils à Fnideq a progressé comme chez les donneuses par rapport à 2019 (+1 %, 11ᵉ sur 18). Il en va de même pour M'diq et Martil, avec les deux groupes de donneuses et avec les tests.
+  - Pendant la fermeture, Martil est la plus basse des trois (−29 %, 3ᵉ sur 18, non significatif), sans doute l'été sans opération Marhaba ni touristes espagnols.
+- **Ce que ce résultat ajoute :** les habitants et les visiteurs sont toujours là. C'est cohérent avec la population stable du RGPH (D23, −0,2 % entre 2014 et 2024) et avec le bâti qui ne décroche pas (D21, D35). **Ce qui a baissé, c'est l'activité** (lumière, dépôts), pas la présence.
+- **À garder en tête :** trois trimestres seulement avant le choc, de petits nombres d'appareils, un échantillon d'utilisateurs de Speedtest non représentatif. Ce test ne voit qu'une baisse de présence assez forte.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -751,3 +751,37 @@ Une ligne par polygone et par mois, de 2015-01 à 2026-09 : les 23 communes de `
 ## `reports/tables/radar_*.csv` : test du bâti au radar et zones d'activités
 
 Produits par `python -m src.causal.radar` (D35). `radar_did_effets.csv`, `radar_did_placebos.csv` et `radar_did_evenements.csv` ont les colonnes de `bati_did_*.csv` (D21) ; `indicateur` vaut `radar_elargi` (19 donneuses de D15) ou `radar_base` (15 donneuses de D4). `radar_zones_trimestriel.csv` : une ligne par polygone des zones et par trimestre, avec `vv` moyen et `indice` (base 100 = moyenne 2015-2018, sans correction de la saison).
+
+---
+
+## `data/raw/ookla/ookla_fichiers.csv` : les fichiers Ookla téléchargés
+
+Une ligne par trimestre (31, de 2019T1 à 2026T3). Produit par `python -m src.collect.ookla --fin 2026Q3` (docs/DECISIONS.md, D37). Les fichiers Parquet ont été effacés après extraction ; ce fichier permet de vérifier qu'une relance télécharge les mêmes.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `trimestre` | texte | `AAAAQn`. |
+| `url` | texte | Adresse du fichier Parquet (tuiles mobiles). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du fichier téléchargé. |
+
+---
+
+## `data/raw/ookla/ookla_trimestriel_communes.csv` : appareils et tests Speedtest par commune
+
+Une ligne par commune et par trimestre, de 2019T1 à 2026T3 : les 23 communes de `communes.geojson` et les donneuses de D15 qui n'y sont pas. Produit par `python -m src.collect.ookla --fin 2026Q3` (D37). Source : Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, tuiles mobiles de zoom 16 (environ 600 m), licence CC BY-NC-SA 4.0. Une tuile va à la commune GADM qui contient son centre. **2022T1 est presque vide pour la zone** (195 appareils contre environ 3 900 les trimestres voisins) : trou de données d'Ookla.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants ; `statut` de `communes.geojson`, ou `donneuse_elargie`. |
+| `donneuse_d15` | booléen | | Vrai si la commune est une donneuse de D15. |
+| `trimestre` | texte | `AAAAQn` | Trimestre. |
+| `n_tuiles` | entier | tuiles | Tuiles de la commune avec au moins un test ce trimestre. |
+| `tests` | entier | tests | Somme des tests de débit mobile. |
+| `devices` | entier | appareils | Somme, sur les tuiles, des appareils distincts qui ont fait un test (un appareil vu dans deux tuiles compte deux fois). |
+| `avg_d_kbps` | réel | kbit/s | Débit descendant moyen, pondéré par les tests. Vide sans test. |
+
+---
+
+## `reports/tables/presence_ookla_*.csv` : test de présence (Ookla)
+
+Produits par `python -m src.causal.presence` (D37). `presence_ookla_ecarts.csv` : une ligne par mesure (`devices` ou `tests`), groupe de donneuses (`D15` ou `D4`), phase et commune, avec `ecart_log` (moyenne de y sur la phase, moins celle des donneuses), `ecart_pct`, et pour les traitées `rang`, `n_unites`, `p_unilateral`. `presence_ookla_series.csv` : y = ln(appareils) − ln(appareils du même trimestre de 2019), par commune et par trimestre (T1 à T3), donneuses de D15.
