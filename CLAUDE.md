@@ -168,6 +168,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **28/11 : cartes des écarts (D25).** Par commune (lumières, dépôts, activité fusionnée) et pixel par pixel. À Fnideq, la lumière baisse surtout dans le centre et le sud de la ville ; Alliyene, commune rurale de l'intérieur, progresse.
 - **29/11 : réplication à Melilla (D26).** La méthode ne détecte pas de décrochage comparable à Nador et à Beni Ansar : leurs lumières suivent leur synthétique (−1 % et −4 %), leurs dépôts s'en écartent modestement (−8 % et −19 %, au mieux 2ᵉ sur 16). La validité externe n'est pas démontrée ; le décrochage de Fnideq n'est pas un trait de toute ville frontalière.
 - **29/11 : donneuses bancaires de tout le pays (D27).** Avec 37 villes de même taille, l'écart des dépôts de Fnideq depuis la réouverture tombe à −8 % (9ᵉ sur 38, non significatif), contre −23 % face aux villes côtières (D16). Les dépôts confirment la direction après 2022, pas l'ampleur ; le résultat principal reste celui des lumières.
+- **29/11 : robustesse aux saisons et à la fin de période (D28).** Sans juin, sans l'été ou en s'arrêtant en juin 2026, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −42 % à −45 % depuis 2019T4.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -185,10 +186,10 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 3 | Réplication Melilla : Nador et Beni Ansar, lumières et dépôts, avec la date du choc de Melilla | Le choc est-il détecté là où il a eu lieu ailleurs ? Validité externe | **Fait (D26)** : rien de détecté ; lumières −1 % (Nador) et −4 % (Beni Ansar) depuis 2018T3 ; dépôts −8 % et −19 %, au mieux 2ᵉ sur 16 |
 | 4 | H4 : pauvreté et ménages 2014 → 2024, Fnideq face aux donneuses | Impact social | **Fait (D23)** : pauvreté multidimensionnelle −30 %, 8ᵉ sur 21 (p = 0,38), rien de détecté ; population stagnante (−0,2 %) et vulnérabilité qui baisse peu, 3ᵉ sur 21 (p = 0,14) |
 | 5 | Test du halo de Sebta : retirer une bande de 2 km autour de la frontière | Le biais va-t-il dans le sens conservateur ? | **Fait (D22)** : sans la bande de 2 km, Fnideq reste 1ʳᵉ sur 21 aux deux tests, écart −46 % contre −42 % ; le biais est conservateur |
-| 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période | À faire |
+| 6 | Variante VIIRS arrêtée en juin 2026, à cause de la crise migratoire de l'été 2026 à Ceuta (à vérifier) | Robustesse de la fin de période | **Fait (D28)** : en s'arrêtant en juin 2026, Fnideq reste 1ʳᵉ sur 21 aux deux tests, écart inchangé (−42 %) |
 | 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts | À faire |
 | 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter | À faire |
-| 33 | Variante sans les mois de juin (lumière parasite du solstice, Roberts 2021), puis sans tout l'été (tourisme de M'diq et Martil, opération Marhaba à Fnideq) | Robustesse aux effets saisonniers propres à la zone | À faire |
+| 33 | Variante sans les mois de juin (lumière parasite du solstice, Roberts 2021), puis sans tout l'été (tourisme de M'diq et Martil, opération Marhaba à Fnideq) | Robustesse aux effets saisonniers propres à la zone | **Fait (D28)** : sans juin et sans l'été, Fnideq reste 1ʳᵉ sur 21 aux deux tests (écart −44 % et −45 %) |
 | 34 | Concordance des retournements lumière / dépôts, commune par commune : même trimestre au-dessus ou au-dessous de la tendance (méthode de Roberts 2021, 43,5 % avec le PIB national) | Valider « la direction, pas l'ampleur » sur nos propres données | À faire |
 
 **2. Satellite (Adam)**

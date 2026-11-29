@@ -1194,6 +1194,24 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - M'diq et Martil sont présentées de la même façon.
 - **Fichiers :** options `--sans-mois` et `--fin` de `src/causal/controle_synthetique.py` → tables `sc_*_elargi_sans-mois-6.csv`, `sc_*_elargi_sans-mois-6-7-8-9.csv`, `sc_*_elargi_fin-2026T2.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `4ad8542`, poussé sur GitHub avant le calcul). Sans option, le chargement des données est identique à l'octet près à celui de D15.
+
+| Variante | Trimestres | Fnideq depuis 2019T4 | Fnideq phase 4 | Rangs de Fnideq sur 21 (p) | M'diq, rangs | Martil, rangs |
+|---|---|---|---|---|---|---|
+| D15 (référence) | 51 | −42 % | −49 % | 1 et 1 (0,048) | 2 et 1 | 1 et 1 |
+| Sans juin | 51 | −44 % | −51 % | **1 et 1 (0,048)** | 3 et 1 | 2 et 1 |
+| Sans l'été (juin à septembre) | 38 | −45 % | −52 % | **1 et 1 (0,048)** | 1 et 1 | 1 et 1 |
+| Fin en juin 2026 | 50 | −42 % | −49 % | **1 et 1 (0,048)** | 2 et 1 | 1 et 1 |
+
+Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardisé).
+
+- **Selon la lecture fixée d'avance, le résultat principal tient :** Fnideq reste 1ʳᵉ sur 21 aux deux tests dans les trois variantes.
+  - **Juin et l'été ne portent pas le résultat :** sans eux, l'écart est même un peu plus grand (−44 % et −45 % contre −42 %).
+  - **La fin de 2026 ne le porte pas non plus :** en s'arrêtant en juin 2026, l'écart reste de −42 %.
+- **M'diq et Martil restent 1ʳᵉ au test unilatéral** dans les trois variantes. Leurs écarts sont stables : −36 % à −38 % depuis 2019T4.
+- **Placebo dans le temps** (faux choc en 2017T4) : ratio de 0,9 à 1,1 et écart standardisé de −0,4 à −0,6 dans les trois variantes, contre −11 à −13 après le vrai choc. Aucun faux effet.
+- **Poids :** Ain Harrouda reste la donneuse principale de Fnideq (60 % à 88 %). Sans elle, en D15, l'écart de phase 4 restait de −49 %, et Fnideq restait 1ʳᵉ au test unilatéral (2ᵉ au test bilatéral, variante exploratoire).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
