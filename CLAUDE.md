@@ -232,7 +232,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 24 | ACLED, manifestations (compte gratuit) | H4, angle social |
 | 25 | Ookla, historique d'OpenStreetMap, consultations Wikipédia, Meta RWI | Situation actuelle et attention, pour le tableau de bord. **Ookla fait (D37, par Zakariae)** : pas de baisse de présence à Fnideq depuis la réouverture (+1 % face aux donneuses, 11ᵉ sur 18) ; OSM trop clairsemé (D36) |
 | 26 | IPC de Tétouan par produit, notes depuis 2020 ; archives d'avant 2020 à demander au HCP | Test de prix sur les biens de contrebande |
-| 27 | Tableau de bord Streamlit | Livrable |
+| 27 | Tableau de bord Streamlit | Livrable. **Première version faite (29/11, par Zakariae)** : `app/tableau_de_bord.py`, sept pages (vue d'ensemble, lumière, jumelle et placebos, suivi Kalman, autres sources, cartes, méthode) ; lit les tables du dépôt, aucun chiffre écrit à la main. Reste : mise en ligne éventuelle (compte Streamlit Community Cloud) |
 
 **4. Livrables (équipe)** : dataset final et dictionnaire, README, rapport de 5 à 10 pages, slides, pitch. Demandes en parallèle, sans les attendre : emploi par commune et archives de l'IPC au HCP ; électricité par catégorie au distributeur, via la préfecture.
 

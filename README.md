@@ -321,6 +321,26 @@ Sorties : `reports/tables/el_jadida_placebo.csv`, `el_jadida_croissance.csv`, `e
 python -m src.verifier
 ```
 
+## Tableau de bord
+
+Le tableau de bord ne recalcule rien : il lit les fichiers produits par les étapes ci-dessus (`data/processed/`, `reports/tables/`, `reports/figures/`), déjà présents dans le dépôt. Chaque chiffre affiché renvoie à sa décision dans `docs/DECISIONS.md`. Depuis la racine du dépôt :
+
+```powershell
+streamlit run app/tableau_de_bord.py
+```
+
+Il s'ouvre sur http://localhost:8501. Sept pages :
+
+- **Vue d'ensemble** : la réponse et les chiffres clés ;
+- **Lumière mois par mois** : l'indice de D7, commune par commune ;
+- **Fnideq face à sa jumelle** : le contrôle synthétique et ses placebos, pour chaque variante (lumières, NASA, avant les LED, activité fusionnée, dépôts) ;
+- **Suivi en temps quasi réel** : l'indice d'activité du filtre de Kalman, mois par mois ;
+- **Les autres sources** : dépôts, port de Ceuta, zones au radar, présence Ookla, RGPH ;
+- **Cartes** : les écarts par commune et pixel par pixel ;
+- **Méthode et limites** : toutes les variantes et les limites.
+
+Pour le mettre à jour, relancer les étapes concernées : le tableau de bord lit les nouveaux fichiers au prochain chargement.
+
 ## Sources
 
 **Données :**
