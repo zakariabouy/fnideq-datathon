@@ -785,3 +785,9 @@ Une ligne par commune et par trimestre, de 2019T1 à 2026T3 : les 23 communes de
 ## `reports/tables/presence_ookla_*.csv` : test de présence (Ookla)
 
 Produits par `python -m src.causal.presence` (D37). `presence_ookla_ecarts.csv` : une ligne par mesure (`devices` ou `tests`), groupe de donneuses (`D15` ou `D4`), phase et commune, avec `ecart_log` (moyenne de y sur la phase, moins celle des donneuses), `ecart_pct`, et pour les traitées `rang`, `n_unites`, `p_unilateral`. `presence_ookla_series.csv` : y = ln(appareils) − ln(appareils du même trimestre de 2019), par commune et par trimestre (T1 à T3), donneuses de D15.
+
+---
+
+## `reports/tables/el_jadida_*.csv` : le placebo d'El Jadida (dépôts)
+
+Produits par `python -m src.causal.placebo_el_jadida` (docs/DECISIONS.md, D38). `el_jadida_placebo.csv` : la jumelle d'El Jadida trimestre par trimestre (`observe`, `synthetique`, `ecart`, `ecart_pct`). `el_jadida_croissance.csv` : croissance annuelle moyenne des dépôts de chaque donneuse de D16, en %, de 2014 à 2018 et de 2018 à 2025, et leur différence (`ralentissement`). `el_jadida_guichets.csv` : guichets en juin de chaque année, pour El Jadida, ses localités voisines et le Maroc (`MAROC`). `el_jadida_dar_bouazza.csv` : poids de Dar Bouazza dans la synthétique des dépôts de chaque traitée (D16) et sa part dans le niveau de la synthétique en phase 4, en %.

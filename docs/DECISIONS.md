@@ -1597,6 +1597,27 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Ce que ce résultat ajoute :** les habitants et les visiteurs sont toujours là. C'est cohérent avec la population stable du RGPH (D23, −0,2 % entre 2014 et 2024) et avec le bâti qui ne décroche pas (D21, D35). **Ce qui a baissé, c'est l'activité** (lumière, dépôts), pas la présence.
 - **À garder en tête :** trois trimestres seulement avant le choc, de petits nombres d'appareils, un échantillon d'utilisateurs de Speedtest non représentatif. Ce test ne voit qu'une baisse de présence assez forte.
 
+## D38 (29/11/2026, Zakariae, tâche 8) : pourquoi El Jadida est le placebo le plus fort des dépôts (analyse descriptive)
+
+- **Pourquoi :** dans le contrôle synthétique des dépôts (D16), une seule donneuse passait devant Fnideq et Martil : El Jadida (ratio 33,6, écart standardisé −28,1). D16 notait « à examiner ». Analyse descriptive, sans test ni règle préalable. Script : `python -m src.causal.placebo_el_jadida`.
+- **Trois explications vérifiées :**
+  - **Un reclassement d'agences ? Non.** El Jadida perd 18 guichets entre juin 2019 et juin 2026 (de 96 à 78 puis 79), soit −18 % : c'est la même baisse que tout le Maroc (de 6 187 à 5 093, −18 %), et qu'Azemmour (de 14 à 10). Les localités voisines (Azemmour, Bir Jdid, Sidi Bennour, Sidi Smail, Loualidia, Jorf) ne gagnent ni agences ni dépôts de façon brutale. C'est la rationalisation des réseaux bancaires, pas un transfert.
+  - **Un choc d'activité à El Jadida ? Non.** Sa lumière ne baisse pas face à ses donneuses : écart standardisé de +0,25, 15ᵉ sur 20 au test unilatéral (D15).
+  - **Une jumelle mal choisie ? Oui, en grande partie.** Avant 2019, les dépôts d'El Jadida croissent vite (8,7 % par an de 2014 à 2018). Pour la reproduire, le contrôle synthétique prend **Bouznika (61 %) et Dar Bouazza (39 %)**, deux villes de l'axe Casablanca-Rabat. Après 2018, leurs dépôts accélèrent (Bouznika de 4,6 % à 8,5 % par an, Dar Bouazza de 14,2 % à 15,8 %), avec la croissance des banlieues. Ceux d'El Jadida ralentissent (5,1 % par an), le 2ᵉ plus fort ralentissement des 15 donneuses après Lqliaa.
+  - L'écart s'ouvre en 2021 (−16 %) et atteint −42 % en 2026T2. Il mêle un vrai ralentissement d'El Jadida et une jumelle qui suit le boom des banlieues.
+- **Le même biais touche les traitées dans D16 :** Dar Bouazza, dont l'indice des dépôts a plus que triplé depuis 2014, pèse :
+
+  | Commune | Poids de Dar Bouazza | Part de Dar Bouazza dans le niveau de la synthétique, phase 4 |
+  |---|---|---|
+  | Fnideq | 14 % | 27 % |
+  | M'diq | 16 % | 28 % |
+  | **Martil** | **66 %** | **78 %** |
+
+  - **L'écart des dépôts de Martil en D16 (−28 %) vient donc surtout du boom de Dar Bouazza.** C'est pourquoi il fond face aux villes de tout le pays (−5 %, D27) et dans le Kalman national (−10 %, D34).
+  - Pour Fnideq, l'effet est plus limité, mais il gonfle aussi l'écart de D16 (−23 %), qui tombe à −8 % en D27.
+- **Les lumières ne sont pas concernées de la même façon :** la Fnideq synthétique des lumières (D15) repose sur Aïn Harrouda, autre ville de la périphérie de Casablanca, mais sans elle l'écart de phase 4 reste de −49 % et Fnideq reste 1ʳᵉ au test unilatéral (D28).
+- **Conclusion à reprendre dans le rapport :** le placebo d'El Jadida n'est pas un choc caché. Il révèle une limite des donneuses côtières pour les dépôts : les villes de la périphérie de Casablanca et de Rabat ont connu un boom bancaire après 2019, et une jumelle qui les utilise surestime la trajectoire attendue. C'est une raison de plus de donner l'ampleur des dépôts en fourchette (−8 % à −23 % pour Fnideq) et de ne pas retenir l'écart des dépôts de Martil en D16.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

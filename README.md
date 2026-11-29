@@ -307,6 +307,14 @@ python -m src.causal.presence
 
 Sorties : `data/raw/ookla/ookla_fichiers.csv`, `ookla_trimestriel_communes.csv`, `reports/tables/presence_ookla_ecarts.csv`, `presence_ookla_series.csv` et `reports/figures/19_presence_ookla.png`.
 
+**25. Pourquoi El Jadida est le placebo le plus fort des dépôts** (voir `docs/DECISIONS.md`, D38). Demande les étapes 6 et 7 (dépôts, D16) et 5 (lumières, D15). Quelques secondes :
+
+```powershell
+python -m src.causal.placebo_el_jadida
+```
+
+Sorties : `reports/tables/el_jadida_placebo.csv`, `el_jadida_croissance.csv`, `el_jadida_guichets.csv` et `el_jadida_dar_bouazza.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
