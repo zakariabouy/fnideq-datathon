@@ -1561,6 +1561,24 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - Ces comptes mesurent le travail des cartographes bénévoles, pas l'activité commerciale : ils ne peuvent pas remplacer les annonces. L'API ohsome (historique d'OSM) était en panne ce soir-là ; elle n'aurait pas changé ce constat.
 - **Conséquence pour le rapport et le pitch :** on le dit tel quel. La « situation actuelle » repose sur les sources qui le permettent : les lumières jusqu'en septembre 2026, les dépôts jusqu'en juin 2026, le radar et le bâti jusqu'en 2026. Ookla (tâche 25, licence CC BY-NC-SA 4.0) reste une piste de présence, de 2019T1 à 2026T3.
 
+## D37 (29/11/2026, Zakariae, tâche 25 de Mouad) : la présence mesurée par Ookla, règle fixée avant le calcul
+
+- **Pourquoi :** Ookla publie, chaque trimestre, le nombre de tests de débit mobile (application Speedtest) et le nombre d'appareils distincts qui les ont faits, par tuile d'environ 600 m. Le nombre d'appareils est un indicateur de **présence** (habitants et visiteurs), sans rapport avec l'éclairage ni avec les banques. C'est la seule source de présence non conventionnelle dont la licence permet l'usage (D36).
+- **Données :** Ookla Open Data, « Speedtest by Ookla Global Fixed and Mobile Network Performance Maps », tuiles **mobiles**, 2019T1 à 2026T3 (31 fichiers Parquet, `ookla-open-data.s3.amazonaws.com`, licence CC BY-NC-SA 4.0). Téléchargement accepté par Zakariae le 29/11/2026 (environ 5 Go). Chaque fichier est effacé après extraction des tuiles du nord et du littoral du Maroc ; on garde la source, la taille et l'empreinte de chaque fichier.
+- **Tuile → commune :** une tuile va à la commune GADM qui contient son centre. Communes : les traitées et les donneuses de D15 et de D4.
+- **Mesure :** pour chaque commune et chaque trimestre, la somme des appareils (`devices`) de ses tuiles. Variante : la somme des tests (`tests`).
+- **Point faible, dit d'avance :** Ookla commence en 2019T1. Il n'y a que **trois trimestres avant le choc**, et aucun quatrième trimestre avant octobre 2019. On ne peut donc ni faire un contrôle synthétique, ni vérifier une tendance d'avant.
+- **Statistique :** pour chaque trimestre T1 à T3 à partir de 2020, y = ln(appareils du trimestre) − ln(appareils du même trimestre de 2019). La saison et le niveau propre à chaque commune s'annulent ainsi. Les quatrièmes trimestres sont écartés (pas de référence en 2019).
+  - **Écart de phase** d'une commune = moyenne de y sur la phase, moins la moyenne des donneuses. Phase 3 (frontière fermée) : 2020T2 à 2022T1 ; **phase 4 (réouverture et zones) : 2022T2 à 2026T3, la statistique principale**.
+  - **Test par permutation**, unilatéral (moins de présence) : chaque donneuse est traitée à tort face aux autres ; p = rang ÷ (nombre de donneuses + 1). Donneuses de D15 (référence) et de D4 (variante).
+  - Une commune sans appareil un trimestre donné (log impossible) sort du panel, et le script le dit.
+- **Lecture fixée d'avance :**
+  - **Écart de phase 4 de Fnideq négatif avec p ≤ 0,05 :** depuis la réouverture, la présence à Fnideq a moins progressé qu'ailleurs par rapport à 2019. C'est un troisième indice, après la lumière et les dépôts, sans rapport avec eux.
+  - **Sinon :** pas de différence de présence détectable. On le dira. La population de Fnideq est stable entre 2014 et 2024 (D23), et l'activité peut baisser sans que la présence baisse.
+  - M'diq et Martil sont présentées de la même façon.
+- **Limites :** les utilisateurs de Speedtest ne sont pas un échantillon représentatif ; leur nombre dépend de la popularité de l'application. Les tuiles de Fnideq proches de la frontière peuvent capter des appareils de Sebta. 2019T1 à T3 est déjà l'année des quotas de la contrebande (D31).
+- **Fichiers :** `src/collect/ookla.py` → `data/raw/ookla/ookla_fichiers.csv` et `ookla_trimestriel_communes.csv` ; `src/causal/presence.py` → `reports/tables/presence_ookla_*.csv` et `reports/figures/19_presence_ookla.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
