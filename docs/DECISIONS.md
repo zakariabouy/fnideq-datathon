@@ -1495,6 +1495,29 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Martil** ne décroche nettement que face aux villes côtières : son résultat dépend du groupe de comparaison, comme pour ses dépôts (D27).
   - L'ordre de grandeur de l'activité perdue par Fnideq depuis la réouverture va de −22 % (Kalman national) à −35 % (Kalman côtier). L'équivalent PIB de la lumière (−13 % à −20 %, D29) et les dépôts (−8 % à −23 %, D16 et D27) sont du même ordre.
 
+## D35 (29/11/2026, Zakariae, tâche 11 d'Adam) : le radar Sentinel-1, une mesure du bâti sans rapport avec l'éclairage, règle fixée avant le calcul
+
+- **Pourquoi :** le radar envoie son propre signal et mesure ce qui revient (la « rétrodiffusion »). Les murs et le sol forment des coins qui renvoient beaucoup de signal : plus une zone est bâtie et dense, plus la rétrodiffusion est forte. Le radar voit de nuit comme de jour et à travers les nuages, et il ne dépend ni de l'éclairage public ni des LED.
+  - Il mesure, comme Dynamic World (D21), un **stock** (le bâti), pas une activité. Il sert de contrôle indépendant de D21, qui dépend d'images optiques et de nuages.
+- **Données :** `COPERNICUS/S1_GRD` dans Earth Engine (vérifié le 29/11/2026). Le signal y est déjà calibré, débruité et corrigé du relief. On garde le mode IW, la polarisation VV, la résolution de 10 m. Images de 2015-01 à 2026-09 (une seule image en 2014).
+  - **Orbite fixe par polygone :** l'angle de visée change la rétrodiffusion, et la panne de Sentinel-1B (décembre 2021) a changé les passages disponibles. Pour chaque polygone, on garde l'**orbite relative qui a le plus d'images** sur la période, choisie à partir du seul nombre d'images, sans regarder les valeurs. Elle reste la même tous les mois.
+  - Constaté avant le calcul, sur le nombre d'images seulement : à Fnideq, trois orbites ont des images chaque année depuis 2015, environ 2 par mois en 2015 et en 2022-2024, environ 5 par mois les autres années. Ces variations viennent des satellites en service et touchent toutes les communes.
+- **Valeur du mois pour un pixel :** la moyenne des images du mois, en unités linéaires (10^(dB ÷ 10)), pas en décibels.
+- **Valeur de la commune :** la moyenne des pixels de la **zone éclairée de D2**, la même que pour les lumières. On ne mesure donc pas les champs, dont la rétrodiffusion suit l'humidité du sol et la végétation. Calcul à 20 m de résolution, pour la rapidité.
+  - Un mois est mis à vide s'il n'a aucune image, ou si moins de la moitié de la zone éclairée a une valeur.
+- **Indice et test, ceux de D21 (partie A), sans autre changement :**
+  - indice de D7 : 100 × valeur du mois ÷ moyenne du même mois calendaire en **2015-2018** (mois valides seulement) ;
+  - trimestre : moyenne des mois valides (au moins un) ; panel cylindré : une donneuse à qui il manque un trimestre est retirée, et le script le dit ;
+  - DiD, étude d'événement et test par permutation de D17 (`src.causal.did`), unilatéral : le choc prédit une construction plus lente (β < 0) ;
+  - deux groupes de donneuses : les **20 de D15** (référence) et les 15 de D4 (variante).
+- **Lecture fixée d'avance, celle de D21 :**
+  - **β de Fnideq négatif avec p ≤ 0,05 :** Fnideq a moins construit que ses donneuses après 2019, d'après une mesure qui ne doit rien à l'éclairage.
+  - **Sinon :** pas de décrochage détectable du bâti au radar. Ce n'est pas une preuve que la baisse de la lumière vient des LED : l'activité par bâtiment peut avoir baissé (locaux vides).
+  - On compare le résultat à D21 (Dynamic World : −11 %, 2ᵉ sur 20, p = 0,10). M'diq et Martil sont présentées de la même façon.
+- **Partie descriptive, sans test :** la même valeur mensuelle sur les polygones de D21 (ZAEF, Haidara, leurs anneaux de 0-1 km et 1-2 km, reste de Fnideq), **sur tout le polygone**, avec l'orbite de Fnideq. Elle dit quand les zones se sont construites, comme D21 (partie B). Le contour de Haidara n'est pas validé : ses valeurs restent provisoires.
+- **Limites :** la rétrodiffusion bouge aussi avec l'humidité des surfaces (pluie) et l'orientation des rues ; la correction par le même mois calendaire de 2015-2018 retire la saison, pas une année particulièrement humide dans une seule région. VH est extraite aussi, mais n'est pas testée.
+- **Fichiers :** `src/collect/sentinel1_gee.py` → `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `sentinel1_mensuel_elargi.csv` et `sentinel1_mensuel_zones.csv` ; `src/causal/radar.py` → tables `reports/tables/radar_did_*.csv`, `radar_zones_trimestriel.csv` et figure `reports/figures/18_radar_etude_evenement_fnideq.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
