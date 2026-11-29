@@ -54,6 +54,8 @@ from src.config import (
     VIIRS_ANNUAL,
     VIIRS_CSV,
     VIIRS_ELARGI_CSV,
+    ENCLAVES_GEOJSON,
+    VIIRS_ENCLAVES_CSV,
     VIIRS_MONTHLY,
 )
 
@@ -62,6 +64,7 @@ COLONNES_ID = ["gid_4", "commune", "statut"]
 JEUX = {
     "base": (COMMUNES_GEOJSON, VIIRS_CSV),
     "elargi": (COMMUNES_ELARGI_GEOJSON, VIIRS_ELARGI_CSV),
+    "enclaves": (ENCLAVES_GEOJSON, VIIRS_ENCLAVES_CSV),  # Ceuta et Melilla (D31)
 }
 
 
@@ -138,7 +141,7 @@ def main() -> None:
     )
     parser.add_argument("--jeu", choices=JEUX, default="base",
                         help="base : les 23 communes de config/communes.csv ; "
-                             "elargi : les donneuses élargies de D15")
+                             "elargi : les donneuses élargies de D15 ; enclaves : Ceuta et Melilla (D31)")
     parser.add_argument("--fin", metavar="AAAA-MM",
                         help="dernier mois à extraire (par défaut : le dernier publié)")
     args = parser.parse_args()

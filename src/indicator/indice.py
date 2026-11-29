@@ -34,13 +34,16 @@ from src.config import (
     INDICE_BM_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
+    INDICE_ENCLAVES_CSV,
+    VIIRS_ENCLAVES_CSV,
     VIIRS_CSV,
     VIIRS_ELARGI_CSV,
 )
 
 SEUIL_SANS_OBS = 0.5
 JEUX = {"base": (VIIRS_CSV, INDICE_CSV), "elargi": (VIIRS_ELARGI_CSV, INDICE_ELARGI_CSV),
-        "blackmarble": (BLACKMARBLE_CSV, INDICE_BM_CSV)}
+        "blackmarble": (BLACKMARBLE_CSV, INDICE_BM_CSV),
+        "enclaves": (VIIRS_ENCLAVES_CSV, INDICE_ENCLAVES_CSV)}  # Ceuta et Melilla (D31)
 BASE = ("2014-01", "2018-12")
 
 

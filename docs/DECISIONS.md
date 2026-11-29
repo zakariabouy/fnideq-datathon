@@ -1286,6 +1286,60 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Ce qui se retrouve dans les deux séries, c'est un choc grand et durable,** comme celui de Fnideq : les deux mesures passent sous leur trajectoire (D15, D16, D27).
   - C'est pourquoi le projet s'appuie sur des écarts moyens sur plusieurs années (contrôle synthétique), et non sur des variations d'un trimestre à l'autre. Pour le tableau de bord, la lumière d'un trimestre isolé ne doit pas être lue comme un signal.
 
+## D31 (29/11/2026, Zakariae, tâches 18 et 19) : le choc vu de Sebta, la lumière des deux enclaves et le port de Ceuta
+
+- **Pourquoi :** tout le projet regarde le choc depuis le côté marocain. Les séries de Sebta donnent l'autre point de vue.
+  - Le choc doit aussi se voir à Sebta : la contrebande faisait vivre des commerces et des entrepôts du côté espagnol (le Tarajal).
+  - Le port de Ceuta recevait les marchandises qui repartaient ensuite vers le Maroc à dos de porteurs. Son trafic mesure le « premier étage » du choc : l'arrêt du flux lui-même.
+- **Nature :** des séries **descriptives**, sans test. Sebta a subi le choc elle aussi : elle ne peut pas servir de comparaison. Il n'y a pas de règle à pousser avant le calcul.
+- **Lumière :**
+  - **Contours :** geoBoundaries v6.0.0, niveau ADM1 (« Ciudad Autónoma de Ceuta », « Ciudad Autónoma de Melilla »), dans Earth Engine (`WM/geoLab/geoBoundaries/600/ADM1`), licence CC BY 4.0. Ils sont enregistrés dans `data/processed/enclaves.geojson`.
+  - **Calcul :** le même que pour nos communes. Composites mensuels NOAA (D1), masque des pixels éclairés (D2), de 2014-01 à 2026-09, puis indice corrigé de la saisonnalité de D7 (base 2014-2018).
+  - **Comparaisons montrées :** Fnideq et la médiane des 20 donneuses de D15.
+  - **Melilla** sert de deuxième enclave. Elle a connu ses propres chocs : fermeture de la douane de Beni Ensar en août 2018, fin du portage en mars 2020 (D26).
+- **Port de Ceuta :** trafic mensuel de l'Autorité portuaire de Ceuta (Puertos del Estado), en particulier la marchandise générale et les camions roulants (Ro-Ro). Le fichier est à trouver et son téléchargement à valider (voir les résultats).
+- **Lecture, donnée avant de regarder les séries :**
+  - si la lumière de Sebta baisse à partir de la fin 2019, plus que Melilla et que les donneuses, le choc se voit des deux côtés de la frontière ;
+  - si le trafic du port baisse au même moment, on tient le premier étage : le flux s'arrête, puis l'activité de Fnideq décroche.
+  - Pour Sebta, l'ampleur est à lire avec prudence, comme pour Fnideq (LED, halo). Le halo joue dans les deux sens : une partie de la lumière de Fnideq déborde sur Sebta.
+- **Fichiers :**
+  - `src/collect/enclaves.py` → `data/processed/enclaves.geojson` ;
+  - `src/collect/viirs_gee.py --jeu enclaves` → `data/raw/viirs/viirs_mensuel_enclaves.csv` ;
+  - `src/indicator/indice.py --jeu enclaves` → `data/processed/indice_mensuel_enclaves.csv` ;
+  - `src/viz/sebta.py` → figure `17_sebta_melilla_fnideq.png`.
+
+**Résultats** (29/11/2026) :
+
+- **Port de Ceuta, données :** 108 bulletins mensuels Excel de Puertos del Estado (2014-01 à 2022-12), téléchargés avec l'accord de Zakariae le 29/11/2026. Leur adresse, leur nom d'origine et leur empreinte sont dans `data/raw/puertos/puertos_fichiers.csv` ; les classeurs eux-mêmes restent hors Git.
+  - **Contrôle :** pour 96 mois, la valeur lue dans le bulletin de l'année a été comparée à celle que le bulletin de l'année suivante donne pour « l'an passé ». 95 sont identiques, la dernière diffère de 3,7 % (révision).
+  - Le nombre de remorques et de camions n'existe que dans les bulletins de 2017 à 2022.
+- **Le premier étage du choc est visible : les camions de marchandises vers Ceuta chutent dès octobre 2019.**
+
+  | Trafic Ro-Ro, variation sur un an | Oct. 2019 | Nov. 2019 | Déc. 2019 | Janv. 2020 | Févr. 2020 |
+  |---|---|---|---|---|---|
+  | **Port de Ceuta** | **−12 %** | **−24 %** | **−23 %** | **−32 %** | **−33 %** |
+  | Port de Melilla | +26 % | +1 % | +10 % | +0,4 % | +8 % |
+  | Ensemble des ports espagnols | +7 % | +1 % | +2 % | +0,4 % | +4 % |
+
+  - Ces cinq mois précèdent la fermeture Covid (13 mars 2020). Pendant ce temps, Melilla, l'autre enclave, et l'ensemble des ports espagnols continuent de progresser.
+  - **Par an** (Ro-Ro en tonnes, 100 = moyenne 2014-2018) :
+
+    | Port | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 |
+    |---|---|---|---|---|---|---|
+    | Ceuta | 93 | 89 | 89 | 60 | 64 | 60 |
+    | Melilla | 114 | 93 | 97 | 68 | 66 | 64 |
+    | Ensemble des ports | 105 | 114 | 120 | 104 | 120 | 131 |
+
+  - **Le trafic de Ceuta ne se redresse pas après la réouverture de 2022** (60), alors que l'ensemble des ports dépasse son niveau d'avant la crise (131). La perte du flux est durable, comme le décrochage de Fnideq.
+  - **Le choc a commencé avant 2019 :** sur la figure 17 (somme mobile sur 12 mois), le Ro-Ro de Ceuta baisse déjà en 2017-2018, au moment des quotas du Tarajal (D15, « Sources de données »), puis remonte en 2019. C'est cohérent avec le léger déclin de Fnideq avant 2019 (D17).
+  - **Melilla** décroche après la fermeture de sa douane (août 2018 : de 114 à 93), puis en 2020. C'est la chronologie de D26.
+- **Lumière des enclaves : elle ne permet pas d'isoler le choc.** Ceuta et Melilla perdent de la lumière de façon régulière depuis 2014 (indice annuel : Ceuta 109 en 2014, 84 en 2019, 70 en 2020 ; Melilla 106, 88, 73), bien avant octobre 2019, puis encore en 2020.
+  - Leur baisse d'avant 2019 n'a pas d'équivalent à Fnideq, stable jusqu'en 2018. Une explication possible est un renouvellement de l'éclairage public des villes espagnoles, mais elle n'est pas sourcée : source à trouver.
+- **Conclusion à reprendre dans le rapport :**
+  - **Le choc se voit des deux côtés de la frontière.** Côté Sebta, le flux de marchandises qui alimentait la contrebande s'effondre dès octobre 2019 (−24 % à −33 % sur un an en novembre-février). Côté Fnideq, l'activité décroche fin octobre (D24).
+  - Le port donne le « premier étage » de la chaîne causale : le flux s'arrête, puis l'économie de Fnideq décroche.
+  - **Les deux enclaves ont perdu durablement un tiers à 40 % de leur trafic de camions,** alors que les ports espagnols ont dépassé leur niveau d'avant la crise.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
