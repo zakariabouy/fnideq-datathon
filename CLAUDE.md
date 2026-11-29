@@ -223,7 +223,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 |---|---|---|
 | 18 | Trafic mensuel du port de Ceuta (Puertos del Estado), 2014-2022 | Prouver et dater le choc (premier étage). **Fait (D31, par Zakariae)** : le Ro-Ro de Ceuta chute dès octobre 2019 (−24 % à −33 % sur un an en novembre-février), sans reprise après 2022 |
 | 19 | Hôtellerie (INE), chômage (SEPE) et affiliés (Seguridad Social) à Ceuta ; Comext, partenaire Ceuta | Côté Sebta ; validation. **En partie (D31)** : lumière de Ceuta et Melilla extraite, en baisse régulière depuis 2014, donc inutilisable pour isoler le choc ; INE, SEPE, Seguridad Social et Comext restent à faire |
-| 20 | Scraping des annonces (locaux commerciaux, offres d'emploi) par ville, avec comptes agrégés seulement | **Promis dans la candidature** ; situation actuelle |
+| 20 | Scraping des annonces (locaux commerciaux, offres d'emploi) par ville, avec comptes agrégés seulement | **Promis dans la candidature** ; situation actuelle. **Non fait (D36)** : les conditions d'Avito et de Mubawab interdisent l'extraction, Rekrute l'interdit dans son `robots.txt`, Emploi.ma bloque les robots ; OpenStreetMap testé à la place, trop clairsemé (22 commerces cartographiés à Fnideq) |
 | 21 | Test des archives d'annonces (Wayback Machine) avant 2019 | Un historique, peut-être |
 | 22 | Pêche par port (ONP), M'diq face aux ports méditerranéens | Placebo sectoriel |
 | 23 | Tableau de bord de l'Observatoire du tourisme (inscription gratuite) : Tétouan, M'diq | H2 |

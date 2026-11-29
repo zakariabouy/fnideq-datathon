@@ -1547,6 +1547,20 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **En 2026, tous les polygones montent** (104 à 116) : l'année est partielle (janvier à septembre, sans correction de la saison dans ce tableau) et Sentinel-1C est en service. À ne pas lire comme une construction.
 - **Conclusion à reprendre dans le rapport :** une mesure qui ne doit rien à l'éclairage ni aux nuages confirme deux constats de D21. Le bâti de Fnideq n'a pas décroché en 2019 : la ville n'a pas été « démolie », c'est son activité qui a baissé. Les zones d'activités ont bien été construites, mais rien ne s'est construit autour d'elles (H3 dans sa version faible).
 
+## D36 (29/11/2026, Zakariae, tâche 20 de Mouad) : le scraping d'annonces promis dans la candidature n'est pas fait, et pourquoi
+
+- **Ce qui était promis :** la candidature annonçait un « scraping d'annonces commerciales et d'emploi » (CLAUDE.md, § 10), en comptes agrégés par ville, pour décrire la situation actuelle. On s'en écarte ; cette décision dit pourquoi.
+- **Les conditions des sites l'interdisent ou le bloquent** (vérifié le 29/11/2026, avant toute collecte ; aucune annonce n'a été collectée) :
+  - **Avito** (locaux, emplois) : son `robots.txt` ne vise pas les robots en général, mais la page « Propriétés intellectuelles » de ses conditions interdit de reproduire ou copier « l'un quelconque des éléments du site », base de données comprise, sans autorisation préalable ([aide.avito.ma, Propriétés intellectuelles, mise à jour du 17/10/2023](https://aide.avito.ma/proprietes-intellectuelles/)).
+  - **Mubawab** (immobilier) : ses conditions interdisent les logiciels destinés à extraire « tout ou partie du Site Internet » et l'extraction de ses bases de données ([mubawab.ma, Conditions d'utilisation](https://www.mubawab.ma/fr/privacy)).
+  - **Rekrute** (emplois) : son `robots.txt` interdit la page des offres (`/offres.html`) aux robots, Claude compris ([rekrute.com/robots.txt](https://www.rekrute.com/robots.txt)).
+  - **Emploi.ma** (emplois) : une vérification Cloudflare bloque les robots. On ne la contourne pas.
+  - Demander l'accord d'Avito prendrait plus de temps qu'il n'en reste avant le gel du 1er décembre.
+- **Piste de remplacement testée, et écartée : OpenStreetMap** (licence ODbL, qui autorise l'extraction).
+  - Requêtes Overpass du 29/11/2026, sur un rectangle autour de Fnideq (35,82° N à 35,87° N, 5,37° O à 5,33° O) : **22 commerces, cafés-restaurants et hébergements** cartographiés aujourd'hui, et **1 commerce** au 1er janvier 2019, pour une ville de 77 250 habitants (RGPH 2024).
+  - Ces comptes mesurent le travail des cartographes bénévoles, pas l'activité commerciale : ils ne peuvent pas remplacer les annonces. L'API ohsome (historique d'OSM) était en panne ce soir-là ; elle n'aurait pas changé ce constat.
+- **Conséquence pour le rapport et le pitch :** on le dit tel quel. La « situation actuelle » repose sur les sources qui le permettent : les lumières jusqu'en septembre 2026, les dépôts jusqu'en juin 2026, le radar et le bâti jusqu'en 2026. Ookla (tâche 25, licence CC BY-NC-SA 4.0) reste une piste de présence, de 2019T1 à 2026T3.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
