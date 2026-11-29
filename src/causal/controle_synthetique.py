@@ -124,19 +124,28 @@ TEXTE_2 = "#52514e"
 # --- Données -----------------------------------------------------------------
 
 def charger_trimestriel(chemin: Path = INDICE_CSV, statut: str = "donneuse",
-                        colonne: str = "indice") -> tuple[pd.DataFrame, list[str]]:
-    """Indice trimestriel par commune (trimestres complets seulement) et donneuses."""
+                        colonne: str = "indice", mois_exclus: frozenset[int] = frozenset()
+                        ) -> tuple[pd.DataFrame, list[str]]:
+    """Indice trimestriel par commune (trimestres complets seulement) et donneuses.
+
+    `mois_exclus` (D28) : mois calendaires retirés avant la moyenne trimestrielle. Un
+    trimestre doit alors avoir tous ses mois restants ; s'il n'en reste aucun, il disparaît.
+    """
     df = pd.read_csv(chemin)
+    dates = pd.to_datetime(df["mois"])
+    df = df[~dates.dt.month.isin(mois_exclus)].copy()
     df["trimestre"] = pd.to_datetime(df["mois"]).dt.to_period("Q")
     trim = df.groupby(["commune", "statut", "trimestre"], as_index=False).agg(
         indice=(colonne, "mean"), n_mois=(colonne, "count")
     )
-    trim = trim[trim["n_mois"] == 3].drop(columns="n_mois").reset_index(drop=True)
+    requis = trim["trimestre"].map(
+        lambda t: sum(m not in mois_exclus for m in range(3 * t.quarter - 2, 3 * t.quarter + 1)))
+    trim = trim[trim["n_mois"] == requis].drop(columns="n_mois").reset_index(drop=True)
     donneuses = sorted(trim.loc[trim["statut"] == statut, "commune"].unique())
     return trim, donneuses
 
 
-def charger_elargi() -> tuple[pd.DataFrame, list[str]]:
+def charger_elargi(mois_exclus: frozenset[int] = frozenset()) -> tuple[pd.DataFrame, list[str]]:
     """Communes traitées (fichier de base) + donneuses élargies de D15.
 
     Applique le critère 5 de D15 : une donneuse n'est gardée que si sa série est
@@ -144,9 +153,9 @@ def charger_elargi() -> tuple[pd.DataFrame, list[str]]:
     Compare aussi, au passage, les lumières des donneuses extraites deux fois
     (base et élargi) : elles doivent être identiques.
     """
-    base, _ = charger_trimestriel()
+    base, _ = charger_trimestriel(mois_exclus=mois_exclus)
     traitees = base[base["commune"].isin(TRAITEES)]
-    elargi, candidates = charger_trimestriel(INDICE_ELARGI_CSV, statut=STATUT_ELARGI)
+    elargi, candidates = charger_trimestriel(INDICE_ELARGI_CSV, statut=STATUT_ELARGI, mois_exclus=mois_exclus)
     n_trimestres = traitees["trimestre"].nunique()
     completes = elargi[elargi["trimestre"].isin(traitees["trimestre"].unique())]
     n_par_commune = completes.groupby("commune")["trimestre"].nunique()
@@ -354,17 +363,26 @@ def main() -> None:
     parser.add_argument("--indicateur", choices=INDICATEURS, default="viirs",
                         help="viirs : lumières nocturnes ; bam_depots / bam_credits : "
                              "Bank Al-Maghrib, avec les donneuses de la règle de D16")
+    parser.add_argument("--sans-mois", nargs="*", type=int, default=[], metavar="MOIS",
+                        help="mois calendaires retirés avant la moyenne trimestrielle (D28), ex. 6 ou 6 7 8 9")
+    parser.add_argument("--fin", metavar="AAAAQn", help="dernier trimestre gardé (D28), ex. 2026Q2")
     args = parser.parse_args()
+    mois_exclus = frozenset(args.sans_mois)
+    if not mois_exclus <= set(range(1, 13)):
+        parser.error("--sans-mois attend des mois de 1 à 12")
 
     if args.indicateur == "viirs":
-        trim, donneuses = (charger_elargi() if args.donneuses == "elargies"
-                           else charger_trimestriel())
+        trim, donneuses = (charger_elargi(mois_exclus) if args.donneuses == "elargies"
+                           else charger_trimestriel(mois_exclus=mois_exclus))
     else:
         if args.donneuses == "elargies":
             parser.error("avec Bank Al-Maghrib (D16), Black Marble (D18) ou Kalman (D19), les "
                          "donneuses sont fixées par la décision : ne pas ajouter --donneuses")
         chemin, colonne = INDICATEURS[args.indicateur]
-        trim, donneuses = charger_trimestriel(chemin, statut="donneuse", colonne=colonne)
+        trim, donneuses = charger_trimestriel(chemin, statut="donneuse", colonne=colonne,
+                                              mois_exclus=mois_exclus)
+    if args.fin:
+        trim = trim[trim["trimestre"] <= pd.Period(args.fin, freq="Q")].reset_index(drop=True)
     inconnues = [n for n in args.exclure if n not in donneuses]
     if inconnues:
         parser.error(f"pas des donneuses : {inconnues}. Donneuses : {donneuses}")
@@ -372,6 +390,13 @@ def main() -> None:
     fin_nom = ("_elargi" if args.donneuses == "elargies" else "") + suffixe(args.exclure)
     if args.indicateur != "viirs":
         fin_nom = f"_{args.indicateur}" + fin_nom
+    textes = dict(TEXTES[args.indicateur])
+    if mois_exclus:
+        fin_nom += "_sans-mois-" + "-".join(str(m) for m in sorted(mois_exclus))
+        textes["titre"] += f" (sans les mois {', '.join(str(m) for m in sorted(mois_exclus))})"
+    if args.fin:
+        fin_nom += f"_fin-{args.fin.replace('Q', 'T')}"
+        textes["titre"] += f" (jusqu'en {args.fin.replace('Q', 'T')})"
     figure = FIGURES_DIR / f"02_controle_synthetique_fnideq{fin_nom}.png"
     print(f"{trim['commune'].nunique()} communes, {trim['trimestre'].nunique()} trimestres, "
           f"{len(donneuses)} donneuses, début du traitement : {DEBUT}\n")
@@ -451,8 +476,7 @@ def main() -> None:
               "ratio": ligne_fn["ratio"], "rang": int(ligne_fn["rang"]), "p": ligne_fn["p_valeur"],
               "rang_u": int(ligne_fn["rang_unilateral"]), "p_u": ligne_fn["p_unilateral"],
               "n": n_unites}
-    tracer(fn[["observe", "synthetique", "ecart"]], placebos, resume, figure,
-           TEXTES[args.indicateur])
+    tracer(fn[["observe", "synthetique", "ecart"]], placebos, resume, figure, textes)
 
     # 6. Résumé console.
     print("\nPoids des donneuses (> 1 %) :")

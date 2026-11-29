@@ -1175,6 +1175,25 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - **Le filtre de Kalman (D19) a été estimé avec les donneuses côtières de D16.** Son ampleur (−35 %) est à lire avec la même prudence tant qu'il n'est pas refait avec ces donneuses.
 - **Lecture ajoutée après le calcul :** les villes côtières de D16 et les villes de l'intérieur de D27 n'ont pas eu la même évolution bancaire après 2022. On ne sait pas lequel des deux groupes est le meilleur contrefactuel d'une ville côtière et frontalière comme Fnideq. Le choix côtier de D15-D16 reste défendable, mais l'ampleur des dépôts doit être donnée comme une fourchette (−8 % à −23 %).
 
+## D28 (29/11/2026, Zakariae, tâches 33 et 6) : robustesse du résultat principal aux saisons et à la fin de période, règle fixée avant le calcul
+
+- **Pourquoi :** le résultat principal est le contrôle synthétique des lumières de D15 (Fnideq 1ʳᵉ sur 21 aux deux tests). Trois sources de bruit propres à la zone pourraient le porter.
+  - **Juin :** Roberts (2021) retire les mois autour du solstice, où la lumière parasite gêne les mesures nocturnes (tâche 33).
+  - **L'été :** la haute saison touristique de M'diq et de Martil, et l'opération Marhaba, qui fait passer les Marocains de l'étranger par Bab Sebta, sauf les étés 2020 et 2021 où la frontière était fermée (Points ouverts). Ces étés-là ne touchent que la zone traitée, pas les donneuses.
+  - **La fin de 2026 :** un média rapporte une crise migratoire à Ceuta à l'été 2026 ([El Observador, 04/08/2026](https://www.elobservador.com.uy/espana/actualidad/marruecos-espio-dos-satelites-militares-el-ingreso-mas-60000-inmigrantes-ceuta-n6052981)), un fait **non vérifié** qui tombe dans la fenêtre VIIRS (jusqu'en septembre 2026) (tâche 6).
+- **Méthode :** le contrôle synthétique de D15 sans aucun autre changement (20 donneuses, début en 2019T4, deux tests, placebos dans l'espace et dans le temps). Seul le passage du mois au trimestre change :
+  - **Sans juin :** les mois de juin sont retirés. Le 2ᵉ trimestre est la moyenne d'avril et de mai.
+  - **Sans l'été :** les mois de juin à septembre sont retirés. Le 2ᵉ trimestre est la moyenne d'avril et de mai, et le 3ᵉ trimestre disparaît.
+  - **Fin en juin 2026 :** la série s'arrête en 2026T2.
+  - Un trimestre n'est gardé que si tous ses mois non retirés ont une valeur, comme dans D15.
+  - L'indice mensuel de D7 ne change pas.
+- **Lecture fixée d'avance :**
+  - **Fnideq reste 1ʳᵉ sur 21 aux deux tests dans les trois variantes :** le résultat principal ne vient ni de juin, ni de l'été, ni de la fin de 2026.
+  - Sinon, on donne le rang et le p de chaque variante, et on dira laquelle fait perdre le premier rang.
+  - On donne aussi l'écart par phase, à comparer à D15 (phase 4 : −49 %).
+  - M'diq et Martil sont présentées de la même façon.
+- **Fichiers :** options `--sans-mois` et `--fin` de `src/causal/controle_synthetique.py` → tables `sc_*_elargi_sans-mois-6.csv`, `sc_*_elargi_sans-mois-6-7-8-9.csv`, `sc_*_elargi_fin-2026T2.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

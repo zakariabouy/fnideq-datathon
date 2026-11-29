@@ -216,6 +216,16 @@ python -m src.causal.controle_synthetique --indicateur bam_depots_elargi
 
 Sorties : `data/processed/selection_donneuses_bam.csv`, `indice_bam_elargi.csv`, `reports/tables/sc_*_bam_depots_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_bam_depots_elargi.png`.
 
+**16. Robustesse du résultat principal : sans juin, sans l'été, fin en juin 2026** (voir `docs/DECISIONS.md`, D28). Demande l'étape 5. Quelques minutes par variante :
+
+```powershell
+python -m src.causal.controle_synthetique --donneuses elargies --sans-mois 6
+python -m src.causal.controle_synthetique --donneuses elargies --sans-mois 6 7 8 9
+python -m src.causal.controle_synthetique --donneuses elargies --fin 2026Q2
+```
+
+Sorties : `reports/tables/sc_*_elargi_sans-mois-6.csv`, `sc_*_elargi_sans-mois-6-7-8-9.csv`, `sc_*_elargi_fin-2026T2.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
