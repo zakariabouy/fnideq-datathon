@@ -173,6 +173,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **29/11 : concordance lumière / dépôts (D30).** Dans les communes sans choc, les fluctuations trimestrielles de la lumière ne suivent pas celles des dépôts plus qu'au hasard (56 % contre 54 %, p = 0,10). Seul un choc grand et durable, comme à Fnideq, se retrouve dans les deux. Le projet s'appuie donc sur des écarts moyens pluriannuels, pas sur un trimestre isolé.
 - **29/11 : le choc vu de Sebta (D31).** Le trafic de camions (Ro-Ro) du port de Ceuta chute dès octobre 2019 (−24 % à −33 % sur un an de novembre à février, avant le Covid), quand Melilla et les ports espagnols progressent. Il reste 40 % sous son niveau d'avant en 2022. Le choc se voit des deux côtés de la frontière.
 - **29/11 : avant les LED (D32).** Arrêté en 2022T3, avant les premiers passages aux LED documentés, le contrôle synthétique laisse Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −28 % au lieu de −42 %. Martil aussi est 1ʳᵉ. Les LED ne peuvent toucher que l'ampleur d'après 2022 : on présentera −28 % avant les LED et −42 % sur toute la période.
+- **29/11 : Black Marble masqué (D33).** Refait dans Earth Engine à partir du quotidien, avec le masque des pixels éclairés de D2, Black Marble (NASA) met Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −34 % (−42 % avec NOAA). Il confirme désormais la date, la direction et la significativité, plus seulement la date et l'ampleur (D18). Résultat exploratoire, décidé après D18.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -205,7 +206,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 10 | Bâti annuel Esri LULC 2017-2025 | Contrôle de Dynamic World |
 | 11 | Radar Sentinel-1 : rétrodiffusion annuelle par commune et autour des zones | La mesure la plus indépendante de l'éclairage |
 | 12 | Black Marble quotidien, septembre à décembre 2019 | Dater la rupture au jour près. **Fait (D24, par Zakariae)** : rupture le 26 octobre 2019 (intervalle à 90 % : 25 septembre – 12 décembre), aucun jour d'août ; D5 confirmée |
-| 30 | Black Marble mensuel avec le masque des pixels éclairés de D2, appliqué aux rasters conservés (D14), puis contrôle synthétique refait (exploratoire) | Vérifier que la perte de significativité de D18 vient de l'absence de masque |
+| 30 | Black Marble mensuel avec le masque des pixels éclairés de D2, appliqué aux rasters conservés (D14), puis contrôle synthétique refait (exploratoire) | Vérifier que la perte de significativité de D18 vient de l'absence de masque. **Fait (D33, par Zakariae)**, sur un composite mensuel refait dans Earth Engine à partir du quotidien (les rasters de D14 sont chez Adam) : masqué, Black Marble met Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048), écart −34 % ; la perte de D18 venait du composite VNP46A3 et de l'absence de masque. Reste : le même masque sur les rasters VNP46A3 d'Adam |
 | 13 | Indices Sentinel-2 (NDBI, sol nu) sur les zones d'activités | Suivi des chantiers (H3) |
 | 14 | Camions détectés sur Sentinel-2 (méthode Fisser 2022) sur la N13, la N16 et l'accès à Bab Sebta | Un flux, pas un stock : vrai test face aux LED |
 | 15 | NO₂ TROPOMI, 2018-2019 contre 2022-2025, par préfecture | Description complémentaire |

@@ -689,3 +689,32 @@ Une ligne par port, indicateur et mois, de 2014-01 à 2022-12. Produit par `pyth
 ## `reports/tables/sebta_port_glissements.csv` : trafic Ro-Ro autour du choc
 
 Produit par `python -m src.viz.sebta` (D31). Une ligne par mois, d'octobre 2019 à février 2020 : variation du trafic Ro-Ro (tonnes) par rapport au même mois de l'année précédente, en %, pour `Ceuta`, `Melilla` et `Total des ports`.
+
+---
+
+## `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv` et `data/raw/blackmarble/blackmarble_gee_mensuel_elargi.csv` : Black Marble mensuel refait dans Earth Engine, sans et avec masque
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09 : les 23 communes de `communes.geojson`, et les 20 donneuses de D15 (`communes_elargi.geojson`). Produits par `python -m src.collect.blackmarble_mensuel_gee --fin 2026-09` (docs/DECISIONS.md, D33). Source : NASA Black Marble VNP46A2 (`NASA/VIIRS/002/VNP46A2`), via Google Earth Engine ; Román et al. (2018), *Remote Sensing of Environment* 210, 113-143. La valeur du mois d'un pixel est la moyenne de ses nuits valides (`DNB_BRDF_Corrected_NTL`, `Mandatory_Quality_Flag` à 0 ou 1, bits 6-7 de `QF_Cloud_Mask` à 0 ou 1). Les sommes pondèrent chaque pixel par sa part de surface dans la commune.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv` ; `donneuse_elargie` dans le fichier `_elargi`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_brut` | réel | nW/cm²/sr (somme) | Somme des radiances sur toute la commune, sans masque (comme `sol_bm` de D18). |
+| `sol_masque` | réel | nW/cm²/sr (somme) | Somme des radiances positives, chaque pixel pondéré par la part de sa surface couverte par des pixels éclairés de D2 (0, ¼, ½, ¾ ou 1 : les grilles NOAA et Black Marble sont décalées d'un demi-pixel). |
+| `part_sans_obs` | réel | part (0 à 1) | Part de la surface éclairée sans aucune nuit valide dans le mois. Le mois est mis à vide dans l'indice au-delà de 0,5 (D2) ; maximum observé : 0,02. |
+| `nuits_moy` | réel | nuits | Nombre moyen de nuits valides par pixel éclairé dans le mois. |
+| `n_pix_eclaires`, `n_pix_total` | réel | pixels | Surface éclairée et surface totale de la commune, en pixels (pondérés par leur part dans la commune). |
+
+---
+
+## `data/processed/indice_bm_gee.csv`, `data/processed/indice_bm_gee_brut.csv` et `data/processed/indice_bm_gee_elargi.csv` : indice d'activité mensuel, Black Marble Earth Engine
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09. Produits par `python -m src.indicator.indice --jeu bm_gee`, `bm_gee_brut` et `bm_gee_elargi` (docs/DECISIONS.md, D33). Même calcul que `indice_mensuel.csv` (D7, avec le filtre de qualité de D2) : sur `sol_masque` pour `indice_bm_gee.csv` et `indice_bm_gee_elargi.csv` (donneuses de D15), sur `sol_brut` pour `indice_bm_gee_brut.csv`.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_masque` ou `sol_brut` | réel | nW/cm²/sr (somme) | Repris du fichier brut ci-dessus. |
+| `indice` | réel | base 100 | 100 × la somme du mois ÷ moyenne du même mois calendaire sur 2014-2018. |

@@ -1,0 +1,154 @@
+commune,trimestre,phase,observe,synthetique,ecart
+Fnideq,2014Q1,1. Avant,85.2726,89.5068,-4.2343
+Fnideq,2014Q2,1. Avant,90.9631,91.3952,-0.432
+Fnideq,2014Q3,1. Avant,95.7044,101.7565,-6.052
+Fnideq,2014Q4,1. Avant,88.3002,97.3656,-9.0654
+Fnideq,2015Q1,1. Avant,94.885,98.6438,-3.7589
+Fnideq,2015Q2,1. Avant,97.6926,97.4817,0.2109
+Fnideq,2015Q3,1. Avant,106.343,103.0461,3.2969
+Fnideq,2015Q4,1. Avant,108.817,97.0581,11.7589
+Fnideq,2016Q1,1. Avant,109.6079,105.2369,4.371
+Fnideq,2016Q2,1. Avant,108.3123,112.5839,-4.2716
+Fnideq,2016Q3,1. Avant,100.7048,99.4701,1.2347
+Fnideq,2016Q4,1. Avant,97.4367,96.9608,0.4759
+Fnideq,2017Q1,1. Avant,105.9398,106.6963,-0.7565
+Fnideq,2017Q2,1. Avant,97.9692,98.735,-0.7658
+Fnideq,2017Q3,1. Avant,98.0475,95.992,2.0555
+Fnideq,2017Q4,1. Avant,105.4776,105.8424,-0.3648
+Fnideq,2018Q1,1. Avant,104.2947,99.9162,4.3786
+Fnideq,2018Q2,1. Avant,105.0628,99.8043,5.2585
+Fnideq,2018Q3,1. Avant,99.2003,99.7353,-0.535
+Fnideq,2018Q4,1. Avant,99.9685,102.773,-2.8046
+Fnideq,2019Q1,1. Avant,105.0116,108.5558,-3.5441
+Fnideq,2019Q2,1. Avant,104.9859,105.2019,-0.216
+Fnideq,2019Q3,1. Avant,96.0846,104.7793,-8.6947
+Fnideq,2019Q4,"2. Fin contrebande, frontière ouverte",85.6474,99.8168,-14.1693
+Fnideq,2020Q1,"2. Fin contrebande, frontière ouverte",84.0176,105.5132,-21.4956
+Fnideq,2020Q2,3. Frontière fermée,86.792,99.0834,-12.2913
+Fnideq,2020Q3,3. Frontière fermée,98.762,109.0165,-10.2545
+Fnideq,2020Q4,3. Frontière fermée,91.8161,110.009,-18.1928
+Fnideq,2021Q1,3. Frontière fermée,88.5469,111.0937,-22.5468
+Fnideq,2021Q2,3. Frontière fermée,86.1949,109.9949,-23.8
+Fnideq,2021Q3,3. Frontière fermée,88.7882,123.5931,-34.8048
+Fnideq,2021Q4,3. Frontière fermée,86.6141,118.7244,-32.1103
+Fnideq,2022Q1,3. Frontière fermée,86.1899,127.2774,-41.0876
+Fnideq,2022Q2,4. Réouverture + zone d'activités,93.5284,129.5311,-36.0027
+Fnideq,2022Q3,4. Réouverture + zone d'activités,86.6279,130.625,-43.9971
+Fnideq,2022Q4,4. Réouverture + zone d'activités,74.461,113.1057,-38.6447
+Fnideq,2023Q1,4. Réouverture + zone d'activités,78.3656,119.8243,-41.4587
+Fnideq,2023Q2,4. Réouverture + zone d'activités,82.7191,118.9263,-36.2072
+Fnideq,2023Q3,4. Réouverture + zone d'activités,82.3376,135.3112,-52.9736
+Fnideq,2023Q4,4. Réouverture + zone d'activités,73.6443,122.5378,-48.8935
+Fnideq,2024Q1,4. Réouverture + zone d'activités,69.224,126.403,-57.179
+Fnideq,2024Q2,4. Réouverture + zone d'activités,76.7987,127.1815,-50.3828
+Fnideq,2024Q3,4. Réouverture + zone d'activités,80.4582,139.4892,-59.031
+Fnideq,2024Q4,4. Réouverture + zone d'activités,70.374,125.6778,-55.3038
+Fnideq,2025Q1,4. Réouverture + zone d'activités,75.8685,133.8931,-58.0246
+Fnideq,2025Q2,4. Réouverture + zone d'activités,80.953,133.7889,-52.8359
+Fnideq,2025Q3,4. Réouverture + zone d'activités,78.9658,160.0657,-81.0999
+Fnideq,2025Q4,4. Réouverture + zone d'activités,71.2546,130.3522,-59.0976
+Fnideq,2026Q1,4. Réouverture + zone d'activités,64.8239,133.8149,-68.991
+Fnideq,2026Q2,4. Réouverture + zone d'activités,71.77,128.7545,-56.9845
+Fnideq,2026Q3,4. Réouverture + zone d'activités,70.3306,136.635,-66.3044
+M'diq,2014Q1,1. Avant,90.437,91.9432,-1.5062
+M'diq,2014Q2,1. Avant,95.6678,90.6963,4.9715
+M'diq,2014Q3,1. Avant,94.5034,91.6562,2.8472
+M'diq,2014Q4,1. Avant,89.1793,92.9974,-3.8181
+M'diq,2015Q1,1. Avant,92.1228,94.388,-2.2652
+M'diq,2015Q2,1. Avant,82.5743,91.1327,-8.5585
+M'diq,2015Q3,1. Avant,97.5096,92.7187,4.7909
+M'diq,2015Q4,1. Avant,93.5633,92.2043,1.3591
+M'diq,2016Q1,1. Avant,98.0746,99.1078,-1.0332
+M'diq,2016Q2,1. Avant,104.8855,104.4083,0.4772
+M'diq,2016Q3,1. Avant,100.6489,102.5096,-1.8607
+M'diq,2016Q4,1. Avant,100.9885,97.7297,3.2588
+M'diq,2017Q1,1. Avant,106.2319,104.826,1.4058
+M'diq,2017Q2,1. Avant,100.3733,102.6584,-2.2851
+M'diq,2017Q3,1. Avant,100.7742,102.9494,-2.1752
+M'diq,2017Q4,1. Avant,105.837,108.1117,-2.2747
+M'diq,2018Q1,1. Avant,113.1339,109.7351,3.3988
+M'diq,2018Q2,1. Avant,116.4991,111.1043,5.3948
+M'diq,2018Q3,1. Avant,106.5639,110.166,-3.6021
+M'diq,2018Q4,1. Avant,110.4318,108.957,1.4749
+M'diq,2019Q1,1. Avant,110.4339,112.9713,-2.5374
+M'diq,2019Q2,1. Avant,112.7518,110.079,2.6728
+M'diq,2019Q3,1. Avant,104.9276,111.724,-6.7964
+M'diq,2019Q4,"2. Fin contrebande, frontière ouverte",99.4566,109.1767,-9.7201
+M'diq,2020Q1,"2. Fin contrebande, frontière ouverte",105.1007,113.7751,-8.6744
+M'diq,2020Q2,3. Frontière fermée,96.5019,107.0951,-10.5932
+M'diq,2020Q3,3. Frontière fermée,105.2384,114.3902,-9.1518
+M'diq,2020Q4,3. Frontière fermée,102.5147,113.8302,-11.3154
+M'diq,2021Q1,3. Frontière fermée,96.3106,116.7829,-20.4723
+M'diq,2021Q2,3. Frontière fermée,97.2133,110.7808,-13.5674
+M'diq,2021Q3,3. Frontière fermée,101.1248,117.2095,-16.0847
+M'diq,2021Q4,3. Frontière fermée,93.0549,116.9526,-23.8978
+M'diq,2022Q1,3. Frontière fermée,85.4425,131.2878,-45.8453
+M'diq,2022Q2,4. Réouverture + zone d'activités,95.8742,132.8799,-37.0057
+M'diq,2022Q3,4. Réouverture + zone d'activités,101.5123,132.4157,-30.9034
+M'diq,2022Q4,4. Réouverture + zone d'activités,82.5303,128.4599,-45.9295
+M'diq,2023Q1,4. Réouverture + zone d'activités,85.2513,131.9588,-46.7074
+M'diq,2023Q2,4. Réouverture + zone d'activités,91.8165,133.1379,-41.3214
+M'diq,2023Q3,4. Réouverture + zone d'activités,95.7971,141.5964,-45.7993
+M'diq,2023Q4,4. Réouverture + zone d'activités,75.4185,142.1416,-66.7231
+M'diq,2024Q1,4. Réouverture + zone d'activités,76.9326,142.4975,-65.5649
+M'diq,2024Q2,4. Réouverture + zone d'activités,82.8138,135.6355,-52.8217
+M'diq,2024Q3,4. Réouverture + zone d'activités,88.9445,150.3394,-61.3949
+M'diq,2024Q4,4. Réouverture + zone d'activités,80.0152,151.7131,-71.6979
+M'diq,2025Q1,4. Réouverture + zone d'activités,83.3016,155.6978,-72.3962
+M'diq,2025Q2,4. Réouverture + zone d'activités,89.9097,155.27,-65.3603
+M'diq,2025Q3,4. Réouverture + zone d'activités,93.9928,174.1756,-80.1828
+M'diq,2025Q4,4. Réouverture + zone d'activités,79.1035,156.1252,-77.0217
+M'diq,2026Q1,4. Réouverture + zone d'activités,78.0725,153.7613,-75.6888
+M'diq,2026Q2,4. Réouverture + zone d'activités,84.8479,152.8726,-68.0247
+M'diq,2026Q3,4. Réouverture + zone d'activités,83.0075,152.626,-69.6185
+Martil,2014Q1,1. Avant,81.5368,86.5824,-5.0456
+Martil,2014Q2,1. Avant,89.1115,87.8543,1.2571
+Martil,2014Q3,1. Avant,94.0263,95.4145,-1.3883
+Martil,2014Q4,1. Avant,87.936,95.6822,-7.7461
+Martil,2015Q1,1. Avant,93.2847,97.8902,-4.6055
+Martil,2015Q2,1. Avant,92.4283,94.0175,-1.5892
+Martil,2015Q3,1. Avant,102.371,100.0777,2.2933
+Martil,2015Q4,1. Avant,106.2207,94.4533,11.7673
+Martil,2016Q1,1. Avant,109.3225,103.7521,5.5704
+Martil,2016Q2,1. Avant,111.3981,110.5932,0.805
+Martil,2016Q3,1. Avant,99.6751,100.7494,-1.0743
+Martil,2016Q4,1. Avant,96.8063,98.4392,-1.6329
+Martil,2017Q1,1. Avant,108.0209,107.6473,0.3736
+Martil,2017Q2,1. Avant,96.7395,100.717,-3.9775
+Martil,2017Q3,1. Avant,102.6164,99.8938,2.7226
+Martil,2017Q4,1. Avant,106.7965,105.9846,0.8119
+Martil,2018Q1,1. Avant,107.8351,104.128,3.7071
+Martil,2018Q2,1. Avant,110.3226,106.818,3.5046
+Martil,2018Q3,1. Avant,101.3112,103.8646,-2.5533
+Martil,2018Q4,1. Avant,102.2405,105.4406,-3.2002
+Martil,2019Q1,1. Avant,113.059,113.8622,-0.8031
+Martil,2019Q2,1. Avant,111.3144,111.2117,0.1027
+Martil,2019Q3,1. Avant,103.5283,107.2436,-3.7153
+Martil,2019Q4,"2. Fin contrebande, frontière ouverte",92.7581,101.3947,-8.6366
+Martil,2020Q1,"2. Fin contrebande, frontière ouverte",100.6518,110.2594,-9.6075
+Martil,2020Q2,3. Frontière fermée,95.4985,105.268,-9.7695
+Martil,2020Q3,3. Frontière fermée,102.5432,108.8261,-6.2829
+Martil,2020Q4,3. Frontière fermée,95.6724,109.0557,-13.3833
+Martil,2021Q1,3. Frontière fermée,93.8464,108.8015,-14.9551
+Martil,2021Q2,3. Frontière fermée,89.8935,110.9486,-21.0551
+Martil,2021Q3,3. Frontière fermée,95.4456,119.9492,-24.5037
+Martil,2021Q4,3. Frontière fermée,86.2896,115.9743,-29.6847
+Martil,2022Q1,3. Frontière fermée,84.3992,126.9237,-42.5244
+Martil,2022Q2,4. Réouverture + zone d'activités,94.0417,129.7889,-35.7473
+Martil,2022Q3,4. Réouverture + zone d'activités,98.875,129.9024,-31.0274
+Martil,2022Q4,4. Réouverture + zone d'activités,77.8915,120.2023,-42.3108
+Martil,2023Q1,4. Réouverture + zone d'activités,74.7897,133.7133,-58.9236
+Martil,2023Q2,4. Réouverture + zone d'activités,85.545,129.1847,-43.6397
+Martil,2023Q3,4. Réouverture + zone d'activités,82.9028,136.6727,-53.7699
+Martil,2023Q4,4. Réouverture + zone d'activités,72.0436,129.5903,-57.5467
+Martil,2024Q1,4. Réouverture + zone d'activités,72.3872,138.8031,-66.4159
+Martil,2024Q2,4. Réouverture + zone d'activités,79.6495,135.248,-55.5985
+Martil,2024Q3,4. Réouverture + zone d'activités,77.6943,144.4497,-66.7554
+Martil,2024Q4,4. Réouverture + zone d'activités,72.0322,135.8981,-63.8659
+Martil,2025Q1,4. Réouverture + zone d'activités,82.7769,145.4533,-62.6764
+Martil,2025Q2,4. Réouverture + zone d'activités,84.2227,143.9229,-59.7002
+Martil,2025Q3,4. Réouverture + zone d'activités,88.0352,169.2208,-81.1856
+Martil,2025Q4,4. Réouverture + zone d'activités,76.5865,142.5718,-65.9853
+Martil,2026Q1,4. Réouverture + zone d'activités,78.5168,146.4356,-67.9189
+Martil,2026Q2,4. Réouverture + zone d'activités,85.4771,139.313,-53.8359
+Martil,2026Q3,4. Réouverture + zone d'activités,79.374,137.9205,-58.5466

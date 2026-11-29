@@ -263,6 +263,20 @@ python -m src.causal.controle_synthetique --donneuses elargies --fin 2020Q1
 
 Sorties : `reports/tables/sc_*_elargi_fin-2022T3.csv`, `sc_*_elargi_fin-2020T1.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
 
+**21. Black Marble avec le masque des pixels éclairés** (voir `docs/DECISIONS.md`, D33). Demande Earth Engine et l'étape 5 (masque de D2, donneuses de D15). L'extraction fabrique le composite mensuel à partir du produit quotidien, sans téléchargement (une dizaine de minutes) ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.blackmarble_mensuel_gee --project fnideq-datathon --fin 2026-09
+python -m src.indicator.indice --jeu bm_gee
+python -m src.indicator.indice --jeu bm_gee_brut
+python -m src.indicator.indice --jeu bm_gee_elargi
+python -m src.causal.controle_synthetique --indicateur bm_gee_brut
+python -m src.causal.controle_synthetique --indicateur bm_gee
+python -m src.causal.controle_synthetique --indicateur bm_gee_elargi
+```
+
+Sorties : `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv`, `blackmarble_gee_mensuel_elargi.csv`, `data/processed/indice_bm_gee.csv`, `indice_bm_gee_brut.csv`, `indice_bm_gee_elargi.csv`, `reports/tables/sc_*_bm_gee*.csv` et les figures `02_controle_synthetique_fnideq_bm_gee*.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

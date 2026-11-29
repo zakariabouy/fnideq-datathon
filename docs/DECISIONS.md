@@ -1409,6 +1409,39 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - M'diq et Martil sont présentées de la même façon.
 - **Fichiers :** `src/collect/blackmarble_mensuel_gee.py` → `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv` et `blackmarble_gee_mensuel_elargi.csv` ; `python -m src.indicator.indice --jeu bm_gee`, `bm_gee_brut` et `bm_gee_elargi` → `data/processed/indice_bm_gee*.csv` ; `python -m src.causal.controle_synthetique --indicateur bm_gee_brut`, `bm_gee` et `bm_gee_elargi` → tables `sc_*_bm_gee*.csv` et figures `02_controle_synthetique_fnideq_bm_gee*.png`.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `cfc7734`, poussé sur GitHub avant le calcul).
+
+- **Extraction :** 153 mois, 2014-01 à 2026-09. Aucun commune-mois retiré par le filtre de qualité (`part_sans_obs` vaut au plus 0,02). Chaque pixel éclairé a en médiane 19 nuits valides par mois (au moins 5,5).
+  - Une requête Earth Engine restée sans réponse a bloqué l'extraction sur 2022-03. Ce mois passe ensuite en moins d'une seconde : le script a maintenant un délai maximal de deux minutes par requête, et réessaie. Les mois déjà extraits, gardés en cache, ne changent pas.
+- **Notre composite ressemble à VNP46A3 :** de 2014-01 à 2026-07, la corrélation mensuelle de `sol_brut` avec `sol_bm` (D18) vaut 0,86 pour Fnideq et 0,89 en médiane sur les 23 communes.
+  - Il est un peu plus proche de NOAA que VNP46A3 ne l'est : corrélation médiane des indices avec NOAA de 0,81, contre 0,72.
+
+| Spécification | Donneuses | Fnideq depuis 2019T4 | Fnideq, phase 4 | RMSPE avant de Fnideq | Rangs de Fnideq (p) | M'diq, rangs | Martil, rangs |
+|---|---|---|---|---|---|---|---|
+| D18 : VNP46A3, sans masque | 15 | −26 % | −33 % | 7,2 | 5 et 2 sur 16 | 3 et 2 | 4 et 2 |
+| A0 : notre composite, sans masque | 15 | −32 % | −39 % | 4,4 | 2 et 2 sur 16 (0,125) | 1 et 1 | 1 et 1 |
+| **A1 : avec masque** | 15 | −35 % | −41 % | 4,6 | **1 et 1 sur 16 (0,0625)** | 1 et 1 | 1 et 1 |
+| **B : avec masque** | 20 (D15) | **−34 %** | −42 % | 3,0 | **1 et 1 sur 21 (0,048)** | 2 et 1 | 1 et 1 |
+| NOAA, D15 (référence) | 20 (D15) | −42 % | −49 % | 4,3 | 1 et 1 sur 21 (0,048) | 2 et 1 | 1 et 1 |
+
+Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardisé). D18 s'arrête en 2026T2 (VNP46A3 publié jusqu'en juillet 2026).
+
+- **Selon la lecture fixée d'avance, le masque explique la perte de significativité de D18 :** A1 met Fnideq 1ʳᵉ aux deux tests, A0 la met 2ᵉ aux deux tests.
+- **Mais le masque n'explique pas tout, et la marge est mince :**
+  - **Le composite compte aussi.** Sans masque, Fnideq passe déjà du 5ᵉ au 2ᵉ rang, et sa reproduction d'avant 2019 s'améliore nettement (RMSPE de 4,4 contre 7,2). Or à Fnideq tous les pixels sont éclairés (161 sur 161) : le masque ne change pas sa propre série. La mauvaise reproduction de Fnideq dans D18 venait donc du produit VNP46A3, pas de l'absence de masque.
+  - **Le masque agit par les donneuses.** Il retire le bruit des pixels sombres des communes rurales (à Mirleft, 113 pixels éclairés sur 688), ce qui change la jumelle de Fnideq et les placebos.
+  - **Seule Larache départage A0 et A1.** Dans A0, elle passe devant Fnideq aux deux tests (ratio 9,9 contre 9,4 ; écart standardisé −9,0 contre −8,5). Dans A1, Fnideq repasse devant de peu (10,1 contre 9,9 ; −9,3 contre −8,8). Larache est le placebo le plus fort depuis D11 : sa lumière baisse sans cause connue (Points ouverts).
+- **B : le traitement NASA masqué confirme le résultat de référence de D15.** Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048).
+  - Au test bilatéral, El Mansouria la suit de près, par une **hausse** de sa lumière (ratio 15,0 contre 15,6). Au test unilatéral, l'écart est net : −14,1 pour Fnideq, −10,0 pour Larache, la suivante.
+  - Fnideq y est mieux reproduite avant 2019 qu'avec NOAA (RMSPE de 3,0 contre 4,3).
+- **Ampleur :** −34 % depuis 2019T4 avec Black Marble masqué, contre −42 % avec NOAA. Par phase : −14 % (NOAA : −17 %), −19 % (−29 %), puis −42 % (−49 %). La date et la direction sont les mêmes ; l'ampleur est un peu plus faible avec le traitement NASA.
+- **Placebo dans le temps** (faux choc en 2017T4) : ratio de 1,8 à 1,9 et écart standardisé de −0,8 à −1,2 dans les trois spécifications, contre −8,5 à −14,1 après le vrai choc. Aucun faux effet.
+- **M'diq et Martil** sont 1ʳᵉˢ au test unilatéral dans les trois spécifications ; Martil l'est aussi au test bilatéral.
+- **Conclusion à reprendre dans le rapport :** nettoyé comme NOAA, Black Marble confirme la date, la direction et la significativité du décrochage de Fnideq (1ʳᵉ sur 21), avec une ampleur de −34 %.
+  - La perte de significativité de D18 venait du produit VNP46A3 non masqué : du composite pour la reproduction de Fnideq, du masque pour son classement face aux donneuses. Résultat exploratoire, décidé après D18.
+  - NOAA masqué reste l'indicateur principal ; Black Marble masqué en devient une confirmation complète, et plus seulement de la date et de l'ampleur.
+  - **Reste à faire :** appliquer le même masque à VNP46A3, à partir des rasters de D14 conservés par Adam, pour vérifier que le masque suffit aussi sur le produit NASA lui-même.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

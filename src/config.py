@@ -64,6 +64,13 @@ VIIRS_PIXELS_CSV = DATA_RAW / "viirs" / "viirs_pixels_traitees.csv"  # src.colle
 BM_QUOTIDIEN = "NASA/VIIRS/002/VNP46A2"  # vérifié dans le catalogue Earth Engine le 28/11/2026
 BM_QUOTIDIEN_CSV = DATA_RAW / "blackmarble" / "blackmarble_quotidien.csv"
 
+# Black Marble mensuel refait dans Earth Engine à partir du quotidien, sans et avec le masque de D2 (D33).
+BM_GEE_CSV = DATA_RAW / "blackmarble" / "blackmarble_gee_mensuel_communes.csv"        # src.collect.blackmarble_mensuel_gee
+BM_GEE_ELARGI_CSV = DATA_RAW / "blackmarble" / "blackmarble_gee_mensuel_elargi.csv"   # src.collect.blackmarble_mensuel_gee
+INDICE_BM_GEE_CSV = DATA_PROCESSED / "indice_bm_gee.csv"                # src.indicator.indice --jeu bm_gee
+INDICE_BM_GEE_BRUT_CSV = DATA_PROCESSED / "indice_bm_gee_brut.csv"      # src.indicator.indice --jeu bm_gee_brut
+INDICE_BM_GEE_ELARGI_CSV = DATA_PROCESSED / "indice_bm_gee_elargi.csv"  # src.indicator.indice --jeu bm_gee_elargi
+
 # Le choc vu de Sebta (D31) : lumière de Ceuta et de Melilla.
 ENCLAVES_GEOJSON = DATA_PROCESSED / "enclaves.geojson"      # src.collect.enclaves (geoBoundaries, CC BY 4.0)
 VIIRS_ENCLAVES_CSV = DATA_RAW / "viirs" / "viirs_mensuel_enclaves.csv"
