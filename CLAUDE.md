@@ -62,7 +62,7 @@ Les documents de référence sont dans `docs/` :
 **Chronologie du choc :**
 - **2019 :** fermeture du couloir des porteurs à Bab Sebta, fin de la contrebande dite « vivrière ».
 - **2020 :** Covid et fermeture totale de la frontière.
-- **12 février 2022 :** la zone d'activités économiques de Fnideq (ZAEF) accueille ses 53 premiers commerçants ; 10 ha et 76 entrepôts en première phase. Le dossier disait avril 2022, date d'une annonce de Tanger Med (D39).
+- **12 février 2022 :** la zone d'activités économiques de Fnideq (ZAEF) accueille ses 53 premiers commerçants ; 10 ha et 76 entrepôts en première phase. La douane (ADII) date d'avril 2022 le démarrage de ses opérations, la date du dossier (D39).
 - **17 mai 2022 :** réouverture de la frontière aux personnes, sans les marchandises ni la contrebande (D39).
 - **RGPH 2014 et 2024 :** les mesures officielles avant et après le choc.
 

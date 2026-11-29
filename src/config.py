@@ -116,7 +116,8 @@ DATE_FIN_CONTREBANDE = "2019-10"
 # « fermés lors de la première vague, en mars 2020 » (Médias24, 17/05/2022). Voir D39.
 DATE_FERMETURE_FRONTIERE = "2020-03"
 # Zone d'activités économiques de Fnideq (ZAEF) : accueil des 53 premiers commerçants le 12 février 2022
-# (MAP via Médias24, 13/02/2022 ; Tanger Med, 05/04/2022). Le dossier projet disait avril 2022 : D39.
+# (MAP via Médias24, 13/02/2022 ; Tanger Med, 05/04/2022). La douane (ADII, citée par Le360, 27/08/2024)
+# date le démarrage des opérations d'avril 2022, la date du dossier projet. Voir D39.
 # Ne sert qu'au trait vertical des figures 01 et 02 ; aucune estimation ne l'utilise.
 DATE_ZAE = "2022-02"
 # Réouverture aux personnes, pas aux marchandises : nuit du 16 au 17 mai 2022 (Médias24, 17/05/2022). D39.
