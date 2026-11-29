@@ -1212,6 +1212,37 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 0,9 à 1,1 et écart standardisé de −0,4 à −0,6 dans les trois variantes, contre −11 à −13 après le vrai choc. Aucun faux effet.
 - **Poids :** Ain Harrouda reste la donneuse principale de Fnideq (60 % à 88 %). Sans elle, en D15, l'écart de phase 4 restait de −49 %, et Fnideq restait 1ʳᵉ au test unilatéral (2ᵉ au test bilatéral, variante exploratoire).
 
+## D29 (29/11/2026, Zakariae, tâche 31, partie 1) : traduire l'écart de lumière en « équivalent PIB » avec l'élasticité publiée par la Banque mondiale
+
+- **Pourquoi :** un décideur comprend mieux « l'économie est environ 15 % sous sa trajectoire » que « la lumière est 42 % sous sa trajectoire ». La lumière ne suit pas le PIB un pour un. Roberts (2021) a mesuré, pour le Maroc, de combien le PIB varie quand la lumière varie de 1 %.
+- **Source :** Roberts, M. (2021), « Tracking economic activity in response to the COVID-19 crisis using nighttime lights – The case of Morocco », *Development Engineering* 6, 100067, p. 5 (doi:10.1016/j.deveng.2021.100067). Chiffres relus dans l'article le 29/11/2026 :
+  - élasticité du PIB réel trimestriel à la somme des lumières (après retrait de la tendance) : **0,295** avec le masque EOG, **0,262** avec le masque « cluster », sur 2012T3-2020T1 ;
+  - sur **2014T1-2020T1**, la période de nos données : **0,35 à 0,36** selon le masque ;
+  - le R² n'est que de 0,35 à 0,37. L'auteur en conclut que les lumières nettoyées servent mieux à indiquer la **direction** de l'activité qu'à en donner une estimation précise.
+- **Nature :** une conversion de résultats déjà publiés, sans nouveau test. Il n'y a pas de règle à pousser avant le calcul.
+- **Calcul :** pour un écart de lumière e (en % de la synthétique), l'équivalent PIB est 100 × [(1 + e/100)^ε − 1], avec ε = 0,262, 0,295 et 0,36.
+  - Écarts convertis : ceux du contrôle synthétique de D15 (lumières, 20 donneuses), depuis 2019T4 et en phase 4, pour Fnideq, M'diq et Martil.
+  - Pour Fnideq, on ajoute la fourchette des robustesses (D22 sans la bande de 2 km, D28 sans juin, sans l'été, fin en juin 2026).
+- **Limites, à dire dans le rapport :**
+  - l'élasticité a été estimée sur les fluctuations trimestrielles du PIB **national** autour de sa tendance. L'appliquer à l'écart **durable** d'une **commune** est une extrapolation ;
+  - c'est un ordre de grandeur, pas une mesure du PIB de Fnideq, que personne ne publie ;
+  - la piste LED (D20) peut gonfler l'écart de lumière en phase 4, donc aussi son équivalent PIB.
+- **Partie 2, pas encore faite :** estimer notre propre élasticité sur les 11 régions disponibles dans geoBoundaries (Earth Engine, sans Dakhla-Oued Ed-Dahab). Elle demande les comptes régionaux du HCP de chaque année : le rapport 2024 ne donne que 2023 et 2024, et les années anciennes sont peut-être en base 2007.
+- **Fichiers :** `src/causal/equivalent_pib.py` → `reports/tables/equivalent_pib.csv`.
+
+**Résultats** (calcul du 29/11/2026) :
+
+| Commune | Période | Écart de lumière (D15) | Équivalent PIB, ε = 0,262 | ε = 0,295 | ε = 0,36 |
+|---|---|---|---|---|---|
+| **Fnideq** | depuis 2019T4 | −42 % | **−13 %** | −15 % | **−18 %** |
+| **Fnideq** | phase 4 (depuis mai 2022) | −49 % | −16 % | −18 % | −22 % |
+| M'diq | depuis 2019T4 | −37 % | −11 % | −13 % | −15 % |
+| Martil | depuis 2019T4 | −37 % | −11 % | −13 % | −15 % |
+
+- **Fourchette pour Fnideq sur toutes les robustesses** (D15, D22 sans la bande de 2 km, D28 sans juin, sans l'été, fin en juin 2026) : **−13 % à −20 %** depuis 2019T4, et −16 % à −25 % en phase 4.
+- **Phrase à reprendre dans le rapport :** avec l'élasticité mesurée pour le Maroc par la Banque mondiale, l'écart de lumière de Fnideq correspond à une activité environ **13 à 20 % plus basse** que sa trajectoire attendue depuis fin 2019. C'est un ordre de grandeur, pas une mesure.
+- **Cohérence avec les dépôts :** cet ordre de grandeur se situe dans la fourchette des dépôts bancaires depuis la réouverture (−8 % avec les donneuses de tout le pays en D27, −23 % avec les donneuses côtières en D16). Deux mesures indépendantes de l'éclairage aboutissent ainsi à la même zone.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
