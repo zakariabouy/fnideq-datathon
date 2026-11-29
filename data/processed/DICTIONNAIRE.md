@@ -718,3 +718,15 @@ Une ligne par commune et par mois, de 2014-01 à 2026-09. Produits par `python -
 | `mois` | texte | `AAAA-MM` | Mois. |
 | `sol_masque` ou `sol_brut` | réel | nW/cm²/sr (somme) | Repris du fichier brut ci-dessus. |
 | `indice` | réel | base 100 | 100 × la somme du mois ÷ moyenne du même mois calendaire sur 2014-2018. |
+
+---
+
+## `data/raw/viirs/viirs_mensuel_bam.csv` et `data/processed/indice_mensuel_bam.csv` : lumières des donneuses bancaires de tout le pays
+
+Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.csv` et `indice_mensuel.csv` (D1, D2, D7), pour les 37 donneuses bancaires de D27 (D34). Contours : `python -m src.collect.contours_donneuses_bam`, qui écrit `data/processed/communes_bam_elargi.geojson` (gitignoré, licence GADM) à partir des `gid_4` de `selection_donneuses_bam.csv` ; les noms de communes sont ceux de `indice_bam_elargi.csv`. Produits par `python -m src.collect.viirs_gee --jeu bam --fin 2026-09`, puis `python -m src.indicator.indice --jeu bam`. `statut` vaut `donneuse_bam`. Tan Tan n'a aucun pixel éclairé dans son contour GADM : son indice est vide.
+
+---
+
+## `data/processed/indice_kalman_elargi.csv` : activité estimée par le filtre de Kalman, donneuses de tout le pays
+
+Mêmes variables et même modèle que `indice_kalman.csv` (D19), avec les donneuses bancaires de D27 au lieu de celles de D16, et sans Tétouan (docs/DECISIONS.md, D34). Une ligne par commune et par mois : Fnideq, M'diq, Martil et 36 donneuses (Tan Tan retirée, lumière vide), de 2014-01 à 2026-09. Produit par `python -m src.indicator.kalman --jeu elargi`. `y_lumiere` vient de `indice_mensuel.csv` (traitées) et de `indice_mensuel_bam.csv` (donneuses), `y_depots` de `indice_bam_elargi.csv`. Les tables `reports/tables/kalman_parametres_elargi.csv` et `kalman_led_elargi.csv` ont les mêmes colonnes que leurs équivalents de D19.

@@ -277,6 +277,18 @@ python -m src.causal.controle_synthetique --indicateur bm_gee_elargi
 
 Sorties : `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv`, `blackmarble_gee_mensuel_elargi.csv`, `data/processed/indice_bm_gee.csv`, `indice_bm_gee_brut.csv`, `indice_bm_gee_elargi.csv`, `reports/tables/sc_*_bm_gee*.csv` et les figures `02_controle_synthetique_fnideq_bm_gee*.png`.
 
+**22. Filtre de Kalman avec les donneuses bancaires de tout le pays** (voir `docs/DECISIONS.md`, D34). Demande Earth Engine, GADM (étape 1) et l'étape 15 (donneuses de D27). Le filtre prend une dizaine de minutes, le contrôle synthétique avec 37 donneuses environ une heure :
+
+```powershell
+python -m src.collect.contours_donneuses_bam
+python -m src.collect.viirs_gee --project fnideq-datathon --jeu bam --fin 2026-09
+python -m src.indicator.indice --jeu bam
+python -m src.indicator.kalman --jeu elargi
+python -m src.causal.controle_synthetique --indicateur kalman_elargi
+```
+
+Sorties : `data/raw/viirs/viirs_mensuel_bam.csv`, `data/processed/indice_mensuel_bam.csv`, `indice_kalman_elargi.csv`, `reports/tables/kalman_parametres_elargi.csv`, `kalman_led_elargi.csv`, `sc_*_kalman_elargi.csv`, et les figures `06_kalman_fnideq_mdiq_elargi.png` et `02_controle_synthetique_fnideq_kalman_elargi.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

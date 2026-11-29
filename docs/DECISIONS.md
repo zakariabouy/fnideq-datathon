@@ -1466,6 +1466,35 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - `python -m src.indicator.kalman --jeu elargi` → `data/processed/indice_kalman_elargi.csv`, `reports/tables/kalman_parametres_elargi.csv`, `kalman_led_elargi.csv`, figure `06_kalman_fnideq_mdiq_elargi.png` ;
   - `python -m src.causal.controle_synthetique --indicateur kalman_elargi` → tables `sc_*_kalman_elargi.csv` et figure `02_controle_synthetique_fnideq_kalman_elargi.png`.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `5744f1a`, poussé sur GitHub avant le calcul).
+
+- **Contrôle du code :** relancé sans option, le filtre redonne D19 à l'identique (`indice_kalman.csv`, tables et figure 06 inchangés).
+- **Critère fixé d'avance : une donneuse sort, Tan Tan.** Son contour GADM ne contient aucun pixel éclairé du masque de D2 (`n_pix_eclaires` = 0), alors que sa radiance brute est positive : l'indice de D7 n'y est pas défini, ses 153 mois sont vides. Cause non examinée. Il reste **36 donneuses** : le p minimum devient 1/37 ≈ 0,027.
+- **Paramètres :** les 37 estimations convergent, sans ρ collé à une borne (ρ de 0,975 à 0,984), et elles sont stables d'une donneuse retirée à l'autre.
+  - Avec toutes les donneuses : ρ = 0,978, λ = 1,39 (D19 : 2,2). Le bruit de mesure des dépôts est plus grand qu'avec les villes côtières (variance de 2,3 contre 0,4) : les dépôts des villes de l'intérieur suivent moins bien la lumière.
+- **Contrôle synthétique sur l'activité filtrée** (36 donneuses, p minimum 0,027) :
+
+  | Commune | RMSPE avant | Depuis 2019T4 | Phase 2 / 3 / 4 | D19, phase 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+  |---|---|---|---|---|---|---|
+  | **Fnideq** | 2,3 | **−20 %** | −9 % / −14 % / **−22 %** | −35 % | 7 sur 37 (0,19) | **1 sur 37 (0,027)** |
+  | **M'diq** | 1,6 | −11 % | −3 % / −11 % / −12 % | −20 % | 7 sur 37 (0,19) | **1 sur 37 (0,027)** |
+  | Martil | 1,9 | −9 % | −7 % / −8 % / −10 % | −26 % | 8 sur 37 (0,22) | 2 sur 37 (0,054) |
+
+  - **Au test bilatéral, les six placebos classés devant Fnideq sont tous en hausse** (Harhoura, Aïn Harrouda, Ben Guerir, Skhirate, Biougra, Bouznika : écarts standardisés de +7 à +16). Aucune donneuse n'a une baisse plus marquée que Fnideq, relativement à sa reproduction d'avant 2019. La suivante est Oulad Teima (−9,6 contre −11,0).
+  - Sur la figure, quelques donneuses descendent plus bas que Fnideq après 2024, en points d'indice. Leur reproduction d'avant 2019 est moins bonne : leur écart standardisé reste plus faible.
+  - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 4,9 et écart standardisé de −3,7, contre −11,0 après le vrai choc. Il n'est pas nul, comme dans D19 (−2,7) et D16 : à garder en tête.
+  - **Fnideq synthétique :** Sefrou (24 %), Targuist (23 %), Asilah (20 %), Midelt (20 %), Aïn Taoujdate (14 %).
+- **Test de la piste LED :** la composante propre à la lumière baisse de 68 points de log à Martil et de 58 à M'diq, les deux plus fortes baisses sur 37. Fnideq (−49) est 2ᵉ, derrière Essaouira (−52).
+  - L'activité lissée de Fnideq est celle qui progresse le moins entre l'avant et la réouverture (+8 points de log, 1ʳᵉ sur 37).
+- **Selon la lecture fixée d'avance :**
+  - **le décrochage de l'activité fusionnée est significatif face à des villes de tout le pays pour Fnideq et M'diq** (p = 0,027 au test unilatéral). Martil est 2ᵉ (p = 0,054) ;
+  - **l'ampleur change nettement :** en phase 4, Fnideq passe de −35 % (D19) à −22 %, M'diq de −20 % à −12 %, Martil de −26 % à −10 %. L'ampleur fusionnée de Fnideq se lit donc comme une fourchette, **−22 % à −35 % depuis la réouverture** ;
+  - **la dérive lumière / dépôts est propre à la zone de Tétouan :** les trois traitées sont aux rangs 1 ou 2 sur 37. Elle n'est pas un trait courant des villes du pays. Le test ne dit toujours pas si elle vient des LED, des dépôts des MRE ou d'une économie peu bancarisée (D19).
+- **Conclusion à reprendre dans le rapport :**
+  - **Avec deux mesures et des villes de tout le pays, Fnideq reste la commune qui décroche le plus nettement** (1ʳᵉ sur 37 au test unilatéral), avec une ampleur plus faible qu'avec les villes côtières.
+  - **Martil** ne décroche nettement que face aux villes côtières : son résultat dépend du groupe de comparaison, comme pour ses dépôts (D27).
+  - L'ordre de grandeur de l'activité perdue par Fnideq depuis la réouverture va de −22 % (Kalman national) à −35 % (Kalman côtier). L'équivalent PIB de la lumière (−13 % à −20 %, D29) et les dépôts (−8 % à −23 %, D16 et D27) sont du même ordre.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

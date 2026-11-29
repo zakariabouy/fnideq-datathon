@@ -43,6 +43,8 @@ from src.config import (
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     INDICE_ENCLAVES_CSV,
+    INDICE_LUMIERE_BAM_CSV,
+    VIIRS_BAM_CSV,
     VIIRS_ENCLAVES_CSV,
     VIIRS_CSV,
     VIIRS_ELARGI_CSV,
@@ -55,7 +57,9 @@ JEUX = {"base": (VIIRS_CSV, INDICE_CSV), "elargi": (VIIRS_ELARGI_CSV, INDICE_ELA
         # Black Marble refait dans Earth Engine (D33) : avec le masque de D2, sans, et donneuses de D15.
         "bm_gee": (BM_GEE_CSV, INDICE_BM_GEE_CSV),
         "bm_gee_brut": (BM_GEE_CSV, INDICE_BM_GEE_BRUT_CSV),
-        "bm_gee_elargi": (BM_GEE_ELARGI_CSV, INDICE_BM_GEE_ELARGI_CSV)}
+        "bm_gee_elargi": (BM_GEE_ELARGI_CSV, INDICE_BM_GEE_ELARGI_CSV),
+        # Lumières NOAA des donneuses bancaires de tout le pays (D34).
+        "bam": (VIIRS_BAM_CSV, INDICE_LUMIERE_BAM_CSV)}
 # Jeux dont l'indice ne part pas de sol_masque (D33 : version sans masque).
 VARIABLE = {"bm_gee_brut": "sol_brut"}
 BASE = ("2014-01", "2018-12")

@@ -44,6 +44,10 @@ INDICE_BAM_CSV = DATA_PROCESSED / "indice_bam.csv"       # src.indicator.indice_
 # Donneuses bancaires de tout le pays (D27).
 SELECTION_BAM_CSV = DATA_PROCESSED / "selection_donneuses_bam.csv"  # src.collect.donneuses_bam
 INDICE_BAM_ELARGI_CSV = DATA_PROCESSED / "indice_bam_elargi.csv"   # src.indicator.indice_bam --jeu elargi
+# Lumières de ces donneuses, pour le filtre de Kalman avec les donneuses de tout le pays (D34).
+COMMUNES_BAM_GEOJSON = DATA_PROCESSED / "communes_bam_elargi.geojson"  # gitignoré (licence GADM)
+VIIRS_BAM_CSV = DATA_RAW / "viirs" / "viirs_mensuel_bam.csv"          # src.collect.viirs_gee --jeu bam
+INDICE_LUMIERE_BAM_CSV = DATA_PROCESSED / "indice_mensuel_bam.csv"    # src.indicator.indice --jeu bam
 
 # Black Marble (D14) : indice de D7 sur sol_bm, pour le contrôle synthétique de D18.
 BLACKMARBLE_CSV = DATA_RAW / "blackmarble" / "blackmarble_mensuel_communes.csv"
@@ -51,6 +55,7 @@ INDICE_BM_CSV = DATA_PROCESSED / "indice_blackmarble.csv"  # src.indicator.indic
 
 # Filtre de Kalman (D19) : indice d'activité latent qui fusionne lumières et dépôts.
 INDICE_KALMAN_CSV = DATA_PROCESSED / "indice_kalman.csv"   # src.indicator.kalman
+INDICE_KALMAN_ELARGI_CSV = DATA_PROCESSED / "indice_kalman_elargi.csv"  # src.indicator.kalman --jeu elargi (D34)
 
 # Zones d'activités et H3 (D21) : bâti Dynamic World et lumière pixel par pixel.
 ZONES_GEOJSON = DATA_PROCESSED / "zones_activites.geojson"     # src.collect.zones_activites

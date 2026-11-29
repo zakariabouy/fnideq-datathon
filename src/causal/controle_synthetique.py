@@ -35,6 +35,7 @@ Usage (depuis la racine du repo) :
     python -m src.causal.controle_synthetique --indicateur bam_credits  # D16
     python -m src.causal.controle_synthetique --indicateur blackmarble  # D18
     python -m src.causal.controle_synthetique --indicateur kalman       # D19
+    python -m src.causal.controle_synthetique --indicateur kalman_elargi  # D34, 37 donneuses de D27
     python -m src.causal.controle_synthetique --indicateur bm_gee_brut  # D33, sans masque
     python -m src.causal.controle_synthetique --indicateur bm_gee       # D33, masque de D2
     python -m src.causal.controle_synthetique --indicateur bm_gee_elargi  # D33, donneuses de D15
@@ -81,6 +82,7 @@ from src.config import (
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     INDICE_KALMAN_CSV,
+    INDICE_KALMAN_ELARGI_CSV,
     TABLES_DIR,
 )
 
@@ -94,6 +96,7 @@ INDICATEURS = {
     "bam_depots_elargi": (INDICE_BAM_ELARGI_CSV, "indice_depots"),  # D27 : donneuses de tout le pays
     "blackmarble": (INDICE_BM_CSV, "indice"),           # D18 : 15 donneuses de D4
     "kalman": (INDICE_KALMAN_CSV, "indice_activite"),   # D19 : 15 donneuses de D16
+    "kalman_elargi": (INDICE_KALMAN_ELARGI_CSV, "indice_activite"),  # D34 : 37 donneuses de D27
     # D33 : Black Marble refait dans Earth Engine, sans masque, avec le masque de D2,
     # puis avec le masque et les donneuses de D15 (traitées : INDICE_BM_GEE_CSV).
     "bm_gee_brut": (INDICE_BM_GEE_BRUT_CSV, "indice"),
@@ -125,6 +128,10 @@ TEXTES = {
                "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
     "bm_gee_elargi": {"titre": "Black Marble masqué, donneuses de D15 : Fnideq face à sa « jumelle »",
                       "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
+    "kalman_elargi": {"titre": "Activité filtrée (Kalman), donneuses de tout le pays : Fnideq face à sa « jumelle »",
+                      "axe": "Indice d'activité filtré\n(100 = niveau 2014-2018)",
+                      "source": "Indice trimestriel de l'activité filtrée (lumières NOAA et dépôts Bank "
+                                "Al-Maghrib, modèle de D19, donneuses de D27) ; calculs de l'équipe (statsmodels, pysyncon)."},
     "kalman": {"titre": "Activité filtrée (Kalman) : Fnideq face à sa « jumelle » sans le choc",
                "axe": "Indice d'activité filtré\n(100 = niveau 2014-2018)",
                "source": "Indice trimestriel de l'activité filtrée (lumières NOAA et dépôts Bank "
