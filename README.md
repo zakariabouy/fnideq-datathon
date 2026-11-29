@@ -226,6 +226,14 @@ python -m src.causal.controle_synthetique --donneuses elargies --fin 2026Q2
 
 Sorties : `reports/tables/sc_*_elargi_sans-mois-6.csv`, `sc_*_elargi_sans-mois-6-7-8-9.csv`, `sc_*_elargi_fin-2026T2.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
 
+**17. Équivalent PIB de l'écart de lumière** (voir `docs/DECISIONS.md`, D29). Demande les étapes 5, 10 et 16. Quelques secondes :
+
+```powershell
+python -m src.causal.equivalent_pib
+```
+
+Sortie : `reports/tables/equivalent_pib.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

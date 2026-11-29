@@ -604,3 +604,16 @@ Une ligne par localité de Bank Al-Maghrib, sauf les trois traitées (243 lignes
 ## `data/processed/indice_bam_elargi.csv` : indices bancaires avec les donneuses de tout le pays
 
 Mêmes variables, même formule et même période que `indice_bam.csv` (D16), pour Fnideq, M'diq, Martil et les 37 donneuses retenues par D27 (`selection_donneuses_bam.csv`). Produit par `python -m src.indicator.indice_bam --jeu elargi`. `commune` est le nom de la localité BAM, en minuscules avec une majuscule à chaque mot (« Ain Harrouda »), `gid_4` la commune GADM rattachée. Pas de Tétouan dans ce fichier.
+
+---
+
+## `reports/tables/equivalent_pib.csv` : équivalent PIB de l'écart de lumière
+
+Produit par `python -m src.causal.equivalent_pib` (docs/DECISIONS.md, D29). Une ligne par source, commune et période.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `source` | texte | Contrôle synthétique d'origine : `D15 (référence)`, `D28 sans juin`, `D28 sans l'été`, `D28 fin en juin 2026`, `D22 sans la bande de 2 km`. |
+| `commune`, `periode` | texte | Commune traitée ; `depuis 2019Q4` ou `phase 4 (depuis mai 2022)`. |
+| `ecart_lumiere_pct` | réel | Écart de lumière à la synthétique, en % de la synthétique. |
+| `equivalent_pib_eps_0262_pct`, `equivalent_pib_eps_0295_pct`, `equivalent_pib_eps_036_pct` | réel | 100 × [(1 + écart/100)^ε − 1], avec les élasticités de Roberts (2021, p. 5) : 0,262 et 0,295 (2012T3-2020T1), 0,36 (2014T1-2020T1). Ordre de grandeur, pas une mesure du PIB. |
