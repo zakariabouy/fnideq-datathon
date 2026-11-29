@@ -44,6 +44,10 @@ INDICE_BAM_CSV = DATA_PROCESSED / "indice_bam.csv"       # src.indicator.indice_
 # Donneuses bancaires de tout le pays (D27).
 SELECTION_BAM_CSV = DATA_PROCESSED / "selection_donneuses_bam.csv"  # src.collect.donneuses_bam
 INDICE_BAM_ELARGI_CSV = DATA_PROCESSED / "indice_bam_elargi.csv"   # src.indicator.indice_bam --jeu elargi
+# Lumières de ces donneuses, pour le filtre de Kalman avec les donneuses de tout le pays (D34).
+COMMUNES_BAM_GEOJSON = DATA_PROCESSED / "communes_bam_elargi.geojson"  # gitignoré (licence GADM)
+VIIRS_BAM_CSV = DATA_RAW / "viirs" / "viirs_mensuel_bam.csv"          # src.collect.viirs_gee --jeu bam
+INDICE_LUMIERE_BAM_CSV = DATA_PROCESSED / "indice_mensuel_bam.csv"    # src.indicator.indice --jeu bam
 
 # Black Marble (D14) : indice de D7 sur sol_bm, pour le contrôle synthétique de D18.
 BLACKMARBLE_CSV = DATA_RAW / "blackmarble" / "blackmarble_mensuel_communes.csv"
@@ -51,6 +55,7 @@ INDICE_BM_CSV = DATA_PROCESSED / "indice_blackmarble.csv"  # src.indicator.indic
 
 # Filtre de Kalman (D19) : indice d'activité latent qui fusionne lumières et dépôts.
 INDICE_KALMAN_CSV = DATA_PROCESSED / "indice_kalman.csv"   # src.indicator.kalman
+INDICE_KALMAN_ELARGI_CSV = DATA_PROCESSED / "indice_kalman_elargi.csv"  # src.indicator.kalman --jeu elargi (D34)
 
 # Zones d'activités et H3 (D21) : bâti Dynamic World et lumière pixel par pixel.
 ZONES_GEOJSON = DATA_PROCESSED / "zones_activites.geojson"     # src.collect.zones_activites
@@ -64,6 +69,13 @@ VIIRS_PIXELS_CSV = DATA_RAW / "viirs" / "viirs_pixels_traitees.csv"  # src.colle
 BM_QUOTIDIEN = "NASA/VIIRS/002/VNP46A2"  # vérifié dans le catalogue Earth Engine le 28/11/2026
 BM_QUOTIDIEN_CSV = DATA_RAW / "blackmarble" / "blackmarble_quotidien.csv"
 
+# Black Marble mensuel refait dans Earth Engine à partir du quotidien, sans et avec le masque de D2 (D33).
+BM_GEE_CSV = DATA_RAW / "blackmarble" / "blackmarble_gee_mensuel_communes.csv"        # src.collect.blackmarble_mensuel_gee
+BM_GEE_ELARGI_CSV = DATA_RAW / "blackmarble" / "blackmarble_gee_mensuel_elargi.csv"   # src.collect.blackmarble_mensuel_gee
+INDICE_BM_GEE_CSV = DATA_PROCESSED / "indice_bm_gee.csv"                # src.indicator.indice --jeu bm_gee
+INDICE_BM_GEE_BRUT_CSV = DATA_PROCESSED / "indice_bm_gee_brut.csv"      # src.indicator.indice --jeu bm_gee_brut
+INDICE_BM_GEE_ELARGI_CSV = DATA_PROCESSED / "indice_bm_gee_elargi.csv"  # src.indicator.indice --jeu bm_gee_elargi
+
 # Le choc vu de Sebta (D31) : lumière de Ceuta et de Melilla.
 ENCLAVES_GEOJSON = DATA_PROCESSED / "enclaves.geojson"      # src.collect.enclaves (geoBoundaries, CC BY 4.0)
 VIIRS_ENCLAVES_CSV = DATA_RAW / "viirs" / "viirs_mensuel_enclaves.csv"
@@ -72,6 +84,18 @@ PUERTOS_DIR = DATA_RAW / "puertos"
 PUERTOS_XLSX_DIR = PUERTOS_DIR / "xlsx"                      # gitignoré : adresse et empreinte dans puertos_fichiers.csv
 PUERTOS_FICHIERS_CSV = PUERTOS_DIR / "puertos_fichiers.csv"  # src.collect.puertos
 PUERTOS_CSV = PUERTOS_DIR / "puertos_mensuel.csv"            # src.collect.puertos
+
+# Radar Sentinel-1 (D35) : rétrodiffusion mensuelle, par commune et autour des zones.
+S1_GRD = "COPERNICUS/S1_GRD"  # vérifié dans le catalogue Earth Engine le 29/11/2026
+SENTINEL1_DIR = DATA_RAW / "sentinel1"
+SENTINEL1_CSV = SENTINEL1_DIR / "sentinel1_mensuel_communes.csv"
+SENTINEL1_ELARGI_CSV = SENTINEL1_DIR / "sentinel1_mensuel_elargi.csv"
+SENTINEL1_ZONES_CSV = SENTINEL1_DIR / "sentinel1_mensuel_zones.csv"
+
+# Présence mesurée par Ookla (D37) : appareils et tests Speedtest mobiles, par commune et par trimestre.
+OOKLA_DIR = DATA_RAW / "ookla"
+OOKLA_FICHIERS_CSV = OOKLA_DIR / "ookla_fichiers.csv"              # src.collect.ookla
+OOKLA_CSV = OOKLA_DIR / "ookla_trimestriel_communes.csv"           # src.collect.ookla
 
 # H4 (D23) : population et pauvreté des 20 donneuses de D15.
 HCP_ELARGI_CSV = DATA_PROCESSED / "hcp_communes_elargi.csv"  # src.collect.hcp --jeu elargi
@@ -88,11 +112,15 @@ DATE_FIN = "2026-12-01"  # borne exclusive ; le dernier mois disponible est pris
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
 DATE_FIN_CONTREBANDE = "2019-10"
-# Fermeture totale de la frontière (Covid) : mois exact À SOURCER avant le rapport.
+# Fermeture totale de la frontière (Covid) : 13 ou 14 mars 2020 selon les sources (e-RIPS, D24) ;
+# « fermés lors de la première vague, en mars 2020 » (Médias24, 17/05/2022). Voir D39.
 DATE_FERMETURE_FRONTIERE = "2020-03"
-# Zone d'activités économiques de Fnideq : avril 2022 (dossier projet).
-DATE_ZAE = "2022-04"
-# Réouverture aux personnes : mai 2022 (dossier projet).
+# Zone d'activités économiques de Fnideq (ZAEF) : accueil des 53 premiers commerçants le 12 février 2022
+# (MAP via Médias24, 13/02/2022 ; Tanger Med, 05/04/2022). La douane (ADII, citée par Le360, 27/08/2024)
+# date le démarrage des opérations d'avril 2022, la date du dossier projet. Voir D39.
+# Ne sert qu'au trait vertical des figures 01 et 02 ; aucune estimation ne l'utilise.
+DATE_ZAE = "2022-02"
+# Réouverture aux personnes, pas aux marchandises : nuit du 16 au 17 mai 2022 (Médias24, 17/05/2022). D39.
 DATE_REOUVERTURE = "2022-05"
 
 SEED = 42

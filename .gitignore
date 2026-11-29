@@ -43,3 +43,8 @@ data/raw/viirs/_pixels/
 data/raw/blackmarble/_mois/
 data/raw/blackmarble/_quotidien/
 data/raw/blackmarble/rasters/
+data/raw/blackmarble/_mois_gee/
+data/processed/communes_bam_elargi.geojson
+data/raw/sentinel1/_cache/
+data/raw/ookla/_tuiles/
+data/raw/ookla/_parquet/

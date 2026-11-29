@@ -1,0 +1,25 @@
+indicateur,commune,specification,beta_log,effet_pct,ic95_bas_pct_indicatif,ic95_haut_pct_indicatif,rang_permutation,n_unites,p_permutation,pente_avant_pct_an,rang_pente_avant
+radar_elargi,Fnideq,apres,-0.0381,-3.7416,-7.2708,-0.0782,8,20,0.4,0.6822,16
+radar_elargi,Fnideq,"2. Fin contrebande, frontière ouverte",-0.0632,-6.1223,-8.5964,-3.5813,,20,,,
+radar_elargi,Fnideq,3. Frontière fermée,-0.0201,-1.9896,-5.1217,1.246,,20,,,
+radar_elargi,Fnideq,4. Réouverture + zone d'activités,-0.0434,-4.2442,-8.217,-0.0994,,20,,,
+radar_elargi,M'diq,apres,-0.0099,-0.9804,-4.6107,2.7882,11,20,0.55,0.8439,14
+radar_elargi,M'diq,"2. Fin contrebande, frontière ouverte",-0.0308,-3.0358,-5.5912,-0.4112,,20,,,
+radar_elargi,M'diq,3. Frontière fermée,-0.0117,-1.1654,-4.3239,2.0974,,20,,,
+radar_elargi,M'diq,4. Réouverture + zone d'activités,-0.0067,-0.6668,-4.788,3.6329,,20,,,
+radar_elargi,Martil,apres,0.1222,13.0002,8.8573,17.3008,19,20,0.95,4.5453,1
+radar_elargi,Martil,"2. Fin contrebande, frontière ouverte",0.0671,6.9349,4.1168,9.8294,,20,,,
+radar_elargi,Martil,3. Frontière fermée,0.0679,7.0269,3.6066,10.5601,,20,,,
+radar_elargi,Martil,4. Réouverture + zone d'activités,0.1525,16.4727,11.6404,21.5143,,20,,,
+radar_base,Fnideq,apres,-0.0124,-1.2325,-4.6328,2.289,9,16,0.5625,1.4194,11
+radar_base,Fnideq,"2. Fin contrebande, frontière ouverte",-0.0525,-5.11,-6.6796,-3.514,,16,,,
+radar_base,Fnideq,3. Frontière fermée,0.0012,0.1184,-2.7001,3.0186,,16,,,
+radar_base,Fnideq,4. Réouverture + zone d'activités,-0.014,-1.3892,-5.4502,2.8462,,16,,,
+radar_base,M'diq,apres,0.0159,1.6007,-1.8971,5.2232,11,16,0.6875,1.5812,11
+radar_base,M'diq,"2. Fin contrebande, frontière ouverte",-0.0201,-1.9903,-3.6115,-0.3418,,16,,,
+radar_base,M'diq,3. Frontière fermée,0.0096,0.9603,-1.8819,3.8849,,16,,,
+radar_base,M'diq,4. Réouverture + zone d'activités,0.0227,2.2948,-1.9178,6.6884,,16,,,
+radar_base,Martil,apres,0.148,15.9457,11.9541,20.0797,15,16,0.9375,5.2826,1
+radar_base,Martil,"2. Fin contrebande, frontière ouverte",0.0778,8.088,6.3001,9.906,,16,,,
+radar_base,Martil,3. Frontière fermée,0.0892,9.3288,6.251,12.4958,,16,,,
+radar_base,Martil,4. Réouverture + zone d'activités,0.1819,19.9453,15.0058,25.097,,16,,,

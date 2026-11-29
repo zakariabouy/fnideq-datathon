@@ -689,3 +689,105 @@ Une ligne par port, indicateur et mois, de 2014-01 à 2022-12. Produit par `pyth
 ## `reports/tables/sebta_port_glissements.csv` : trafic Ro-Ro autour du choc
 
 Produit par `python -m src.viz.sebta` (D31). Une ligne par mois, d'octobre 2019 à février 2020 : variation du trafic Ro-Ro (tonnes) par rapport au même mois de l'année précédente, en %, pour `Ceuta`, `Melilla` et `Total des ports`.
+
+---
+
+## `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv` et `data/raw/blackmarble/blackmarble_gee_mensuel_elargi.csv` : Black Marble mensuel refait dans Earth Engine, sans et avec masque
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09 : les 23 communes de `communes.geojson`, et les 20 donneuses de D15 (`communes_elargi.geojson`). Produits par `python -m src.collect.blackmarble_mensuel_gee --fin 2026-09` (docs/DECISIONS.md, D33). Source : NASA Black Marble VNP46A2 (`NASA/VIIRS/002/VNP46A2`), via Google Earth Engine ; Román et al. (2018), *Remote Sensing of Environment* 210, 113-143. La valeur du mois d'un pixel est la moyenne de ses nuits valides (`DNB_BRDF_Corrected_NTL`, `Mandatory_Quality_Flag` à 0 ou 1, bits 6-7 de `QF_Cloud_Mask` à 0 ou 1). Les sommes pondèrent chaque pixel par sa part de surface dans la commune.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (voir `config/communes.csv` ; `donneuse_elargie` dans le fichier `_elargi`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_brut` | réel | nW/cm²/sr (somme) | Somme des radiances sur toute la commune, sans masque (comme `sol_bm` de D18). |
+| `sol_masque` | réel | nW/cm²/sr (somme) | Somme des radiances positives, chaque pixel pondéré par la part de sa surface couverte par des pixels éclairés de D2 (0, ¼, ½, ¾ ou 1 : les grilles NOAA et Black Marble sont décalées d'un demi-pixel). |
+| `part_sans_obs` | réel | part (0 à 1) | Part de la surface éclairée sans aucune nuit valide dans le mois. Le mois est mis à vide dans l'indice au-delà de 0,5 (D2) ; maximum observé : 0,02. |
+| `nuits_moy` | réel | nuits | Nombre moyen de nuits valides par pixel éclairé dans le mois. |
+| `n_pix_eclaires`, `n_pix_total` | réel | pixels | Surface éclairée et surface totale de la commune, en pixels (pondérés par leur part dans la commune). |
+
+---
+
+## `data/processed/indice_bm_gee.csv`, `data/processed/indice_bm_gee_brut.csv` et `data/processed/indice_bm_gee_elargi.csv` : indice d'activité mensuel, Black Marble Earth Engine
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09. Produits par `python -m src.indicator.indice --jeu bm_gee`, `bm_gee_brut` et `bm_gee_elargi` (docs/DECISIONS.md, D33). Même calcul que `indice_mensuel.csv` (D7, avec le filtre de qualité de D2) : sur `sol_masque` pour `indice_bm_gee.csv` et `indice_bm_gee_elargi.csv` (donneuses de D15), sur `sol_brut` pour `indice_bm_gee_brut.csv`.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_masque` ou `sol_brut` | réel | nW/cm²/sr (somme) | Repris du fichier brut ci-dessus. |
+| `indice` | réel | base 100 | 100 × la somme du mois ÷ moyenne du même mois calendaire sur 2014-2018. |
+
+---
+
+## `data/raw/viirs/viirs_mensuel_bam.csv` et `data/processed/indice_mensuel_bam.csv` : lumières des donneuses bancaires de tout le pays
+
+Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.csv` et `indice_mensuel.csv` (D1, D2, D7), pour les 37 donneuses bancaires de D27 (D34). Contours : `python -m src.collect.contours_donneuses_bam`, qui écrit `data/processed/communes_bam_elargi.geojson` (gitignoré, licence GADM) à partir des `gid_4` de `selection_donneuses_bam.csv` ; les noms de communes sont ceux de `indice_bam_elargi.csv`. Produits par `python -m src.collect.viirs_gee --jeu bam --fin 2026-09`, puis `python -m src.indicator.indice --jeu bam`. `statut` vaut `donneuse_bam`. Tan Tan n'a aucun pixel éclairé dans son contour GADM : son indice est vide.
+
+---
+
+## `data/processed/indice_kalman_elargi.csv` : activité estimée par le filtre de Kalman, donneuses de tout le pays
+
+Mêmes variables et même modèle que `indice_kalman.csv` (D19), avec les donneuses bancaires de D27 au lieu de celles de D16, et sans Tétouan (docs/DECISIONS.md, D34). Une ligne par commune et par mois : Fnideq, M'diq, Martil et 36 donneuses (Tan Tan retirée, lumière vide), de 2014-01 à 2026-09. Produit par `python -m src.indicator.kalman --jeu elargi`. `y_lumiere` vient de `indice_mensuel.csv` (traitées) et de `indice_mensuel_bam.csv` (donneuses), `y_depots` de `indice_bam_elargi.csv`. Les tables `reports/tables/kalman_parametres_elargi.csv` et `kalman_led_elargi.csv` ont les mêmes colonnes que leurs équivalents de D19.
+
+---
+
+## `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `data/raw/sentinel1/sentinel1_mensuel_elargi.csv` et `data/raw/sentinel1/sentinel1_mensuel_zones.csv` : rétrodiffusion radar Sentinel-1
+
+Une ligne par polygone et par mois, de 2015-01 à 2026-09 : les 23 communes de `communes.geojson`, les 20 donneuses de D15 (`communes_elargi.geojson`) et les 7 polygones des zones de D21 (`anneaux_zones.geojson`). Produits par `python -m src.collect.sentinel1_gee --fin 2026-09` (docs/DECISIONS.md, D35). Source : Copernicus Sentinel-1 GRD (`COPERNICUS/S1_GRD`, signal calibré, débruité et corrigé du relief), mode IW, 10 m, via Google Earth Engine. Pour les communes, la moyenne porte sur la zone éclairée de D2 ; pour les zones, sur tout le polygone. Calcul à 20 m.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants (pour les zones : `zone`, `anneau_1km`, `anneau_2km`, `reste`). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `orbite`, `passage` | entier, texte | | Orbite relative fixe du polygone (celle qui a le plus d'images sur son centre ; celle de Fnideq pour les zones) et son sens (`ASCENDING` ou `DESCENDING`). |
+| `n_images` | entier | images | Nombre d'images de cette orbite dans le mois. |
+| `vv`, `vh` | réel | σ⁰ linéaire (sans unité) | Rétrodiffusion moyenne en polarisation VV et VH : moyenne des images du mois en unités linéaires (10^(dB ÷ 10)), puis moyenne des pixels. Vide si aucune image. |
+| `part_valide` | réel | part (0 à 1) | Part de la surface mesurée qui a une valeur ce mois-là. Un mois compte dans l'analyse si elle vaut au moins 0,5. |
+
+---
+
+## `reports/tables/radar_*.csv` : test du bâti au radar et zones d'activités
+
+Produits par `python -m src.causal.radar` (D35). `radar_did_effets.csv`, `radar_did_placebos.csv` et `radar_did_evenements.csv` ont les colonnes de `bati_did_*.csv` (D21) ; `indicateur` vaut `radar_elargi` (19 donneuses de D15) ou `radar_base` (15 donneuses de D4). `radar_zones_trimestriel.csv` : une ligne par polygone des zones et par trimestre, avec `vv` moyen et `indice` (base 100 = moyenne 2015-2018, sans correction de la saison).
+
+---
+
+## `data/raw/ookla/ookla_fichiers.csv` : les fichiers Ookla téléchargés
+
+Une ligne par trimestre (31, de 2019T1 à 2026T3). Produit par `python -m src.collect.ookla --fin 2026Q3` (docs/DECISIONS.md, D37). Les fichiers Parquet ont été effacés après extraction ; ce fichier permet de vérifier qu'une relance télécharge les mêmes.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `trimestre` | texte | `AAAAQn`. |
+| `url` | texte | Adresse du fichier Parquet (tuiles mobiles). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du fichier téléchargé. |
+
+---
+
+## `data/raw/ookla/ookla_trimestriel_communes.csv` : appareils et tests Speedtest par commune
+
+Une ligne par commune et par trimestre, de 2019T1 à 2026T3 : les 23 communes de `communes.geojson` et les donneuses de D15 qui n'y sont pas. Produit par `python -m src.collect.ookla --fin 2026Q3` (D37). Source : Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, tuiles mobiles de zoom 16 (environ 600 m), licence CC BY-NC-SA 4.0. Une tuile va à la commune GADM qui contient son centre. **2022T1 est presque vide pour la zone** (195 appareils contre environ 3 900 les trimestres voisins) : trou de données d'Ookla.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants ; `statut` de `communes.geojson`, ou `donneuse_elargie`. |
+| `donneuse_d15` | booléen | | Vrai si la commune est une donneuse de D15. |
+| `trimestre` | texte | `AAAAQn` | Trimestre. |
+| `n_tuiles` | entier | tuiles | Tuiles de la commune avec au moins un test ce trimestre. |
+| `tests` | entier | tests | Somme des tests de débit mobile. |
+| `devices` | entier | appareils | Somme, sur les tuiles, des appareils distincts qui ont fait un test (un appareil vu dans deux tuiles compte deux fois). |
+| `avg_d_kbps` | réel | kbit/s | Débit descendant moyen, pondéré par les tests. Vide sans test. |
+
+---
+
+## `reports/tables/presence_ookla_*.csv` : test de présence (Ookla)
+
+Produits par `python -m src.causal.presence` (D37). `presence_ookla_ecarts.csv` : une ligne par mesure (`devices` ou `tests`), groupe de donneuses (`D15` ou `D4`), phase et commune, avec `ecart_log` (moyenne de y sur la phase, moins celle des donneuses), `ecart_pct`, et pour les traitées `rang`, `n_unites`, `p_unilateral`. `presence_ookla_series.csv` : y = ln(appareils) − ln(appareils du même trimestre de 2019), par commune et par trimestre (T1 à T3), donneuses de D15.
+
+---
+
+## `reports/tables/el_jadida_*.csv` : le placebo d'El Jadida (dépôts)
+
+Produits par `python -m src.causal.placebo_el_jadida` (docs/DECISIONS.md, D38). `el_jadida_placebo.csv` : la jumelle d'El Jadida trimestre par trimestre (`observe`, `synthetique`, `ecart`, `ecart_pct`). `el_jadida_croissance.csv` : croissance annuelle moyenne des dépôts de chaque donneuse de D16, en %, de 2014 à 2018 et de 2018 à 2025, et leur différence (`ralentissement`). `el_jadida_guichets.csv` : guichets en juin de chaque année, pour El Jadida, ses localités voisines et le Maroc (`MAROC`). `el_jadida_dar_bouazza.csv` : poids de Dar Bouazza dans la synthétique des dépôts de chaque traitée (D16) et sa part dans le niveau de la synthétique en phase 4, en %.

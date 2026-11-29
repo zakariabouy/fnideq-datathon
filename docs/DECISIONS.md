@@ -60,7 +60,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - la FNH date le lancement de l'opération marocaine contre la contrebande à octobre 2019 ([FNH](https://www.fnh.ma/article/actualite-politique/lutte-contre-la-contrebande-et-maintenant)) ;
   - le passage piéton de Tarajal II est fermé le 9 octobre 2019 (Yabiladi, cité par [BIG Review](https://journals.uvic.ca/index.php/bigreview/article/view/19862/8810)).
 - **Conséquence :** la période pré-traitement va de 2014-01 à 2019-09.
-- **À sourcer avant le rapport :** le mois exact de la fermeture totale de la frontière (Covid). Il est provisoirement fixé à 2020-03 dans `src/config.py`.
+- **À sourcer avant le rapport :** le mois exact de la fermeture totale de la frontière (Covid). Il est provisoirement fixé à 2020-03 dans `src/config.py`. **Fait (D39) :** 13 ou 14 mars 2020.
 
 ## D6 (22/11/2026) : première figure descriptive (mi-parcours)
 
@@ -1376,6 +1376,264 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Martil décroche dès la fin de 2019 :** 1ʳᵉ aux deux tests dans les deux variantes, même sur deux trimestres (−15 %).
 - **M'diq décroche plus tard :** rien de détecté avant la fermeture (7ᵉ et 4ᵉ sur 21, −10 %), puis 2ᵉ et 1ʳᵉ jusqu'en 2022T3 (−22 %). C'est la chronologie de D8 : son écart se creuse surtout avec la fermeture de la frontière.
 - **Conclusion à reprendre dans le rapport :** le doute LED ne touche pas l'existence du décrochage, ni sa date, ni sa significativité ; il touche seulement son ampleur après 2022. On présentera −28 % avant les LED et −42 % sur toute la période.
+
+## D33 (29/11/2026, Zakariae, tâche 30 d'Adam) : Black Marble avec le masque des pixels éclairés, règle fixée avant le calcul (exploratoire)
+
+- **Pourquoi :** avec Black Marble (D18), Fnideq garde la date et l'ampleur du décrochage, mais perd la significativité (5ᵉ et 2ᵉ sur 16). D18 l'attribue « sans doute » à l'absence de masque des pixels éclairés, et annonce ce test. On vérifie maintenant cette explication.
+  - **Exploratoire :** le test est décidé après le résultat de D18. On le dit dans le rapport.
+- **Changement de source, et pourquoi :** les rasters mensuels de D14 (VNP46A3) sont restés sur le poste d'Adam. Earth Engine n'a pas VNP46A3, seulement le produit quotidien VNP46A2 (`NASA/VIIRS/002/VNP46A2`, vérifié le 29/11/2026, de 2012 à octobre 2026). On fabrique donc le composite mensuel nous-mêmes, sans aucun téléchargement :
+  - **bande** `DNB_BRDF_Corrected_NTL` (corrigée de la lune), et non la bande comblée, qui recopie le passé ;
+  - **nuit valide,** comme dans D24 : `Mandatory_Quality_Flag` à 0 ou 1, et bits 6-7 de `QF_Cloud_Mask` à 0 ou 1 ;
+  - **valeur du mois pour un pixel :** la moyenne de ses nuits valides du mois. Un pixel sans aucune nuit valide est vide ce mois-là.
+  - Ce composite diffère de VNP46A3, qui ne garde que les vues proches du nadir. C'est pourquoi on calcule **les deux versions, sans et avec masque, sur la même série** : leur différence isole l'effet du masque.
+- **Le masque de D2 sur la grille de Black Marble :** les deux grilles ont des pixels de même taille (15 secondes d'arc), mais décalés d'un demi-pixel dans les deux sens (vérifié dans Earth Engine). Chaque pixel Black Marble chevauche donc quatre pixels NOAA pour un quart chacun.
+  - **Choix :** chaque pixel Black Marble reçoit la **part de sa surface couverte par des pixels éclairés** de D2 (0, ¼, ½, ¾ ou 1), et sa radiance est pondérée par cette part. C'est le même principe que la pondération des pixels de bord par leur part dans la commune.
+  - **Contrôle technique fait avant le calcul,** sans regarder aucune radiance : sur un rectangle autour de Fnideq, la somme des parts (977,6 pixels) égale le nombre de pixels éclairés NOAA (977,5).
+- **Variables par commune et par mois,** avec les noms de NOAA pour réutiliser l'indice de D7 sans le changer :
+  - `sol_brut` : somme des radiances sur toute la commune, sans masque, comme `sol_bm` de D18 ;
+  - `sol_masque` : somme des radiances positives, pondérées par la part éclairée ;
+  - `part_sans_obs` : part de la surface éclairée sans aucune nuit valide dans le mois ;
+  - `nuits_moy` : nombre moyen de nuits valides par pixel éclairé.
+  - **Filtre de qualité de D2 :** un mois est mis à vide si `part_sans_obs` > 0,5, dans les deux versions. On dira combien de mois sont retirés.
+- **Période :** 2014-01 à 2026-09, comme NOAA. Pas trimestriel, début du traitement en 2019T4, mêmes prédicteurs, deux tests et placebo dans le temps en 2017T4, comme D8, D15 et D18.
+- **Trois spécifications, fixées d'avance :**
+  - **A0, sans masque, 15 donneuses de D4 :** la reprise de D18 sur notre composite ;
+  - **A1, avec masque, 15 donneuses de D4 :** le test de l'explication de D18 ; le p minimum est 1/16 = 0,0625 ;
+  - **B, avec masque, 20 donneuses de D15 :** la spécification de référence ; le p minimum est 1/21 = 0,048.
+- **Lecture fixée d'avance :**
+  - **A1 met Fnideq 1ʳᵉ aux deux tests et A0 non :** le masque explique la perte de significativité de D18.
+  - **A0 et A1 mettent tous deux Fnideq 1ʳᵉ aux deux tests :** ce n'est pas le masque, mais le produit VNP46A3 (composite proche du nadir) qui explique D18.
+  - **A1 ne met pas Fnideq 1ʳᵉ aux deux tests :** même masqué, le traitement NASA ne confirme pas la significativité. La série NOAA masquée reste l'indicateur principal, et on le dira.
+  - **B met Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048) :** le traitement NASA masqué confirme le résultat de référence de D15. Sinon, on donne son rang.
+  - Dans tous les cas, on compare l'écart depuis 2019T4 à NOAA (D15 : −42 %) et à D18, et on donne la corrélation mensuelle de `sol_brut` avec `sol_bm` de D18, pour savoir si notre composite ressemble à VNP46A3.
+  - M'diq et Martil sont présentées de la même façon.
+- **Fichiers :** `src/collect/blackmarble_mensuel_gee.py` → `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv` et `blackmarble_gee_mensuel_elargi.csv` ; `python -m src.indicator.indice --jeu bm_gee`, `bm_gee_brut` et `bm_gee_elargi` → `data/processed/indice_bm_gee*.csv` ; `python -m src.causal.controle_synthetique --indicateur bm_gee_brut`, `bm_gee` et `bm_gee_elargi` → tables `sc_*_bm_gee*.csv` et figures `02_controle_synthetique_fnideq_bm_gee*.png`.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `cfc7734`, poussé sur GitHub avant le calcul).
+
+- **Extraction :** 153 mois, 2014-01 à 2026-09. Aucun commune-mois retiré par le filtre de qualité (`part_sans_obs` vaut au plus 0,02). Chaque pixel éclairé a en médiane 19 nuits valides par mois (au moins 5,5).
+  - Une requête Earth Engine restée sans réponse a bloqué l'extraction sur 2022-03. Ce mois passe ensuite en moins d'une seconde : le script a maintenant un délai maximal de deux minutes par requête, et réessaie. Les mois déjà extraits, gardés en cache, ne changent pas.
+- **Notre composite ressemble à VNP46A3 :** de 2014-01 à 2026-07, la corrélation mensuelle de `sol_brut` avec `sol_bm` (D18) vaut 0,86 pour Fnideq et 0,89 en médiane sur les 23 communes.
+  - Il est un peu plus proche de NOAA que VNP46A3 ne l'est : corrélation médiane des indices avec NOAA de 0,81, contre 0,72.
+
+| Spécification | Donneuses | Fnideq depuis 2019T4 | Fnideq, phase 4 | RMSPE avant de Fnideq | Rangs de Fnideq (p) | M'diq, rangs | Martil, rangs |
+|---|---|---|---|---|---|---|---|
+| D18 : VNP46A3, sans masque | 15 | −26 % | −33 % | 7,2 | 5 et 2 sur 16 | 3 et 2 | 4 et 2 |
+| A0 : notre composite, sans masque | 15 | −32 % | −39 % | 4,4 | 2 et 2 sur 16 (0,125) | 1 et 1 | 1 et 1 |
+| **A1 : avec masque** | 15 | −35 % | −41 % | 4,6 | **1 et 1 sur 16 (0,0625)** | 1 et 1 | 1 et 1 |
+| **B : avec masque** | 20 (D15) | **−34 %** | −42 % | 3,0 | **1 et 1 sur 21 (0,048)** | 2 et 1 | 1 et 1 |
+| NOAA, D15 (référence) | 20 (D15) | −42 % | −49 % | 4,3 | 1 et 1 sur 21 (0,048) | 2 et 1 | 1 et 1 |
+
+Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardisé). D18 s'arrête en 2026T2 (VNP46A3 publié jusqu'en juillet 2026).
+
+- **Selon la lecture fixée d'avance, le masque explique la perte de significativité de D18 :** A1 met Fnideq 1ʳᵉ aux deux tests, A0 la met 2ᵉ aux deux tests.
+- **Mais le masque n'explique pas tout, et la marge est mince :**
+  - **Le composite compte aussi.** Sans masque, Fnideq passe déjà du 5ᵉ au 2ᵉ rang, et sa reproduction d'avant 2019 s'améliore nettement (RMSPE de 4,4 contre 7,2). Or à Fnideq tous les pixels sont éclairés (161 sur 161) : le masque ne change pas sa propre série. La mauvaise reproduction de Fnideq dans D18 venait donc du produit VNP46A3, pas de l'absence de masque.
+  - **Le masque agit par les donneuses.** Il retire le bruit des pixels sombres des communes rurales (à Mirleft, 113 pixels éclairés sur 688), ce qui change la jumelle de Fnideq et les placebos.
+  - **Seule Larache départage A0 et A1.** Dans A0, elle passe devant Fnideq aux deux tests (ratio 9,9 contre 9,4 ; écart standardisé −9,0 contre −8,5). Dans A1, Fnideq repasse devant de peu (10,1 contre 9,9 ; −9,3 contre −8,8). Larache est le placebo le plus fort depuis D11 : sa lumière baisse sans cause connue (Points ouverts).
+- **B : le traitement NASA masqué confirme le résultat de référence de D15.** Fnideq est 1ʳᵉ sur 21 aux deux tests (p = 0,048).
+  - Au test bilatéral, El Mansouria la suit de près, par une **hausse** de sa lumière (ratio 15,0 contre 15,6). Au test unilatéral, l'écart est net : −14,1 pour Fnideq, −10,0 pour Larache, la suivante.
+  - Fnideq y est mieux reproduite avant 2019 qu'avec NOAA (RMSPE de 3,0 contre 4,3).
+- **Ampleur :** −34 % depuis 2019T4 avec Black Marble masqué, contre −42 % avec NOAA. Par phase : −14 % (NOAA : −17 %), −19 % (−29 %), puis −42 % (−49 %). La date et la direction sont les mêmes ; l'ampleur est un peu plus faible avec le traitement NASA.
+- **Placebo dans le temps** (faux choc en 2017T4) : ratio de 1,8 à 1,9 et écart standardisé de −0,8 à −1,2 dans les trois spécifications, contre −8,5 à −14,1 après le vrai choc. Aucun faux effet.
+- **M'diq et Martil** sont 1ʳᵉˢ au test unilatéral dans les trois spécifications ; Martil l'est aussi au test bilatéral.
+- **Conclusion à reprendre dans le rapport :** nettoyé comme NOAA, Black Marble confirme la date, la direction et la significativité du décrochage de Fnideq (1ʳᵉ sur 21), avec une ampleur de −34 %.
+  - La perte de significativité de D18 venait du produit VNP46A3 non masqué : du composite pour la reproduction de Fnideq, du masque pour son classement face aux donneuses. Résultat exploratoire, décidé après D18.
+  - NOAA masqué reste l'indicateur principal ; Black Marble masqué en devient une confirmation complète, et plus seulement de la date et de l'ampleur.
+  - **Reste à faire :** appliquer le même masque à VNP46A3, à partir des rasters de D14 conservés par Adam, pour vérifier que le masque suffit aussi sur le produit NASA lui-même.
+
+## D34 (29/11/2026, Zakariae, tâche 29, suite) : filtre de Kalman avec les donneuses bancaires de tout le pays, règle fixée avant le calcul
+
+- **Pourquoi :** le filtre de Kalman (D19) a été estimé avec les 15 donneuses côtières de D16. D27 a montré que l'ampleur des dépôts dépend du groupe de comparaison (−23 % face aux villes côtières, −8 % face aux villes de tout le pays), et a renvoyé le Kalman à une décision séparée. On le refait avec les donneuses de D27.
+- **Communes :** Fnideq, M'diq, Martil, et les **37 donneuses de D27** (`selection_donneuses_bam.csv`, `retenue` vrai). Tétouan, qui ne servait qu'à la description dans D19, n'est pas reprise.
+- **Lumières des 37 donneuses :** NOAA `VCMSLCFG` avec le masque de D2 et l'indice de D7, extraits comme pour D15 (`viirs_gee.py`), sur les contours GADM des communes rattachées par D27 (`gid_4`).
+  - **Critère fixé d'avance, comme le critère 5 de D15 :** une donneuse n'est gardée que si sa lumière est complète de 2014-01 à 2026-09, sans mois mis à vide par le filtre de qualité de D2. On dira combien en sortent.
+- **Dépôts :** l'indice de D27 (`indice_bam_elargi.csv`), avec ses mois manquants, que le filtre traite sans interpolation comme dans D19.
+- **Le modèle ne change pas :** mêmes équations, mêmes paramètres communs estimés par la somme des vraisemblances des donneuses, chaque donneuse estimée sans elle-même, trois points de départ, même départ connu.
+- **Les trois usages de D19, avec ces donneuses :**
+  1. l'indice d'activité filtré ;
+  2. le contrôle synthétique sur cet indice, avec les règles de D8 et D11 (début en 2019T4, deux tests, placebo dans le temps en 2017T4). Le p minimum est 1/38 ≈ 0,026 ;
+  3. le test de la piste LED : variation de la composante propre à la lumière entre l'avant (2014-01 → 2019-09) et la réouverture (2022-05 → 2026-06), rang des traitées parmi les 37 donneuses.
+- **Lecture fixée d'avance :**
+  - **Contrôle synthétique :** Fnideq, Martil ou M'diq avec un p ≤ 0,05 au test unilatéral (le critère de D27) : le décrochage de l'activité fusionnée est significatif face à des villes de tout le pays. Sinon, on donne le rang, et l'ampleur fusionnée se lira comme une fourchette entre D19 et D34.
+  - **Ampleur :** on la compare à D19 (Fnideq −35 %, Martil −26 % en phase 4), et on dit si elle change nettement, avec les poids des donneuses.
+  - **Test LED :** si la composante propre à la lumière des traitées baisse plus que celle de presque toutes les villes du pays (rang 1 ou 2 sur 38), la dérive lumière / dépôts de la zone de Tétouan (D19) est propre à la zone. Sinon, elle est courante dans le pays (passage aux LED généralisé, croissance nominale des dépôts), et ne dit rien de particulier sur la zone.
+  - Si une estimation ne converge pas, ou donne un ρ collé à 0 ou à 1, on le signale, et toutes les communes restent dans l'analyse.
+- **Limites :** celles de D19, et celles de D27 : les villes de l'intérieur ont d'autres moteurs économiques. On gagne en puissance de test, on perd en ressemblance.
+- **Fichiers :**
+  - `src/collect/contours_donneuses_bam.py` → `data/processed/communes_bam_elargi.geojson` (gitignoré, licence GADM) ;
+  - `python -m src.collect.viirs_gee --jeu bam --fin 2026-09` → `data/raw/viirs/viirs_mensuel_bam.csv` ; `python -m src.indicator.indice --jeu bam` → `data/processed/indice_mensuel_bam.csv` ;
+  - `python -m src.indicator.kalman --jeu elargi` → `data/processed/indice_kalman_elargi.csv`, `reports/tables/kalman_parametres_elargi.csv`, `kalman_led_elargi.csv`, figure `06_kalman_fnideq_mdiq_elargi.png` ;
+  - `python -m src.causal.controle_synthetique --indicateur kalman_elargi` → tables `sc_*_kalman_elargi.csv` et figure `02_controle_synthetique_fnideq_kalman_elargi.png`.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `5744f1a`, poussé sur GitHub avant le calcul).
+
+- **Contrôle du code :** relancé sans option, le filtre redonne D19 à l'identique (`indice_kalman.csv`, tables et figure 06 inchangés).
+- **Critère fixé d'avance : une donneuse sort, Tan Tan.** Son contour GADM ne contient aucun pixel éclairé du masque de D2 (`n_pix_eclaires` = 0), alors que sa radiance brute est positive : l'indice de D7 n'y est pas défini, ses 153 mois sont vides. Cause non examinée. Il reste **36 donneuses** : le p minimum devient 1/37 ≈ 0,027.
+- **Paramètres :** les 37 estimations convergent, sans ρ collé à une borne (ρ de 0,975 à 0,984), et elles sont stables d'une donneuse retirée à l'autre.
+  - Avec toutes les donneuses : ρ = 0,978, λ = 1,39 (D19 : 2,2). Le bruit de mesure des dépôts est plus grand qu'avec les villes côtières (variance de 2,3 contre 0,4) : les dépôts des villes de l'intérieur suivent moins bien la lumière.
+- **Contrôle synthétique sur l'activité filtrée** (36 donneuses, p minimum 0,027) :
+
+  | Commune | RMSPE avant | Depuis 2019T4 | Phase 2 / 3 / 4 | D19, phase 4 | Rang bilatéral (p) | Rang unilatéral (p) |
+  |---|---|---|---|---|---|---|
+  | **Fnideq** | 2,3 | **−20 %** | −9 % / −14 % / **−22 %** | −35 % | 7 sur 37 (0,19) | **1 sur 37 (0,027)** |
+  | **M'diq** | 1,6 | −11 % | −3 % / −11 % / −12 % | −20 % | 7 sur 37 (0,19) | **1 sur 37 (0,027)** |
+  | Martil | 1,9 | −9 % | −7 % / −8 % / −10 % | −26 % | 8 sur 37 (0,22) | 2 sur 37 (0,054) |
+
+  - **Au test bilatéral, les six placebos classés devant Fnideq sont tous en hausse** (Harhoura, Aïn Harrouda, Ben Guerir, Skhirate, Biougra, Bouznika : écarts standardisés de +7 à +16). Aucune donneuse n'a une baisse plus marquée que Fnideq, relativement à sa reproduction d'avant 2019. La suivante est Oulad Teima (−9,6 contre −11,0).
+  - Sur la figure, quelques donneuses descendent plus bas que Fnideq après 2024, en points d'indice. Leur reproduction d'avant 2019 est moins bonne : leur écart standardisé reste plus faible.
+  - **Placebo dans le temps** (faux choc en 2017T4) : ratio de 4,9 et écart standardisé de −3,7, contre −11,0 après le vrai choc. Il n'est pas nul, comme dans D19 (−2,7) et D16 : à garder en tête.
+  - **Fnideq synthétique :** Sefrou (24 %), Targuist (23 %), Asilah (20 %), Midelt (20 %), Aïn Taoujdate (14 %).
+- **Test de la piste LED :** la composante propre à la lumière baisse de 68 points de log à Martil et de 58 à M'diq, les deux plus fortes baisses sur 37. Fnideq (−49) est 2ᵉ, derrière Essaouira (−52).
+  - L'activité lissée de Fnideq est celle qui progresse le moins entre l'avant et la réouverture (+8 points de log, 1ʳᵉ sur 37).
+- **Selon la lecture fixée d'avance :**
+  - **le décrochage de l'activité fusionnée est significatif face à des villes de tout le pays pour Fnideq et M'diq** (p = 0,027 au test unilatéral). Martil est 2ᵉ (p = 0,054) ;
+  - **l'ampleur change nettement :** en phase 4, Fnideq passe de −35 % (D19) à −22 %, M'diq de −20 % à −12 %, Martil de −26 % à −10 %. L'ampleur fusionnée de Fnideq se lit donc comme une fourchette, **−22 % à −35 % depuis la réouverture** ;
+  - **la dérive lumière / dépôts est propre à la zone de Tétouan :** les trois traitées sont aux rangs 1 ou 2 sur 37. Elle n'est pas un trait courant des villes du pays. Le test ne dit toujours pas si elle vient des LED, des dépôts des MRE ou d'une économie peu bancarisée (D19).
+- **Conclusion à reprendre dans le rapport :**
+  - **Avec deux mesures et des villes de tout le pays, Fnideq reste la commune qui décroche le plus nettement** (1ʳᵉ sur 37 au test unilatéral), avec une ampleur plus faible qu'avec les villes côtières.
+  - **Martil** ne décroche nettement que face aux villes côtières : son résultat dépend du groupe de comparaison, comme pour ses dépôts (D27).
+  - L'ordre de grandeur de l'activité perdue par Fnideq depuis la réouverture va de −22 % (Kalman national) à −35 % (Kalman côtier). L'équivalent PIB de la lumière (−13 % à −20 %, D29) et les dépôts (−8 % à −23 %, D16 et D27) sont du même ordre.
+
+## D35 (29/11/2026, Zakariae, tâche 11 d'Adam) : le radar Sentinel-1, une mesure du bâti sans rapport avec l'éclairage, règle fixée avant le calcul
+
+- **Pourquoi :** le radar envoie son propre signal et mesure ce qui revient (la « rétrodiffusion »). Les murs et le sol forment des coins qui renvoient beaucoup de signal : plus une zone est bâtie et dense, plus la rétrodiffusion est forte. Le radar voit de nuit comme de jour et à travers les nuages, et il ne dépend ni de l'éclairage public ni des LED.
+  - Il mesure, comme Dynamic World (D21), un **stock** (le bâti), pas une activité. Il sert de contrôle indépendant de D21, qui dépend d'images optiques et de nuages.
+- **Données :** `COPERNICUS/S1_GRD` dans Earth Engine (vérifié le 29/11/2026). Le signal y est déjà calibré, débruité et corrigé du relief. On garde le mode IW, la polarisation VV, la résolution de 10 m. Images de 2015-01 à 2026-09 (une seule image en 2014).
+  - **Orbite fixe par polygone :** l'angle de visée change la rétrodiffusion, et la panne de Sentinel-1B (décembre 2021) a changé les passages disponibles. Pour chaque polygone, on garde l'**orbite relative qui a le plus d'images** sur la période, choisie à partir du seul nombre d'images, sans regarder les valeurs. Elle reste la même tous les mois.
+  - Constaté avant le calcul, sur le nombre d'images seulement : à Fnideq, trois orbites ont des images chaque année depuis 2015, environ 2 par mois en 2015 et en 2022-2024, environ 5 par mois les autres années. Ces variations viennent des satellites en service et touchent toutes les communes.
+- **Valeur du mois pour un pixel :** la moyenne des images du mois, en unités linéaires (10^(dB ÷ 10)), pas en décibels.
+- **Valeur de la commune :** la moyenne des pixels de la **zone éclairée de D2**, la même que pour les lumières. On ne mesure donc pas les champs, dont la rétrodiffusion suit l'humidité du sol et la végétation. Calcul à 20 m de résolution, pour la rapidité.
+  - Un mois est mis à vide s'il n'a aucune image, ou si moins de la moitié de la zone éclairée a une valeur.
+- **Indice et test, ceux de D21 (partie A), sans autre changement :**
+  - indice de D7 : 100 × valeur du mois ÷ moyenne du même mois calendaire en **2015-2018** (mois valides seulement) ;
+  - trimestre : moyenne des mois valides (au moins un) ; panel cylindré : une donneuse à qui il manque un trimestre est retirée, et le script le dit ;
+  - DiD, étude d'événement et test par permutation de D17 (`src.causal.did`), unilatéral : le choc prédit une construction plus lente (β < 0) ;
+  - deux groupes de donneuses : les **20 de D15** (référence) et les 15 de D4 (variante).
+- **Lecture fixée d'avance, celle de D21 :**
+  - **β de Fnideq négatif avec p ≤ 0,05 :** Fnideq a moins construit que ses donneuses après 2019, d'après une mesure qui ne doit rien à l'éclairage.
+  - **Sinon :** pas de décrochage détectable du bâti au radar. Ce n'est pas une preuve que la baisse de la lumière vient des LED : l'activité par bâtiment peut avoir baissé (locaux vides).
+  - On compare le résultat à D21 (Dynamic World : −11 %, 2ᵉ sur 20, p = 0,10). M'diq et Martil sont présentées de la même façon.
+- **Partie descriptive, sans test :** la même valeur mensuelle sur les polygones de D21 (ZAEF, Haidara, leurs anneaux de 0-1 km et 1-2 km, reste de Fnideq), **sur tout le polygone**, avec l'orbite de Fnideq. Elle dit quand les zones se sont construites, comme D21 (partie B). Le contour de Haidara n'est pas validé : ses valeurs restent provisoires.
+- **Limites :** la rétrodiffusion bouge aussi avec l'humidité des surfaces (pluie) et l'orientation des rues ; la correction par le même mois calendaire de 2015-2018 retire la saison, pas une année particulièrement humide dans une seule région. VH est extraite aussi, mais n'est pas testée.
+- **Fichiers :** `src/collect/sentinel1_gee.py` → `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `sentinel1_mensuel_elargi.csv` et `sentinel1_mensuel_zones.csv` ; `src/causal/radar.py` → tables `reports/tables/radar_did_*.csv`, `radar_zones_trimestriel.csv` et figure `reports/figures/18_radar_etude_evenement_fnideq.png`.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `f2b658e`, poussé sur GitHub avant le calcul).
+
+- **Extraction :** 2015-01 à 2026-09, 39 polygones. Environ un mois sans image par polygone, surtout au début de 2015 (un seul satellite). Fnideq est suivie par l'orbite 74 (ascendante). Quelques erreurs passagères d'Earth Engine (« trop de calculs simultanés ») ont toutes réussi au nouvel essai.
+- **Panel :** El Ouatia sort par la règle du panel cylindré (45 trimestres sur 47), comme elle était déjà fragile en D21. Restent **19 donneuses de D15** (p minimum 1/20 = 0,05) et 15 de D4.
+
+| Commune | β après 2019T4, 19 donneuses de D15 | Rang (p) | β, 15 donneuses de D4 | Rang (p) | Pente d'avant (% par an, rang) |
+|---|---|---|---|---|---|
+| **Fnideq** | **−3,7 %** (IC indicatif −7,3 à −0,1) | 8 sur 20 (0,40) | −1,2 % | 9 sur 16 (0,56) | +0,7 (16ᵉ sur 20) |
+| M'diq | −1,0 % | 11 sur 20 (0,55) | +1,6 % | 11 sur 16 (0,69) | +0,8 (14ᵉ) |
+| Martil | +13,0 % | 19 sur 20 (0,95) | +16,0 % | 15 sur 16 (0,94) | +4,6 (1ʳᵉ) |
+
+- **Par phase, Fnideq (donneuses de D15) :** −6 % (fin de la contrebande), −2 % (frontière fermée), −4 % (réouverture).
+- **Selon la lecture fixée d'avance : pas de décrochage détectable du bâti au radar.** Fnideq est 8ᵉ sur 20. Ce n'est pas une preuve que la baisse de la lumière vient des LED : l'activité par bâtiment peut avoir baissé (locaux vides).
+  - **Le radar confirme D21** (Dynamic World : −11 %, 2ᵉ sur 20, p = 0,10), avec un écart encore plus faible. Fnideq construisait déjà lentement avant 2019 (pente d'avant 16ᵉ sur 20).
+  - **Martil** construit plus vite que ses donneuses, avant comme après 2019 (pente d'avant 1ʳᵉ sur 20) : son β positif prolonge cette tendance, ce n'est pas un effet du choc.
+- **Zones d'activités (descriptif, indice annuel, base 100 = 2015-2018) :**
+
+  | Polygone | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+  |---|---|---|---|---|---|---|---|
+  | **ZAEF** | 92 | 97 | **222** | **465** | 495 | 465 | 448 |
+  | **Haidara** (contour non validé) | 89 | 106 | 113 | **144** | **193** | **314** | 323 |
+  | Anneaux de 0 à 2 km (4 polygones) | 89 à 92 | 95 à 99 | 96 à 106 | 90 à 95 | 92 à 96 | 91 à 94 | 95 à 100 |
+  | Reste de Fnideq | 90 | 94 | 97 | 92 | 93 | 91 | 95 |
+
+  - **La ZAEF se construit en 2021-2022, Haidara de 2022 à 2024** : le radar date les chantiers comme Dynamic World (D21, B), avec un signal beaucoup plus net (×4,6 pour la ZAEF).
+  - **Leurs abords ne bougent pas :** les anneaux de 0 à 2 km restent au niveau du reste de Fnideq. Il n'y a pas de construction autour des zones, comme en D21.
+  - **En 2026, tous les polygones montent** (104 à 116) : l'année est partielle (janvier à septembre, sans correction de la saison dans ce tableau) et Sentinel-1C est en service. À ne pas lire comme une construction.
+- **Conclusion à reprendre dans le rapport :** une mesure qui ne doit rien à l'éclairage ni aux nuages confirme deux constats de D21. Le bâti de Fnideq n'a pas décroché en 2019 : la ville n'a pas été « démolie », c'est son activité qui a baissé. Les zones d'activités ont bien été construites, mais rien ne s'est construit autour d'elles (H3 dans sa version faible).
+
+## D36 (29/11/2026, Zakariae, tâche 20 de Mouad) : le scraping d'annonces promis dans la candidature n'est pas fait, et pourquoi
+
+- **Ce qui était promis :** la candidature annonçait un « scraping d'annonces commerciales et d'emploi » (CLAUDE.md, § 10), en comptes agrégés par ville, pour décrire la situation actuelle. On s'en écarte ; cette décision dit pourquoi.
+- **Les conditions des sites l'interdisent ou le bloquent** (vérifié le 29/11/2026, avant toute collecte ; aucune annonce n'a été collectée) :
+  - **Avito** (locaux, emplois) : son `robots.txt` ne vise pas les robots en général, mais la page « Propriétés intellectuelles » de ses conditions interdit de reproduire ou copier « l'un quelconque des éléments du site », base de données comprise, sans autorisation préalable ([aide.avito.ma, Propriétés intellectuelles, mise à jour du 17/10/2023](https://aide.avito.ma/proprietes-intellectuelles/)).
+  - **Mubawab** (immobilier) : ses conditions interdisent les logiciels destinés à extraire « tout ou partie du Site Internet » et l'extraction de ses bases de données ([mubawab.ma, Conditions d'utilisation](https://www.mubawab.ma/fr/privacy)).
+  - **Rekrute** (emplois) : son `robots.txt` interdit la page des offres (`/offres.html`) aux robots, Claude compris ([rekrute.com/robots.txt](https://www.rekrute.com/robots.txt)).
+  - **Emploi.ma** (emplois) : une vérification Cloudflare bloque les robots. On ne la contourne pas.
+  - Demander l'accord d'Avito prendrait plus de temps qu'il n'en reste avant le gel du 1er décembre.
+- **Piste de remplacement testée, et écartée : OpenStreetMap** (licence ODbL, qui autorise l'extraction).
+  - Requêtes Overpass du 29/11/2026, sur un rectangle autour de Fnideq (35,82° N à 35,87° N, 5,37° O à 5,33° O) : **22 commerces, cafés-restaurants et hébergements** cartographiés aujourd'hui, et **1 commerce** au 1er janvier 2019, pour une ville de 77 250 habitants (RGPH 2024).
+  - Ces comptes mesurent le travail des cartographes bénévoles, pas l'activité commerciale : ils ne peuvent pas remplacer les annonces. L'API ohsome (historique d'OSM) était en panne ce soir-là ; elle n'aurait pas changé ce constat.
+- **Conséquence pour le rapport et le pitch :** on le dit tel quel. La « situation actuelle » repose sur les sources qui le permettent : les lumières jusqu'en septembre 2026, les dépôts jusqu'en juin 2026, le radar et le bâti jusqu'en 2026. Ookla (tâche 25, licence CC BY-NC-SA 4.0) reste une piste de présence, de 2019T1 à 2026T3.
+
+## D37 (29/11/2026, Zakariae, tâche 25 de Mouad) : la présence mesurée par Ookla, règle fixée avant le calcul
+
+- **Pourquoi :** Ookla publie, chaque trimestre, le nombre de tests de débit mobile (application Speedtest) et le nombre d'appareils distincts qui les ont faits, par tuile d'environ 600 m. Le nombre d'appareils est un indicateur de **présence** (habitants et visiteurs), sans rapport avec l'éclairage ni avec les banques. C'est la seule source de présence non conventionnelle dont la licence permet l'usage (D36).
+- **Données :** Ookla Open Data, « Speedtest by Ookla Global Fixed and Mobile Network Performance Maps », tuiles **mobiles**, 2019T1 à 2026T3 (31 fichiers Parquet, `ookla-open-data.s3.amazonaws.com`, licence CC BY-NC-SA 4.0). Téléchargement accepté par Zakariae le 29/11/2026 (environ 5 Go). Chaque fichier est effacé après extraction des tuiles du nord et du littoral du Maroc ; on garde la source, la taille et l'empreinte de chaque fichier.
+- **Tuile → commune :** une tuile va à la commune GADM qui contient son centre. Communes : les traitées et les donneuses de D15 et de D4.
+- **Mesure :** pour chaque commune et chaque trimestre, la somme des appareils (`devices`) de ses tuiles. Variante : la somme des tests (`tests`).
+- **Point faible, dit d'avance :** Ookla commence en 2019T1. Il n'y a que **trois trimestres avant le choc**, et aucun quatrième trimestre avant octobre 2019. On ne peut donc ni faire un contrôle synthétique, ni vérifier une tendance d'avant.
+- **Statistique :** pour chaque trimestre T1 à T3 à partir de 2020, y = ln(appareils du trimestre) − ln(appareils du même trimestre de 2019). La saison et le niveau propre à chaque commune s'annulent ainsi. Les quatrièmes trimestres sont écartés (pas de référence en 2019).
+  - **Écart de phase** d'une commune = moyenne de y sur la phase, moins la moyenne des donneuses. Phase 3 (frontière fermée) : 2020T2 à 2022T1 ; **phase 4 (réouverture et zones) : 2022T2 à 2026T3, la statistique principale**.
+  - **Test par permutation**, unilatéral (moins de présence) : chaque donneuse est traitée à tort face aux autres ; p = rang ÷ (nombre de donneuses + 1). Donneuses de D15 (référence) et de D4 (variante).
+  - Une commune sans appareil un trimestre donné (log impossible) sort du panel, et le script le dit.
+- **Lecture fixée d'avance :**
+  - **Écart de phase 4 de Fnideq négatif avec p ≤ 0,05 :** depuis la réouverture, la présence à Fnideq a moins progressé qu'ailleurs par rapport à 2019. C'est un troisième indice, après la lumière et les dépôts, sans rapport avec eux.
+  - **Sinon :** pas de différence de présence détectable. On le dira. La population de Fnideq est stable entre 2014 et 2024 (D23), et l'activité peut baisser sans que la présence baisse.
+  - M'diq et Martil sont présentées de la même façon.
+- **Limites :** les utilisateurs de Speedtest ne sont pas un échantillon représentatif ; leur nombre dépend de la popularité de l'application. Les tuiles de Fnideq proches de la frontière peuvent capter des appareils de Sebta. 2019T1 à T3 est déjà l'année des quotas de la contrebande (D31).
+- **Fichiers :** `src/collect/ookla.py` → `data/raw/ookla/ookla_fichiers.csv` et `ookla_trimestriel_communes.csv` ; `src/causal/presence.py` → `reports/tables/presence_ookla_*.csv` et `reports/figures/19_presence_ookla.png`.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `c616793`, poussé sur GitHub avant le calcul).
+
+- **Téléchargement :** 31 fichiers, 6,05 Go, 2019T1 à 2026T3, effacés après extraction (adresses, tailles et empreintes dans `ookla_fichiers.csv`). Lecture avec `pyarrow`, ajouté à `requirements.txt`.
+- **Volumes faibles :** Fnideq compte 42 appareils en 2019T1, 50 en 2019T2 et 143 en 2019T3 ; M'diq 47 à 300, Martil 120 à 491. Le bruit d'échantillonnage est donc fort.
+- **Trou de données en 2022T1, constaté après l'extraction :** ce trimestre, nos communes n'ont que 165 tuiles et 195 appareils, contre environ 1 100 tuiles et 3 900 appareils les trimestres voisins, alors que le fichier mondial a une taille normale (191 Mo). Le creux touche toutes les communes. Il n'entre pas dans la statistique principale (la phase 4 commence en 2022T2), mais il fait sortir Sidi Bouknadel selon la règle (aucun appareil ce trimestre-là).
+- **Panel :** sortent Azemmour, Mehdia et Sidi Bouknadel (donneuses de D15) ; Azemmour, Mehdia, Mirleft et Moulay Bousselham (D4). Restent **17 donneuses de D15** (p minimum 1/18 ≈ 0,056) et 11 de D4.
+
+| Commune | Phase 4 (réouverture), appareils, D15 | Rang (p) | Phase 3 (fermeture), appareils, D15 | Rang (p) | Phase 4, appareils, D4 | Phase 4, tests, D15 |
+|---|---|---|---|---|---|---|
+| **Fnideq** | **+1 %** | 11 sur 18 (0,61) | −1 % | 8 sur 18 (0,44) | +9 % (8 sur 12) | +7 % (11 sur 18) |
+| M'diq | +6 % | 12 sur 18 (0,67) | −11 % | 7 sur 18 (0,39) | +15 % (8 sur 12) | +51 % (14 sur 18) |
+| Martil | −2 % | 10 sur 18 (0,56) | −29 % | 3 sur 18 (0,17) | +6 % (8 sur 12) | +5 % (11 sur 18) |
+
+- **Selon la lecture fixée d'avance : pas de différence de présence détectable.** Depuis la réouverture, le nombre d'appareils à Fnideq a progressé comme chez les donneuses par rapport à 2019 (+1 %, 11ᵉ sur 18). Il en va de même pour M'diq et Martil, avec les deux groupes de donneuses et avec les tests.
+  - Pendant la fermeture, Martil est la plus basse des trois (−29 %, 3ᵉ sur 18, non significatif), sans doute l'été sans opération Marhaba ni touristes espagnols.
+- **Ce que ce résultat ajoute :** les habitants et les visiteurs sont toujours là. C'est cohérent avec la population stable du RGPH (D23, −0,2 % entre 2014 et 2024) et avec le bâti qui ne décroche pas (D21, D35). **Ce qui a baissé, c'est l'activité** (lumière, dépôts), pas la présence.
+- **À garder en tête :** trois trimestres seulement avant le choc, de petits nombres d'appareils, un échantillon d'utilisateurs de Speedtest non représentatif. Ce test ne voit qu'une baisse de présence assez forte.
+
+## D38 (29/11/2026, Zakariae, tâche 8) : pourquoi El Jadida est le placebo le plus fort des dépôts (analyse descriptive)
+
+- **Pourquoi :** dans le contrôle synthétique des dépôts (D16), une seule donneuse passait devant Fnideq et Martil : El Jadida (ratio 33,6, écart standardisé −28,1). D16 notait « à examiner ». Analyse descriptive, sans test ni règle préalable. Script : `python -m src.causal.placebo_el_jadida`.
+- **Trois explications vérifiées :**
+  - **Un reclassement d'agences ? Non.** El Jadida perd 18 guichets entre juin 2019 et juin 2026 (de 96 à 78 puis 79), soit −18 % : c'est la même baisse que tout le Maroc (de 6 187 à 5 093, −18 %), et qu'Azemmour (de 14 à 10). Les localités voisines (Azemmour, Bir Jdid, Sidi Bennour, Sidi Smail, Loualidia, Jorf) ne gagnent ni agences ni dépôts de façon brutale. C'est la rationalisation des réseaux bancaires, pas un transfert.
+  - **Un choc d'activité à El Jadida ? Non.** Sa lumière ne baisse pas face à ses donneuses : écart standardisé de +0,25, 15ᵉ sur 20 au test unilatéral (D15).
+  - **Une jumelle mal choisie ? Oui, en grande partie.** Avant 2019, les dépôts d'El Jadida croissent vite (8,7 % par an de 2014 à 2018). Pour la reproduire, le contrôle synthétique prend **Bouznika (61 %) et Dar Bouazza (39 %)**, deux villes de l'axe Casablanca-Rabat. Après 2018, leurs dépôts accélèrent (Bouznika de 4,6 % à 8,5 % par an, Dar Bouazza de 14,2 % à 15,8 %), avec la croissance des banlieues. Ceux d'El Jadida ralentissent (5,1 % par an), le 2ᵉ plus fort ralentissement des 15 donneuses après Lqliaa.
+  - L'écart s'ouvre en 2021 (−16 %) et atteint −42 % en 2026T2. Il mêle un vrai ralentissement d'El Jadida et une jumelle qui suit le boom des banlieues.
+- **Le même biais touche les traitées dans D16 :** Dar Bouazza, dont l'indice des dépôts a plus que triplé depuis 2014, pèse :
+
+  | Commune | Poids de Dar Bouazza | Part de Dar Bouazza dans le niveau de la synthétique, phase 4 |
+  |---|---|---|
+  | Fnideq | 14 % | 27 % |
+  | M'diq | 16 % | 28 % |
+  | **Martil** | **66 %** | **78 %** |
+
+  - **L'écart des dépôts de Martil en D16 (−28 %) vient donc surtout du boom de Dar Bouazza.** C'est pourquoi il fond face aux villes de tout le pays (−5 %, D27) et dans le Kalman national (−10 %, D34).
+  - Pour Fnideq, l'effet est plus limité, mais il gonfle aussi l'écart de D16 (−23 %), qui tombe à −8 % en D27.
+- **Les lumières ne sont pas concernées de la même façon :** la Fnideq synthétique des lumières (D15) repose sur Aïn Harrouda, autre ville de la périphérie de Casablanca, mais sans elle l'écart de phase 4 reste de −49 % et Fnideq reste 1ʳᵉ au test unilatéral (D28).
+- **Conclusion à reprendre dans le rapport :** le placebo d'El Jadida n'est pas un choc caché. Il révèle une limite des donneuses côtières pour les dépôts : les villes de la périphérie de Casablanca et de Rabat ont connu un boom bancaire après 2019, et une jumelle qui les utilise surestime la trajectoire attendue. C'est une raison de plus de donner l'ampleur des dépôts en fourchette (−8 % à −23 % pour Fnideq) et de ne pas retenir l'écart des dépôts de Martil en D16.
+
+## D39 (29/11/2026, Zakariae) : les dates de la chronologie, sourcées ; la zone d'activités accueille ses commerçants en février 2022, son activité démarre en avril
+
+- **Pourquoi :** le rapport et les slides citaient trois dates sans source (fermeture de 2020, zone d'activités, réouverture). D5 demandait déjà de sourcer la fermeture avant le rapport. Les pages ci-dessous ont été ouvertes et lues le 29/11/2026.
+- **Fermeture totale de la frontière : 13 ou 14 mars 2020.** Un article de la revue *e-RIPS* donne les deux dates ([e-RIPS](https://revistascientificas.us.es/index.php/erips/article/download/21163/20197/97045), déjà cité en D24). Médias24 écrit que les points de passage de Sebta et Melilla « avaient été fermés lors de la première vague de la pandémie de coronavirus en mars 2020 » ([Médias24, 17/05/2022](https://medias24.com/2022/05/17/en-video-reouverture-du-point-de-passage-de-sebta/)). `DATE_FERMETURE_FRONTIERE` reste à 2020-03.
+- **Réouverture : nuit du 16 au 17 mai 2022,** aux personnes et aux travailleurs reconnus, « et non les marchandises » ([Médias24, 17/05/2022](https://medias24.com/2022/05/17/en-video-reouverture-du-point-de-passage-de-sebta/)). `DATE_REOUVERTURE` reste à 2022-05.
+- **Zone d'activités économiques de Fnideq (ZAEF) : deux étapes, février et avril 2022.**
+  - Ce samedi-là, la ZAEF accueille ses 53 premiers commerçants, choisis après un appel à manifestation d'intérêt lancé en juin 2021 ([MAP, via Médias24, 13/02/2022](https://medias24.com/2022/02/13/les-premiers-commercants-accueillis-a-la-nouvelle-zone-dactivites-economiques-de-fnideq/)).
+  - Tanger Med, qui gère la zone, le confirme dans une actualité datée du **5 avril 2022** : 10 ha et 76 entrepôts en première phase, 95 ha à terme ([Tanger Med, 05/04/2022](https://www.tangermed.ma/en/launch-of-the-new-fnideq-economic-activity-zone/)).
+  - La douane (ADII) date le **démarrage** de la zone d'avril 2022 : « plus de 1.000 opérations d'importation depuis le démarrage de cette zone en avril 2022 », et 55 sociétés installées à fin décembre 2023 (plan stratégique 2024-2028 de l'ADII, cité par [Le360, A. Khattabi, 27/08/2024](https://fr.le360.ma/economie/fermeture-de-bab-sebta-et-de-bab-mellilia-a-la-contrebande-la-douane-fait-le-bilan_W4L7IWMEV5A4LAZCQR4O6VOLFM/)). Le « avril 2022 » du dossier projet n'était donc pas faux : il date le début des opérations, pas l'entrée des commerçants.
+  - **Choix :** le trait des figures et la chronologie retiennent le 12 février 2022, première date documentée de la zone en service ; le rapport et les slides citent aussi le démarrage d'avril. Les deux dates précèdent la réouverture de mai 2022 de trois mois au plus : la conclusion de D21 (effets de la zone et de la réouverture confondus) ne change pas.
+  - **Objectif annoncé :** « plus de 1.000 emplois stables et directs, et environ 2.000 emplois indirects » (même dépêche MAP). Un chiffre à suivre, que nos données ne mesurent pas.
+- **Ce qui change :** aucun résultat.
+  - `DATE_ZAE` (2022-04 → 2022-02) ne sert qu'au trait vertical des figures 01 et 02 ; aucune estimation ne l'utilise. La phase 4 commence à la réouverture (mai 2022), comme en D8.
+  - Le trait est réétiqueté « Zone d'activités (février 2022) » ; la fin de la bande « Frontière fermée » marque la réouverture. Les figures 01 et 02 de référence (`02_controle_synthetique_fnideq_elargi.png`) sont régénérées ; les autres variantes de la figure 02 gardent l'ancien trait (avril 2022) jusqu'à leur prochain calcul.
+  - D21 écrivait que le bâti de la ZAEF apparaît fin 2021, « avant la création officielle d'avril 2022 » : il apparaît en fait juste avant l'accueil des commerçants de février 2022, ce qui est cohérent avec un chantier achevé à ce moment-là.
+  - Le tableau de bord, le rapport et les slides prennent ces dates et ces sources.
 
 ## Points ouverts
 

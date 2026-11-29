@@ -263,11 +263,83 @@ python -m src.causal.controle_synthetique --donneuses elargies --fin 2020Q1
 
 Sorties : `reports/tables/sc_*_elargi_fin-2022T3.csv`, `sc_*_elargi_fin-2020T1.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
 
+**21. Black Marble avec le masque des pixels éclairés** (voir `docs/DECISIONS.md`, D33). Demande Earth Engine et l'étape 5 (masque de D2, donneuses de D15). L'extraction fabrique le composite mensuel à partir du produit quotidien, sans téléchargement (une dizaine de minutes) ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.blackmarble_mensuel_gee --project fnideq-datathon --fin 2026-09
+python -m src.indicator.indice --jeu bm_gee
+python -m src.indicator.indice --jeu bm_gee_brut
+python -m src.indicator.indice --jeu bm_gee_elargi
+python -m src.causal.controle_synthetique --indicateur bm_gee_brut
+python -m src.causal.controle_synthetique --indicateur bm_gee
+python -m src.causal.controle_synthetique --indicateur bm_gee_elargi
+```
+
+Sorties : `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv`, `blackmarble_gee_mensuel_elargi.csv`, `data/processed/indice_bm_gee.csv`, `indice_bm_gee_brut.csv`, `indice_bm_gee_elargi.csv`, `reports/tables/sc_*_bm_gee*.csv` et les figures `02_controle_synthetique_fnideq_bm_gee*.png`.
+
+**22. Filtre de Kalman avec les donneuses bancaires de tout le pays** (voir `docs/DECISIONS.md`, D34). Demande Earth Engine, GADM (étape 1) et l'étape 15 (donneuses de D27). Le filtre prend une dizaine de minutes, le contrôle synthétique avec 37 donneuses environ une heure :
+
+```powershell
+python -m src.collect.contours_donneuses_bam
+python -m src.collect.viirs_gee --project fnideq-datathon --jeu bam --fin 2026-09
+python -m src.indicator.indice --jeu bam
+python -m src.indicator.kalman --jeu elargi
+python -m src.causal.controle_synthetique --indicateur kalman_elargi
+```
+
+Sorties : `data/raw/viirs/viirs_mensuel_bam.csv`, `data/processed/indice_mensuel_bam.csv`, `indice_kalman_elargi.csv`, `reports/tables/kalman_parametres_elargi.csv`, `kalman_led_elargi.csv`, `sc_*_kalman_elargi.csv`, et les figures `06_kalman_fnideq_mdiq_elargi.png` et `02_controle_synthetique_fnideq_kalman_elargi.png`.
+
+**23. Radar Sentinel-1 : le bâti, sans rapport avec l'éclairage** (voir `docs/DECISIONS.md`, D35). Demande Earth Engine, l'étape 5 (masque de D2, donneuses de D15) et les contours des zones de l'étape 9. L'extraction prend une quinzaine de minutes ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.sentinel1_gee --project fnideq-datathon --fin 2026-09
+python -m src.causal.radar
+```
+
+Sorties : `data/raw/sentinel1/sentinel1_mensuel_communes.csv`, `sentinel1_mensuel_elargi.csv`, `sentinel1_mensuel_zones.csv`, `reports/tables/radar_did_*.csv`, `radar_zones_trimestriel.csv` et `reports/figures/18_radar_etude_evenement_fnideq.png`.
+
+**24. Présence mesurée par Ookla** (voir `docs/DECISIONS.md`, D37). Demande GADM (étapes 1 et 5) et `pyarrow`. Le script télécharge 31 fichiers Parquet d'Ookla (environ 6 Go en tout, dans un dossier temporaire hors du projet, effacés au fur et à mesure) ; compter environ une heure. Une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.ookla --fin 2026Q3
+python -m src.causal.presence
+```
+
+Sorties : `data/raw/ookla/ookla_fichiers.csv`, `ookla_trimestriel_communes.csv`, `reports/tables/presence_ookla_ecarts.csv`, `presence_ookla_series.csv` et `reports/figures/19_presence_ookla.png`.
+
+**25. Pourquoi El Jadida est le placebo le plus fort des dépôts** (voir `docs/DECISIONS.md`, D38). Demande les étapes 6 et 7 (dépôts, D16) et 5 (lumières, D15). Quelques secondes :
+
+```powershell
+python -m src.causal.placebo_el_jadida
+```
+
+Sorties : `reports/tables/el_jadida_placebo.csv`, `el_jadida_croissance.csv`, `el_jadida_guichets.csv` et `el_jadida_dar_bouazza.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
 python -m src.verifier
 ```
+
+## Tableau de bord
+
+Le tableau de bord ne recalcule rien : il lit les fichiers produits par les étapes ci-dessus (`data/processed/`, `reports/tables/`, `reports/figures/`), déjà présents dans le dépôt. Chaque chiffre affiché renvoie à sa décision dans `docs/DECISIONS.md`. Depuis la racine du dépôt :
+
+```powershell
+streamlit run app/tableau_de_bord.py
+```
+
+Il s'ouvre sur http://localhost:8501. Sept pages :
+
+- **Vue d'ensemble** : la réponse et les chiffres clés ;
+- **Lumière mois par mois** : l'indice de D7, commune par commune ;
+- **Fnideq face à sa jumelle** : le contrôle synthétique et ses placebos, pour chaque variante (lumières, NASA, avant les LED, activité fusionnée, dépôts) ;
+- **Suivi en temps quasi réel** : l'indice d'activité du filtre de Kalman, mois par mois ;
+- **Les autres sources** : dépôts, port de Ceuta, zones au radar, présence Ookla, RGPH ;
+- **Cartes** : les écarts par commune et pixel par pixel ;
+- **Méthode et limites** : toutes les variantes et les limites.
+
+Pour le mettre à jour, relancer les étapes concernées : le tableau de bord lit les nouveaux fichiers au prochain chargement.
 
 ## Sources
 

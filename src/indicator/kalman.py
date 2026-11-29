@@ -28,11 +28,18 @@ Usages :
 3. test de la piste LED : variation de s lissé (s(t|T)) entre l'avant (2014-01 → 2019-09) et la
    réouverture (2022-05 → 2026-06), rang des traitées parmi les donneuses.
 
+Avec --jeu elargi (D34) : les 37 donneuses bancaires de tout le pays (D27), avec leurs
+lumières (indice_mensuel_bam.csv) et leurs dépôts (indice_bam_elargi.csv). Une donneuse dont la
+lumière n'est pas complète est retirée (critère fixé d'avance). Sans Tétouan. Sorties suffixées
+« _elargi » ; contrôle synthétique : --indicateur kalman_elargi.
+
 Usage (depuis la racine du repo) :
     python -m src.indicator.kalman
+    python -m src.indicator.kalman --jeu elargi
 """
 from __future__ import annotations
 
+import argparse
 import warnings
 
 import matplotlib
@@ -48,9 +55,12 @@ from scipy.optimize import minimize
 from src.config import (
     FIGURES_DIR,
     INDICE_BAM_CSV,
+    INDICE_BAM_ELARGI_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     INDICE_KALMAN_CSV,
+    INDICE_KALMAN_ELARGI_CSV,
+    INDICE_LUMIERE_BAM_CSV,
     TABLES_DIR,
 )
 from src.indicator.indice import indice_large
@@ -149,24 +159,35 @@ def appliquer(y: np.ndarray, params: np.ndarray):
 
 # --- Données ---------------------------------------------------------------------
 
-def series() -> tuple[dict[str, pd.DataFrame], dict[str, str]]:
-    """Pour chaque commune : (y lumière, y dépôts) mensuels, et son statut."""
+def series(jeu: str = "base") -> tuple[dict[str, pd.DataFrame], dict[str, str]]:
+    """Pour chaque commune : (y lumière, y dépôts) mensuels, et son statut.
+
+    jeu « base » (D19) : les 15 donneuses de D16, plus Tétouan pour la description.
+    jeu « elargi » (D34) : les 37 donneuses de D27, sans Tétouan ; une donneuse dont la
+    lumière est incomplète est retirée (critère fixé d'avance).
+    """
     base = pd.read_csv(INDICE_CSV)
-    elargi = pd.read_csv(INDICE_ELARGI_CSV)
-    bam = pd.read_csv(INDICE_BAM_CSV)
+    if jeu == "elargi":
+        bam = pd.read_csv(INDICE_BAM_ELARGI_CSV)
+        lumiere_donneuses = pd.read_csv(INDICE_LUMIERE_BAM_CSV)
+    else:
+        bam = pd.read_csv(INDICE_BAM_CSV)
+        lumiere_donneuses = pd.read_csv(INDICE_ELARGI_CSV)
     donneuses = sorted(bam.loc[bam["statut"] == "donneuse", "commune"].unique())
 
-    # Lumière de Tétouan : somme des deux unités GADM, puis indice de D7.
-    tet = base[base["commune"].isin(TETOUAN)].groupby("mois", as_index=False)["sol_masque"].sum()
-    tet = tet.assign(commune="Tétouan", mois=pd.to_datetime(tet["mois"]))
-    tet_indice = indice_large(tet)["Tétouan"].rename("indice").reset_index()
-    tet_indice["mois"] = tet_indice["mois"].dt.strftime("%Y-%m")
-    lumiere = pd.concat([
-        base[base["commune"].isin(TRAITEES)][["commune", "mois", "indice"]],
-        tet_indice.assign(commune="Tétouan"),
-        elargi[elargi["commune"].isin(donneuses)][["commune", "mois", "indice"]],
-    ])
-    statuts = {c: "traitee" for c in TRAITEES} | {"Tétouan": "voisine"} | {c: "donneuse" for c in donneuses}
+    morceaux = [base[base["commune"].isin(TRAITEES)][["commune", "mois", "indice"]],
+                lumiere_donneuses[lumiere_donneuses["commune"].isin(donneuses)][["commune", "mois", "indice"]]]
+    statuts = {c: "traitee" for c in TRAITEES}
+    if jeu == "base":
+        # Lumière de Tétouan : somme des deux unités GADM, puis indice de D7.
+        tet = base[base["commune"].isin(TETOUAN)].groupby("mois", as_index=False)["sol_masque"].sum()
+        tet = tet.assign(commune="Tétouan", mois=pd.to_datetime(tet["mois"]))
+        tet_indice = indice_large(tet)["Tétouan"].rename("indice").reset_index()
+        tet_indice["mois"] = tet_indice["mois"].dt.strftime("%Y-%m")
+        morceaux.insert(1, tet_indice.assign(commune="Tétouan"))
+        statuts |= {"Tétouan": "voisine"}
+    lumiere = pd.concat(morceaux)
+    statuts |= {c: "donneuse" for c in donneuses}
 
     sortie = {}
     for commune in statuts:
@@ -176,8 +197,13 @@ def series() -> tuple[dict[str, pd.DataFrame], dict[str, str]]:
         cadre["y_lumiere"] = 100 * np.log(l.reindex(cadre.index) / 100)
         cadre["y_depots"] = 100 * np.log(d.reindex(cadre.index) / 100)
         if cadre["y_lumiere"].isna().any():
+            if jeu == "elargi" and statuts[commune] == "donneuse":
+                print(f"Critère de D34 : {commune} retirée, lumière incomplète "
+                      f"({int(cadre['y_lumiere'].isna().sum())} mois vides)")
+                continue
             raise ValueError(f"{commune} : lumière incomplète")
         sortie[commune] = cadre
+    statuts = {c: s for c, s in statuts.items() if c in sortie}
     return sortie, statuts
 
 
@@ -237,7 +263,7 @@ def analyser(donnees: dict[str, pd.DataFrame], statuts: dict[str, str]):
 
 # --- Figure ------------------------------------------------------------------------
 
-def tracer(tout: pd.DataFrame) -> None:
+def tracer(tout: pd.DataFrame, figure=FIGURE) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(11, 7.6), dpi=200, sharex=True)
     fig.patch.set_facecolor("#fcfcfb")
     fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.12, hspace=0.3, wspace=0.18)
@@ -282,8 +308,8 @@ def tracer(tout: pd.DataFrame) -> None:
              "halo, capteur…). Ligne pointillée : octobre 2019.", fontsize=8.5, color=TEXTE_2)
     fig.text(0.07, 0.005, "Sources : NOAA VIIRS, Bank Al-Maghrib ; calculs de l'équipe (statsmodels, "
              "modèle espace-état de D19).", fontsize=7, color=TEXTE_2)
-    FIGURE.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURE, facecolor=fig.get_facecolor())
+    figure.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(figure, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
@@ -295,7 +321,16 @@ def ecrire(df: pd.DataFrame, chemin) -> None:
 
 
 def main() -> None:
-    donnees, statuts = series()
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--jeu", choices=["base", "elargi"], default="base",
+                        help="base : 15 donneuses de D16 (D19) ; elargi : 37 donneuses de D27 (D34)")
+    jeu = parser.parse_args().jeu
+    suffixe = "_elargi" if jeu == "elargi" else ""
+    sortie_indice = INDICE_KALMAN_ELARGI_CSV if jeu == "elargi" else INDICE_KALMAN_CSV
+    figure = FIGURES_DIR / f"06_kalman_fnideq_mdiq{suffixe}.png"
+
+    donnees, statuts = series(jeu)
+    print(f"{len(statuts)} communes, dont {sum(s == 'donneuse' for s in statuts.values())} donneuses")
     tout, param, led = analyser(donnees, statuts)
     colonnes = ["commune", "statut", "mois", "y_lumiere", "y_depots", "activite_filtree",
                 "activite_lissee", "composante_lumiere", "ecart_type_composante", "indice_activite"]
@@ -303,17 +338,17 @@ def main() -> None:
     for df in (tout, param, led):
         for col in df.select_dtypes("float").columns:
             df[col] = df[col].round(4)
-    ecrire(tout, INDICE_KALMAN_CSV)
-    ecrire(param, TABLES_DIR / "kalman_parametres.csv")
-    ecrire(led, TABLES_DIR / "kalman_led.csv")
-    tracer(tout)
+    ecrire(tout, sortie_indice)
+    ecrire(param, TABLES_DIR / f"kalman_parametres{suffixe}.csv")
+    ecrire(led, TABLES_DIR / f"kalman_led{suffixe}.csv")
+    tracer(tout, figure)
 
-    print(f"{len(tout)} lignes, {tout['commune'].nunique()} communes  ->  {INDICE_KALMAN_CSV}")
+    print(f"{len(tout)} lignes, {tout['commune'].nunique()} communes  ->  {sortie_indice}")
     print("\nParamètres estimés (variances en points de log au carré) :")
     print(param.round(3).to_string(index=False))
     print("\nTest de la piste LED (variation entre l'avant et la réouverture, points de log ≈ %) :")
     print(led.sort_values("delta_composante_lumiere").round(1).to_string(index=False))
-    print(f"\nFigure : {FIGURE}")
+    print(f"\nFigure : {figure}")
 
 
 if __name__ == "__main__":

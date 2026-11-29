@@ -35,6 +35,10 @@ Usage (depuis la racine du repo) :
     python -m src.causal.controle_synthetique --indicateur bam_credits  # D16
     python -m src.causal.controle_synthetique --indicateur blackmarble  # D18
     python -m src.causal.controle_synthetique --indicateur kalman       # D19
+    python -m src.causal.controle_synthetique --indicateur kalman_elargi  # D34, 37 donneuses de D27
+    python -m src.causal.controle_synthetique --indicateur bm_gee_brut  # D33, sans masque
+    python -m src.causal.controle_synthetique --indicateur bm_gee       # D33, masque de D2
+    python -m src.causal.controle_synthetique --indicateur bm_gee_elargi  # D33, donneuses de D15
 
 Avec --exclure, les donneuses citées sont retirées et les sorties prennent le
 suffixe « _sans_<nom> ». Durée : environ 5 minutes (19 ajustements).
@@ -72,9 +76,13 @@ from src.config import (
     INDICE_BAM_CSV,
     INDICE_BAM_ELARGI_CSV,
     INDICE_BM_CSV,
+    INDICE_BM_GEE_BRUT_CSV,
+    INDICE_BM_GEE_CSV,
+    INDICE_BM_GEE_ELARGI_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     INDICE_KALMAN_CSV,
+    INDICE_KALMAN_ELARGI_CSV,
     TABLES_DIR,
 )
 
@@ -88,7 +96,15 @@ INDICATEURS = {
     "bam_depots_elargi": (INDICE_BAM_ELARGI_CSV, "indice_depots"),  # D27 : donneuses de tout le pays
     "blackmarble": (INDICE_BM_CSV, "indice"),           # D18 : 15 donneuses de D4
     "kalman": (INDICE_KALMAN_CSV, "indice_activite"),   # D19 : 15 donneuses de D16
+    "kalman_elargi": (INDICE_KALMAN_ELARGI_CSV, "indice_activite"),  # D34 : 37 donneuses de D27
+    # D33 : Black Marble refait dans Earth Engine, sans masque, avec le masque de D2,
+    # puis avec le masque et les donneuses de D15 (traitées : INDICE_BM_GEE_CSV).
+    "bm_gee_brut": (INDICE_BM_GEE_BRUT_CSV, "indice"),
+    "bm_gee": (INDICE_BM_GEE_CSV, "indice"),
+    "bm_gee_elargi": (INDICE_BM_GEE_ELARGI_CSV, "indice"),
 }
+SOURCE_BM_GEE = ("Indice trimestriel corrigé de la saisonnalité. Source : NASA Black Marble VNP46A2 "
+                 "quotidien, composite mensuel (Earth Engine), GADM 4.1 ; calculs de l'équipe (pysyncon).")
 SOURCE_BAM = ("Indice trimestriel corrigé de la saisonnalité, en dirhams courants ; 2015 et novembre 2020 "
               "absents. Source : Bank Al-Maghrib ; calculs de l'équipe (pysyncon).")
 TEXTES = {
@@ -106,6 +122,16 @@ TEXTES = {
                     "axe": "Indice (100 = 2014-2018)",
                     "source": "Indice trimestriel corrigé de la saisonnalité. Source : NASA Black Marble "
                               "VNP46A3, GADM 4.1 ; calculs de l'équipe (pysyncon)."},
+    "bm_gee_brut": {"titre": "Black Marble sans masque : Fnideq face à sa « jumelle » sans le choc",
+                    "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
+    "bm_gee": {"titre": "Black Marble masqué : Fnideq face à sa « jumelle » sans le choc",
+               "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
+    "bm_gee_elargi": {"titre": "Black Marble masqué, donneuses de D15 : Fnideq face à sa « jumelle »",
+                      "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
+    "kalman_elargi": {"titre": "Activité filtrée (Kalman), donneuses de tout le pays : Fnideq face à sa « jumelle »",
+                      "axe": "Indice d'activité filtré\n(100 = niveau 2014-2018)",
+                      "source": "Indice trimestriel de l'activité filtrée (lumières NOAA et dépôts Bank "
+                                "Al-Maghrib, modèle de D19, donneuses de D27) ; calculs de l'équipe (statsmodels, pysyncon)."},
     "kalman": {"titre": "Activité filtrée (Kalman) : Fnideq face à sa « jumelle » sans le choc",
                "axe": "Indice d'activité filtré\n(100 = niveau 2014-2018)",
                "source": "Indice trimestriel de l'activité filtrée (lumières NOAA et dépôts Bank "
@@ -145,17 +171,19 @@ def charger_trimestriel(chemin: Path = INDICE_CSV, statut: str = "donneuse",
     return trim, donneuses
 
 
-def charger_elargi(mois_exclus: frozenset[int] = frozenset()) -> tuple[pd.DataFrame, list[str]]:
+def charger_elargi(mois_exclus: frozenset[int] = frozenset(), chemin_base: Path = INDICE_CSV,
+                   chemin_elargi: Path = INDICE_ELARGI_CSV) -> tuple[pd.DataFrame, list[str]]:
     """Communes traitées (fichier de base) + donneuses élargies de D15.
 
     Applique le critère 5 de D15 : une donneuse n'est gardée que si sa série est
     complète (aucun mois vide), donc si elle a tous les trimestres des traitées.
     Compare aussi, au passage, les lumières des donneuses extraites deux fois
     (base et élargi) : elles doivent être identiques.
+    Par défaut, les lumières NOAA ; Black Marble masqué pour D33.
     """
-    base, _ = charger_trimestriel(mois_exclus=mois_exclus)
+    base, _ = charger_trimestriel(chemin_base, mois_exclus=mois_exclus)
     traitees = base[base["commune"].isin(TRAITEES)]
-    elargi, candidates = charger_trimestriel(INDICE_ELARGI_CSV, statut=STATUT_ELARGI, mois_exclus=mois_exclus)
+    elargi, candidates = charger_trimestriel(chemin_elargi, statut=STATUT_ELARGI, mois_exclus=mois_exclus)
     n_trimestres = traitees["trimestre"].nunique()
     completes = elargi[elargi["trimestre"].isin(traitees["trimestre"].unique())]
     n_par_commune = completes.groupby("commune")["trimestre"].nunique()
@@ -164,8 +192,8 @@ def charger_elargi(mois_exclus: frozenset[int] = frozenset()) -> tuple[pd.DataFr
         print(f"Critère 5 (D15) : {nom} retirée, série incomplète "
               f"({n_par_commune.get(nom, 0)} trimestres sur {n_trimestres})")
 
-    mensuel_base = pd.read_csv(INDICE_CSV)[["gid_4", "mois", "sol_masque"]]
-    mensuel_elargi = pd.read_csv(INDICE_ELARGI_CSV)[["gid_4", "mois", "sol_masque"]]
+    mensuel_base = pd.read_csv(chemin_base)[["gid_4", "mois", "sol_masque"]]
+    mensuel_elargi = pd.read_csv(chemin_elargi)[["gid_4", "mois", "sol_masque"]]
     communs = mensuel_base.merge(mensuel_elargi, on=["gid_4", "mois"], suffixes=("_base", "_elargi"))
     if len(communs):
         ecart = (communs["sol_masque_base"] - communs["sol_masque_elargi"]).abs().max()
@@ -302,7 +330,7 @@ def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, fig
     haut.set_ylabel(textes["axe"], color=TEXTE_2, fontsize=9)
     for date, libelle, alignement in [
         (DATE_FIN_CONTREBANDE, "Fin de la\ncontrebande", "right"),
-        (DATE_ZAE, "Zone d'activités\n+ réouverture", "left"),
+        (DATE_ZAE, "Zone d'activités\n(février 2022)", "left"),
     ]:
         haut.text(pd.Timestamp(date), 1.01, libelle, transform=haut.get_xaxis_transform(),
                   ha=alignement, va="bottom", fontsize=7.5, color=TEXTE_2)
@@ -371,13 +399,15 @@ def main() -> None:
     if not mois_exclus <= set(range(1, 13)):
         parser.error("--sans-mois attend des mois de 1 à 12")
 
+    if args.indicateur != "viirs" and args.donneuses == "elargies":
+        parser.error("avec Bank Al-Maghrib (D16), Black Marble (D18, D33) ou Kalman (D19), les "
+                     "donneuses sont fixées par la décision : ne pas ajouter --donneuses")
     if args.indicateur == "viirs":
         trim, donneuses = (charger_elargi(mois_exclus) if args.donneuses == "elargies"
                            else charger_trimestriel(mois_exclus=mois_exclus))
+    elif args.indicateur == "bm_gee_elargi":
+        trim, donneuses = charger_elargi(mois_exclus, INDICE_BM_GEE_CSV, INDICE_BM_GEE_ELARGI_CSV)
     else:
-        if args.donneuses == "elargies":
-            parser.error("avec Bank Al-Maghrib (D16), Black Marble (D18) ou Kalman (D19), les "
-                         "donneuses sont fixées par la décision : ne pas ajouter --donneuses")
         chemin, colonne = INDICATEURS[args.indicateur]
         trim, donneuses = charger_trimestriel(chemin, statut="donneuse", colonne=colonne,
                                               mois_exclus=mois_exclus)

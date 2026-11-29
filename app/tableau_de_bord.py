@@ -1,0 +1,438 @@
+"""Tableau de bord : Fnideq après la contrebande (Datathon Data-Territoires 2026, HCP TTA).
+
+Lance-le depuis la racine du dépôt :
+    streamlit run app/tableau_de_bord.py
+
+Il ne calcule rien de nouveau : il lit les fichiers produits par les scripts de src/
+(data/processed/, data/raw/, reports/tables/, reports/figures/). Chaque chiffre affiché
+renvoie à sa décision dans docs/DECISIONS.md.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import altair as alt
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.config import (  # noqa: E402
+    FIGURES_DIR,
+    HCP_CSV,
+    HCP_ELARGI_CSV,
+    INDICE_BAM_CSV,
+    INDICE_CSV,
+    INDICE_ELARGI_CSV,
+    INDICE_KALMAN_CSV,
+    INDICE_KALMAN_ELARGI_CSV,
+    PUERTOS_CSV,
+    TABLES_DIR,
+)
+
+TRAITEES = ["Fnideq", "M'diq", "Martil"]
+COULEURS = {"Fnideq": "#2a78d6", "M'diq": "#eb6834", "Martil": "#1f9e74"}
+GRIS = "#8a8984"
+DEPOT = "https://github.com/zakariabouy/fnideq-datathon"
+# Dates et sources : docs/DECISIONS.md, D5 et D39.
+EVENEMENTS = [("2019-10-09", "Fin du passage des porteurs (9 octobre 2019)"),
+              ("2020-03-13", "Frontière fermée (mars 2020)"),
+              ("2022-02-12", "Zone d'activités : 53 premiers commerçants (12 février 2022)"),
+              ("2022-05-17", "Réouverture aux personnes (17 mai 2022)")]
+
+# Variantes du contrôle synthétique : libellé -> (suffixe des tables, décision, groupe de donneuses).
+VARIANTES = {
+    "Lumières NOAA, 20 villes côtières (référence)": ("elargi", "D15", "20 villes côtières"),
+    "Lumières NOAA, arrêt avant les LED (2022T3)": ("elargi_fin-2022T3", "D32", "20 villes côtières"),
+    "Lumières NOAA, sans les mois de juin": ("elargi_sans-mois-6", "D28", "20 villes côtières"),
+    "Lumières NOAA, sans l'été": ("elargi_sans-mois-6-7-8-9", "D28", "20 villes côtières"),
+    "Lumières NASA Black Marble, masquées": ("bm_gee_elargi", "D33", "20 villes côtières"),
+    "Activité fusionnée lumière + dépôts, villes côtières": ("kalman", "D19", "15 villes côtières"),
+    "Activité fusionnée lumière + dépôts, villes de tout le pays": ("kalman_elargi", "D34", "36 villes du pays"),
+    "Dépôts bancaires, villes côtières": ("bam_depots", "D16", "15 villes côtières"),
+    "Dépôts bancaires, villes de tout le pays": ("bam_depots_elargi", "D27", "37 villes du pays"),
+}
+
+st.set_page_config(page_title="Fnideq après la contrebande", page_icon=":material/insights:", layout="wide")
+
+
+# --- Données ------------------------------------------------------------------------
+
+@st.cache_data
+def lire(chemin: str) -> pd.DataFrame:
+    return pd.read_csv(chemin)
+
+
+def debut_trimestre(trimestres: pd.Series) -> pd.Series:
+    return pd.PeriodIndex(trimestres, freq="Q").to_timestamp()
+
+
+@st.cache_data
+def resultat_sc(suffixe: str) -> dict:
+    """Trajectoires, écarts des placebos et rangs d'une variante du contrôle synthétique."""
+    traj = lire(str(TABLES_DIR / f"sc_trajectoires_{suffixe}.csv"))
+    plac = lire(str(TABLES_DIR / f"sc_placebos_{suffixe}.csv"))
+    ecarts = lire(str(TABLES_DIR / f"sc_placebos_ecarts_{suffixe}.csv"))
+    resume = {}
+    for c in TRAITEES:
+        t = traj[traj["commune"] == c]
+        apres = t[t["trimestre"] >= "2019Q4"]
+        ligne = plac[(plac["commune"] == c) & (plac["type"] == "traitee")].iloc[0]
+        p4 = t[t["phase"].str.startswith("4")]
+        resume[c] = {
+            "ecart_pct": 100 * apres["ecart"].mean() / apres["synthetique"].mean(),
+            "ecart_p4_pct": 100 * p4["ecart"].mean() / p4["synthetique"].mean() if len(p4) else np.nan,
+            "rang": int(ligne["rang"]), "p": ligne["p_valeur"],
+            "rang_u": int(ligne["rang_unilateral"]), "p_u": ligne["p_unilateral"],
+            "n": int((plac["type"] == "placebo").sum()) + 1,
+        }
+    return {"traj": traj, "ecarts": ecarts, "resume": resume}
+
+
+def fr(x: float, d: int = 0, signe: bool = True) -> str:
+    texte = f"{x:+.{d}f}" if signe else f"{x:.{d}f}"
+    return texte.replace("-", "−").replace(".", ",")
+
+
+# --- Graphiques ----------------------------------------------------------------------
+
+def regles_evenements(debut: str | None = None) -> alt.Chart:
+    ev = pd.DataFrame(EVENEMENTS, columns=["date", "evenement"])
+    ev["date"] = pd.to_datetime(ev["date"])
+    if debut:
+        ev = ev[ev["date"] >= pd.Timestamp(debut)]
+    return alt.Chart(ev).mark_rule(strokeDash=[4, 4], color="#52514e", size=1).encode(
+        x="date:T", tooltip=[alt.Tooltip("evenement:N", title="Événement"),
+                             alt.Tooltip("date:T", title="Date", format="%m/%Y")])
+
+
+def courbes(df: pd.DataFrame, x: str, y: str, couleur: str, titre_y: str, format_y: str = ".0f",
+            hauteur: int = 360, evenements: bool = True) -> alt.Chart:
+    """Courbes des communes traitées (couleurs fixes) ; les autres séries en gris."""
+    domaine = [c for c in df[couleur].unique() if c in COULEURS] + \
+              [c for c in df[couleur].unique() if c not in COULEURS]
+    gamme = [COULEURS.get(c, GRIS) for c in domaine]
+    selection = alt.selection_point(fields=[couleur], bind="legend")
+    base = alt.Chart(df).mark_line(strokeWidth=2).encode(
+        x=alt.X(f"{x}:T", title=None, axis=alt.Axis(format="%Y", tickCount="year")),
+        y=alt.Y(f"{y}:Q", title=titre_y, scale=alt.Scale(zero=False)),
+        color=alt.Color(f"{couleur}:N", scale=alt.Scale(domain=domaine, range=gamme),
+                        legend=alt.Legend(title=None, orient="top", labelLimit=320, columns=4)),
+        opacity=alt.condition(selection, alt.value(1), alt.value(0.15)),
+        tooltip=[alt.Tooltip(f"{couleur}:N", title="Série"), alt.Tooltip(f"{x}:T", title="Date", format="%m/%Y"),
+                 alt.Tooltip(f"{y}:Q", title=titre_y.split("(")[0].strip(), format=format_y)],
+    ).add_params(selection)
+    graphique = base + regles_evenements(str(df[x].min())) if evenements else base
+    return graphique.properties(height=hauteur)
+
+
+def source(texte: str) -> None:
+    st.caption(f"Source : {texte}")
+
+
+def carte(col, titre: str, valeur: str, detail: str, aide: str | None = None) -> None:
+    """Petite carte : titre, valeur, contexte (sans flèche de variation)."""
+    with col.container(border=True):
+        st.markdown(f"<div style='font-size:0.85rem;color:#52514e;min-height:2.4em'>{titre}</div>"
+                    f"<div style='font-size:1.9rem;font-weight:600;line-height:1.3'>{valeur}</div>"
+                    f"<div style='font-size:0.8rem;color:#52514e'>{detail}</div>", unsafe_allow_html=True,
+                    help=aide)
+
+
+# --- Pages ---------------------------------------------------------------------------
+
+def page_accueil() -> None:
+    st.title("Fnideq après la contrebande")
+    st.markdown(
+        "**Six ans après la fin de la contrebande avec Sebta, l'économie de Fnideq s'est-elle reconvertie, "
+        "ou a-t-elle durablement décroché ?** On compare Fnideq, M'diq et Martil à une « jumelle » : "
+        "un mélange de villes comparables qui n'ont pas subi le choc. L'écart entre les deux mesure l'effet du choc.")
+    ref = resultat_sc("elargi")["resume"]["Fnideq"]
+    led = resultat_sc("elargi_fin-2022T3")["resume"]["Fnideq"]
+    nasa = resultat_sc("bm_gee_elargi")["resume"]["Fnideq"]
+    kal = resultat_sc("kalman_elargi")["resume"]["Fnideq"]
+    st.subheader("La réponse : Fnideq a décroché, et la zone d'activités n'a pas refermé l'écart")
+    c1, c2, c3, c4 = st.columns(4)
+    carte(c1, "Lumière nocturne depuis fin 2019, face à 20 villes côtières", f"{fr(ref['ecart_pct'])} %",
+          f"rang {ref['rang']} sur {ref['n']} · p = {fr(ref['p'], 3, False)} (D15)",
+          "Écart à la jumelle, lumières NOAA, 20 villes côtières (D15).")
+    carte(c2, "Même calcul, arrêté avant les LED (2022T3)", f"{fr(led['ecart_pct'])} %",
+          f"rang {led['rang']} sur {led['n']} · p = {fr(led['p'], 3, False)} (D32)",
+          "Arrêté avant les LED de Fnideq (novembre 2022) et de Martil (juin 2023).")
+    carte(c3, "Lumière NASA Black Marble, masquée", f"{fr(nasa['ecart_pct'])} %",
+          f"rang {nasa['rang']} sur {nasa['n']} · p = {fr(nasa['p'], 3, False)} (D33)",
+          "Traitement NASA indépendant, masqué comme NOAA. Exploratoire.")
+    carte(c4, "Lumière + dépôts depuis mai 2022, face à 36 villes du pays", f"{fr(kal['ecart_p4_pct'])} %",
+          f"test unilatéral : rang {kal['rang_u']} sur {kal['n']} · p = {fr(kal['p_u'], 3, False)} (D34)",
+          "Activité fusionnée par le filtre de Kalman, villes de tout le pays.")
+
+    pib = lire(str(TABLES_DIR / "equivalent_pib.csv"))
+    p = pib[(pib["commune"] == "Fnideq") & (pib["periode"] == "depuis 2019Q4")].iloc[0]
+    ook = lire(str(TABLES_DIR / "presence_ookla_ecarts.csv"))
+    o = ook[(ook["mesure"] == "devices") & (ook["groupe"] == "D15") & (ook["commune"] == "Fnideq")
+            & (ook["phase"].str.startswith("4"))].iloc[0]
+    rad = lire(str(TABLES_DIR / "radar_did_effets.csv"))
+    r = rad[(rad["indicateur"] == "radar_elargi") & (rad["specification"] == "apres") & (rad["commune"] == "Fnideq")].iloc[0]
+    dep_c = resultat_sc("bam_depots")["resume"]["Fnideq"]["ecart_p4_pct"]
+    dep_n = resultat_sc("bam_depots_elargi")["resume"]["Fnideq"]["ecart_p4_pct"]
+    d1, d2, d3, d4 = st.columns(4)
+    carte(d1, "Équivalent en activité (PIB) depuis fin 2019",
+          f"{fr(p['equivalent_pib_eps_0262_pct'])} à {fr(p['equivalent_pib_eps_036_pct'])} %",
+          "élasticité de la Banque mondiale, 0,26 à 0,36 (D29)",
+          "Écart de lumière de D15 traduit avec l'élasticité de Roberts (2021).")
+    carte(d2, "Dépôts bancaires depuis mai 2022", f"{fr(dep_n)} à {fr(dep_c)} %",
+          "villes de tout le pays ou villes côtières (D27, D16, D38)",
+          "L'ampleur dépend des villes de comparaison ; la direction tient.")
+    carte(d3, "Présence (appareils Speedtest) depuis mai 2022", f"{fr(o['ecart_pct'])} %",
+          f"rang {int(o['rang'])} sur {int(o['n_unites'])} · pas de baisse (D37)",
+          "Appareils par rapport à 2019, face aux villes côtières (Ookla).")
+    carte(d4, "Bâti vu au radar après 2019", f"{fr(r['effet_pct'])} %",
+          f"rang {int(r['rang_permutation'])} sur {int(r['n_unites'])} · pas de baisse (D35)",
+          "Rétrodiffusion Sentinel-1, différence-de-différences.")
+    st.markdown(
+        "- **La rupture date de fin octobre 2019**, juste après la fermeture du passage des porteuses (D24). "
+        "Le trafic de camions du port de Ceuta chute au même moment (D31).\n"
+        "- **Les habitants sont restés** : population, bâti et présence ne baissent pas. **C'est l'activité qui a baissé.**\n"
+        "- **Les zones d'activités sont construites** (ZAEF en 2021-2022, Haidara de 2022 à 2024), "
+        "mais rien n'a bougé autour d'elles (D21, D35).")
+    st.info("Chaque chiffre renvoie à sa décision dans `docs/DECISIONS.md`. "
+            "Chaque test a sa règle écrite et publiée sur GitHub avant le calcul.", icon=":material/verified:")
+
+
+def page_lumiere() -> None:
+    st.title("La lumière nocturne, mois par mois")
+    st.markdown("Indice corrigé de la saison : **100 = le niveau habituel de ce mois-là en 2014-2018** (D7). "
+                "Lumières NOAA VIIRS, pixels éclairés seulement (D2).")
+    base = lire(str(INDICE_CSV))
+    elargi = lire(str(INDICE_ELARGI_CSV))
+    donneuses = elargi[elargi["statut"] == "donneuse_elargie"]
+    mediane = donneuses.groupby("mois", as_index=False)["indice"].median().assign(commune="Médiane des 20 villes côtières")
+    choix = st.multiselect("Communes", TRAITEES + ["Tétouan Al Azhar", "Tétouan Sidi Al Mandri", "Alliyene"],
+                           default=TRAITEES)
+    lisse = st.toggle("Moyenne mobile sur 12 mois", value=True)
+    df = pd.concat([base[base["commune"].isin(choix)][["commune", "mois", "indice"]], mediane])
+    df["date"] = pd.to_datetime(df["mois"])
+    if lisse:
+        df = df.sort_values("date")
+        df["indice"] = df.groupby("commune")["indice"].transform(lambda s: s.rolling(12, min_periods=12).mean())
+        df = df.dropna(subset=["indice"])
+    st.altair_chart(courbes(df, "date", "indice", "commune", "Indice (100 = 2014-2018)"), width="stretch")
+    dernier = base["mois"].max()
+    st.caption(f"Dernier mois disponible : {dernier}. Cliquer sur une série de la légende pour la mettre en avant.")
+    source("NOAA VIIRS DNB (VCMSLCFG), Google Earth Engine ; contours GADM 4.1 ; calculs de l'équipe.")
+
+
+def page_jumelle() -> None:
+    st.title("Fnideq face à sa jumelle")
+    st.markdown("La jumelle (contrôle synthétique) est un mélange pondéré de villes non touchées, choisi pour "
+                "reproduire la commune **avant** octobre 2019. Après, l'écart mesure l'effet du choc. "
+                "Chaque ville comparable est aussi traitée « à tort » (placebo) : si l'écart de la commune est le "
+                "plus grand de tous, il n'est pas dû au hasard.")
+    col1, col2 = st.columns([3, 1])
+    variante = col1.selectbox("Mesure et villes de comparaison", list(VARIANTES))
+    commune = col2.selectbox("Commune", TRAITEES)
+    suffixe, decision, groupe = VARIANTES[variante]
+    res = resultat_sc(suffixe)
+    r = res["resume"][commune]
+    m1, m2, m3, m4 = st.columns(4)
+    carte(m1, "Écart à la jumelle depuis fin 2019", f"{fr(r['ecart_pct'])} %", f"décision {decision}")
+    carte(m2, "Écart depuis la réouverture (mai 2022)", f"{fr(r['ecart_p4_pct'])} %", groupe)
+    carte(m3, "Test bilatéral (hausse ou baisse)", f"{r['rang']} sur {r['n']}", f"p = {fr(r['p'], 3, False)}",
+          "Rang du ratio RMSPE après / avant parmi la commune et ses placebos.")
+    carte(m4, "Test unilatéral (baisse seulement)", f"{r['rang_u']} sur {r['n']}", f"p = {fr(r['p_u'], 3, False)}",
+          "Rang de l'écart moyen après le choc, divisé par l'erreur d'avant.")
+
+    t = res["traj"][res["traj"]["commune"] == commune].copy()
+    t["date"] = debut_trimestre(t["trimestre"])
+    longue = t.melt(id_vars="date", value_vars=["observe", "synthetique"], var_name="serie", value_name="indice")
+    longue["serie"] = longue["serie"].map({"observe": f"{commune} observée", "synthetique": "Jumelle (sans le choc)"})
+    gauche, droite = st.columns(2)
+    with gauche:
+        st.markdown("**La commune et sa jumelle**")
+        jumelle = alt.Chart(longue).mark_line(strokeWidth=2).encode(
+            x=alt.X("date:T", title=None),
+            y=alt.Y("indice:Q", title="Indice (100 = avant le choc)", scale=alt.Scale(zero=False)),
+            color=alt.Color("serie:N", scale=alt.Scale(domain=[f"{commune} observée", "Jumelle (sans le choc)"],
+                                                         range=[COULEURS[commune], GRIS]),
+                            legend=alt.Legend(title=None, orient="top", labelLimit=320)),
+            strokeDash=alt.StrokeDash("serie:N", scale=alt.Scale(domain=[f"{commune} observée", "Jumelle (sans le choc)"],
+                                                                 range=[[1, 0], [6, 3]]), legend=None),
+            tooltip=[alt.Tooltip("serie:N", title="Série"), alt.Tooltip("date:T", format="%m/%Y", title="Trimestre"),
+                     alt.Tooltip("indice:Q", format=".1f", title="Indice")])
+        st.altair_chart((jumelle + regles_evenements()).properties(height=330), width="stretch")
+    with droite:
+        st.markdown(f"**Son écart (en couleur), face aux {r['n'] - 1} placebos (en gris)**")
+        e = res["ecarts"].melt(id_vars="trimestre", var_name="ville", value_name="ecart")
+        e["date"] = debut_trimestre(e["trimestre"])
+        placebos = alt.Chart(e).mark_line(strokeWidth=1, color=GRIS, opacity=0.45).encode(
+            x=alt.X("date:T", title=None), y=alt.Y("ecart:Q", title="Écart observé − jumelle (points)"),
+            detail="ville:N", tooltip=[alt.Tooltip("ville:N", title="Placebo"),
+                                       alt.Tooltip("date:T", format="%m/%Y", title="Trimestre"),
+                                       alt.Tooltip("ecart:Q", format=".1f", title="Écart")])
+        principal = alt.Chart(t).mark_line(strokeWidth=2.5, color=COULEURS[commune]).encode(
+            x="date:T", y="ecart:Q", tooltip=[alt.Tooltip("date:T", format="%m/%Y", title="Trimestre"),
+                                              alt.Tooltip("ecart:Q", format=".1f", title=f"Écart de {commune}")])
+        zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#52514e", size=1).encode(y="y:Q")
+        st.altair_chart((placebos + zero + principal + regles_evenements()).properties(height=330),
+                        width="stretch")
+    st.caption(f"Décision {decision} ; villes de comparaison : {groupe}. Le test unilatéral ne compte que les baisses. "
+               "Avec n villes, le plus petit p possible est 1/n.")
+    source("calculs de l'équipe (pysyncon), tables reports/tables/sc_*.csv.")
+
+
+def page_temps_reel() -> None:
+    st.title("Suivi de l'activité en temps quasi réel")
+    st.markdown("Le **filtre de Kalman** fusionne chaque mois la lumière et les dépôts bancaires en un seul indice "
+                "d'activité, en donnant à chaque mesure un poids selon sa fiabilité (D19). Il n'utilise que les mois "
+                "passés : c'est l'outil de suivi mensuel proposé aux décideurs (thématique 05).")
+    jeu = st.radio("Villes de comparaison", ["Villes de tout le pays (D34)", "Villes côtières (D19)"], horizontal=True)
+    k = lire(str(INDICE_KALMAN_ELARGI_CSV if jeu.startswith("Villes de tout") else INDICE_KALMAN_CSV))
+    don = k[k["statut"] == "donneuse"]
+    q = don.groupby("mois")["indice_activite"].quantile([0.1, 0.5, 0.9]).unstack()
+    q.columns = ["p10", "mediane", "p90"]
+    q = q.reset_index()
+    q["date"] = pd.to_datetime(q["mois"])
+    tr = k[k["commune"].isin(TRAITEES)].copy()
+    tr["date"] = pd.to_datetime(tr["mois"])
+    dernier = tr["mois"].max()
+    cols = st.columns(3)
+    for col, c in zip(cols, TRAITEES):
+        v = tr[(tr["commune"] == c) & (tr["mois"] == dernier)]["indice_activite"].iloc[0]
+        med = q[q["mois"] == dernier]["mediane"].iloc[0]
+        carte(col, f"{c}, indice d'activité de {dernier}", fr(v, 0, False),
+              f"{fr(100 * (v / med - 1))} % face à la médiane des villes de comparaison ({fr(med, 0, False)})")
+    bande = alt.Chart(q).mark_area(opacity=0.18, color=GRIS).encode(
+        x=alt.X("date:T", title=None), y=alt.Y("p10:Q", title="Indice d'activité (100 = niveau 2014-2018)"),
+        y2="p90:Q", tooltip=[alt.Tooltip("date:T", format="%m/%Y", title="Mois"),
+                             alt.Tooltip("p10:Q", format=".0f", title="10 % des villes sous"),
+                             alt.Tooltip("p90:Q", format=".0f", title="90 % des villes sous")])
+    mediane = alt.Chart(q).mark_line(color=GRIS, strokeDash=[5, 3], strokeWidth=2).encode(
+        x="date:T", y="mediane:Q", tooltip=[alt.Tooltip("mediane:Q", format=".0f", title="Médiane des villes")])
+    lignes = courbes(tr, "date", "indice_activite", "commune", "Indice d'activité (100 = niveau 2014-2018)",
+                     evenements=False)
+    st.altair_chart((bande + mediane + lignes + regles_evenements()).properties(height=380), width="stretch")
+    st.caption("Bande grise : 80 % des villes de comparaison ; tirets : leur médiane.")
+    source("NOAA VIIRS et Bank Al-Maghrib ; modèle espace-état de l'équipe (statsmodels).")
+
+
+def page_sources() -> None:
+    st.title("Ce que disent les autres sources")
+    onglets = st.tabs(["Dépôts bancaires", "Port de Ceuta", "Zones d'activités (radar)", "Présence (Ookla)", "RGPH 2014-2024"])
+    with onglets[0]:
+        b = lire(str(INDICE_BAM_CSV))
+        med = b[b["statut"] == "donneuse"].groupby("mois", as_index=False)["indice_depots"].median()
+        df = pd.concat([b[b["commune"].isin(TRAITEES)][["commune", "mois", "indice_depots"]],
+                        med.assign(commune="Médiane des 15 villes côtières")])
+        df["date"] = pd.to_datetime(df["mois"])
+        st.altair_chart(courbes(df, "date", "indice_depots", "commune", "Indice des dépôts (100 = 2014, 2016-2018)"),
+                        width="stretch")
+        st.caption("Les dépôts confirment la direction du décrochage après 2022, pas son ampleur : −8 % à −23 % "
+                   "pour Fnideq selon les villes de comparaison (D16, D27, D38). Mois manquants : 2015, novembre 2020.")
+        source("Bank Al-Maghrib, répartition des dépôts par localité ; calculs de l'équipe.")
+    with onglets[1]:
+        p = lire(str(PUERTOS_CSV))
+        p = p[p["indicateur"] == "roro_t"].copy()
+        p["date"] = pd.to_datetime(p["mois"])
+        p = p.sort_values("date")
+        p["somme_12"] = p.groupby("port")["valeur"].transform(lambda s: s.rolling(12, min_periods=12).sum())
+        ref = p[p["date"].dt.year.between(2014, 2018)].groupby("port")["valeur"].mean() * 12
+        p["indice"] = 100 * p["somme_12"] / p["port"].map(ref)
+        p = p.dropna(subset=["indice"])
+        p["port"] = p["port"].replace({"Total des ports": "Ensemble des ports espagnols"})
+        COULEURS["Ceuta"] = COULEURS["Fnideq"]
+        st.altair_chart(courbes(p, "date", "indice", "port", "Trafic de camions sur 12 mois (100 = 2014-2018)"),
+                        width="stretch")
+        st.caption("Le trafic de camions (Ro-Ro) de Ceuta chute dès octobre 2019 et ne revient pas (D31).")
+        source("Puertos del Estado, statistiques mensuelles ; calculs de l'équipe.")
+    with onglets[2]:
+        z = lire(str(TABLES_DIR / "radar_zones_trimestriel.csv"))
+        z["date"] = debut_trimestre(z["trimestre"])
+        z = z[z["commune"].str.contains("zone|reste")]
+        COULEURS["ZAEF : zone"], COULEURS["Haidara : zone"] = COULEURS["Fnideq"], COULEURS["M'diq"]
+        st.altair_chart(courbes(z, "date", "indice", "commune", "Rétrodiffusion radar (100 = 2015-2018)"),
+                        width="stretch")
+        st.caption("Le radar Sentinel-1 date les chantiers : ZAEF en 2021-2022, Haidara (contour non validé) de 2022 à "
+                   "2024 ; le reste de Fnideq ne bouge pas (D35). Pas de correction de la saison dans cette vue.")
+        source("Copernicus Sentinel-1 (COPERNICUS/S1_GRD), Google Earth Engine ; calculs de l'équipe.")
+    with onglets[3]:
+        s = lire(str(TABLES_DIR / "presence_ookla_series.csv"))
+        s["date"] = debut_trimestre(s["trimestre"])
+        s["pct"] = 100 * (np.exp(s["y"]) - 1)
+        moy = s[~s["commune"].isin(TRAITEES)].groupby("date", as_index=False)["y"].mean()
+        moy = moy.assign(commune="Moyenne des villes côtières", pct=100 * (np.exp(moy["y"]) - 1))
+        df = pd.concat([s[s["commune"].isin(TRAITEES)], moy])
+        st.altair_chart(courbes(df, "date", "pct", "commune", "Appareils Speedtest, écart au même trimestre de 2019 (%)"),
+                        width="stretch")
+        st.caption("Pas de baisse de présence à Fnideq depuis la réouverture (D37). Creux de 2022T1 : données Ookla "
+                   "presque vides ce trimestre-là. Trimestres 1 à 3 seulement.")
+        source("Speedtest by Ookla Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0).")
+    with onglets[4]:
+        h = pd.concat([lire(str(HCP_CSV)), lire(str(HCP_ELARGI_CSV))]).drop_duplicates("gid_4")
+        h["groupe"] = np.where(h["commune"].isin(TRAITEES), h["commune"], "Villes côtières (médiane)")
+        h = h[h["commune"].isin(TRAITEES) | (h["statut"] == "donneuse_elargie")]
+        tab = h.groupby("groupe").agg(
+            **{"Population 2014": ("population_2014", "median"), "Population 2024": ("population_2024", "median"),
+               "Variation de la population (%)": ("var_population_pct", "median"),
+               "Pauvreté 2014 (%)": ("taux_pauvrete_2014", "median"), "Pauvreté 2024 (%)": ("taux_pauvrete_2024", "median"),
+               "Vulnérabilité 2014 (%)": ("taux_vulnerabilite_2014", "median"),
+               "Vulnérabilité 2024 (%)": ("taux_vulnerabilite_2024", "median")})
+        tab = tab.reindex(TRAITEES + ["Villes côtières (médiane)"]).rename_axis(None)
+        st.table(tab.style.format({c: "{:,.0f}" if c.startswith("Population") else "{:.1f}" for c in tab.columns},
+                                  decimal=",", thousands=" "))
+        st.caption("Pour les villes côtières, chaque colonne est la médiane des 20 villes de D15, calculée séparément. "
+                   "La pauvreté multidimensionnelle de Fnideq baisse presque comme ailleurs ; sa population stagne "
+                   "(D23). L'emploi par commune du RGPH 2024 n'est pas encore disponible.")
+        source("HCP, RGPH 2014 et 2024, cartographie de la pauvreté multidimensionnelle.")
+
+
+def page_cartes() -> None:
+    st.title("Où la lumière a-t-elle baissé ?")
+    st.image(str(FIGURES_DIR / "13_carte_ecarts_communes.png"), width="stretch",
+             caption="Écart à la jumelle par commune : lumières, dépôts et activité fusionnée (D25).")
+    st.image(str(FIGURES_DIR / "14_carte_ecarts_pixels.png"), width="stretch",
+             caption="Pixel par pixel : à Fnideq, la lumière baisse surtout dans le centre et le sud (D25). "
+                     "Description, pas effet causal.")
+
+
+def page_methode() -> None:
+    st.title("Méthode, robustesse et limites")
+    st.subheader("Fnideq, variante par variante")
+    st.markdown("**Avec la lumière, Fnideq est 1ʳᵉ dans toutes les variantes.** Les dépôts et l'activité fusionnée "
+                "confirment la direction ; leur ampleur et leur rang dépendent des villes de comparaison (D27, D34, D38).")
+    lignes = []
+    for libelle, (suffixe, decision, groupe) in VARIANTES.items():
+        r = resultat_sc(suffixe)["resume"]["Fnideq"]
+        lignes.append({"Variante": libelle, "Décision": decision, "Villes de comparaison": groupe,
+                       "Écart depuis fin 2019": f"{fr(r['ecart_pct'])} %",
+                       "Test bilatéral": f"{r['rang']} sur {r['n']} (p = {fr(r['p'], 3, False)})",
+                       "Test unilatéral": f"{r['rang_u']} sur {r['n']} (p = {fr(r['p_u'], 3, False)})"})
+    st.table(pd.DataFrame(lignes).set_index("Variante").rename_axis(None))
+    st.subheader("Limites, dites telles quelles")
+    st.markdown(
+        "- **Les LED** (Fnideq novembre 2022, Martil juin 2023) peuvent gonfler l'écart de lumière après 2022 ; "
+        "avant elles, Fnideq est déjà 1ʳᵉ (D32).\n"
+        "- **L'ampleur dépend de la mesure** : la lumière exagère, les dépôts dépendent des villes de comparaison. "
+        "On donne des fourchettes.\n"
+        "- **La réplication à Melilla ne trouve rien** (D26) : le résultat est propre au choc de Fnideq.\n"
+        "- **Le scraping d'annonces promis n'a pas pu être fait** : les conditions des sites l'interdisent (D36).\n"
+        "- Contours communaux GADM 4.1 (usage académique) ; contour de Haidara non validé.")
+    st.subheader("Reproduire")
+    st.markdown(f"Tout le code, les données et les décisions sont sur [{DEPOT.removeprefix('https://')}]({DEPOT}). "
+                "Le README décrit chaque étape ; `docs/DECISIONS.md` justifie chaque choix.")
+
+
+pages = [
+    st.Page(page_accueil, title="Vue d'ensemble", icon=":material/home:", default=True),
+    st.Page(page_lumiere, title="Lumière mois par mois", icon=":material/nightlight:"),
+    st.Page(page_jumelle, title="Fnideq face à sa jumelle", icon=":material/compare_arrows:"),
+    st.Page(page_temps_reel, title="Suivi en temps quasi réel", icon=":material/monitoring:"),
+    st.Page(page_sources, title="Les autres sources", icon=":material/stacked_line_chart:"),
+    st.Page(page_cartes, title="Cartes", icon=":material/map:"),
+    st.Page(page_methode, title="Méthode et limites", icon=":material/fact_check:"),
+]
+st.sidebar.markdown("**Fnideq après la contrebande**  \nDatathon Data-Territoires 2026 · HCP TTA")
+st.navigation(pages).run()
+st.sidebar.caption("Équipe : Z. Bouyaknifen, A. Daoudi, M. Aoussar")
