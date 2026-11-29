@@ -198,6 +198,14 @@ python -m src.viz.cartes_ecarts
 
 Sorties : `reports/figures/13_carte_ecarts_communes.png`, `14_carte_ecarts_pixels.png` et `reports/tables/carte_ecarts_communes.csv`.
 
+**14. Réplication à la frontière de Melilla : Nador et Beni Ansar** (voir `docs/DECISIONS.md`, D26). Demande les étapes 5 et 6. Les placebos sont recalculés pour deux dates : compter de dix à vingt minutes :
+
+```powershell
+python -m src.causal.melilla
+```
+
+Sorties : `reports/tables/melilla_effets.csv`, `melilla_trajectoires.csv`, `melilla_placebos.csv` et `reports/figures/15_melilla_nador_beni_ansar.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

@@ -1063,6 +1063,32 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - À M'diq, la baisse suit la côte. À Martil, elle couvre toute la ville.
 - **Reste de la tâche 17 :** la validation du contour de Haidara (`validee = false`) revient à l'équipe. Sur l'image Sentinel-2 de l'été 2025 (figure 04), les bâtiments sont à l'intérieur du contour.
 
+## D26 (28/11/2026, Zakariae, tâche 3) : réplication à la frontière de Melilla (Nador, Beni Ansar), règle fixée avant le calcul
+
+- **Pourquoi :** c'est un test de validité externe. Si la même méthode détecte un décrochage là où un choc comparable a eu lieu, l'outil n'est pas taillé pour Fnideq seule. D4 a gardé Nador et Beni Ansar hors des donneuses pour cette raison.
+- **Chronologie de Melilla :**
+  - **Fin juillet – début août 2018 :** le Maroc ferme la douane commerciale de Beni Ensar. El Faro de Melilla donne le 1ᵉʳ août ([El Faro de Melilla](https://elfarodemelilla.es/?p=465605)), Bladi le 31 juillet ([Bladi](https://www.bladi.net/fermeture-des-douanes-commerciales-par-le-maroc-melilla-en-paie-le,72279.html)).
+  - **11 mars 2020 :** la Délégation du gouvernement espagnol suspend le commerce « atypique » et ferme le passage du Barrio Chino, à cause du Covid ([Público](https://www.publico.es/sociedad/coronavirus-adelanta-porteadoras-melilla.html)). Le Maroc avait annoncé la fin du portage à Melilla après celle de Sebta, sans date (même source).
+  - **17 mai 2022 :** réouverture des frontières terrestres, comme à Sebta (D24).
+  - **Différence avec Fnideq :** à Melilla, la fin du portage et la fermeture de la frontière tombent le même mois (mars 2020). Le premier choc, en 2018, touche le commerce déclaré par camions, pas le portage.
+- **Date du traitement :**
+  - **Principale : 2018T3**, le trimestre de la fermeture de la douane (règle de D5 : le trimestre qui contient le choc).
+  - **Variante : 2020T2**, le premier trimestre complet après la fin du portage (11 mars 2020).
+- **Indicateurs et donneuses :** les mêmes que pour Fnideq, sans changement.
+  - **Lumières :** l'indice de D7 de `indice_mensuel.csv`, face aux 20 donneuses de D15.
+  - **Dépôts :** l'indice de D16, calculé pour Nador (localité BAM 500) et Beni Ansar (511) avec la même formule et les mêmes années de base. Les deux séries ont les 137 mois de Fnideq. On les compare aux 15 donneuses de D16.
+  - **Limite :** les années de base des indices (2014-2018 pour les lumières ; 2014, 2016-2018 pour les dépôts) contiennent les cinq derniers mois de 2018, après la fermeture de la douane. Ce n'est qu'une constante par mois calendaire, et on garde les indices publiés pour rester comparable à D15 et D16.
+- **Méthode :** le contrôle synthétique de D15 et D16 (`ajuster`), avec la nouvelle date.
+  - Les placebos sont **recalculés** pour chaque date : chaque donneuse traitée à tort, face aux autres donneuses.
+  - Deux tests, comme en D11 : le ratio RMSPE après/avant (bilatéral) et l'écart moyen après ÷ RMSPE avant (unilatéral, le choc prédit une baisse). Rang sur 21 pour les lumières, sur 16 pour les dépôts.
+  - On donne aussi l'écart moyen après le traitement et par phase, en % de la synthétique. Les phases : douane fermée (2018T3-2020T1), frontière fermée (2020T2-2022T1), réouverture (depuis 2022T2), d'après le mois du milieu du trimestre.
+- **Lecture fixée d'avance, sur la date principale :**
+  - **Nador ou Beni Ansar 1ʳᵉ au test unilatéral** (p = 0,048 pour les lumières, 0,0625 pour les dépôts) : la méthode détecte aussi le choc de Melilla. C'est un argument de validité externe.
+  - **Sinon :** la méthode ne détecte pas de décrochage comparable à Melilla. Cela ne réfute pas le résultat de Fnideq. Plusieurs raisons sont possibles : Nador est une ville plus grande et plus diversifiée, le premier choc ne touchait pas le portage, et la fin du portage s'est confondue avec la fermeture Covid. On le dira tel quel.
+  - Les deux communes et les deux indicateurs sont lus séparément.
+- **Limite :** Beni Ansar touche Melilla, comme Fnideq touche Sebta : le halo de Melilla y joue (voir D22).
+- **Fichiers :** `src/causal/melilla.py` → `reports/tables/melilla_effets.csv`, `melilla_trajectoires.csv`, `melilla_placebos.csv` et figure `15_melilla_nador_beni_ansar.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
