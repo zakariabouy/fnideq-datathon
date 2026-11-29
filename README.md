@@ -254,6 +254,15 @@ python -m src.viz.sebta
 
 Sorties : `data/processed/enclaves.geojson`, `indice_mensuel_enclaves.csv`, `data/raw/puertos/puertos_mensuel.csv`, `reports/tables/sebta_port_glissements.csv` et `reports/figures/17_sebta_melilla_fnideq.png`.
 
+**20. Le décrochage avant les LED : contrôle synthétique arrêté en 2022T3 et en 2020T1** (voir `docs/DECISIONS.md`, D32). Demande l'étape 5. Quelques minutes par variante :
+
+```powershell
+python -m src.causal.controle_synthetique --donneuses elargies --fin 2022Q3
+python -m src.causal.controle_synthetique --donneuses elargies --fin 2020Q1
+```
+
+Sorties : `reports/tables/sc_*_elargi_fin-2022T3.csv`, `sc_*_elargi_fin-2020T1.csv` et les figures `02_controle_synthetique_fnideq_…` correspondantes.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
