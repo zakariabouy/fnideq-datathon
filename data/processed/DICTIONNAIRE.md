@@ -643,3 +643,49 @@ Produits par `python -m src.causal.concordance` (docs/DECISIONS.md, D30). Écart
 | `moyenne_hasard`, `p95_hasard` | réel | Moyenne et 95ᵉ centile quand on associe la lumière d'une donneuse aux dépôts d'une autre (permutation sans point fixe). |
 | `p` | réel | Part des 999 tirages au hasard au moins aussi élevés que l'observé. |
 | `tirages` | entier | Nombre de tirages (999, graine 42). |
+
+---
+
+## `data/processed/enclaves.geojson` : contours de Ceuta et de Melilla
+
+Deux polygones, depuis geoBoundaries v6.0.0, niveau ADM1 (licence CC BY 4.0), via Google Earth Engine (`WM/geoLab/geoBoundaries/600/ADM1`). Produit par `python -m src.collect.enclaves` (docs/DECISIONS.md, D31). Champs : `gid_4` (identifiant geoBoundaries `shapeID`), `commune` (`Ceuta` ou `Melilla`), `statut` (`enclave`), `nom_geoboundaries`, `source`.
+
+---
+
+## `data/raw/viirs/viirs_mensuel_enclaves.csv` et `data/processed/indice_mensuel_enclaves.csv` : lumières de Ceuta et de Melilla
+
+Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.csv` et `indice_mensuel.csv` (D1, D2, D7), pour Ceuta et Melilla (D31). Produits par `python -m src.collect.viirs_gee --jeu enclaves --fin 2026-09`, puis `python -m src.indicator.indice --jeu enclaves`. `statut` vaut `enclave`.
+
+---
+
+## `data/raw/puertos/puertos_fichiers.csv` : les bulletins mensuels de Puertos del Estado
+
+Une ligne par classeur Excel téléchargé (108, de 2014-01 à 2022-12). Produit par `python -m src.collect.puertos` (docs/DECISIONS.md, D31). Les classeurs eux-mêmes sont dans `data/raw/puertos/xlsx/`, hors Git.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `annee`, `mois` | entier | Mois du bulletin. |
+| `titre` | texte | Titre du mois sur la page de Puertos del Estado (« Octubre 2019 »). |
+| `url` | texte | Adresse de téléchargement du classeur. |
+| `nom_origine` | texte | Nom du fichier donné par le serveur (« 10 Octubre 2019.xlsx »). |
+| `fichier` | texte | Nom du fichier dans le cache local (`AAAA_MM.xlsx`). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du classeur téléchargé. |
+
+---
+
+## `data/raw/puertos/puertos_mensuel.csv` : trafic mensuel des ports de Ceuta et de Melilla
+
+Une ligne par port, indicateur et mois, de 2014-01 à 2022-12. Produit par `python -m src.collect.puertos` (D31). Source : Puertos del Estado, estadística mensual. Valeur du mois de l'année en cours, lue dans le tableau principal de chaque feuille.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `mois` | texte | `AAAA-MM`. |
+| `port` | texte | `Ceuta`, `Melilla` ou `Total des ports` (toutes les Autorités portuaires de l'État). |
+| `indicateur` | texte | `trafic_total_t` (trafic portuaire, tonnes), `marchandise_generale_t` (tonnes), `roro_t` (trafic Ro-Ro, tonnes), `roro_remorques_u` (remorques, semi-remorques et plateformes Ro-Ro, unités, 2017-2022 seulement), `passagers_n` (passagers en régime de transport et de croisière), `vehicules_passage_u` (automobiles en régime de passage), `vehicules_marchandise_u` (voitures, autocars et camions en régime de marchandise, unités, 2017-2022 seulement). |
+| `valeur` | réel | Valeur du mois. |
+
+---
+
+## `reports/tables/sebta_port_glissements.csv` : trafic Ro-Ro autour du choc
+
+Produit par `python -m src.viz.sebta` (D31). Une ligne par mois, d'octobre 2019 à février 2020 : variation du trafic Ro-Ro (tonnes) par rapport au même mois de l'année précédente, en %, pour `Ceuta`, `Melilla` et `Total des ports`.

@@ -64,6 +64,15 @@ VIIRS_PIXELS_CSV = DATA_RAW / "viirs" / "viirs_pixels_traitees.csv"  # src.colle
 BM_QUOTIDIEN = "NASA/VIIRS/002/VNP46A2"  # vérifié dans le catalogue Earth Engine le 28/11/2026
 BM_QUOTIDIEN_CSV = DATA_RAW / "blackmarble" / "blackmarble_quotidien.csv"
 
+# Le choc vu de Sebta (D31) : lumière de Ceuta et de Melilla.
+ENCLAVES_GEOJSON = DATA_PROCESSED / "enclaves.geojson"      # src.collect.enclaves (geoBoundaries, CC BY 4.0)
+VIIRS_ENCLAVES_CSV = DATA_RAW / "viirs" / "viirs_mensuel_enclaves.csv"
+INDICE_ENCLAVES_CSV = DATA_PROCESSED / "indice_mensuel_enclaves.csv"
+PUERTOS_DIR = DATA_RAW / "puertos"
+PUERTOS_XLSX_DIR = PUERTOS_DIR / "xlsx"                      # gitignoré : adresse et empreinte dans puertos_fichiers.csv
+PUERTOS_FICHIERS_CSV = PUERTOS_DIR / "puertos_fichiers.csv"  # src.collect.puertos
+PUERTOS_CSV = PUERTOS_DIR / "puertos_mensuel.csv"            # src.collect.puertos
+
 # H4 (D23) : population et pauvreté des 20 donneuses de D15.
 HCP_ELARGI_CSV = DATA_PROCESSED / "hcp_communes_elargi.csv"  # src.collect.hcp --jeu elargi
 

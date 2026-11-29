@@ -21,6 +21,9 @@ data/processed/anneaux_zones.geojson
 # Bank Al-Maghrib : PDF mensuels (adresse et empreinte dans data/raw/bam/bam_fichiers.csv)
 data/raw/bam/pdf/
 
+# Puertos del Estado : classeurs mensuels (adresse et empreinte dans data/raw/puertos/puertos_fichiers.csv)
+data/raw/puertos/xlsx/
+
 # Notes de recherche documentaire (le rapport de synthèse est dans docs/)
 research_notes/
 

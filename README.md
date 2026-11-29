@@ -242,6 +242,18 @@ python -m src.causal.concordance
 
 Sorties : `reports/tables/concordance_communes.csv`, `concordance_test.csv` et `reports/figures/16_concordance_lumiere_depots.png`.
 
+**19. Le choc vu de Sebta : lumière des enclaves et port de Ceuta** (voir `docs/DECISIONS.md`, D31). Demande Earth Engine. Le script du port télécharge 108 classeurs Excel de Puertos del Estado (environ 220 Mo, dans `data/raw/puertos/xlsx/`, non versionné) ; une relance reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.enclaves --project fnideq-datathon
+python -m src.collect.viirs_gee --project fnideq-datathon --jeu enclaves --fin 2026-09
+python -m src.indicator.indice --jeu enclaves
+python -m src.collect.puertos --debut 2014 --fin 2022
+python -m src.viz.sebta
+```
+
+Sorties : `data/processed/enclaves.geojson`, `indice_mensuel_enclaves.csv`, `data/raw/puertos/puertos_mensuel.csv`, `reports/tables/sebta_port_glissements.csv` et `reports/figures/17_sebta_melilla_fnideq.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

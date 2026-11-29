@@ -171,6 +171,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **29/11 : robustesse aux saisons et à la fin de période (D28).** Sans juin, sans l'été ou en s'arrêtant en juin 2026, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −42 % à −45 % depuis 2019T4.
 - **29/11 : équivalent PIB (D29).** Avec l'élasticité de la Banque mondiale pour le Maroc (Roberts 2021 : 0,262 à 0,36), l'écart de lumière de Fnideq correspond à une activité 13 à 20 % plus basse que sa trajectoire depuis fin 2019. C'est dans la fourchette des dépôts (−8 % à −23 %).
 - **29/11 : concordance lumière / dépôts (D30).** Dans les communes sans choc, les fluctuations trimestrielles de la lumière ne suivent pas celles des dépôts plus qu'au hasard (56 % contre 54 %, p = 0,10). Seul un choc grand et durable, comme à Fnideq, se retrouve dans les deux. Le projet s'appuie donc sur des écarts moyens pluriannuels, pas sur un trimestre isolé.
+- **29/11 : le choc vu de Sebta (D31).** Le trafic de camions (Ro-Ro) du port de Ceuta chute dès octobre 2019 (−24 % à −33 % sur un an de novembre à février, avant le Covid), quand Melilla et les ports espagnols progressent. Il reste 40 % sous son niveau d'avant en 2022. Le choc se voit des deux côtés de la frontière.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -215,8 +216,8 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 
 | # | Tâche | Ce qu'elle apporte |
 |---|---|---|
-| 18 | Trafic mensuel du port de Ceuta (Puertos del Estado), 2014-2022 | Prouver et dater le choc (premier étage) |
-| 19 | Hôtellerie (INE), chômage (SEPE) et affiliés (Seguridad Social) à Ceuta ; Comext, partenaire Ceuta | Côté Sebta ; validation |
+| 18 | Trafic mensuel du port de Ceuta (Puertos del Estado), 2014-2022 | Prouver et dater le choc (premier étage). **Fait (D31, par Zakariae)** : le Ro-Ro de Ceuta chute dès octobre 2019 (−24 % à −33 % sur un an en novembre-février), sans reprise après 2022 |
+| 19 | Hôtellerie (INE), chômage (SEPE) et affiliés (Seguridad Social) à Ceuta ; Comext, partenaire Ceuta | Côté Sebta ; validation. **En partie (D31)** : lumière de Ceuta et Melilla extraite, en baisse régulière depuis 2014, donc inutilisable pour isoler le choc ; INE, SEPE, Seguridad Social et Comext restent à faire |
 | 20 | Scraping des annonces (locaux commerciaux, offres d'emploi) par ville, avec comptes agrégés seulement | **Promis dans la candidature** ; situation actuelle |
 | 21 | Test des archives d'annonces (Wayback Machine) avant 2019 | Un historique, peut-être |
 | 22 | Pêche par port (ONP), M'diq face aux ports méditerranéens | Placebo sectoriel |
