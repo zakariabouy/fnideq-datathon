@@ -108,7 +108,7 @@ def tracer(indice: pd.DataFrame, donneuses: list[str], sortie: Path) -> None:
             fontsize=7.5, color=TEXTE_2)
     for date, libelle, alignement in [
         (DATE_FIN_CONTREBANDE, "Fin de la\ncontrebande", "right"),
-        (DATE_ZAE, "Zone d'activités\n+ réouverture", "left"),
+        (DATE_ZAE, "Zone d'activités\n(février 2022)", "left"),
     ]:
         ax.axvline(pd.Timestamp(date), color=TEXTE_2, lw=0.8, ls=(0, (3, 3)), zorder=1)
         ax.text(pd.Timestamp(date), 1.01, libelle, transform=ax.get_xaxis_transform(),

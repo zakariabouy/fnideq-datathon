@@ -330,7 +330,7 @@ def tracer(traj: pd.DataFrame, placebos: dict[str, pd.Series], resume: dict, fig
     haut.set_ylabel(textes["axe"], color=TEXTE_2, fontsize=9)
     for date, libelle, alignement in [
         (DATE_FIN_CONTREBANDE, "Fin de la\ncontrebande", "right"),
-        (DATE_ZAE, "Zone d'activités\n+ réouverture", "left"),
+        (DATE_ZAE, "Zone d'activités\n(février 2022)", "left"),
     ]:
         haut.text(pd.Timestamp(date), 1.01, libelle, transform=haut.get_xaxis_transform(),
                   ha=alignement, va="bottom", fontsize=7.5, color=TEXTE_2)

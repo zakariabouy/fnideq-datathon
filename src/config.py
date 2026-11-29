@@ -112,11 +112,14 @@ DATE_FIN = "2026-12-01"  # borne exclusive ; le dernier mois disponible est pris
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
 DATE_FIN_CONTREBANDE = "2019-10"
-# Fermeture totale de la frontière (Covid) : mois exact À SOURCER avant le rapport.
+# Fermeture totale de la frontière (Covid) : 13 ou 14 mars 2020 selon les sources (e-RIPS, D24) ;
+# « fermés lors de la première vague, en mars 2020 » (Médias24, 17/05/2022). Voir D39.
 DATE_FERMETURE_FRONTIERE = "2020-03"
-# Zone d'activités économiques de Fnideq : avril 2022 (dossier projet).
-DATE_ZAE = "2022-04"
-# Réouverture aux personnes : mai 2022 (dossier projet).
+# Zone d'activités économiques de Fnideq (ZAEF) : accueil des 53 premiers commerçants le 12 février 2022
+# (MAP via Médias24, 13/02/2022 ; Tanger Med, 05/04/2022). Le dossier projet disait avril 2022 : D39.
+# Ne sert qu'au trait vertical des figures 01 et 02 ; aucune estimation ne l'utilise.
+DATE_ZAE = "2022-02"
+# Réouverture aux personnes, pas aux marchandises : nuit du 16 au 17 mai 2022 (Médias24, 17/05/2022). D39.
 DATE_REOUVERTURE = "2022-05"
 
 SEED = 42

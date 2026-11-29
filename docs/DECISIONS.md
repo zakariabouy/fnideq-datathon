@@ -60,7 +60,7 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - la FNH date le lancement de l'opération marocaine contre la contrebande à octobre 2019 ([FNH](https://www.fnh.ma/article/actualite-politique/lutte-contre-la-contrebande-et-maintenant)) ;
   - le passage piéton de Tarajal II est fermé le 9 octobre 2019 (Yabiladi, cité par [BIG Review](https://journals.uvic.ca/index.php/bigreview/article/view/19862/8810)).
 - **Conséquence :** la période pré-traitement va de 2014-01 à 2019-09.
-- **À sourcer avant le rapport :** le mois exact de la fermeture totale de la frontière (Covid). Il est provisoirement fixé à 2020-03 dans `src/config.py`.
+- **À sourcer avant le rapport :** le mois exact de la fermeture totale de la frontière (Covid). Il est provisoirement fixé à 2020-03 dans `src/config.py`. **Fait (D39) :** 13 ou 14 mars 2020.
 
 ## D6 (22/11/2026) : première figure descriptive (mi-parcours)
 
@@ -1617,6 +1617,21 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - Pour Fnideq, l'effet est plus limité, mais il gonfle aussi l'écart de D16 (−23 %), qui tombe à −8 % en D27.
 - **Les lumières ne sont pas concernées de la même façon :** la Fnideq synthétique des lumières (D15) repose sur Aïn Harrouda, autre ville de la périphérie de Casablanca, mais sans elle l'écart de phase 4 reste de −49 % et Fnideq reste 1ʳᵉ au test unilatéral (D28).
 - **Conclusion à reprendre dans le rapport :** le placebo d'El Jadida n'est pas un choc caché. Il révèle une limite des donneuses côtières pour les dépôts : les villes de la périphérie de Casablanca et de Rabat ont connu un boom bancaire après 2019, et une jumelle qui les utilise surestime la trajectoire attendue. C'est une raison de plus de donner l'ampleur des dépôts en fourchette (−8 % à −23 % pour Fnideq) et de ne pas retenir l'écart des dépôts de Martil en D16.
+
+## D39 (29/11/2026, Zakariae) : les dates de la chronologie, sourcées ; la zone d'activités ouvre en février 2022, pas en avril
+
+- **Pourquoi :** le rapport et les slides citaient trois dates sans source (fermeture de 2020, zone d'activités, réouverture). D5 demandait déjà de sourcer la fermeture avant le rapport. Les pages ci-dessous ont été ouvertes et lues le 29/11/2026.
+- **Fermeture totale de la frontière : 13 ou 14 mars 2020.** Un article de la revue *e-RIPS* donne les deux dates ([e-RIPS](https://revistascientificas.us.es/index.php/erips/article/download/21163/20197/97045), déjà cité en D24). Médias24 écrit que les points de passage de Sebta et Melilla « avaient été fermés lors de la première vague de la pandémie de coronavirus en mars 2020 » ([Médias24, 17/05/2022](https://medias24.com/2022/05/17/en-video-reouverture-du-point-de-passage-de-sebta/)). `DATE_FERMETURE_FRONTIERE` reste à 2020-03.
+- **Réouverture : nuit du 16 au 17 mai 2022,** aux personnes et aux travailleurs reconnus, « et non les marchandises » ([Médias24, 17/05/2022](https://medias24.com/2022/05/17/en-video-reouverture-du-point-de-passage-de-sebta/)). `DATE_REOUVERTURE` reste à 2022-05.
+- **Zone d'activités économiques de Fnideq (ZAEF) : 12 février 2022, et non avril 2022.**
+  - Ce samedi-là, la ZAEF accueille ses 53 premiers commerçants, choisis après un appel à manifestation d'intérêt lancé en juin 2021 ([MAP, via Médias24, 13/02/2022](https://medias24.com/2022/02/13/les-premiers-commercants-accueillis-a-la-nouvelle-zone-dactivites-economiques-de-fnideq/)).
+  - Tanger Med, qui gère la zone, le confirme dans une actualité datée du **5 avril 2022** : 10 ha et 76 entrepôts en première phase, 95 ha à terme ([Tanger Med, 05/04/2022](https://www.tangermed.ma/en/launch-of-the-new-fnideq-economic-activity-zone/)). Le « avril 2022 » du dossier projet vient sans doute de la date de cette annonce.
+  - **Objectif annoncé :** « plus de 1.000 emplois stables et directs, et environ 2.000 emplois indirects » (même dépêche MAP). Un chiffre à suivre, que nos données ne mesurent pas.
+- **Ce qui change :** aucun résultat.
+  - `DATE_ZAE` (2022-04 → 2022-02) ne sert qu'au trait vertical des figures 01 et 02 ; aucune estimation ne l'utilise. La phase 4 commence à la réouverture (mai 2022), comme en D8.
+  - Le trait est réétiqueté « Zone d'activités (février 2022) » ; la fin de la bande « Frontière fermée » marque la réouverture. Les figures 01 et 02 de référence (`02_controle_synthetique_fnideq_elargi.png`) sont régénérées ; les autres variantes de la figure 02 gardent l'ancien trait (avril 2022) jusqu'à leur prochain calcul.
+  - D21 écrivait que le bâti de la ZAEF apparaît fin 2021, « avant la création officielle d'avril 2022 » : il apparaît en fait juste avant l'accueil des commerçants de février 2022, ce qui est cohérent avec un chantier achevé à ce moment-là.
+  - Le tableau de bord, le rapport et les slides prennent ces dates et ces sources.
 
 ## Points ouverts
 

@@ -37,8 +37,11 @@ TRAITEES = ["Fnideq", "M'diq", "Martil"]
 COULEURS = {"Fnideq": "#2a78d6", "M'diq": "#eb6834", "Martil": "#1f9e74"}
 GRIS = "#8a8984"
 DEPOT = "https://github.com/zakariabouy/fnideq-datathon"
-EVENEMENTS = [("2019-10-01", "Fin de la contrebande"), ("2020-03-01", "Frontière fermée"),
-              ("2022-05-01", "Réouverture + zone")]
+# Dates et sources : docs/DECISIONS.md, D5 et D39.
+EVENEMENTS = [("2019-10-09", "Fin du passage des porteurs (9 octobre 2019)"),
+              ("2020-03-13", "Frontière fermée (mars 2020)"),
+              ("2022-02-12", "Zone d'activités : 53 premiers commerçants (12 février 2022)"),
+              ("2022-05-17", "Réouverture aux personnes (17 mai 2022)")]
 
 # Variantes du contrôle synthétique : libellé -> (suffixe des tables, décision, groupe de donneuses).
 VARIANTES = {
