@@ -1,0 +1,244 @@
+code_localite,localite,rattachement,gid_4,nom_gadm,province_gadm,region_gadm,type_gadm,depots_moy_2014_2018_kdh,mois_manquants,c1_rattachee,c2_urbaine,c3_hors_frontiere,c4_taille,c5_complete,retenue,motif_exclusion
+010,AGADIR,nom identique,MAR.12.1.2.1_1,Agadir,Agadir-IdaouTanane,Souss-Massa-Draâ,CommuneUrbaine,22712807.0,0,True,True,True,False,True,False,taille hors bande
+011,BIOUGRA,nom identique,MAR.12.2.5.1_1,Biougra,Chtouka-AïtBaha,Souss-Massa-Draâ,CommuneUrbaine,916306.0,0,True,True,True,True,True,True,
+012,AIT BAHA,nom identique,MAR.12.2.4.1_1,AitBaha,Chtouka-AïtBaha,Souss-Massa-Draâ,CommuneUrbaine,240518.0,0,True,True,True,False,True,False,taille hors bande
+013,BELFAA,nom identique,MAR.12.2.2.2_1,Belfaa,Chtouka-AïtBaha,Souss-Massa-Draâ,CommuneRural,429453.0,0,True,False,True,False,True,False,commune rurale
+015,MASSA,nom identique,MAR.12.2.2.4_1,Massa,Chtouka-AïtBaha,Souss-Massa-Draâ,CommuneRural,391263.0,0,True,False,True,False,True,False,commune rurale
+017,AOURIR,nom identique,MAR.12.1.1.2_1,Aourir,Agadir-IdaouTanane,Souss-Massa-Draâ,CommuneRural,196045.0,0,True,False,True,False,True,False,commune rurale
+018,LQLIAA,manuel (D16),MAR.12.3.1.1_1,Lgliaa,Inezgane-AïtMelloul,Souss-Massa-Draâ,CommuneRural,249964.0,0,True,False,True,False,True,False,commune rurale
+020,DCHEIRA EL JIHADIA,nom identique,MAR.12.3.3.1_1,DcheiraElJihadia,Inezgane-AïtMelloul,Souss-Massa-Draâ,CommuneUrbaine,1004244.0,0,True,True,True,True,True,True,
+021,INEZGANE,nom identique,MAR.12.3.4.1_1,Inezgane,Inezgane-AïtMelloul,Souss-Massa-Draâ,CommuneUrbaine,4076748.0,0,True,True,True,False,True,False,taille hors bande
+022,AIT MELLOUL,nom identique,MAR.12.3.2.1_1,AitMelloul,Inezgane-AïtMelloul,Souss-Massa-Draâ,CommuneUrbaine,3517717.0,0,True,True,True,False,True,False,taille hors bande
+024,TAMRI,nom identique,MAR.12.1.1.11_1,Tamri,Agadir-IdaouTanane,Souss-Massa-Draâ,CommuneRural,22624.0,128,True,False,True,False,False,False,commune rurale
+025,IRHERM,,,,,,,60130.0,55,False,False,False,False,False,False,non rattachée à GADM
+028,OULAD TEIMA,nom identique,MAR.12.5.6.1_1,OuladTeima,Taroudannt,Souss-Massa-Draâ,CommuneUrbaine,2121165.0,0,True,True,True,True,True,True,
+030,TEMSIA,nom identique,MAR.12.3.1.3_1,Temsia,Inezgane-AïtMelloul,Souss-Massa-Draâ,CommuneRural,84199.0,0,True,False,True,False,True,False,commune rurale
+031,EL GUERDANE,nom identique,MAR.12.5.3.1_1,ElGuerdane,Taroudannt,Souss-Massa-Draâ,CommuneUrbaine,187532.0,0,True,True,True,False,True,False,taille hors bande
+032,SIDI BIBI,nom identique,MAR.12.2.3.4_1,SidiBibi,Chtouka-AïtBaha,Souss-Massa-Draâ,CommuneRural,225458.0,0,True,False,True,False,True,False,commune rurale
+041,TAROUDANNT,nom identique,MAR.12.5.8.1_1,Taroudannt,Taroudannt,Souss-Massa-Draâ,CommuneUrbaine,2482443.0,0,True,True,True,False,True,False,taille hors bande
+043,AOULOUZ,nom identique,MAR.12.5.9.1_1,Aoulouz,Taroudannt,Souss-Massa-Draâ,CommuneRural,183139.0,5,True,False,True,False,False,False,commune rurale
+045,OULAD BERHIL,nom identique,MAR.12.5.5.1_1,OuladBerhil,Taroudannt,Souss-Massa-Draâ,CommuneUrbaine,344182.0,0,True,True,True,False,True,False,taille hors bande
+050,AL HOCEIMA,manuel (D16),MAR.15.1.3.1_1,AlHoceima,AlHoceïma,Taza-AlHoceima-Taounate,CommuneUrbaine,4787698.0,0,True,True,True,False,True,False,taille hors bande
+055,BNI BOUAYACH,nom identique,MAR.15.1.4.1_1,BniBouayach,AlHoceïma,Taza-AlHoceima-Taounate,CommuneUrbaine,1194655.0,0,True,True,True,True,True,True,
+057,IMZOUREN,nom identique,MAR.15.1.5.1_1,Imzouren,AlHoceïma,Taza-AlHoceima-Taounate,CommuneUrbaine,1827676.0,0,True,True,True,True,True,True,
+059,ISSAGUEN,nom identique,MAR.15.1.7.7_1,Issaguen,AlHoceïma,Taza-AlHoceima-Taounate,CommuneRural,383897.0,0,True,False,True,False,True,False,commune rurale
+061,TARGUIST,nom identique,MAR.15.1.6.1_1,Targuist,AlHoceïma,Taza-AlHoceima-Taounate,CommuneUrbaine,608689.0,0,True,True,True,True,True,True,
+070,AZILAL,nom identique,MAR.13.1.4.1_1,Azilal,Azilal,Tadla-Azilal,CommuneUrbaine,457839.0,0,True,True,True,False,True,False,taille hors bande
+081,DEMNATE,nom identique,MAR.13.1.5.1_1,Demnate,Azilal,Tadla-Azilal,CommuneUrbaine,525790.0,0,True,True,True,False,True,False,taille hors bande
+084,OUAOUIZARTH,,,,,,,99080.0,0,False,False,False,False,True,False,non rattachée à GADM
+090,BENI MELLAL,nom identique,MAR.13.2.6.1_1,BeniMellal,BéniMellal,Tadla-Azilal,CommuneUrbaine,7093707.0,0,True,True,True,False,True,False,taille hors bande
+091,OULED MBAREK,,,,,,,116578.0,0,False,False,False,False,True,False,non rattachée à GADM
+092,OULED YAICHE,,,,,,,242143.0,0,False,False,False,False,True,False,non rattachée à GADM
+094,DAR OULD ZIDOUH,nom identique,MAR.13.2.2.1_1,DarOuldZidouh,BéniMellal,Tadla-Azilal,CommuneRural,357781.0,0,True,False,True,False,True,False,commune rurale
+095,SEBT OULAD NEMMA,,,,,,,1860984.0,0,False,False,False,True,True,False,non rattachée à GADM
+096,EL KSIBA,nom identique,MAR.13.2.7.1_1,ElKsiba,BéniMellal,Tadla-Azilal,CommuneUrbaine,334389.0,0,True,True,True,False,True,False,taille hors bande
+097,AGHBALA,nom identique,MAR.13.2.3.1_1,Aghbala,BéniMellal,Tadla-Azilal,CommuneRural,73717.0,12,True,False,True,False,False,False,commune rurale
+099,ZAOUIAT CHEIKH,nom identique,MAR.13.2.12.1_1,ZaouiatCheikh,BéniMellal,Tadla-Azilal,CommuneUrbaine,272063.0,0,True,True,True,False,True,False,taille hors bande
+100,OULAD AYAD,nom identique,MAR.13.2.10.1_1,OuladAyad,BéniMellal,Tadla-Azilal,CommuneUrbaine,290170.0,0,True,True,True,False,True,False,taille hors bande
+101,FKIH BEN SALAH,,,,,,,5017142.0,0,False,False,False,False,True,False,non rattachée à GADM
+104,KASBA TADLA,nom identique,MAR.13.2.9.1_1,KasbaTadla,BéniMellal,Tadla-Azilal,CommuneUrbaine,1209311.0,0,True,True,True,True,True,True,
+108,BRADIA,nom identique,MAR.13.2.4.4_1,Bradia,BéniMellal,Tadla-Azilal,CommuneRural,382701.0,0,True,False,True,False,True,False,commune rurale
+110,BEN SLIMANE,nom identique,MAR.1.1.3.1_1,BenSlimane,BenSlimane,Chaouia-Ouardigha,CommuneUrbaine,1445243.0,0,True,True,True,True,True,True,
+121,BOUZNIKA,manuel (D16),MAR.1.1.4.1_1,Bouznika,BenSlimane,Chaouia-Ouardigha,CommuneUrbaine,1096904.0,0,True,True,True,True,True,True,
+122,BNI YAKHLEF,nom identique,MAR.1.1.2.2_1,BniYakhlef,BenSlimane,Chaouia-Ouardigha,CommuneRural,234347.0,0,True,False,True,False,True,False,commune rurale
+130,BOUJDOUR,,,,,,,369596.0,0,False,False,False,False,True,False,non rattachée à GADM
+140,BOULEMANE,nom identique,MAR.3.1.3.1_1,Boulemane,Boulemane,Fès-Boulemane,CommuneUrbaine,189233.0,0,True,True,True,False,True,False,taille hors bande
+144,MISSOUR,nom identique,MAR.3.1.5.1_1,Missour,Boulemane,Fès-Boulemane,CommuneUrbaine,392683.0,0,True,True,True,False,True,False,taille hors bande
+146,OUTAT EL HAJ,nom identique,MAR.3.1.6.1_1,OutatElHaj,Boulemane,Fès-Boulemane,CommuneUrbaine,231554.0,0,True,True,True,False,True,False,taille hors bande
+150,CHEFCHAOUEN,,,,,,,899294.0,0,False,False,False,True,True,False,non rattachée à GADM
+151,BAB BERRED,nom identique,MAR.14.1.1.2_1,BabBerred,Chefchaouen,Tanger-Tétouan,CommuneRural,119124.0,14,True,False,True,False,False,False,commune rurale
+156,BAB TAZA,nom identique,MAR.14.1.2.1_1,BabTaza,Chefchaouen,Tanger-Tétouan,CommuneRural,111728.0,66,True,False,True,False,False,False,commune rurale
+170,EL JADIDA,manuel (D16),MAR.2.1.4.1_1,ElJadida,ElJadida,Doukkala-Abda,CommuneUrbaine,8966272.0,0,True,True,True,False,True,False,taille hors bande
+171,MOULAY ABDELLAH,nom identique,MAR.2.1.2.1_1,MoulayAbdellah,ElJadida,Doukkala-Abda,CommuneRural,86338.0,12,True,False,True,False,False,False,commune rurale
+176,AZEMMOUR,manuel (D16),MAR.2.1.3.1_1,Azemmour,ElJadida,Doukkala-Abda,CommuneUrbaine,800322.0,0,True,True,True,True,True,True,
+177,BIR JDID,,,,,,,336917.0,0,False,False,False,False,True,False,non rattachée à GADM
+179,SIDI BENNOUR,nom identique,MAR.2.1.6.1_1,SidiBennour,ElJadida,Doukkala-Abda,CommuneUrbaine,1327756.0,0,True,True,True,True,True,True,
+182,LAAOUNATE,nom identique,MAR.2.1.8.10_1,Laaounate,ElJadida,Doukkala-Abda,CommuneRural,111888.0,0,True,False,True,False,True,False,commune rurale
+183,OULAD AMRANE,nom identique,MAR.2.1.8.15_1,OuladAmrane,ElJadida,Doukkala-Abda,CommuneRural,47997.0,55,True,False,True,False,False,False,commune rurale
+184,SIDI SMAIL,nom identique,MAR.2.1.9.10_1,SidiSmail,ElJadida,Doukkala-Abda,CommuneRural,218139.0,0,True,False,True,False,True,False,commune rurale
+185,OULAD FREJ,nom identique,MAR.2.1.9.5_1,OuladFrej,ElJadida,Doukkala-Abda,CommuneRural,294303.0,0,True,False,True,False,True,False,commune rurale
+186,ZMAMRA,,,,,,,550300.0,0,False,False,False,True,True,False,non rattachée à GADM
+187,LOUALIDIA,nom identique,MAR.2.1.10.3_1,Loualidia,ElJadida,Doukkala-Abda,CommuneRural,203757.0,0,True,False,True,False,True,False,commune rurale
+190,EL KELAA DES SRARHNA,,,,,,,2625078.0,0,False,False,False,False,True,False,non rattachée à GADM
+194,LAATTAOUIA,,,,,,,550041.0,0,False,False,False,True,True,False,non rattachée à GADM
+201,BEN GUERIR,nom identique,MAR.8.3.3.1_1,BenGuerir,ElKelaâdesSraghna,Marrakech-Tensift-AlHaouz,CommuneUrbaine,798113.0,0,True,True,True,True,True,True,
+204,SKHOUR RHAMNA,nom identique,MAR.8.3.8.12_1,SkhourRhamna,ElKelaâdesSraghna,Marrakech-Tensift-AlHaouz,CommuneRural,79403.0,0,True,False,True,False,True,False,commune rurale
+207,TAMALLALT,nom identique,MAR.8.3.7.1_1,Tamallalt,ElKelaâdesSraghna,Marrakech-Tensift-AlHaouz,CommuneUrbaine,141720.0,0,True,True,True,False,True,False,taille hors bande
+210,ERRACHIDIA,nom identique,MAR.9.2.10.1_1,Errachidia,Errachidia,Meknès-Tafilalet,CommuneUrbaine,1720885.0,0,True,True,True,True,True,True,
+212,BOUDNIB,nom identique,MAR.9.2.9.1_1,Boudnib,Errachidia,Meknès-Tafilalet,CommuneUrbaine,63891.0,12,True,True,True,False,False,False,taille hors bande
+218,ERFOUD,,,,,,,602897.0,0,False,False,False,True,True,False,non rattachée à GADM
+222,JORF,nom identique,MAR.9.2.13.1_1,Jorf,Errachidia,Meknès-Tafilalet,CommuneUrbaine,91459.0,0,True,True,True,False,True,False,taille hors bande
+223,GOULMIMA,nom identique,MAR.9.2.12.1_1,Goulmima,Errachidia,Meknès-Tafilalet,CommuneUrbaine,262202.0,0,True,True,True,False,True,False,taille hors bande
+226,TINEJDAD,nom identique,MAR.9.2.15.1_1,Tinejdad,Errachidia,Meknès-Tafilalet,CommuneUrbaine,368098.0,0,True,True,True,False,True,False,taille hors bande
+231,RICH,,,,,,,404291.0,0,False,False,False,False,True,False,non rattachée à GADM
+235,RISSANI,,,,,,,424813.0,0,False,False,False,False,True,False,non rattachée à GADM
+240,ESSAOUIRA,manuel (D16),MAR.8.4.4.1_1,Essaouira,Essaouira,Marrakech-Tensift-AlHaouz,CommuneUrbaine,2169005.0,0,True,True,True,True,True,True,
+251,TAMANAR,nom identique,MAR.8.4.6.1_1,Tamanar,Essaouira,Marrakech-Tensift-AlHaouz,CommuneUrbaine,82050.0,59,True,True,True,False,False,False,taille hors bande
+260,ES-SEMARA,,,,,,,305087.0,0,False,False,False,False,True,False,non rattachée à GADM
+270,FES,,,,,,,28445266.0,0,False,False,False,False,True,False,non rattachée à GADM
+281,SEFROU,nom identique,MAR.3.3.7.1_1,Sefrou,Sefrou,Fès-Boulemane,CommuneUrbaine,2095790.0,0,True,True,True,True,True,True,
+286,BHALIL,nom identique,MAR.3.3.3.1_1,Bhalil,Sefrou,Fès-Boulemane,CommuneUrbaine,115045.0,0,True,True,True,False,True,False,taille hors bande
+288,IMOUZZER- KANDAR,nom identique,MAR.3.3.5.1_1,ImouzzerKandar,Sefrou,Fès-Boulemane,CommuneUrbaine,241094.0,0,True,True,True,False,True,False,taille hors bande
+310,FIGUIG,nom identique,MAR.10.2.4.1_1,Figuig,Figuig,Oriental,CommuneUrbaine,458559.0,0,True,True,False,False,True,False,zone frontalière
+312,BOUARFA,nom identique,MAR.10.2.3.1_1,Bouarfa,Figuig,Oriental,CommuneUrbaine,371958.0,0,True,True,False,False,True,False,zone frontalière
+313,TENDRARA,nom identique,MAR.10.2.2.4_1,Tendrara,Figuig,Oriental,CommuneRural,134749.0,0,True,False,False,False,True,False,commune rurale
+318,TALSINNT,,,,,,,71185.0,75,False,False,False,False,False,False,non rattachée à GADM
+320,GUELMIM,nom identique,MAR.6.2.4.1_1,Guelmim,Guelmim,Guelmim-Es-Semara,CommuneUrbaine,2100876.0,0,True,True,True,True,True,True,
+323,ASSA,nom identique,MAR.6.1.2.1_1,Assa,Assa-Zag,Guelmim-Es-Semara,CommuneUrbaine,76422.0,0,True,True,True,False,True,False,taille hors bande
+325,BOUIZAKARNE,nom identique,MAR.6.2.3.1_1,Bouizakarne,Guelmim,Guelmim-Es-Semara,CommuneUrbaine,370229.0,0,True,True,True,False,True,False,taille hors bande
+330,KENITRA,,,,,,,13620917.0,0,False,False,False,False,True,False,non rattachée à GADM
+331,MOULAY BOUSELHAM,,,,,,,272429.0,0,False,False,False,False,True,False,non rattachée à GADM
+332,SIDI YAHIA EL GHARB,,,,,,,414450.0,0,False,False,False,False,True,False,non rattachée à GADM
+333,HAD KOURT,nom identique,MAR.4.2.4.1_1,HadKourt,SidiKacem,Gharb-Chrarda-BéniHssen,CommuneUrbaine,69468.0,0,True,True,True,False,True,False,taille hors bande
+335,KHNICHET,nom identique,MAR.4.2.1.3_1,Khnichet,SidiKacem,Gharb-Chrarda-BéniHssen,CommuneRural,123710.0,0,True,False,True,False,True,False,commune rurale
+336,MECHRA BEL KSIRI,,,,,,,615908.0,0,False,False,False,True,True,False,non rattachée à GADM
+337,DAR GUEDDARI,nom identique,MAR.4.2.3.1_1,DarGueddari,SidiKacem,Gharb-Chrarda-BéniHssen,CommuneUrbaine,76260.0,28,True,True,True,False,False,False,taille hors bande
+340,SIDI ALLAL TAZI,nom identique,MAR.4.1.10.5_1,SidiAllalTazi,Kénitra,Gharb-Chrarda-BéniHssen,CommuneRural,173344.0,0,True,False,True,False,True,False,commune rurale
+341,OUAZZANE,,,,,,,1127338.0,0,False,False,False,True,True,False,non rattachée à GADM
+346,SIDI KACEM,nom identique,MAR.4.2.8.1_1,SidiKacem,SidiKacem,Gharb-Chrarda-BéniHssen,CommuneUrbaine,1689218.0,0,True,True,True,True,True,True,
+349,SIDI SLIMANE,nom identique,MAR.4.1.5.1_1,SidiSlimane,Kénitra,Gharb-Chrarda-BéniHssen,CommuneUrbaine,2197934.0,0,True,True,True,False,True,False,taille hors bande
+353,SOUK ARBAA EL RHARB,,,,,,,1013830.0,0,False,False,False,True,True,False,non rattachée à GADM
+356,LALLA MIMOUNA,nom identique,MAR.4.1.10.3_1,LallaMimouna,Kénitra,Gharb-Chrarda-BéniHssen,CommuneRural,143415.0,0,True,False,True,False,True,False,commune rurale
+360,KHEMISSET,nom identique,MAR.11.1.2.1_1,Khemisset,Khémisset,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,2803354.0,0,True,True,True,False,True,False,taille hors bande
+365,OULMES,nom identique,MAR.11.1.5.6_1,Oulmes,Khémisset,Rabat-Salé-Zemmour-Zaer,CommuneRural,135314.0,0,True,False,True,False,True,False,commune rurale
+368,ROMMANI,nom identique,MAR.11.1.3.1_1,Rommani,Khémisset,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,310959.0,0,True,True,True,False,True,False,taille hors bande
+374,TIFLET,nom identique,MAR.11.1.4.1_1,Tiflet,Khémisset,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,1380503.0,0,True,True,True,True,True,True,
+376,SIDI ALLAL EL BAHRAOUI,nom identique,MAR.11.1.7.8_1,SidiAllalElBahraoui,Khémisset,Rabat-Salé-Zemmour-Zaer,CommuneRural,255451.0,0,True,False,True,False,True,False,commune rurale
+380,KHENIFRA,nom identique,MAR.9.4.4.1_1,Khenifra,Khénifra,Meknès-Tafilalet,CommuneUrbaine,1813809.0,0,True,True,True,True,True,True,
+381,AGUELMOUS,nom identique,MAR.9.4.2.2_1,Aguelmous,Khénifra,Meknès-Tafilalet,CommuneRural,113415.0,106,True,False,True,False,False,False,commune rurale
+385,EL KEBAB,,,,,,,44992.0,129,False,False,False,False,False,False,non rattachée à GADM
+386,AIT ISHAK,,,,,,,79088.0,0,False,False,False,False,True,False,non rattachée à GADM
+388,M'RIRT,nom identique,MAR.9.4.5.1_1,M'Rirt,Khénifra,Meknès-Tafilalet,CommuneUrbaine,423268.0,0,True,True,True,False,True,False,taille hors bande
+389,ZAIDA,nom identique,MAR.9.4.3.15_1,Zaida,Khénifra,Meknès-Tafilalet,CommuneRural,73160.0,12,True,False,True,False,False,False,commune rurale
+391,MIDELT,nom identique,MAR.9.4.6.1_1,Midelt,Khénifra,Meknès-Tafilalet,CommuneUrbaine,829848.0,0,True,True,True,True,True,True,
+395,BOUMIA,nom identique,MAR.9.4.3.8_1,Boumia,Khénifra,Meknès-Tafilalet,CommuneRural,98145.0,0,True,False,True,False,True,False,commune rurale
+400,KHOURIBGA,nom identique,MAR.1.2.6.1_1,Khouribga,Khouribga,Chaouia-Ouardigha,CommuneUrbaine,8190342.0,0,True,True,True,False,True,False,taille hors bande
+401,BOUJNIBA,nom identique,MAR.1.2.4.1_1,Boujniba,Khouribga,Chaouia-Ouardigha,CommuneUrbaine,235418.0,0,True,True,True,False,True,False,taille hors bande
+405,BEJAAD,nom identique,MAR.1.2.3.1_1,Bejaad,Khouribga,Chaouia-Ouardigha,CommuneUrbaine,731136.0,0,True,True,True,True,True,True,
+411,OUED ZEM,,,,,,,2259402.0,0,False,False,False,False,True,False,non rattachée à GADM
+420,IFRANE,nom identique,MAR.9.3.3.1_1,Ifrane,Ifrane,Meknès-Tafilalet,CommuneUrbaine,777537.0,0,True,True,True,True,True,True,
+425,AZROU,nom identique,MAR.9.3.2.1_1,Azrou,Ifrane,Meknès-Tafilalet,CommuneUrbaine,1112973.0,0,True,True,True,True,True,True,
+427,TIMAHDITE,nom identique,MAR.9.3.1.7_1,Timahdite,Ifrane,Meknès-Tafilalet,CommuneRural,25593.0,58,True,False,True,False,False,False,commune rurale
+430,LAAYOUNE,,,,,,,5019552.0,0,False,False,False,False,True,False,non rattachée à GADM
+437,TARFAYA,,,,,,,78028.0,0,False,False,False,False,True,False,non rattachée à GADM
+450,MARRAKECH,,,,,,,33294600.0,0,False,False,False,False,True,False,non rattachée à GADM
+453,LOUDAYA,nom identique,MAR.8.5.2.3_1,Loudaya,Marrakech,Marrakech-Tensift-AlHaouz,CommuneRural,95373.0,0,True,False,True,False,True,False,commune rurale
+454,AIT OURIR,nom identique,MAR.8.1.4.1_1,AitOurir,AlHaouz,Marrakech-Tensift-AlHaouz,CommuneUrbaine,306755.0,0,True,True,True,False,True,False,taille hors bande
+461,AMIZMIZ,nom identique,MAR.8.1.2.2_1,Amizmiz,AlHaouz,Marrakech-Tensift-AlHaouz,CommuneRural,108612.0,0,True,False,True,False,True,False,commune rurale
+465,CHICHAOUA,nom identique,MAR.8.2.5.1_1,Chichaoua,Chichaoua,Marrakech-Tensift-AlHaouz,CommuneUrbaine,349500.0,0,True,True,True,False,True,False,taille hors bande
+468,SID L'MOKHTAR,nom identique,MAR.8.2.1.6_1,SidL'Mokhtar,Chichaoua,Marrakech-Tensift-AlHaouz,CommuneRural,54808.0,55,True,False,True,False,False,False,commune rurale
+471,IMI-N-TANOUTE,nom identique,MAR.8.2.6.1_1,Imintanoute,Chichaoua,Marrakech-Tensift-AlHaouz,CommuneUrbaine,511016.0,0,True,True,True,False,True,False,taille hors bande
+475,TAHANNAOUT,nom identique,MAR.8.1.5.5_1,Tahannaout,AlHaouz,Marrakech-Tensift-AlHaouz,CommuneRural,133099.0,0,True,False,True,False,True,False,commune rurale
+476,OURIKA,nom identique,MAR.8.1.5.3_1,Ourika,AlHaouz,Marrakech-Tensift-AlHaouz,CommuneRural,85645.0,0,True,False,True,False,True,False,commune rurale
+480,MEKNES,,,,,,,20624755.0,0,False,False,False,False,True,False,non rattachée à GADM
+481,BOUFAKRANE,nom identique,MAR.9.5.5.1_1,Boufakrane,Meknès,Meknès-Tafilalet,CommuneUrbaine,321951.0,0,True,True,True,False,True,False,taille hors bande
+491,EL HAJEB,nom identique,MAR.9.1.6.1_1,ElHajeb,ElHajeb,Meknès-Tafilalet,CommuneUrbaine,911646.0,0,True,True,True,True,True,True,
+492,AIN TAOUJDATE,nom identique,MAR.9.1.5.1_1,AinTaoujdate,ElHajeb,Meknès-Tafilalet,CommuneUrbaine,748592.0,0,True,True,True,True,True,True,
+493,AGOURAI,nom identique,MAR.9.1.4.1_1,Agourai,ElHajeb,Meknès-Tafilalet,CommuneUrbaine,199449.0,0,True,True,True,False,True,False,taille hors bande
+494,SABAA AIYOUN,,,,,,,264861.0,0,False,False,False,False,True,False,non rattachée à GADM
+500,NADOR,nom identique,MAR.10.4.6.1_1,Nador,Nador,Oriental,CommuneUrbaine,19195473.0,0,True,True,False,False,True,False,zone frontalière
+501,DRIOUCH,nom identique,MAR.10.4.1.5_1,Driouch,Nador,Oriental,CommuneRural,2426528.0,0,True,False,False,False,True,False,commune rurale
+502,AIN ZOHRA,nom identique,MAR.10.4.1.1_1,AinZohra,Nador,Oriental,CommuneRural,397152.0,0,True,False,False,False,True,False,commune rurale
+503,DAR KEBDANI,,,,,,,700954.0,0,False,False,False,True,True,False,non rattachée à GADM
+504,FARKHANA,nom identique,MAR.10.4.2.6_1,Farkhana,Nador,Oriental,CommuneRural,248534.0,55,True,False,False,False,False,False,commune rurale
+507,ZEGHANGHANE,nom identique,MAR.10.4.8.1_1,Zeghanghane,Nador,Oriental,CommuneUrbaine,1558202.0,0,True,True,False,True,True,False,zone frontalière
+508,HAD BNI CHIKER,,,,,,,449455.0,0,False,False,False,False,True,False,non rattachée à GADM
+511,BENI ANSAR,,,,,,,1192202.0,0,False,False,False,True,True,False,non rattachée à GADM
+512,SELOUANE,nom identique,MAR.10.4.2.10_1,Selouane,Nador,Oriental,CommuneRural,946101.0,0,True,False,False,True,True,False,commune rurale
+515,AL AAROUI,nom identique,MAR.10.4.4.1_1,AlAaroui,Nador,Oriental,CommuneUrbaine,3740115.0,0,True,True,False,False,True,False,zone frontalière
+518,RAS EL MA,nom identique,MAR.10.4.3.8_1,RasElMa,Nador,Oriental,CommuneRural,176370.0,55,True,False,False,False,False,False,commune rurale
+519,ZAIO,nom identique,MAR.10.4.7.1_1,Zaio,Nador,Oriental,CommuneUrbaine,1576243.0,0,True,True,False,True,True,False,zone frontalière
+520,KARIAT AREKMANE,,,,,,,465913.0,0,False,False,False,False,True,False,non rattachée à GADM
+523,BEN TIB,,,,,,,1547068.0,0,False,False,False,True,True,False,non rattachée à GADM
+524,MIDAR,nom identique,MAR.10.4.9.8_1,Midar,Nador,Oriental,CommuneRural,2348227.0,0,True,False,False,False,True,False,commune rurale
+525,TAMSAMANE,,,,,,,705247.0,0,False,False,False,True,True,False,non rattachée à GADM
+527,BOUDINAR,nom identique,MAR.10.4.9.4_1,Boudinar,Nador,Oriental,CommuneRural,808964.0,0,True,False,False,True,True,False,commune rurale
+528,TAFERSIT,nom identique,MAR.10.4.9.11_1,Tafersit,Nador,Oriental,CommuneRural,294701.0,0,True,False,False,False,True,False,commune rurale
+530,DAKHLA,,,,,,,1586815.0,0,False,False,False,True,True,False,non rattachée à GADM
+550,OUARZAZATE,nom identique,MAR.12.4.5.1_1,Ouarzazate,Ouarzazate,Souss-Massa-Draâ,CommuneUrbaine,2182825.0,0,True,True,True,False,True,False,taille hors bande
+555,BOUMALEN DADES,,,,,,,347055.0,0,False,False,False,False,True,False,non rattachée à GADM
+556,EL KELAA M'GOUNA,,,,,,,633205.0,0,False,False,False,True,True,False,non rattachée à GADM
+559,TINEGHIR,,,,,,,1281381.0,0,False,False,False,True,True,False,non rattachée à GADM
+561,TALIOUINE,nom identique,MAR.12.5.7.1_1,Taliouine,Taroudannt,Souss-Massa-Draâ,CommuneUrbaine,135586.0,0,True,True,True,False,True,False,taille hors bande
+563,TAZNAKHT,nom identique,MAR.12.4.6.1_1,Taznakht,Ouarzazate,Souss-Massa-Draâ,CommuneUrbaine,195553.0,0,True,True,True,False,True,False,taille hors bande
+565,ZAGORA,nom identique,MAR.12.7.2.1_1,Zagora,Zagora,Souss-Massa-Draâ,CommuneUrbaine,556746.0,0,True,True,True,True,True,True,
+566,AGDZ,nom identique,MAR.12.7.1.1_1,Agdz,Zagora,Souss-Massa-Draâ,CommuneUrbaine,131569.0,0,True,True,True,False,True,False,taille hors bande
+569,TAZARINE,,,,,,,87165.0,45,False,False,False,False,False,False,non rattachée à GADM
+570,OUJDA,,,,,,,19660427.0,0,False,False,False,False,True,False,non rattachée à GADM
+571,BENI DRAR,,,,,,,399878.0,0,False,False,False,False,True,False,non rattachée à GADM
+575,BERKANE,nom identique,MAR.10.1.7.1_1,Berkane,BerkaneTaourirt,Oriental,CommuneUrbaine,7871028.0,0,True,True,False,False,True,False,zone frontalière
+576,AHFIR,nom identique,MAR.10.1.4.1_1,Ahfir,BerkaneTaourirt,Oriental,CommuneUrbaine,1421816.0,0,True,True,False,True,True,False,zone frontalière
+577,AKLIM,nom identique,MAR.10.1.6.1_1,Aklim,BerkaneTaourirt,Oriental,CommuneUrbaine,560184.0,0,True,True,False,True,True,False,zone frontalière
+579,SAIDIA,nom identique,MAR.10.1.9.1_1,Saidia,BerkaneTaourirt,Oriental,CommuneUrbaine,451745.0,0,True,True,False,False,True,False,zone frontalière
+580,MADAGH,nom identique,MAR.10.1.1.4_1,Madagh,BerkaneTaourirt,Oriental,CommuneRural,96594.0,53,True,False,False,False,False,False,commune rurale
+582,JERADA,,,,,,,517749.0,0,False,False,False,False,True,False,non rattachée à GADM
+583,AIN BENI MATHAR,,,,,,,260825.0,0,False,False,False,False,True,False,non rattachée à GADM
+585,TAOURIRT,nom identique,MAR.10.1.11.1_1,Taourirt,BerkaneTaourirt,Oriental,CommuneUrbaine,2293255.0,0,True,True,False,False,True,False,zone frontalière
+586,DEBDOU,nom identique,MAR.10.3.5.1_1,Debdou,Jerada,Oriental,CommuneUrbaine,42930.0,80,True,True,False,False,False,False,zone frontalière
+587,EL-AIOUN,,,,,,,874945.0,0,False,False,False,True,True,False,non rattachée à GADM
+590,SAFI,,,,,,,5849525.0,0,False,False,False,False,True,False,non rattachée à GADM
+593,SEBT GZOULA,nom identique,MAR.2.2.10.1_1,SebtGzoula,Safi,Doukkala-Abda,CommuneUrbaine,173104.0,0,True,True,True,False,True,False,taille hors bande
+596,JEMAA-SHAIM,,,,,,,174553.0,0,False,False,False,False,True,False,non rattachée à GADM
+601,CHEMAIA,,,,,,,284627.0,0,False,False,False,False,True,False,non rattachée à GADM
+607,YOUSSOUFIA,nom identique,MAR.2.2.11.1_1,Youssoufia,Safi,Doukkala-Abda,CommuneUrbaine,835467.0,0,True,True,True,True,True,True,
+610,SETTAT,nom identique,MAR.1.3.12.1_1,Settat,Settat,Chaouia-Ouardigha,CommuneUrbaine,4017324.0,0,True,True,True,False,True,False,taille hors bande
+614,OULAD SAID,nom identique,MAR.1.3.13.10_1,OuladSaid,Settat,Chaouia-Ouardigha,CommuneRural,66314.0,46,True,False,True,False,False,False,commune rurale
+615,BEN AHMED,nom identique,MAR.1.3.5.1_1,BenAhmed,Settat,Chaouia-Ouardigha,CommuneUrbaine,1236702.0,0,True,True,True,True,True,True,
+619,SIDI HAJJAJ,nom identique,MAR.1.3.1.17_1,SidiHajjaj,Settat,Chaouia-Ouardigha,CommuneRural,319763.0,0,True,False,True,False,True,False,commune rurale
+620,LOULAD,nom identique,MAR.1.3.9.1_1,Loulad,Settat,Chaouia-Ouardigha,CommuneUrbaine,251876.0,0,True,True,True,False,True,False,taille hors bande
+621,BERRECHID,nom identique,MAR.1.3.6.1_1,Berrechid,Settat,Chaouia-Ouardigha,CommuneUrbaine,3405057.0,0,True,True,True,False,True,False,taille hors bande
+622,EL GARA,nom identique,MAR.1.3.8.1_1,ElGara,Settat,Chaouia-Ouardigha,CommuneUrbaine,312651.0,0,True,True,True,False,True,False,taille hors bande
+623,OULAD ABBOU,nom identique,MAR.1.3.10.1_1,OuladAbbou,Settat,Chaouia-Ouardigha,CommuneUrbaine,182512.0,0,True,True,True,False,True,False,taille hors bande
+624,DEROUA,nom identique,MAR.1.3.4.1_1,Deroua,Settat,Chaouia-Ouardigha,CommuneRural,,90,True,False,True,False,False,False,commune rurale
+625,SIDI RAHAL CHATAI,manuel (D16),MAR.1.3.2.9_1,SidiRahalChatai,Settat,Chaouia-Ouardigha,CommuneRural,157769.0,0,True,False,True,False,True,False,commune rurale
+626,EL BOROUJ,nom identique,MAR.1.3.7.1_1,ElBorouj,Settat,Chaouia-Ouardigha,CommuneUrbaine,597805.0,0,True,True,True,True,True,True,
+629,SOUALAM TRIFIA,,,,,,,644360.0,0,False,False,False,True,True,False,non rattachée à GADM
+632,HAD SOUALEM,,,,,,,,103,False,False,False,False,False,False,non rattachée à GADM
+640,TANGER,nom identique,MAR.14.4.5.1_1,Tanger,Tanger-Assilah,Tanger-Tétouan,CommuneUrbaine,36376377.0,0,True,True,True,False,True,False,taille hors bande
+643,ASILAH,manuel (D16),MAR.14.4.3.1_1,Assilah,Tanger-Assilah,Tanger-Tétouan,CommuneUrbaine,1108088.0,0,True,True,True,True,True,True,
+647,KSAR SEGHIR,,,,,,,132915.0,0,False,False,False,False,True,False,non rattachée à GADM
+650,TAN TAN,nom identique,MAR.6.3.3.1_1,Tan-Tan,Tan-Tan,Guelmim-Es-Semara,CommuneUrbaine,809084.0,0,True,True,True,True,True,True,
+660,TAOUNATE,,,,,,,1227487.0,0,False,False,False,True,True,False,non rattachée à GADM
+661,AIN MEDIOUNA,nom identique,MAR.15.2.8.1_1,AinMediouna,Taounate,Taza-AlHoceima-Taounate,CommuneRural,48815.0,62,True,False,True,False,False,False,commune rurale
+664,THAR ES-SOUK,nom identique,MAR.15.2.6.1_1,TharEssouk,Taounate,Taza-AlHoceima-Taounate,CommuneUrbaine,158568.0,0,True,True,True,False,True,False,taille hors bande
+665,KARIA BA MOHAMED,,,,,,,285401.0,0,False,False,False,False,True,False,non rattachée à GADM
+671,GHAFSAI,nom identique,MAR.15.2.3.1_1,Ghafsai,Taounate,Taza-AlHoceima-Taounate,CommuneUrbaine,199710.0,0,True,True,True,False,True,False,taille hors bande
+675,TISSA,nom identique,MAR.15.2.7.1_1,Tissa,Taounate,Taza-AlHoceima-Taounate,CommuneUrbaine,161185.0,0,True,True,True,False,True,False,taille hors bande
+680,TATA,nom identique,MAR.6.4.6.1_1,Tata,Tata,Guelmim-Es-Semara,CommuneUrbaine,235644.0,0,True,True,True,False,True,False,taille hors bande
+690,TAZA,,,,,,,6396271.0,0,False,False,False,False,True,False,non rattachée à GADM
+695,OUED AMLIL,,,,,,,466299.0,0,False,False,False,False,True,False,non rattachée à GADM
+696,AKNOUL,nom identique,MAR.15.3.3.1_1,Aknoul,Taza,Taza-AlHoceima-Taounate,CommuneUrbaine,489170.0,0,True,True,True,False,True,False,taille hors bande
+697,AJDIR,nom identique,MAR.15.3.1.1_1,Ajdir,Taza,Taza-AlHoceima-Taounate,CommuneRural,262702.0,0,True,False,True,False,True,False,commune rurale
+701,TIZI OUSLI,,,,,,,215193.0,0,False,False,False,False,True,False,non rattachée à GADM
+703,GUERCIF,nom identique,MAR.15.3.4.1_1,Guercif,Taza,Taza-AlHoceima-Taounate,CommuneUrbaine,2336045.0,0,True,True,True,False,True,False,taille hors bande
+707,SAKA,nom identique,MAR.15.3.2.8_1,Saka,Taza,Taza-AlHoceima-Taounate,CommuneRural,102105.0,55,True,False,True,False,False,False,commune rurale
+711,TAHLA,nom identique,MAR.15.3.6.1_1,Tahla,Taza,Taza-AlHoceima-Taounate,CommuneUrbaine,389354.0,0,True,True,True,False,True,False,taille hors bande
+714,RIBAT EL KHEIR,,,,,,,88761.0,5,False,False,False,False,False,False,non rattachée à GADM
+720,TETOUAN,,,,,,,13794894.0,0,False,False,False,False,True,False,non rattachée à GADM
+729,OUED LAOU,,,,,,,132869.0,0,False,False,False,False,True,False,non rattachée à GADM
+731,KSAR EL KEBIR,nom identique,MAR.14.3.3.1_1,KsarElKebir,Larache,Tanger-Tétouan,CommuneUrbaine,2314830.0,0,True,True,True,False,True,False,taille hors bande
+732,AL AAOUAMRA,,,,,,,143295.0,0,False,False,False,False,True,False,non rattachée à GADM
+735,LARACHE,manuel (D16),MAR.14.3.4.1_1,Larache,Larache,Tanger-Tétouan,CommuneUrbaine,3803187.0,0,True,True,True,False,True,False,taille hors bande
+750,TIZNIT,nom identique,MAR.12.6.7.1_1,Tiznit,Tiznit,Souss-Massa-Draâ,CommuneUrbaine,5209902.0,0,True,True,True,False,True,False,taille hors bande
+761,IFNI,manuel (D16),MAR.12.6.5.1_1,SidiIfni,Tiznit,Souss-Massa-Draâ,CommuneUrbaine,527636.0,0,True,True,True,False,True,False,taille hors bande
+765,TAFRAOUTE,,,,,,,199948.0,0,False,False,False,False,True,False,non rattachée à GADM
+771,TLATA AKHSASS,,,,,,,99786.0,50,False,False,False,False,False,False,non rattachée à GADM
+780,CASABLANCA,,,,,,,283991020.0,0,False,False,False,False,True,False,non rattachée à GADM
+787,MOHAMMEDIA,nom identique,MAR.5.2.1.1_1,Mohammedia,Mohammedia,GrandCasablanca,CommuneUrbaine,9313954.0,0,True,True,True,False,True,False,taille hors bande
+791,BOUSKOURA,nom identique,MAR.5.1.1.1_1,Bouskoura,Casablanca,GrandCasablanca,CommuneRural,685959.0,0,True,False,True,True,True,False,commune rurale
+792,DAR BOUAZZA,manuel (D16),MAR.5.1.1.2_1,DarBouazza,Casablanca,GrandCasablanca,CommuneRural,376271.0,0,True,False,True,False,True,False,commune rurale
+793,MEDIOUNA,nom identique,MAR.5.1.18.1_1,Mediouna,Casablanca,GrandCasablanca,CommuneUrbaine,635825.0,0,True,True,True,True,True,True,
+794,NOUACEUR,nom identique,MAR.5.1.22.1_1,Nouaceur,Casablanca,GrandCasablanca,CommuneUrbaine,622689.0,0,True,True,True,True,True,True,
+795,OULAD SALAH,nom identique,MAR.1.3.2.5_1,OuladSalah,Settat,Chaouia-Ouardigha,CommuneRural,99557.0,13,True,False,True,False,False,False,commune rurale
+796,AIN HARROUDA,manuel (D16),MAR.5.1.5.1_1,AinHarrouda,Casablanca,GrandCasablanca,CommuneUrbaine,863309.0,0,True,True,True,True,True,True,
+797,TIT MELLIL,nom identique,MAR.5.1.30.1_1,TitMellil,Casablanca,GrandCasablanca,CommuneUrbaine,721941.0,0,True,True,True,True,True,True,
+810,RABAT,,,,,,,92055560.0,0,False,False,False,False,True,False,non rattachée à GADM
+815,SALE,,,,,,,12426756.0,0,False,False,False,False,True,False,non rattachée à GADM
+820,TAMESNA,,,,,,,63917.0,0,False,False,False,False,True,False,non rattachée à GADM
+821,SKHIRATE,manuel (D16),MAR.11.4.4.1_1,Skhirate,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,912917.0,0,True,True,True,True,True,True,
+822,AIN EL AOUDA,nom identique,MAR.11.4.2.1_1,AinElAouda,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,391597.0,0,True,True,True,False,True,False,taille hors bande
+824,SIDI BOUKNADEL,manuel (D16),MAR.11.3.6.2_1,SidiBouknadel,Salé,Rabat-Salé-Zemmour-Zaer,CommuneRural,156459.0,0,True,False,True,False,True,False,commune rurale
+825,TEMARA,nom identique,MAR.11.4.5.1_1,Temara,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,6970955.0,0,True,True,True,False,True,False,taille hors bande
+826,HARHOURA,manuel (D16),MAR.11.4.3.1_1,Harhoura,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,CommuneUrbaine,706205.0,0,True,True,True,True,True,True,
+827,AIN ATTIG,manuel (D16),MAR.11.4.6.1_1,AinAttig,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,CommuneRural,79476.0,10,True,False,True,False,False,False,commune rurale
+851,JORF EL MELHA,nom identique,MAR.4.2.5.1_1,JorfElMelha,SidiKacem,Gharb-Chrarda-BéniHssen,CommuneUrbaine,292116.0,0,True,True,True,False,True,False,taille hors bande

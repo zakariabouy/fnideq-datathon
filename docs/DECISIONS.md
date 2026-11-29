@@ -1115,6 +1115,40 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Lecture ajoutée après le calcul, à présenter comme telle :** le décrochage de la lumière n'est pas un trait de toutes les villes frontalières. Deux communes voisines d'une autre enclave, avec des chocs réels mais d'une autre forme, ne décrochent pas dans les lumières. Le décrochage de Fnideq tient donc à son choc à elle, pas à sa seule situation frontalière.
   - **Mais la réplication échoue comme test de validité externe :** on ne peut pas dire que la méthode retrouverait un choc semblable ailleurs.
 
+## D27 (29/11/2026, Zakariae, tâche 29) : donneuses bancaires au-delà du littoral, règle fixée avant le calcul
+
+- **Pourquoi :** avec les 15 donneuses de D16, le test placebo des dépôts ne descend pas sous p = 1/16 = 0,0625. Fnideq et Martil y sont 2ᵉ (p = 0,125). Bank Al-Maghrib publie 246 localités : on peut choisir les donneuses dans tout le pays, avec une règle écrite avant le calcul, comme D15 l'a fait pour les lumières.
+- **Candidates :** les 246 localités de `bam_localites_mensuel.csv`, sauf les trois traitées.
+- **Critères, appliqués dans cet ordre :**
+  1. **Rattachement à une commune GADM**, pour connaître sa province et son type. On prend la correspondance manuelle de `config/correspondance_bam.csv` (D16) si elle existe. Sinon, le nom de la localité, sans accents ni signes, doit être identique au nom d'une seule commune GADM.
+     - Les localités non rattachées sont écartées. Ce sont surtout les grandes villes découpées en arrondissements dans GADM (Fès, Marrakech, Meknès) et des noms écrits autrement.
+  2. **Commune urbaine** dans GADM (`TYPE_4` = `CommuneUrbaine`).
+  3. **Hors des zones frontalières à contrebande :** on écarte la région de l'Oriental (frontières de Melilla et de l'Algérie) et les provinces GADM de Tétouan et de Fahs-Anjra (voisines de Sebta).
+  4. **Même taille bancaire que les traitées, à 50 % près :** dépôts mensuels moyens de 2014 à 2018 entre le plus petit des trois traités divisé par 1,5 et le plus grand multiplié par 1,5.
+     - Mesuré seulement sur 2014-2018, avant le choc.
+     - Les dépôts moyens de ces années vont de 0,80 à 1,45 milliard de DH pour les traitées (M'diq, Martil, Fnideq) ; la bande va donc d'environ 0,53 à 2,17 milliards de DH.
+  5. **Série complète :** une ligne avec dépôts et crédits chaque mois où les traitées en ont une (137 mois), comme D16.
+- **Liste des donneuses, fixée avant tout résultat :** la règle retient **37 localités**, dans 13 régions. Elles sont dans `data/processed/selection_donneuses_bam.csv`, poussé avec cette règle. Ce fichier ne contient que des dépôts d'avant 2019.
+  - Écartées, au premier critère manqué : 69 non rattachées à GADM, 58 rurales, 12 en zone frontalière, 67 hors de la bande de taille.
+  - Avec 37 donneuses, le plus petit p possible est 1/38 ≈ 0,026.
+  - Le calcul est plus long : compter environ une heure pour tous les placebos.
+- **Indice :** la formule de D16 (base 2014, 2016-2018), calculée par `src/indicator/indice_bam.py --jeu elargi` → `data/processed/indice_bam_elargi.csv`. Le fichier de D16 ne change pas.
+- **Test :** le contrôle synthétique de D16 sur les dépôts, avec ces donneuses (`--indicateur bam_depots_elargi`).
+  - Début en 2019T4, mêmes deux tests, mêmes phases.
+  - Placebos : chaque donneuse traitée à tort, face aux autres.
+- **Lecture fixée d'avance :**
+  - Fnideq, Martil ou M'diq avec un p ≤ 0,05 au test unilatéral : le décrochage des dépôts est significatif avec des donneuses de tout le pays.
+  - Sinon, on garde la lecture de D16 : décrochage de Fnideq et de Martil, 2ᵉ sur 16, non significatif. On donnera le nouveau rang.
+  - **Si l'ampleur change nettement par rapport à D16** (écart de phase 4 de −23 % pour Fnideq et −28 % pour Martil), on le dira, avec les poids des nouvelles donneuses.
+- **Ce qui n'est pas fait ici :** refaire le filtre de Kalman (D19) avec ces donneuses demande leurs lumières, donc une nouvelle extraction Earth Engine. Ce sera une décision séparée.
+- **Limites :**
+  - Les villes de l'intérieur ont d'autres moteurs économiques que les villes côtières : on gagne en puissance de test, on perd en ressemblance.
+  - Les provinces frontalières de l'Algérie hors de l'Oriental (Tata, Assa-Zag) ne sont pas écartées.
+- **Fichiers :**
+  - `src/collect/donneuses_bam.py` → `data/processed/selection_donneuses_bam.csv` (toutes les candidates, avec chaque critère) ;
+  - `src/indicator/indice_bam.py --jeu elargi` → `data/processed/indice_bam_elargi.csv` ;
+  - `src/causal/controle_synthetique.py --indicateur bam_depots_elargi` → `reports/tables/sc_*_bam_depots_elargi.csv` et figure `02_controle_synthetique_fnideq_bam_depots_elargi.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -206,6 +206,16 @@ python -m src.causal.melilla
 
 Sorties : `reports/tables/melilla_effets.csv`, `melilla_trajectoires.csv`, `melilla_placebos.csv` et `reports/figures/15_melilla_nador_beni_ansar.png`.
 
+**15. Dépôts bancaires avec des donneuses de tout le pays** (voir `docs/DECISIONS.md`, D27). Demande l'étape 6 et GADM (étape 1). Le contrôle synthétique avec 37 donneuses prend environ une heure :
+
+```powershell
+python -m src.collect.donneuses_bam
+python -m src.indicator.indice_bam --jeu elargi
+python -m src.causal.controle_synthetique --indicateur bam_depots_elargi
+```
+
+Sorties : `data/processed/selection_donneuses_bam.csv`, `indice_bam_elargi.csv`, `reports/tables/sc_*_bam_depots_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_bam_depots_elargi.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
