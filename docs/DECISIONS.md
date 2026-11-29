@@ -1377,6 +1377,38 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **M'diq décroche plus tard :** rien de détecté avant la fermeture (7ᵉ et 4ᵉ sur 21, −10 %), puis 2ᵉ et 1ʳᵉ jusqu'en 2022T3 (−22 %). C'est la chronologie de D8 : son écart se creuse surtout avec la fermeture de la frontière.
 - **Conclusion à reprendre dans le rapport :** le doute LED ne touche pas l'existence du décrochage, ni sa date, ni sa significativité ; il touche seulement son ampleur après 2022. On présentera −28 % avant les LED et −42 % sur toute la période.
 
+## D33 (29/11/2026, Zakariae, tâche 30 d'Adam) : Black Marble avec le masque des pixels éclairés, règle fixée avant le calcul (exploratoire)
+
+- **Pourquoi :** avec Black Marble (D18), Fnideq garde la date et l'ampleur du décrochage, mais perd la significativité (5ᵉ et 2ᵉ sur 16). D18 l'attribue « sans doute » à l'absence de masque des pixels éclairés, et annonce ce test. On vérifie maintenant cette explication.
+  - **Exploratoire :** le test est décidé après le résultat de D18. On le dit dans le rapport.
+- **Changement de source, et pourquoi :** les rasters mensuels de D14 (VNP46A3) sont restés sur le poste d'Adam. Earth Engine n'a pas VNP46A3, seulement le produit quotidien VNP46A2 (`NASA/VIIRS/002/VNP46A2`, vérifié le 29/11/2026, de 2012 à octobre 2026). On fabrique donc le composite mensuel nous-mêmes, sans aucun téléchargement :
+  - **bande** `DNB_BRDF_Corrected_NTL` (corrigée de la lune), et non la bande comblée, qui recopie le passé ;
+  - **nuit valide,** comme dans D24 : `Mandatory_Quality_Flag` à 0 ou 1, et bits 6-7 de `QF_Cloud_Mask` à 0 ou 1 ;
+  - **valeur du mois pour un pixel :** la moyenne de ses nuits valides du mois. Un pixel sans aucune nuit valide est vide ce mois-là.
+  - Ce composite diffère de VNP46A3, qui ne garde que les vues proches du nadir. C'est pourquoi on calcule **les deux versions, sans et avec masque, sur la même série** : leur différence isole l'effet du masque.
+- **Le masque de D2 sur la grille de Black Marble :** les deux grilles ont des pixels de même taille (15 secondes d'arc), mais décalés d'un demi-pixel dans les deux sens (vérifié dans Earth Engine). Chaque pixel Black Marble chevauche donc quatre pixels NOAA pour un quart chacun.
+  - **Choix :** chaque pixel Black Marble reçoit la **part de sa surface couverte par des pixels éclairés** de D2 (0, ¼, ½, ¾ ou 1), et sa radiance est pondérée par cette part. C'est le même principe que la pondération des pixels de bord par leur part dans la commune.
+  - **Contrôle technique fait avant le calcul,** sans regarder aucune radiance : sur un rectangle autour de Fnideq, la somme des parts (977,6 pixels) égale le nombre de pixels éclairés NOAA (977,5).
+- **Variables par commune et par mois,** avec les noms de NOAA pour réutiliser l'indice de D7 sans le changer :
+  - `sol_brut` : somme des radiances sur toute la commune, sans masque, comme `sol_bm` de D18 ;
+  - `sol_masque` : somme des radiances positives, pondérées par la part éclairée ;
+  - `part_sans_obs` : part de la surface éclairée sans aucune nuit valide dans le mois ;
+  - `nuits_moy` : nombre moyen de nuits valides par pixel éclairé.
+  - **Filtre de qualité de D2 :** un mois est mis à vide si `part_sans_obs` > 0,5, dans les deux versions. On dira combien de mois sont retirés.
+- **Période :** 2014-01 à 2026-09, comme NOAA. Pas trimestriel, début du traitement en 2019T4, mêmes prédicteurs, deux tests et placebo dans le temps en 2017T4, comme D8, D15 et D18.
+- **Trois spécifications, fixées d'avance :**
+  - **A0, sans masque, 15 donneuses de D4 :** la reprise de D18 sur notre composite ;
+  - **A1, avec masque, 15 donneuses de D4 :** le test de l'explication de D18 ; le p minimum est 1/16 = 0,0625 ;
+  - **B, avec masque, 20 donneuses de D15 :** la spécification de référence ; le p minimum est 1/21 = 0,048.
+- **Lecture fixée d'avance :**
+  - **A1 met Fnideq 1ʳᵉ aux deux tests et A0 non :** le masque explique la perte de significativité de D18.
+  - **A0 et A1 mettent tous deux Fnideq 1ʳᵉ aux deux tests :** ce n'est pas le masque, mais le produit VNP46A3 (composite proche du nadir) qui explique D18.
+  - **A1 ne met pas Fnideq 1ʳᵉ aux deux tests :** même masqué, le traitement NASA ne confirme pas la significativité. La série NOAA masquée reste l'indicateur principal, et on le dira.
+  - **B met Fnideq 1ʳᵉ sur 21 aux deux tests (p = 0,048) :** le traitement NASA masqué confirme le résultat de référence de D15. Sinon, on donne son rang.
+  - Dans tous les cas, on compare l'écart depuis 2019T4 à NOAA (D15 : −42 %) et à D18, et on donne la corrélation mensuelle de `sol_brut` avec `sol_bm` de D18, pour savoir si notre composite ressemble à VNP46A3.
+  - M'diq et Martil sont présentées de la même façon.
+- **Fichiers :** `src/collect/blackmarble_mensuel_gee.py` → `data/raw/blackmarble/blackmarble_gee_mensuel_communes.csv` et `blackmarble_gee_mensuel_elargi.csv` ; `python -m src.indicator.indice --jeu bm_gee`, `bm_gee_brut` et `bm_gee_elargi` → `data/processed/indice_bm_gee*.csv` ; `python -m src.causal.controle_synthetique --indicateur bm_gee_brut`, `bm_gee` et `bm_gee_elargi` → tables `sc_*_bm_gee*.csv` et figures `02_controle_synthetique_fnideq_bm_gee*.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
