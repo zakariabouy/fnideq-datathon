@@ -598,3 +598,9 @@ Une ligne par localité de Bank Al-Maghrib, sauf les trois traitées (243 lignes
 | `c1_rattachee` … `c5_complete` | booléen | Critères 1 à 5 de D27 : rattachement, commune urbaine, hors zone frontalière, taille entre min(traitées) ÷ 1,5 et max(traitées) × 1,5, série complète. |
 | `retenue` | booléen | Vrai si les cinq critères sont remplis. |
 | `motif_exclusion` | texte | Premier critère manqué. |
+
+---
+
+## `data/processed/indice_bam_elargi.csv` : indices bancaires avec les donneuses de tout le pays
+
+Mêmes variables, même formule et même période que `indice_bam.csv` (D16), pour Fnideq, M'diq, Martil et les 37 donneuses retenues par D27 (`selection_donneuses_bam.csv`). Produit par `python -m src.indicator.indice_bam --jeu elargi`. `commune` est le nom de la localité BAM, en minuscules avec une majuscule à chaque mot (« Ain Harrouda »), `gid_4` la commune GADM rattachée. Pas de Tétouan dans ce fichier.
