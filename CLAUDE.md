@@ -170,6 +170,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 - **29/11 : donneuses bancaires de tout le pays (D27).** Avec 37 villes de même taille, l'écart des dépôts de Fnideq depuis la réouverture tombe à −8 % (9ᵉ sur 38, non significatif), contre −23 % face aux villes côtières (D16). Les dépôts confirment la direction après 2022, pas l'ampleur ; le résultat principal reste celui des lumières.
 - **29/11 : robustesse aux saisons et à la fin de période (D28).** Sans juin, sans l'été ou en s'arrêtant en juin 2026, Fnideq reste 1ʳᵉ sur 21 aux deux tests (p = 0,048), avec un écart de −42 % à −45 % depuis 2019T4.
 - **29/11 : équivalent PIB (D29).** Avec l'élasticité de la Banque mondiale pour le Maroc (Roberts 2021 : 0,262 à 0,36), l'écart de lumière de Fnideq correspond à une activité 13 à 20 % plus basse que sa trajectoire depuis fin 2019. C'est dans la fourchette des dépôts (−8 % à −23 %).
+- **29/11 : concordance lumière / dépôts (D30).** Dans les communes sans choc, les fluctuations trimestrielles de la lumière ne suivent pas celles des dépôts plus qu'au hasard (56 % contre 54 %, p = 0,10). Seul un choc grand et durable, comme à Fnideq, se retrouve dans les deux. Le projet s'appuie donc sur des écarts moyens pluriannuels, pas sur un trimestre isolé.
 
 ### Plan d'action complet (28/11/2026)
 
@@ -191,7 +192,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | 7 | Comptes de dépôt Bank Al-Maghrib par localité (part des MRE) | Corriger le biais des dépôts | À faire |
 | 8 | Comprendre le placebo El Jadida (dépôts) | Limite à documenter | À faire |
 | 33 | Variante sans les mois de juin (lumière parasite du solstice, Roberts 2021), puis sans tout l'été (tourisme de M'diq et Martil, opération Marhaba à Fnideq) | Robustesse aux effets saisonniers propres à la zone | **Fait (D28)** : sans juin et sans l'été, Fnideq reste 1ʳᵉ sur 21 aux deux tests (écart −44 % et −45 %) |
-| 34 | Concordance des retournements lumière / dépôts, commune par commune : même trimestre au-dessus ou au-dessous de la tendance (méthode de Roberts 2021, 43,5 % avec le PIB national) | Valider « la direction, pas l'ampleur » sur nos propres données | À faire |
+| 34 | Concordance des retournements lumière / dépôts, commune par commune : même trimestre au-dessus ou au-dessous de la tendance (méthode de Roberts 2021, 43,5 % avec le PIB national) | Valider « la direction, pas l'ampleur » sur nos propres données | **Fait (D30)** : chez les donneuses, lumière et dépôts du même côté de leur tendance 56 % des trimestres contre 54 % au hasard (p = 0,10) ; seuls les grands chocs durables se retrouvent dans les deux séries |
 
 **2. Satellite (Adam)**
 
