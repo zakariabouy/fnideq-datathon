@@ -1089,6 +1089,32 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
 - **Limite :** Beni Ansar touche Melilla, comme Fnideq touche Sebta : le halo de Melilla y joue (voir D22).
 - **Fichiers :** `src/causal/melilla.py` → `reports/tables/melilla_effets.csv`, `melilla_trajectoires.csv`, `melilla_placebos.csv` et figure `15_melilla_nador_beni_ansar.png`.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `5a446e5`, poussé sur GitHub avant le calcul) :
+
+- **Écart à la synthétique depuis le début du traitement, en % de la synthétique, et rangs** (bilatéral, puis unilatéral) :
+
+  | Indicateur | Date | Nador | Beni Ansar |
+  |---|---|---|---|
+  | Lumières | **2018T3 (principale)** | −1 %, rangs 17 et 10 sur 21 (p = 0,48) | −4 %, rangs 19 et 8 sur 21 (p = 0,38) |
+  | Lumières | 2020T2 (variante) | −5 %, rangs 15 et 8 sur 21 | −6 %, rangs 14 et 6 sur 21 |
+  | Dépôts | **2018T3 (principale)** | −8 %, rangs 2 et 2 sur 16 (p = 0,125) | −19 %, rangs 5 et 4 sur 16 (p = 0,25) |
+  | Dépôts | 2020T2 (variante) | −5 %, rangs 7 et 3 sur 16 | −13 %, rangs 7 et 5 sur 16 |
+
+  - **Depuis la réouverture (phase 4, date principale) :** lumières −5 % (Nador) et −6 % (Beni Ansar) ; dépôts −11 % (Nador) et −25 % (Beni Ansar).
+  - Pour comparaison, à Fnideq : lumières −42 % depuis 2019T4, 1ʳᵉ sur 21 (D15) ; dépôts −23 % depuis la réouverture, 2ᵉ sur 16 (D16).
+- **Selon la lecture fixée d'avance, la méthode ne détecte pas de décrochage comparable à Melilla :** aucune des deux communes n'est 1ʳᵉ au test unilatéral, avec aucun des deux indicateurs ni aucune des deux dates.
+- **Ce que montre la figure 15 :**
+  - **Lumières :** ni Nador ni Beni Ansar ne décrochent de leur synthétique, ni en 2018, ni en 2020.
+  - **Dépôts :** les deux communes s'écartent peu à peu de leur synthétique à partir de 2020, Beni Ansar plus nettement.
+    - Le 2ᵉ rang de Nador vient d'un ajustement d'avant presque parfait (RMSPE de 0,3 point), qui gonfle l'écart standardisé d'un écart pourtant modeste (−8 %).
+    - La synthétique de Beni Ansar monte fortement en 2024-2025, sous l'effet d'une donneuse. Son écart de phase 4 (−25 %) en dépend : il est à lire avec prudence.
+- **Comme fixé d'avance, cela ne réfute pas le résultat de Fnideq.** Les raisons possibles, données avant le calcul, restent ouvertes :
+  - Nador est une ville plus grande et plus diversifiée ;
+  - le premier choc (2018) touchait le commerce déclaré par camions, pas le portage ;
+  - la fin du portage s'est confondue avec la fermeture Covid.
+- **Lecture ajoutée après le calcul, à présenter comme telle :** le décrochage de la lumière n'est pas un trait de toutes les villes frontalières. Deux communes voisines d'une autre enclave, avec des chocs réels mais d'une autre forme, ne décrochent pas dans les lumières. Le décrochage de Fnideq tient donc à son choc à elle, pas à sa seule situation frontalière.
+  - **Mais la réplication échoue comme test de validité externe :** on ne peut pas dire que la méthode retrouverait un choc semblable ailleurs.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
