@@ -1063,6 +1063,58 @@ Format : **D<n> (date) : décision.** Pourquoi, alternatives écartées, limites
   - À M'diq, la baisse suit la côte. À Martil, elle couvre toute la ville.
 - **Reste de la tâche 17 :** la validation du contour de Haidara (`validee = false`) revient à l'équipe. Sur l'image Sentinel-2 de l'été 2025 (figure 04), les bâtiments sont à l'intérieur du contour.
 
+## D26 (28/11/2026, Zakariae, tâche 3) : réplication à la frontière de Melilla (Nador, Beni Ansar), règle fixée avant le calcul
+
+- **Pourquoi :** c'est un test de validité externe. Si la même méthode détecte un décrochage là où un choc comparable a eu lieu, l'outil n'est pas taillé pour Fnideq seule. D4 a gardé Nador et Beni Ansar hors des donneuses pour cette raison.
+- **Chronologie de Melilla :**
+  - **Fin juillet – début août 2018 :** le Maroc ferme la douane commerciale de Beni Ensar. El Faro de Melilla donne le 1ᵉʳ août ([El Faro de Melilla](https://elfarodemelilla.es/?p=465605)), Bladi le 31 juillet ([Bladi](https://www.bladi.net/fermeture-des-douanes-commerciales-par-le-maroc-melilla-en-paie-le,72279.html)).
+  - **11 mars 2020 :** la Délégation du gouvernement espagnol suspend le commerce « atypique » et ferme le passage du Barrio Chino, à cause du Covid ([Público](https://www.publico.es/sociedad/coronavirus-adelanta-porteadoras-melilla.html)). Le Maroc avait annoncé la fin du portage à Melilla après celle de Sebta, sans date (même source).
+  - **17 mai 2022 :** réouverture des frontières terrestres, comme à Sebta (D24).
+  - **Différence avec Fnideq :** à Melilla, la fin du portage et la fermeture de la frontière tombent le même mois (mars 2020). Le premier choc, en 2018, touche le commerce déclaré par camions, pas le portage.
+- **Date du traitement :**
+  - **Principale : 2018T3**, le trimestre de la fermeture de la douane (règle de D5 : le trimestre qui contient le choc).
+  - **Variante : 2020T2**, le premier trimestre complet après la fin du portage (11 mars 2020).
+- **Indicateurs et donneuses :** les mêmes que pour Fnideq, sans changement.
+  - **Lumières :** l'indice de D7 de `indice_mensuel.csv`, face aux 20 donneuses de D15.
+  - **Dépôts :** l'indice de D16, calculé pour Nador (localité BAM 500) et Beni Ansar (511) avec la même formule et les mêmes années de base. Les deux séries ont les 137 mois de Fnideq. On les compare aux 15 donneuses de D16.
+  - **Limite :** les années de base des indices (2014-2018 pour les lumières ; 2014, 2016-2018 pour les dépôts) contiennent les cinq derniers mois de 2018, après la fermeture de la douane. Ce n'est qu'une constante par mois calendaire, et on garde les indices publiés pour rester comparable à D15 et D16.
+- **Méthode :** le contrôle synthétique de D15 et D16 (`ajuster`), avec la nouvelle date.
+  - Les placebos sont **recalculés** pour chaque date : chaque donneuse traitée à tort, face aux autres donneuses.
+  - Deux tests, comme en D11 : le ratio RMSPE après/avant (bilatéral) et l'écart moyen après ÷ RMSPE avant (unilatéral, le choc prédit une baisse). Rang sur 21 pour les lumières, sur 16 pour les dépôts.
+  - On donne aussi l'écart moyen après le traitement et par phase, en % de la synthétique. Les phases : douane fermée (2018T3-2020T1), frontière fermée (2020T2-2022T1), réouverture (depuis 2022T2), d'après le mois du milieu du trimestre.
+- **Lecture fixée d'avance, sur la date principale :**
+  - **Nador ou Beni Ansar 1ʳᵉ au test unilatéral** (p = 0,048 pour les lumières, 0,0625 pour les dépôts) : la méthode détecte aussi le choc de Melilla. C'est un argument de validité externe.
+  - **Sinon :** la méthode ne détecte pas de décrochage comparable à Melilla. Cela ne réfute pas le résultat de Fnideq. Plusieurs raisons sont possibles : Nador est une ville plus grande et plus diversifiée, le premier choc ne touchait pas le portage, et la fin du portage s'est confondue avec la fermeture Covid. On le dira tel quel.
+  - Les deux communes et les deux indicateurs sont lus séparément.
+- **Limite :** Beni Ansar touche Melilla, comme Fnideq touche Sebta : le halo de Melilla y joue (voir D22).
+- **Fichiers :** `src/causal/melilla.py` → `reports/tables/melilla_effets.csv`, `melilla_trajectoires.csv`, `melilla_placebos.csv` et figure `15_melilla_nador_beni_ansar.png`.
+
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `5a446e5`, poussé sur GitHub avant le calcul) :
+
+- **Écart à la synthétique depuis le début du traitement, en % de la synthétique, et rangs** (bilatéral, puis unilatéral) :
+
+  | Indicateur | Date | Nador | Beni Ansar |
+  |---|---|---|---|
+  | Lumières | **2018T3 (principale)** | −1 %, rangs 17 et 10 sur 21 (p = 0,48) | −4 %, rangs 19 et 8 sur 21 (p = 0,38) |
+  | Lumières | 2020T2 (variante) | −5 %, rangs 15 et 8 sur 21 | −6 %, rangs 14 et 6 sur 21 |
+  | Dépôts | **2018T3 (principale)** | −8 %, rangs 2 et 2 sur 16 (p = 0,125) | −19 %, rangs 5 et 4 sur 16 (p = 0,25) |
+  | Dépôts | 2020T2 (variante) | −5 %, rangs 7 et 3 sur 16 | −13 %, rangs 7 et 5 sur 16 |
+
+  - **Depuis la réouverture (phase 4, date principale) :** lumières −5 % (Nador) et −6 % (Beni Ansar) ; dépôts −11 % (Nador) et −25 % (Beni Ansar).
+  - Pour comparaison, à Fnideq : lumières −42 % depuis 2019T4, 1ʳᵉ sur 21 (D15) ; dépôts −23 % depuis la réouverture, 2ᵉ sur 16 (D16).
+- **Selon la lecture fixée d'avance, la méthode ne détecte pas de décrochage comparable à Melilla :** aucune des deux communes n'est 1ʳᵉ au test unilatéral, avec aucun des deux indicateurs ni aucune des deux dates.
+- **Ce que montre la figure 15 :**
+  - **Lumières :** ni Nador ni Beni Ansar ne décrochent de leur synthétique, ni en 2018, ni en 2020.
+  - **Dépôts :** les deux communes s'écartent peu à peu de leur synthétique à partir de 2020, Beni Ansar plus nettement.
+    - Le 2ᵉ rang de Nador vient d'un ajustement d'avant presque parfait (RMSPE de 0,3 point), qui gonfle l'écart standardisé d'un écart pourtant modeste (−8 %).
+    - La synthétique de Beni Ansar monte fortement en 2024-2025, sous l'effet d'une donneuse. Son écart de phase 4 (−25 %) en dépend : il est à lire avec prudence.
+- **Comme fixé d'avance, cela ne réfute pas le résultat de Fnideq.** Les raisons possibles, données avant le calcul, restent ouvertes :
+  - Nador est une ville plus grande et plus diversifiée ;
+  - le premier choc (2018) touchait le commerce déclaré par camions, pas le portage ;
+  - la fin du portage s'est confondue avec la fermeture Covid.
+- **Lecture ajoutée après le calcul, à présenter comme telle :** le décrochage de la lumière n'est pas un trait de toutes les villes frontalières. Deux communes voisines d'une autre enclave, avec des chocs réels mais d'une autre forme, ne décrochent pas dans les lumières. Le décrochage de Fnideq tient donc à son choc à elle, pas à sa seule situation frontalière.
+  - **Mais la réplication échoue comme test de validité externe :** on ne peut pas dire que la méthode retrouverait un choc semblable ailleurs.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

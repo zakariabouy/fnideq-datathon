@@ -557,3 +557,27 @@ Produit par `python -m src.viz.cartes_ecarts` (docs/DECISIONS.md, D25). Une lign
 | `rang_unilateral`, `n_unites`, `p_unilateral` | entier, entier, réel | Rang au test unilatéral, nombre d'unités et p, tels que publiés (`sc_placebos_*.csv`). |
 | `ecart_pixels_median_pct` | réel | Pour `pixels_lumiere` : écart médian des pixels éclairés de la commune à l'évolution médiane des 20 donneuses de D15 (indice de D7, mai 2022-septembre 2026 face à 2014-2019), en %. |
 | `n_pixels` | entier | Pour `pixels_lumiere` : nombre de pixels éclairés de la commune. |
+
+---
+
+## `reports/tables/melilla_*.csv` : réplication à la frontière de Melilla (Nador, Beni Ansar)
+
+Produits par `python -m src.causal.melilla` (docs/DECISIONS.md, D26). Contrôle synthétique de D15 (lumières, 20 donneuses) et de D16 (dépôts, 15 donneuses), début du traitement en 2018T3 (`principale`) ou en 2020T2 (`variante_2020T2`). Les trimestres s'écrivent `AAAAQn`.
+
+**`melilla_effets.csv`** : une ligne par indicateur, date et commune.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `indicateur` | texte | `lumieres` ou `depots`. |
+| `date`, `debut` | texte | `principale` (2018Q3) ou `variante_2020T2` (2020Q2), et le trimestre de début. |
+| `commune` | texte | `Nador` ou `Beni Ansar`. |
+| `rmspe_avant`, `ratio` | réel | RMSPE avant le début (points d'indice) et ratio RMSPE après / avant. |
+| `rang`, `p_valeur` | entier, réel | Test bilatéral : rang du ratio parmi la commune et les placebos (1 = le plus grand), p = `rang` ÷ `n_unites`. |
+| `ecart_standardise`, `rang_unilateral`, `p_unilateral` | réel, entier, réel | Test unilatéral : écart moyen après ÷ RMSPE avant, son rang (1 = le plus négatif) et p. |
+| `n_unites` | entier | 21 (lumières) ou 16 (dépôts). |
+| `ecart_apres_pct` | réel | Écart moyen (observé − synthétique) depuis le début, en % de la synthétique. |
+| `ecart_phase2_pct`, `ecart_phase3_pct`, `ecart_phase4_pct` | réel | Même calcul par phase de Melilla : douane fermée et portage actif (2018T3-2020T1), frontière fermée et fin du portage (2020T2-2022T1), réouverture (depuis 2022T2). Pour la variante, la phase 2 est avant le début. |
+
+**`melilla_trajectoires.csv`** : une ligne par indicateur, date, commune et trimestre : `observe`, `synthetique`, `ecart` (points d'indice).
+
+**`melilla_placebos.csv`** : une ligne par indicateur, date et donneuse traitée à tort : `ratio` et `ecart_standardise` (mêmes définitions).

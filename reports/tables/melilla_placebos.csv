@@ -1,0 +1,71 @@
+indicateur,date,commune,ratio,ecart_standardise
+lumieres,principale,Ain Attig,14.3092,11.9491
+lumieres,principale,Ain Harrouda,5.1596,-4.1908
+lumieres,principale,Al Hoceima,2.7315,1.0992
+lumieres,principale,Assilah,5.0896,2.8718
+lumieres,principale,Azemmour,3.1795,-1.6035
+lumieres,principale,Bouznika,6.8014,6.1582
+lumieres,principale,Dar Bouazza,6.1283,3.138
+lumieres,principale,El Jadida,5.0385,4.2254
+lumieres,principale,El Mansouria,18.3538,15.7244
+lumieres,principale,El Ouatia,1.4669,-0.1691
+lumieres,principale,Essaouira,4.1026,-3.7087
+lumieres,principale,Gueznaia,4.5559,-2.3164
+lumieres,principale,Harhoura,7.039,-5.92
+lumieres,principale,Larache,16.5444,-14.1169
+lumieres,principale,Lqliaa,3.0276,-1.456
+lumieres,principale,Mehdia,1.9098,-0.3368
+lumieres,principale,Sidi Bouknadel,9.8774,8.5624
+lumieres,principale,Sidi Ifni,1.5818,0.5215
+lumieres,principale,Sidi Rahal Chatai,1.9351,-0.9841
+lumieres,principale,Skhirate,8.3301,4.4612
+lumieres,variante_2020T2,Ain Attig,7.8661,6.5879
+lumieres,variante_2020T2,Ain Harrouda,1.9867,0.8829
+lumieres,variante_2020T2,Al Hoceima,1.4075,0.1924
+lumieres,variante_2020T2,Assilah,5.718,4.4567
+lumieres,variante_2020T2,Azemmour,2.0758,-1.6905
+lumieres,variante_2020T2,Bouznika,2.4019,-1.7448
+lumieres,variante_2020T2,Dar Bouazza,4.762,-1.9394
+lumieres,variante_2020T2,El Jadida,1.6859,0.1722
+lumieres,variante_2020T2,El Mansouria,11.8373,10.7859
+lumieres,variante_2020T2,El Ouatia,2.2362,-0.9854
+lumieres,variante_2020T2,Essaouira,4.7606,-4.1197
+lumieres,variante_2020T2,Gueznaia,3.4725,2.9397
+lumieres,variante_2020T2,Harhoura,2.317,0.5069
+lumieres,variante_2020T2,Larache,8.6564,-7.7996
+lumieres,variante_2020T2,Lqliaa,2.6674,-1.5775
+lumieres,variante_2020T2,Mehdia,1.089,-0.2431
+lumieres,variante_2020T2,Sidi Bouknadel,1.7033,0.0649
+lumieres,variante_2020T2,Sidi Ifni,1.3729,0.1529
+lumieres,variante_2020T2,Sidi Rahal Chatai,1.725,-1.5026
+lumieres,variante_2020T2,Skhirate,4.5798,1.3125
+depots,principale,Ain Harrouda,18.1299,-2.8558
+depots,principale,Al Hoceima,5.7212,-4.9557
+depots,principale,Assilah,3.5701,-1.0786
+depots,principale,Azemmour,7.7598,-4.9855
+depots,principale,Bouznika,8.4625,6.8745
+depots,principale,Dar Bouazza,10.821,8.7138
+depots,principale,El Jadida,40.6001,-31.3417
+depots,principale,Essaouira,4.1575,2.1647
+depots,principale,Harhoura,4.8411,0.7584
+depots,principale,Larache,7.9032,3.1906
+depots,principale,Lqliaa,24.9679,-19.4751
+depots,principale,Sidi Bouknadel,11.1936,5.9765
+depots,principale,Sidi Ifni,18.6565,-14.499
+depots,principale,Sidi Rahal Chatai,7.4793,3.0853
+depots,principale,Skhirate,2.5122,-1.2321
+depots,variante_2020T2,Ain Harrouda,28.1386,-17.5987
+depots,variante_2020T2,Al Hoceima,4.6458,-4.2324
+depots,variante_2020T2,Assilah,11.8743,-9.0445
+depots,variante_2020T2,Azemmour,3.998,-2.4552
+depots,variante_2020T2,Bouznika,10.4393,9.4746
+depots,variante_2020T2,Dar Bouazza,11.4476,9.982
+depots,variante_2020T2,El Jadida,16.2865,-14.2328
+depots,variante_2020T2,Essaouira,9.4279,-8.3193
+depots,variante_2020T2,Harhoura,6.0842,-2.9033
+depots,variante_2020T2,Larache,11.5978,10.7992
+depots,variante_2020T2,Lqliaa,6.2381,-4.8987
+depots,variante_2020T2,Sidi Bouknadel,6.7827,-2.5276
+depots,variante_2020T2,Sidi Ifni,1.9904,-0.3255
+depots,variante_2020T2,Sidi Rahal Chatai,4.219,-0.6714
+depots,variante_2020T2,Skhirate,3.6226,1.6483

@@ -1,0 +1,385 @@
+indicateur,date,commune,trimestre,observe,synthetique,ecart
+lumieres,principale,Nador,2014Q1,92.3505,90.5697,1.7808
+lumieres,principale,Nador,2014Q2,103.1301,101.1774,1.9526
+lumieres,principale,Nador,2014Q3,105.7629,98.4178,7.3451
+lumieres,principale,Nador,2014Q4,92.6242,95.7789,-3.1547
+lumieres,principale,Nador,2015Q1,96.7749,102.9671,-6.1923
+lumieres,principale,Nador,2015Q2,94.7941,96.6584,-1.8643
+lumieres,principale,Nador,2015Q3,108.525,99.8654,8.6596
+lumieres,principale,Nador,2015Q4,97.1523,102.6138,-5.4615
+lumieres,principale,Nador,2016Q1,100.5591,97.1196,3.4395
+lumieres,principale,Nador,2016Q2,103.4589,100.404,3.0548
+lumieres,principale,Nador,2016Q3,86.5927,95.4283,-8.8357
+lumieres,principale,Nador,2016Q4,89.193,87.6319,1.5612
+lumieres,principale,Nador,2017Q1,104.5359,99.5036,5.0323
+lumieres,principale,Nador,2017Q2,85.4814,93.1042,-7.6228
+lumieres,principale,Nador,2017Q3,104.4704,101.9483,2.5221
+lumieres,principale,Nador,2017Q4,107.616,108.5066,-0.8906
+lumieres,principale,Nador,2018Q1,105.7797,109.84,-4.0603
+lumieres,principale,Nador,2018Q2,113.1356,108.6559,4.4797
+lumieres,principale,Nador,2018Q3,94.649,104.3403,-9.6913
+lumieres,principale,Nador,2018Q4,113.4145,105.4689,7.9457
+lumieres,principale,Nador,2019Q1,125.8556,127.7263,-1.8707
+lumieres,principale,Nador,2019Q2,122.6538,124.6311,-1.9773
+lumieres,principale,Nador,2019Q3,133.1822,115.9859,17.1963
+lumieres,principale,Nador,2019Q4,122.466,108.1353,14.3308
+lumieres,principale,Nador,2020Q1,126.8995,121.7584,5.1411
+lumieres,principale,Nador,2020Q2,117.4192,108.8177,8.6016
+lumieres,principale,Nador,2020Q3,130.8564,119.8636,10.9927
+lumieres,principale,Nador,2020Q4,122.7689,113.1009,9.668
+lumieres,principale,Nador,2021Q1,119.2014,113.4669,5.7345
+lumieres,principale,Nador,2021Q2,108.3057,107.7464,0.5592
+lumieres,principale,Nador,2021Q3,120.3782,109.2732,11.1049
+lumieres,principale,Nador,2021Q4,128.5524,117.4853,11.0671
+lumieres,principale,Nador,2022Q1,113.0001,124.492,-11.492
+lumieres,principale,Nador,2022Q2,124.8604,128.0883,-3.2279
+lumieres,principale,Nador,2022Q3,113.0607,126.4111,-13.3504
+lumieres,principale,Nador,2022Q4,113.3109,119.8487,-6.5378
+lumieres,principale,Nador,2023Q1,113.741,120.1426,-6.4016
+lumieres,principale,Nador,2023Q2,127.3726,127.0463,0.3263
+lumieres,principale,Nador,2023Q3,122.7991,137.2968,-14.4977
+lumieres,principale,Nador,2023Q4,113.9849,128.5454,-14.5605
+lumieres,principale,Nador,2024Q1,115.3211,133.3415,-18.0204
+lumieres,principale,Nador,2024Q2,127.8797,131.2163,-3.3366
+lumieres,principale,Nador,2024Q3,117.4999,112.2301,5.2697
+lumieres,principale,Nador,2024Q4,115.4937,122.1022,-6.6084
+lumieres,principale,Nador,2025Q1,119.6885,141.3387,-21.6502
+lumieres,principale,Nador,2025Q2,125.3917,124.2408,1.151
+lumieres,principale,Nador,2025Q3,136.8038,133.4056,3.3982
+lumieres,principale,Nador,2025Q4,125.6394,123.1549,2.4845
+lumieres,principale,Nador,2026Q1,131.4602,142.2597,-10.7994
+lumieres,principale,Nador,2026Q2,120.5437,124.7371,-4.1934
+lumieres,principale,Nador,2026Q3,136.6136,140.109,-3.4954
+lumieres,principale,Beni Ansar,2014Q1,94.0251,94.0396,-0.0146
+lumieres,principale,Beni Ansar,2014Q2,103.0655,101.3344,1.7311
+lumieres,principale,Beni Ansar,2014Q3,106.5531,102.3243,4.2287
+lumieres,principale,Beni Ansar,2014Q4,101.2438,100.9938,0.25
+lumieres,principale,Beni Ansar,2015Q1,106.2077,109.9853,-3.7776
+lumieres,principale,Beni Ansar,2015Q2,107.0069,101.0555,5.9514
+lumieres,principale,Beni Ansar,2015Q3,113.8569,110.1791,3.6778
+lumieres,principale,Beni Ansar,2015Q4,99.862,108.9204,-9.0584
+lumieres,principale,Beni Ansar,2016Q1,104.8479,102.1554,2.6924
+lumieres,principale,Beni Ansar,2016Q2,103.6063,104.1911,-0.5848
+lumieres,principale,Beni Ansar,2016Q3,93.0679,93.4782,-0.4103
+lumieres,principale,Beni Ansar,2016Q4,92.6943,92.86,-0.1657
+lumieres,principale,Beni Ansar,2017Q1,96.7485,98.4165,-1.668
+lumieres,principale,Beni Ansar,2017Q2,86.9472,93.6525,-6.7053
+lumieres,principale,Beni Ansar,2017Q3,95.609,96.9532,-1.3442
+lumieres,principale,Beni Ansar,2017Q4,101.548,97.8743,3.6737
+lumieres,principale,Beni Ansar,2018Q1,98.1709,95.4031,2.7677
+lumieres,principale,Beni Ansar,2018Q2,99.3741,99.7665,-0.3925
+lumieres,principale,Beni Ansar,2018Q3,90.9131,97.0652,-6.1521
+lumieres,principale,Beni Ansar,2018Q4,104.6519,99.3515,5.3004
+lumieres,principale,Beni Ansar,2019Q1,105.592,105.7264,-0.1344
+lumieres,principale,Beni Ansar,2019Q2,99.7272,100.9105,-1.1833
+lumieres,principale,Beni Ansar,2019Q3,107.7827,100.4875,7.2951
+lumieres,principale,Beni Ansar,2019Q4,101.7481,94.3002,7.4479
+lumieres,principale,Beni Ansar,2020Q1,100.3081,95.5187,4.7894
+lumieres,principale,Beni Ansar,2020Q2,88.3803,94.7075,-6.3273
+lumieres,principale,Beni Ansar,2020Q3,97.3449,99.8471,-2.5022
+lumieres,principale,Beni Ansar,2020Q4,97.6916,96.7642,0.9274
+lumieres,principale,Beni Ansar,2021Q1,90.5533,94.7995,-4.2462
+lumieres,principale,Beni Ansar,2021Q2,86.8349,89.7549,-2.92
+lumieres,principale,Beni Ansar,2021Q3,90.6682,94.2666,-3.5984
+lumieres,principale,Beni Ansar,2021Q4,98.1649,98.9014,-0.7365
+lumieres,principale,Beni Ansar,2022Q1,83.5442,93.1128,-9.5685
+lumieres,principale,Beni Ansar,2022Q2,93.5734,105.007,-11.4337
+lumieres,principale,Beni Ansar,2022Q3,92.4379,102.2407,-9.8028
+lumieres,principale,Beni Ansar,2022Q4,96.6929,101.0295,-4.3366
+lumieres,principale,Beni Ansar,2023Q1,87.7091,93.0258,-5.3167
+lumieres,principale,Beni Ansar,2023Q2,105.9324,103.5103,2.422
+lumieres,principale,Beni Ansar,2023Q3,99.5193,107.1634,-7.6441
+lumieres,principale,Beni Ansar,2023Q4,100.1683,107.3445,-7.1762
+lumieres,principale,Beni Ansar,2024Q1,98.5709,110.2909,-11.72
+lumieres,principale,Beni Ansar,2024Q2,108.6431,112.2991,-3.6559
+lumieres,principale,Beni Ansar,2024Q3,102.1657,105.4398,-3.2742
+lumieres,principale,Beni Ansar,2024Q4,107.5238,109.9332,-2.4094
+lumieres,principale,Beni Ansar,2025Q1,103.7605,112.6286,-8.8681
+lumieres,principale,Beni Ansar,2025Q2,107.6116,105.8324,1.7793
+lumieres,principale,Beni Ansar,2025Q3,110.1216,115.4688,-5.3472
+lumieres,principale,Beni Ansar,2025Q4,108.7918,103.9134,4.8784
+lumieres,principale,Beni Ansar,2026Q1,101.276,111.8274,-10.5514
+lumieres,principale,Beni Ansar,2026Q2,93.7305,104.2136,-10.4831
+lumieres,principale,Beni Ansar,2026Q3,100.7302,118.1477,-17.4174
+lumieres,variante_2020T2,Nador,2014Q1,92.3505,89.9899,2.3606
+lumieres,variante_2020T2,Nador,2014Q2,103.1301,100.157,2.9731
+lumieres,variante_2020T2,Nador,2014Q3,105.7629,96.4895,9.2734
+lumieres,variante_2020T2,Nador,2014Q4,92.6242,92.8851,-0.2609
+lumieres,variante_2020T2,Nador,2015Q1,96.7749,101.5785,-4.8036
+lumieres,variante_2020T2,Nador,2015Q2,94.7941,94.6398,0.1542
+lumieres,variante_2020T2,Nador,2015Q3,108.525,101.7303,6.7947
+lumieres,variante_2020T2,Nador,2015Q4,97.1523,101.365,-4.2127
+lumieres,variante_2020T2,Nador,2016Q1,100.5591,97.6047,2.9544
+lumieres,variante_2020T2,Nador,2016Q2,103.4589,100.4352,3.0236
+lumieres,variante_2020T2,Nador,2016Q3,86.5927,95.0994,-8.5067
+lumieres,variante_2020T2,Nador,2016Q4,89.193,86.5752,2.6178
+lumieres,variante_2020T2,Nador,2017Q1,104.5359,100.402,4.1338
+lumieres,variante_2020T2,Nador,2017Q2,85.4814,92.7007,-7.2193
+lumieres,variante_2020T2,Nador,2017Q3,104.4704,100.6554,3.815
+lumieres,variante_2020T2,Nador,2017Q4,107.616,109.1538,-1.5379
+lumieres,variante_2020T2,Nador,2018Q1,105.7797,110.4249,-4.6452
+lumieres,variante_2020T2,Nador,2018Q2,113.1356,112.0673,1.0683
+lumieres,variante_2020T2,Nador,2018Q3,94.649,106.0254,-11.3764
+lumieres,variante_2020T2,Nador,2018Q4,113.4145,110.0209,3.3936
+lumieres,variante_2020T2,Nador,2019Q1,125.8556,126.874,-1.0184
+lumieres,variante_2020T2,Nador,2019Q2,122.6538,130.1478,-7.494
+lumieres,variante_2020T2,Nador,2019Q3,133.1822,124.4779,8.7043
+lumieres,variante_2020T2,Nador,2019Q4,122.466,117.6675,4.7986
+lumieres,variante_2020T2,Nador,2020Q1,126.8995,126.3818,0.5177
+lumieres,variante_2020T2,Nador,2020Q2,117.4192,112.973,4.4462
+lumieres,variante_2020T2,Nador,2020Q3,130.8564,130.8248,0.0316
+lumieres,variante_2020T2,Nador,2020Q4,122.7689,123.2626,-0.4936
+lumieres,variante_2020T2,Nador,2021Q1,119.2014,121.0603,-1.8589
+lumieres,variante_2020T2,Nador,2021Q2,108.3057,115.3895,-7.0839
+lumieres,variante_2020T2,Nador,2021Q3,120.3782,118.3375,2.0407
+lumieres,variante_2020T2,Nador,2021Q4,128.5524,126.2815,2.2709
+lumieres,variante_2020T2,Nador,2022Q1,113.0001,125.4535,-12.4534
+lumieres,variante_2020T2,Nador,2022Q2,124.8604,130.6838,-5.8234
+lumieres,variante_2020T2,Nador,2022Q3,113.0607,132.4852,-19.4245
+lumieres,variante_2020T2,Nador,2022Q4,113.3109,125.0952,-11.7843
+lumieres,variante_2020T2,Nador,2023Q1,113.741,125.0704,-11.3294
+lumieres,variante_2020T2,Nador,2023Q2,127.3726,131.6568,-4.2842
+lumieres,variante_2020T2,Nador,2023Q3,122.7991,140.1787,-17.3796
+lumieres,variante_2020T2,Nador,2023Q4,113.9849,127.5353,-13.5504
+lumieres,variante_2020T2,Nador,2024Q1,115.3211,131.5506,-16.2294
+lumieres,variante_2020T2,Nador,2024Q2,127.8797,130.7852,-2.9055
+lumieres,variante_2020T2,Nador,2024Q3,117.4999,115.3652,2.1346
+lumieres,variante_2020T2,Nador,2024Q4,115.4937,124.6402,-9.1464
+lumieres,variante_2020T2,Nador,2025Q1,119.6885,136.429,-16.7405
+lumieres,variante_2020T2,Nador,2025Q2,125.3917,122.8685,2.5233
+lumieres,variante_2020T2,Nador,2025Q3,136.8038,134.6297,2.1741
+lumieres,variante_2020T2,Nador,2025Q4,125.6394,126.1824,-0.5431
+lumieres,variante_2020T2,Nador,2026Q1,131.4602,140.5578,-9.0975
+lumieres,variante_2020T2,Nador,2026Q2,120.5437,123.8326,-3.2889
+lumieres,variante_2020T2,Nador,2026Q3,136.6136,139.8039,-3.1903
+lumieres,variante_2020T2,Beni Ansar,2014Q1,94.0251,93.3849,0.6402
+lumieres,variante_2020T2,Beni Ansar,2014Q2,103.0655,100.8941,2.1714
+lumieres,variante_2020T2,Beni Ansar,2014Q3,106.5531,101.2312,5.3219
+lumieres,variante_2020T2,Beni Ansar,2014Q4,101.2438,99.5455,1.6983
+lumieres,variante_2020T2,Beni Ansar,2015Q1,106.2077,109.3391,-3.1314
+lumieres,variante_2020T2,Beni Ansar,2015Q2,107.0069,99.9915,7.0154
+lumieres,variante_2020T2,Beni Ansar,2015Q3,113.8569,111.0603,2.7966
+lumieres,variante_2020T2,Beni Ansar,2015Q4,99.862,108.6014,-8.7394
+lumieres,variante_2020T2,Beni Ansar,2016Q1,104.8479,102.3713,2.4766
+lumieres,variante_2020T2,Beni Ansar,2016Q2,103.6063,104.5192,-0.9129
+lumieres,variante_2020T2,Beni Ansar,2016Q3,93.0679,93.0965,-0.0286
+lumieres,variante_2020T2,Beni Ansar,2016Q4,92.6943,92.1211,0.5732
+lumieres,variante_2020T2,Beni Ansar,2017Q1,96.7485,98.5207,-1.7722
+lumieres,variante_2020T2,Beni Ansar,2017Q2,86.9472,92.7345,-5.7872
+lumieres,variante_2020T2,Beni Ansar,2017Q3,95.609,96.3752,-0.7663
+lumieres,variante_2020T2,Beni Ansar,2017Q4,101.548,98.2987,3.2493
+lumieres,variante_2020T2,Beni Ansar,2018Q1,98.1709,96.3841,1.7868
+lumieres,variante_2020T2,Beni Ansar,2018Q2,99.3741,101.8607,-2.4866
+lumieres,variante_2020T2,Beni Ansar,2018Q3,90.9131,98.2368,-7.3237
+lumieres,variante_2020T2,Beni Ansar,2018Q4,104.6519,101.4334,3.2185
+lumieres,variante_2020T2,Beni Ansar,2019Q1,105.592,107.924,-2.332
+lumieres,variante_2020T2,Beni Ansar,2019Q2,99.7272,104.4267,-4.6995
+lumieres,variante_2020T2,Beni Ansar,2019Q3,107.7827,103.9561,3.8266
+lumieres,variante_2020T2,Beni Ansar,2019Q4,101.7481,98.1706,3.5774
+lumieres,variante_2020T2,Beni Ansar,2020Q1,100.3081,98.5353,1.7728
+lumieres,variante_2020T2,Beni Ansar,2020Q2,88.3803,96.9287,-8.5484
+lumieres,variante_2020T2,Beni Ansar,2020Q3,97.3449,104.8095,-7.4646
+lumieres,variante_2020T2,Beni Ansar,2020Q4,97.6916,100.6285,-2.9369
+lumieres,variante_2020T2,Beni Ansar,2021Q1,90.5533,98.1158,-7.5624
+lumieres,variante_2020T2,Beni Ansar,2021Q2,86.8349,92.7202,-5.8853
+lumieres,variante_2020T2,Beni Ansar,2021Q3,90.6682,97.8934,-7.2251
+lumieres,variante_2020T2,Beni Ansar,2021Q4,98.1649,102.0099,-3.845
+lumieres,variante_2020T2,Beni Ansar,2022Q1,83.5442,93.3341,-9.7899
+lumieres,variante_2020T2,Beni Ansar,2022Q2,93.5734,106.0288,-12.4555
+lumieres,variante_2020T2,Beni Ansar,2022Q3,92.4379,104.9063,-12.4685
+lumieres,variante_2020T2,Beni Ansar,2022Q4,96.6929,102.7717,-6.0788
+lumieres,variante_2020T2,Beni Ansar,2023Q1,87.7091,94.7758,-7.0667
+lumieres,variante_2020T2,Beni Ansar,2023Q2,105.9324,105.2397,0.6927
+lumieres,variante_2020T2,Beni Ansar,2023Q3,99.5193,108.1404,-8.6211
+lumieres,variante_2020T2,Beni Ansar,2023Q4,100.1683,106.3644,-6.1961
+lumieres,variante_2020T2,Beni Ansar,2024Q1,98.5709,109.842,-11.2711
+lumieres,variante_2020T2,Beni Ansar,2024Q2,108.6431,111.4421,-2.799
+lumieres,variante_2020T2,Beni Ansar,2024Q3,102.1657,104.6346,-2.469
+lumieres,variante_2020T2,Beni Ansar,2024Q4,107.5238,108.8447,-1.3208
+lumieres,variante_2020T2,Beni Ansar,2025Q1,103.7605,109.9833,-6.2228
+lumieres,variante_2020T2,Beni Ansar,2025Q2,107.6116,103.718,3.8937
+lumieres,variante_2020T2,Beni Ansar,2025Q3,110.1216,114.9436,-4.822
+lumieres,variante_2020T2,Beni Ansar,2025Q4,108.7918,103.9767,4.8151
+lumieres,variante_2020T2,Beni Ansar,2026Q1,101.276,110.9552,-9.6792
+lumieres,variante_2020T2,Beni Ansar,2026Q2,93.7305,102.5369,-8.8065
+lumieres,variante_2020T2,Beni Ansar,2026Q3,100.7302,116.6875,-15.9572
+depots,principale,Nador,2014Q1,91.9278,92.293,-0.3652
+depots,principale,Nador,2014Q2,92.3351,91.8423,0.4928
+depots,principale,Nador,2014Q3,91.3238,91.2919,0.0319
+depots,principale,Nador,2014Q4,90.9201,91.0439,-0.1238
+depots,principale,Nador,2016Q1,97.5354,97.3217,0.2137
+depots,principale,Nador,2016Q2,97.9338,97.7246,0.2092
+depots,principale,Nador,2016Q3,98.0819,98.7064,-0.6245
+depots,principale,Nador,2016Q4,99.0813,98.8901,0.1912
+depots,principale,Nador,2017Q1,102.9464,102.9202,0.0262
+depots,principale,Nador,2017Q2,102.5809,103.0429,-0.462
+depots,principale,Nador,2017Q3,103.2735,103.1711,0.1024
+depots,principale,Nador,2017Q4,103.9634,103.6107,0.3527
+depots,principale,Nador,2018Q1,107.5904,107.4651,0.1253
+depots,principale,Nador,2018Q2,107.1501,107.3902,-0.2401
+depots,principale,Nador,2018Q3,107.3208,106.8306,0.4902
+depots,principale,Nador,2018Q4,106.0352,106.4553,-0.4201
+depots,principale,Nador,2019Q1,109.5064,110.312,-0.8056
+depots,principale,Nador,2019Q2,108.1954,109.536,-1.3406
+depots,principale,Nador,2019Q3,105.8474,109.0049,-3.1575
+depots,principale,Nador,2019Q4,106.2111,108.7624,-2.5513
+depots,principale,Nador,2020Q1,110.4459,113.8684,-3.4225
+depots,principale,Nador,2020Q2,110.3683,114.3871,-4.0188
+depots,principale,Nador,2020Q3,108.8869,113.3843,-4.4974
+depots,principale,Nador,2021Q1,114.6007,118.543,-3.9423
+depots,principale,Nador,2021Q2,114.6388,118.1392,-3.5004
+depots,principale,Nador,2021Q3,111.274,116.7631,-5.4891
+depots,principale,Nador,2021Q4,110.2153,116.2002,-5.9849
+depots,principale,Nador,2022Q1,114.2131,121.7749,-7.5618
+depots,principale,Nador,2022Q2,114.9977,122.6067,-7.609
+depots,principale,Nador,2022Q3,112.9371,123.4767,-10.5397
+depots,principale,Nador,2022Q4,114.203,124.8877,-10.6847
+depots,principale,Nador,2023Q1,120.8049,131.889,-11.0841
+depots,principale,Nador,2023Q2,121.0346,132.416,-11.3814
+depots,principale,Nador,2023Q3,119.0525,131.6513,-12.5988
+depots,principale,Nador,2023Q4,118.6437,130.7682,-12.1245
+depots,principale,Nador,2024Q1,122.7107,135.6353,-12.9246
+depots,principale,Nador,2024Q2,122.7172,135.5153,-12.7981
+depots,principale,Nador,2024Q3,121.2049,136.5463,-15.3414
+depots,principale,Nador,2024Q4,120.9065,136.5285,-15.622
+depots,principale,Nador,2025Q1,123.5019,141.2652,-17.7633
+depots,principale,Nador,2025Q2,124.0683,141.5304,-17.4621
+depots,principale,Nador,2025Q3,122.5415,143.2509,-20.7093
+depots,principale,Nador,2025Q4,124.1747,144.913,-20.7382
+depots,principale,Nador,2026Q1,130.6802,151.6427,-20.9624
+depots,principale,Nador,2026Q2,131.5251,152.6247,-21.0996
+depots,principale,Beni Ansar,2014Q1,87.8655,85.6541,2.2114
+depots,principale,Beni Ansar,2014Q2,85.712,86.9037,-1.1917
+depots,principale,Beni Ansar,2014Q3,85.1488,87.8748,-2.726
+depots,principale,Beni Ansar,2014Q4,85.9215,86.5046,-0.5831
+depots,principale,Beni Ansar,2016Q1,99.8714,100.2889,-0.4175
+depots,principale,Beni Ansar,2016Q2,106.4969,101.0453,5.4516
+depots,principale,Beni Ansar,2016Q3,106.8506,101.0494,5.8012
+depots,principale,Beni Ansar,2016Q4,99.5777,98.2021,1.3755
+depots,principale,Beni Ansar,2017Q1,101.5607,101.5129,0.0479
+depots,principale,Beni Ansar,2017Q2,99.6107,100.9509,-1.3402
+depots,principale,Beni Ansar,2017Q3,100.8054,101.8586,-1.0532
+depots,principale,Beni Ansar,2017Q4,103.3803,104.6568,-1.2765
+depots,principale,Beni Ansar,2018Q1,110.7024,112.5441,-1.8417
+depots,principale,Beni Ansar,2018Q2,108.1804,111.1001,-2.9198
+depots,principale,Beni Ansar,2018Q3,107.1952,109.2173,-2.0221
+depots,principale,Beni Ansar,2018Q4,111.1205,110.6364,0.4841
+depots,principale,Beni Ansar,2019Q1,117.2308,123.3904,-6.1596
+depots,principale,Beni Ansar,2019Q2,113.1295,121.1857,-8.0562
+depots,principale,Beni Ansar,2019Q3,110.9303,119.5203,-8.59
+depots,principale,Beni Ansar,2019Q4,114.7806,122.2661,-7.4855
+depots,principale,Beni Ansar,2020Q1,121.9509,131.0974,-9.1465
+depots,principale,Beni Ansar,2020Q2,117.9927,128.9149,-10.9222
+depots,principale,Beni Ansar,2020Q3,114.2817,129.7356,-15.4539
+depots,principale,Beni Ansar,2021Q1,126.2507,136.6572,-10.4065
+depots,principale,Beni Ansar,2021Q2,127.148,134.2728,-7.1249
+depots,principale,Beni Ansar,2021Q3,123.0101,134.8302,-11.8202
+depots,principale,Beni Ansar,2021Q4,125.3747,135.6917,-10.317
+depots,principale,Beni Ansar,2022Q1,131.002,147.9477,-16.9457
+depots,principale,Beni Ansar,2022Q2,125.5819,144.4842,-18.9023
+depots,principale,Beni Ansar,2022Q3,123.724,146.2052,-22.4812
+depots,principale,Beni Ansar,2022Q4,127.6305,149.0585,-21.428
+depots,principale,Beni Ansar,2023Q1,134.9873,159.2666,-24.2793
+depots,principale,Beni Ansar,2023Q2,130.1232,157.3257,-27.2025
+depots,principale,Beni Ansar,2023Q3,126.7992,157.5773,-30.7781
+depots,principale,Beni Ansar,2023Q4,130.793,155.9033,-25.1103
+depots,principale,Beni Ansar,2024Q1,138.2541,175.3219,-37.0678
+depots,principale,Beni Ansar,2024Q2,132.8891,170.7818,-37.8927
+depots,principale,Beni Ansar,2024Q3,131.7061,168.856,-37.1499
+depots,principale,Beni Ansar,2024Q4,134.6293,175.3027,-40.6733
+depots,principale,Beni Ansar,2025Q1,140.4274,205.5419,-65.1145
+depots,principale,Beni Ansar,2025Q2,137.5247,215.1621,-77.6374
+depots,principale,Beni Ansar,2025Q3,138.0845,225.1518,-87.0673
+depots,principale,Beni Ansar,2025Q4,140.224,225.1276,-84.9036
+depots,principale,Beni Ansar,2026Q1,148.1764,222.1227,-73.9463
+depots,principale,Beni Ansar,2026Q2,147.1032,218.6644,-71.5612
+depots,variante_2020T2,Nador,2014Q1,91.9278,92.6124,-0.6845
+depots,variante_2020T2,Nador,2014Q2,92.3351,91.9576,0.3775
+depots,variante_2020T2,Nador,2014Q3,91.3238,91.5476,-0.2238
+depots,variante_2020T2,Nador,2014Q4,90.9201,91.5011,-0.581
+depots,variante_2020T2,Nador,2016Q1,97.5354,97.3804,0.155
+depots,variante_2020T2,Nador,2016Q2,97.9338,97.8886,0.0452
+depots,variante_2020T2,Nador,2016Q3,98.0819,98.7439,-0.6621
+depots,variante_2020T2,Nador,2016Q4,99.0813,99.216,-0.1347
+depots,variante_2020T2,Nador,2017Q1,102.9464,102.9172,0.0292
+depots,variante_2020T2,Nador,2017Q2,102.5809,103.2973,-0.7164
+depots,variante_2020T2,Nador,2017Q3,103.2735,103.4647,-0.1911
+depots,variante_2020T2,Nador,2017Q4,103.9634,103.8136,0.1498
+depots,variante_2020T2,Nador,2018Q1,107.5904,107.0901,0.5003
+depots,variante_2020T2,Nador,2018Q2,107.1501,106.8565,0.2936
+depots,variante_2020T2,Nador,2018Q3,107.3208,106.2438,1.077
+depots,variante_2020T2,Nador,2018Q4,106.0352,105.4692,0.5659
+depots,variante_2020T2,Nador,2019Q1,109.5064,108.8277,0.6787
+depots,variante_2020T2,Nador,2019Q2,108.1954,108.0583,0.1372
+depots,variante_2020T2,Nador,2019Q3,105.8474,107.4124,-1.565
+depots,variante_2020T2,Nador,2019Q4,106.2111,107.3088,-1.0977
+depots,variante_2020T2,Nador,2020Q1,110.4459,111.7591,-1.3132
+depots,variante_2020T2,Nador,2020Q2,110.3683,112.8125,-2.4442
+depots,variante_2020T2,Nador,2020Q3,108.8869,111.9709,-3.084
+depots,variante_2020T2,Nador,2021Q1,114.6007,116.3266,-1.7259
+depots,variante_2020T2,Nador,2021Q2,114.6388,115.9423,-1.3035
+depots,variante_2020T2,Nador,2021Q3,111.274,114.0091,-2.735
+depots,variante_2020T2,Nador,2021Q4,110.2153,113.2815,-3.0662
+depots,variante_2020T2,Nador,2022Q1,114.2131,117.7983,-3.5852
+depots,variante_2020T2,Nador,2022Q2,114.9977,118.228,-3.2304
+depots,variante_2020T2,Nador,2022Q3,112.9371,118.9816,-6.0445
+depots,variante_2020T2,Nador,2022Q4,114.203,120.5462,-6.3432
+depots,variante_2020T2,Nador,2023Q1,120.8049,126.9312,-6.1262
+depots,variante_2020T2,Nador,2023Q2,121.0346,127.6743,-6.6398
+depots,variante_2020T2,Nador,2023Q3,119.0525,126.8015,-7.7489
+depots,variante_2020T2,Nador,2023Q4,118.6437,126.0642,-7.4205
+depots,variante_2020T2,Nador,2024Q1,122.7107,129.5282,-6.8175
+depots,variante_2020T2,Nador,2024Q2,122.7172,129.2069,-6.4896
+depots,variante_2020T2,Nador,2024Q3,121.2049,130.0067,-8.8019
+depots,variante_2020T2,Nador,2024Q4,120.9065,129.3129,-8.4064
+depots,variante_2020T2,Nador,2025Q1,123.5019,132.2485,-8.7465
+depots,variante_2020T2,Nador,2025Q2,124.0683,132.2605,-8.1922
+depots,variante_2020T2,Nador,2025Q3,122.5415,134.0613,-11.5198
+depots,variante_2020T2,Nador,2025Q4,124.1747,135.6835,-11.5088
+depots,variante_2020T2,Nador,2026Q1,130.6802,140.7946,-10.1143
+depots,variante_2020T2,Nador,2026Q2,131.5251,142.2164,-10.6913
+depots,variante_2020T2,Beni Ansar,2014Q1,87.8655,86.8353,1.0302
+depots,variante_2020T2,Beni Ansar,2014Q2,85.712,87.4354,-1.7234
+depots,variante_2020T2,Beni Ansar,2014Q3,85.1488,87.4762,-2.3274
+depots,variante_2020T2,Beni Ansar,2014Q4,85.9215,87.0167,-1.0952
+depots,variante_2020T2,Beni Ansar,2016Q1,99.8714,99.2706,0.6008
+depots,variante_2020T2,Beni Ansar,2016Q2,106.4969,99.8105,6.6864
+depots,variante_2020T2,Beni Ansar,2016Q3,106.8506,100.766,6.0846
+depots,variante_2020T2,Beni Ansar,2016Q4,99.5777,99.6611,-0.0835
+depots,variante_2020T2,Beni Ansar,2017Q1,101.5607,103.2526,-1.6919
+depots,variante_2020T2,Beni Ansar,2017Q2,99.6107,102.8229,-3.2122
+depots,variante_2020T2,Beni Ansar,2017Q3,100.8054,103.0422,-2.2368
+depots,variante_2020T2,Beni Ansar,2017Q4,103.3803,104.7107,-1.3303
+depots,variante_2020T2,Beni Ansar,2018Q1,110.7024,110.6415,0.0609
+depots,variante_2020T2,Beni Ansar,2018Q2,108.1804,109.9311,-1.7508
+depots,variante_2020T2,Beni Ansar,2018Q3,107.1952,108.7155,-1.5203
+depots,variante_2020T2,Beni Ansar,2018Q4,111.1205,108.6115,2.509
+depots,variante_2020T2,Beni Ansar,2019Q1,117.2308,116.3259,0.9049
+depots,variante_2020T2,Beni Ansar,2019Q2,113.1295,115.3017,-2.1722
+depots,variante_2020T2,Beni Ansar,2019Q3,110.9303,113.8229,-2.8926
+depots,variante_2020T2,Beni Ansar,2019Q4,114.7806,115.1211,-0.3405
+depots,variante_2020T2,Beni Ansar,2020Q1,121.9509,121.8216,0.1293
+depots,variante_2020T2,Beni Ansar,2020Q2,117.9927,120.8965,-2.9037
+depots,variante_2020T2,Beni Ansar,2020Q3,114.2817,120.5733,-6.2916
+depots,variante_2020T2,Beni Ansar,2021Q1,126.2507,127.2191,-0.9683
+depots,variante_2020T2,Beni Ansar,2021Q2,127.148,126.1438,1.0042
+depots,variante_2020T2,Beni Ansar,2021Q3,123.0101,125.4015,-2.3915
+depots,variante_2020T2,Beni Ansar,2021Q4,125.3747,126.2744,-0.8996
+depots,variante_2020T2,Beni Ansar,2022Q1,131.002,135.0165,-4.0144
+depots,variante_2020T2,Beni Ansar,2022Q2,125.5819,134.5897,-9.0078
+depots,variante_2020T2,Beni Ansar,2022Q3,123.724,136.7597,-13.0357
+depots,variante_2020T2,Beni Ansar,2022Q4,127.6305,140.6881,-13.0576
+depots,variante_2020T2,Beni Ansar,2023Q1,134.9873,148.9324,-13.9451
+depots,variante_2020T2,Beni Ansar,2023Q2,130.1232,149.7253,-19.602
+depots,variante_2020T2,Beni Ansar,2023Q3,126.7992,149.5973,-22.798
+depots,variante_2020T2,Beni Ansar,2023Q4,130.793,149.3531,-18.5601
+depots,variante_2020T2,Beni Ansar,2024Q1,138.2541,161.3034,-23.0493
+depots,variante_2020T2,Beni Ansar,2024Q2,132.8891,158.2978,-25.4087
+depots,variante_2020T2,Beni Ansar,2024Q3,131.7061,157.7248,-26.0187
+depots,variante_2020T2,Beni Ansar,2024Q4,134.6293,160.3649,-25.7356
+depots,variante_2020T2,Beni Ansar,2025Q1,140.4274,178.5345,-38.1071
+depots,variante_2020T2,Beni Ansar,2025Q2,137.5247,180.3601,-42.8355
+depots,variante_2020T2,Beni Ansar,2025Q3,138.0845,185.9462,-47.8617
+depots,variante_2020T2,Beni Ansar,2025Q4,140.224,188.1285,-47.9044
+depots,variante_2020T2,Beni Ansar,2026Q1,148.1764,192.6824,-44.506
+depots,variante_2020T2,Beni Ansar,2026Q2,147.1032,188.9943,-41.8911
