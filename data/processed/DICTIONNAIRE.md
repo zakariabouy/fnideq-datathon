@@ -617,3 +617,29 @@ Produit par `python -m src.causal.equivalent_pib` (docs/DECISIONS.md, D29). Une 
 | `commune`, `periode` | texte | Commune traitée ; `depuis 2019Q4` ou `phase 4 (depuis mai 2022)`. |
 | `ecart_lumiere_pct` | réel | Écart de lumière à la synthétique, en % de la synthétique. |
 | `equivalent_pib_eps_0262_pct`, `equivalent_pib_eps_0295_pct`, `equivalent_pib_eps_036_pct` | réel | 100 × [(1 + écart/100)^ε − 1], avec les élasticités de Roberts (2021, p. 5) : 0,262 et 0,295 (2012T3-2020T1), 0,36 (2014T1-2020T1). Ordre de grandeur, pas une mesure du PIB. |
+
+---
+
+## `reports/tables/concordance_*.csv` : concordance des retournements lumière / dépôts
+
+Produits par `python -m src.causal.concordance` (docs/DECISIONS.md, D30). Écart à la tendance de ln(indice trimestriel) : résidu sur une tendance linéaire (`lineaire`) ou sur des effets d'année (`annee`).
+
+**`concordance_communes.csv`** : une ligne par tendance et par commune (15 donneuses de D16 et 3 traitées).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `tendance`, `commune`, `type` | texte | Type de tendance retirée ; commune ; `donneuse` ou `traitee`. |
+| `n_trimestres` | entier | Trimestres où la lumière et les dépôts ont tous deux une valeur. |
+| `accords`, `C` | entier, réel | Trimestres où les deux séries sont du même côté de leur tendance, et leur part. |
+| `n_bascules_depots` | entier | Passages des dépôts d'un côté à l'autre de leur tendance, entre deux trimestres consécutifs disponibles. |
+| `s0`, `S0` | entier, réel | Passages des dépôts accompagnés d'un passage de la lumière le même trimestre, et leur part (mesure de Roberts, 2021). |
+| `s1`, `S1` | entier, réel | Même chose à un trimestre près. |
+
+**`concordance_test.csv`** : une ligne par tendance et par mesure (`C`, `S0`, `S1`), calculée sur les 15 donneuses regroupées.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `observe` | réel | Valeur avec la lumière et les dépôts de la même commune. |
+| `moyenne_hasard`, `p95_hasard` | réel | Moyenne et 95ᵉ centile quand on associe la lumière d'une donneuse aux dépôts d'une autre (permutation sans point fixe). |
+| `p` | réel | Part des 999 tirages au hasard au moins aussi élevés que l'observé. |
+| `tirages` | entier | Nombre de tirages (999, graine 42). |

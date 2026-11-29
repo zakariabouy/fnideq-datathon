@@ -1267,6 +1267,25 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - On compare S0 aux 43,5 % et 30,4 % de Roberts. La comparaison reste indicative : les dépôts sont un stock qui réagit avec retard, pas un flux comme le PIB.
 - **Fichiers :** `src/causal/concordance.py` → `reports/tables/concordance_communes.csv`, `concordance_test.csv` et figure `16_concordance_lumiere_depots.png`.
 
+**Résultats** (calcul du 29/11/2026, après le commit de la règle `61bbed6`, poussé sur GitHub avant le calcul). 45 trimestres communs par commune.
+
+| Tendance | Mesure | 15 donneuses (observé) | Au hasard (moyenne) | 95ᵉ centile du hasard | p |
+|---|---|---|---|---|---|
+| **Linéaire (principale)** | **C** | **56 %** | 54 % | 57 % | **0,10** |
+| Linéaire | S0 | 38 % | 36 % | 41 % | 0,38 |
+| Linéaire | S1 | 68 % | 68 % | 72 % | 0,57 |
+| Effets d'année | C | 51 % | 51 % | 54 % | 0,43 |
+| Effets d'année | S0 | 55 % | 54 % | 57 % | 0,51 |
+
+- **Selon la lecture fixée d'avance, on ne peut pas dire, avec nos données, que la lumière suit la direction des dépôts trimestre après trimestre.** Chez les communes ordinaires (les donneuses), les écarts à la tendance des deux séries ne vont dans le même sens que 56 % du temps, à peine plus qu'au hasard.
+- **S0 vaut 38 %,** entre les 30,4 % et 43,5 % de Roberts. Mais deux séries sans lien en donnent déjà 36 % dans nos données. **Lecture ajoutée après le calcul :** la mesure de Roberts n'a pas de point de comparaison avec le hasard dans l'article ; sur nos séries, elle ne distingue pas un vrai lien d'une coïncidence.
+- **Les traitées sont plus concordantes** (C = 71 % pour Fnideq, 67 % pour M'diq, 69 % pour Martil), comme prévu : la rupture de 2019 pousse les deux séries sous leur tendance en même temps.
+- **Ce que montre la figure 16 :** la lumière bouge beaucoup d'un trimestre à l'autre, alors que les dépôts, un stock, évoluent lentement. Leurs petites fluctuations n'ont donc pas de raison de coïncider.
+- **Conclusion à reprendre dans le rapport :**
+  - **Les fluctuations courtes de la lumière ne suivent pas celles des dépôts,** dans les communes sans choc. La lumière trimestrielle est un indicateur bruité, ce que disait déjà Roberts (R² de 0,35 avec le PIB national).
+  - **Ce qui se retrouve dans les deux séries, c'est un choc grand et durable,** comme celui de Fnideq : les deux mesures passent sous leur trajectoire (D15, D16, D27).
+  - C'est pourquoi le projet s'appuie sur des écarts moyens sur plusieurs années (contrôle synthétique), et non sur des variations d'un trimestre à l'autre. Pour le tableau de bord, la lumière d'un trimestre isolé ne doit pas être lue comme un signal.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
