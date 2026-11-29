@@ -1442,6 +1442,30 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - NOAA masqué reste l'indicateur principal ; Black Marble masqué en devient une confirmation complète, et plus seulement de la date et de l'ampleur.
   - **Reste à faire :** appliquer le même masque à VNP46A3, à partir des rasters de D14 conservés par Adam, pour vérifier que le masque suffit aussi sur le produit NASA lui-même.
 
+## D34 (29/11/2026, Zakariae, tâche 29, suite) : filtre de Kalman avec les donneuses bancaires de tout le pays, règle fixée avant le calcul
+
+- **Pourquoi :** le filtre de Kalman (D19) a été estimé avec les 15 donneuses côtières de D16. D27 a montré que l'ampleur des dépôts dépend du groupe de comparaison (−23 % face aux villes côtières, −8 % face aux villes de tout le pays), et a renvoyé le Kalman à une décision séparée. On le refait avec les donneuses de D27.
+- **Communes :** Fnideq, M'diq, Martil, et les **37 donneuses de D27** (`selection_donneuses_bam.csv`, `retenue` vrai). Tétouan, qui ne servait qu'à la description dans D19, n'est pas reprise.
+- **Lumières des 37 donneuses :** NOAA `VCMSLCFG` avec le masque de D2 et l'indice de D7, extraits comme pour D15 (`viirs_gee.py`), sur les contours GADM des communes rattachées par D27 (`gid_4`).
+  - **Critère fixé d'avance, comme le critère 5 de D15 :** une donneuse n'est gardée que si sa lumière est complète de 2014-01 à 2026-09, sans mois mis à vide par le filtre de qualité de D2. On dira combien en sortent.
+- **Dépôts :** l'indice de D27 (`indice_bam_elargi.csv`), avec ses mois manquants, que le filtre traite sans interpolation comme dans D19.
+- **Le modèle ne change pas :** mêmes équations, mêmes paramètres communs estimés par la somme des vraisemblances des donneuses, chaque donneuse estimée sans elle-même, trois points de départ, même départ connu.
+- **Les trois usages de D19, avec ces donneuses :**
+  1. l'indice d'activité filtré ;
+  2. le contrôle synthétique sur cet indice, avec les règles de D8 et D11 (début en 2019T4, deux tests, placebo dans le temps en 2017T4). Le p minimum est 1/38 ≈ 0,026 ;
+  3. le test de la piste LED : variation de la composante propre à la lumière entre l'avant (2014-01 → 2019-09) et la réouverture (2022-05 → 2026-06), rang des traitées parmi les 37 donneuses.
+- **Lecture fixée d'avance :**
+  - **Contrôle synthétique :** Fnideq, Martil ou M'diq avec un p ≤ 0,05 au test unilatéral (le critère de D27) : le décrochage de l'activité fusionnée est significatif face à des villes de tout le pays. Sinon, on donne le rang, et l'ampleur fusionnée se lira comme une fourchette entre D19 et D34.
+  - **Ampleur :** on la compare à D19 (Fnideq −35 %, Martil −26 % en phase 4), et on dit si elle change nettement, avec les poids des donneuses.
+  - **Test LED :** si la composante propre à la lumière des traitées baisse plus que celle de presque toutes les villes du pays (rang 1 ou 2 sur 38), la dérive lumière / dépôts de la zone de Tétouan (D19) est propre à la zone. Sinon, elle est courante dans le pays (passage aux LED généralisé, croissance nominale des dépôts), et ne dit rien de particulier sur la zone.
+  - Si une estimation ne converge pas, ou donne un ρ collé à 0 ou à 1, on le signale, et toutes les communes restent dans l'analyse.
+- **Limites :** celles de D19, et celles de D27 : les villes de l'intérieur ont d'autres moteurs économiques. On gagne en puissance de test, on perd en ressemblance.
+- **Fichiers :**
+  - `src/collect/contours_donneuses_bam.py` → `data/processed/communes_bam_elargi.geojson` (gitignoré, licence GADM) ;
+  - `python -m src.collect.viirs_gee --jeu bam --fin 2026-09` → `data/raw/viirs/viirs_mensuel_bam.csv` ; `python -m src.indicator.indice --jeu bam` → `data/processed/indice_mensuel_bam.csv` ;
+  - `python -m src.indicator.kalman --jeu elargi` → `data/processed/indice_kalman_elargi.csv`, `reports/tables/kalman_parametres_elargi.csv`, `kalman_led_elargi.csv`, figure `06_kalman_fnideq_mdiq_elargi.png` ;
+  - `python -m src.causal.controle_synthetique --indicateur kalman_elargi` → tables `sc_*_kalman_elargi.csv` et figure `02_controle_synthetique_fnideq_kalman_elargi.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
