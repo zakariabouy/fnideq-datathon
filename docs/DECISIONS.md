@@ -2093,6 +2093,22 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Présentation :** pour chaque commune, le nombre d'objets en janvier 2019 et en octobre 2026, et sa croissance ; la courbe des trois traitées face à la médiane des donneuses, en indice (base 100 = janvier 2019).
 - **Fichiers prévus :** `src/collect/osm_historique.py` → `data/raw/osm/osm_historique_communes.csv` ; `src/viz/osm_historique.py` → `reports/tables/osm_historique.csv` et une figure.
 
+## D53 (30/11/2026, Zakariae, tâche 19 de Mouad, partie SEPE et Seguridad Social) : le marché du travail de Ceuta après la fin des porteurs, règle fixée avant le calcul
+
+- **Pourquoi :** D31 montre le choc côté Sebta par le port, D48 ne le voit pas dans les hôtels. Le chômage inscrit et les affiliés à la Sécurité sociale disent si l'emploi de Ceuta a décroché, lui aussi, dès la fin des porteurs.
+- **Données** (téléchargement accepté par Zakariae le 30/11/2026) :
+  - **SEPE**, « Paro registrado por municipio », un CSV par année de 2014 à 2026 (`sede.sepe.gob.es`, catalogue datos.gob.es) : chômeurs inscrits par commune et par mois. On additionne les communes de chaque province. Les fichiers bruts sont effacés après extraction ; adresses, tailles et empreintes sont gardées ;
+  - **Seguridad Social**, « Afiliados medios por sexo, provincia y régimen » (`w6.seg-social.es`, requête PXWeb publiée par datos.gob.es) : affiliés moyens par province et par mois, tous régimes, hommes et femmes.
+- **Comparaison :** les 50 provinces espagnoles. Melilla est montrée sans être classée (son propre choc, D26).
+- **Statistique principale, phase 2 (novembre 2019 à février 2020) :** pour chaque unité, g = moyenne sur ces mois de ln(valeur du mois) − ln(valeur du même mois un an plus tôt) ; écart de Ceuta = g de Ceuta − moyenne des provinces.
+  - **Test par permutation**, unilatéral dans le sens du choc : plus de chômeurs, moins d'affiliés ; p = rang ÷ 51.
+- **Description, phase 4 (juin 2022 au dernier mois) :** ln(valeur du mois) − ln(valeur du même mois d'octobre 2018 - septembre 2019), en moyenne, face aux provinces, avec le rang.
+- **Lecture fixée d'avance :**
+  - **chômage de Ceuta en hausse, ou affiliés en baisse, avec p ≤ 0,05 en phase 2 :** l'emploi de Ceuta décroche dès la fin des porteurs, comme son port (D31) ;
+  - **sinon :** pas de décrochage détectable de l'emploi de Ceuta en phase 2 ; on le dira.
+- **Limites, dites d'avance :** quatre mois en phase 2 ; les travailleurs frontaliers marocains qui perdent leur emploi à Ceuta ne s'inscrivent pas au chômage espagnol ; la phase 4 mêle le Covid et la reprise.
+- **Fichiers prévus :** `src/collect/espagne_emploi.py` → `data/raw/espagne/` ; `src/causal/sebta_emploi.py` → `reports/tables/sebta_emploi_ecarts.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
