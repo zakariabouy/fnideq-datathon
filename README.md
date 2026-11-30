@@ -417,6 +417,15 @@ python -m src.causal.sebta_commerce
 
 Sorties : `data/raw/comext/comext_espagne_partenaires.csv` et `reports/tables/sebta_commerce_ecarts.csv`.
 
+**37. Richesse relative de Meta** (voir `docs/DECISIONS.md`, D55). Demande GADM (étapes 1 et 5) et les tables du HCP (étape 11). Le premier script télécharge 2,1 Mo depuis HDX :
+
+```powershell
+python -m src.collect.meta_rwi
+python -m src.viz.richesse_rwi
+```
+
+Sorties : `data/raw/meta/morocco_relative_wealth_index.csv` et `reports/tables/rwi_communes.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

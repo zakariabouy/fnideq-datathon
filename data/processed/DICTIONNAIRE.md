@@ -1132,3 +1132,22 @@ Une ligne par partenaire et par mois, de 2014-01 à 2026-09. Produit par `python
 ## `reports/tables/sebta_commerce_ecarts.csv` : exportations vers Ceuta face aux autres partenaires
 
 Produit par `python -m src.causal.sebta_commerce` (D54). Une ligne par phase (2 : test ; 4 : description) et par partenaire montré (Ceuta, Melilla, Maroc), avec `valeur_log`, `moyenne_pays_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_unilateral`, `n_unites` (70) et `p_unilateral`.
+
+---
+
+## `data/raw/meta/morocco_relative_wealth_index.csv` : richesse relative de Meta, Maroc
+
+Une ligne par maille d'environ 2,4 km, vers 2021. Produit par `python -m src.collect.meta_rwi` (docs/DECISIONS.md, D55). Source : Meta Data for Good, Relative Wealth Index (HDX, CC BY 4.0).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `quadkey` | texte | | Identifiant de la maille (tuile Bing de niveau 14). |
+| `latitude`, `longitude` | réel | degrés | Centre de la maille. |
+| `rwi` | réel | écarts-types | Richesse relative estimée, centrée sur le pays. |
+| `error` | réel | écarts-types | Erreur de l'estimation. |
+
+---
+
+## `reports/tables/rwi_communes.csv` : richesse relative par commune
+
+Produit par `python -m src.viz.richesse_rwi` (D55). Une ligne par commune (Fnideq, M'diq, Martil et les 20 donneuses de D15), avec `rwi_moyen`, `erreur_moyenne`, `n_mailles`, `statut`, `rang_du_plus_riche` et `taux_pauvrete_2024` (HCP, D23).

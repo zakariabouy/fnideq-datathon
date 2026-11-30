@@ -76,7 +76,7 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
 | Planet NICFI | Images à 5 m | 2015 → | — | — | ❌ Programme réservé aux tropiques. |
 | Images très haute résolution (Maxar, Pléiades) | Véhicules, parkings, chantiers | — | < 1 m | B | ❌ Payantes. |
 | WorldPop ; LandScan | Population modélisée | 2015 → ; 2000 → 2023 | 100 m ; 1 km | C | ❌ Construits en partie à partir du bâti et des recensements : les utiliser comme résultat serait circulaire. Dénominateur seulement. |
-| Meta Relative Wealth Index | Richesse relative | Une date (vers 2021) | 2,4 km | C | 🔜 Une seule date : carte de la pauvreté à l'intérieur de Fnideq, à croiser avec la pauvreté du HCP. |
+| Meta Relative Wealth Index | Richesse relative | Une date (vers 2021) | 2,4 km | C | ✅ D55 : trop imprécis à l'échelle de nos communes (Spearman −0,15 avec la pauvreté du HCP, erreur d'environ 0,55). |
 
 ---
 

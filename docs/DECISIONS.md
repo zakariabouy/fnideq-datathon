@@ -2157,6 +2157,14 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Contrôle :** corrélation de Spearman, sur ces 23 communes, entre l'indice moyen et le taux de pauvreté multidimensionnelle de 2024 du HCP (D23). Une corrélation nettement négative dirait que l'indice classe les communes comme le HCP.
 - **Fichiers prévus :** `src/collect/meta_rwi.py` → `data/raw/meta/morocco_relative_wealth_index.csv` ; `src/viz/richesse_rwi.py` → `reports/tables/rwi_communes.csv`.
 
+**Résultats** (calcul du 30/11/2026).
+
+- **Données :** 42 047 mailles au Maroc ; de 1 à 40 mailles par commune. Mehdia n'a aucune maille dont le centre soit dans son contour : elle sort.
+- **Indice moyen vers 2021 :** Martil 1,03 (1ʳᵉ sur 22), **Fnideq 0,71 (7ᵉ)**, M'diq 0,43 (13ᵉ) ; médiane des donneuses 0,55.
+- **Contrôle : l'indice ne classe pas les communes comme le HCP.** La corrélation de Spearman avec la pauvreté multidimensionnelle de 2024 n'est que de −0,15 (p = 0,52, 22 communes). L'erreur moyenne de l'indice (environ 0,55) dépasse la plupart des écarts entre communes.
+- **Lecture :** à l'échelle de nos communes, cet indice n'est pas assez précis pour décrire leur richesse relative. On ne s'en sert ni dans le rapport ni dans le tableau de bord. Une photo d'après le choc n'aurait de toute façon rien dit de son effet.
+- **Fichiers :** `src/collect/meta_rwi.py` → `data/raw/meta/morocco_relative_wealth_index.csv` (fins de ligne converties en LF ; SHA-256 du fichier d'origine : `1e1f0c00f00c03f9e28cc84d4604f14c6dd605fdcd9c220029e0dcd21a4a1b63`) ; `src/viz/richesse_rwi.py` → `reports/tables/rwi_communes.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
