@@ -1901,6 +1901,26 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Conclusion :** cette mesure dit quand le monde regarde Fnideq, pas comment va son économie. Elle sert au tableau de bord comme contexte, pas comme preuve.
 - **Fichiers :** `src/collect/wikipedia.py` → `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` ; `src/viz/attention_wikipedia.py` → `reports/tables/wikipedia_indice.csv` et `reports/figures/23_attention_wikipedia.png`.
 
+## D47 (30/11/2026, Zakariae, tâche 7) : les dépôts des résidents, sans ceux des MRE, règle fixée avant le calcul
+
+- **Pourquoi :** les dépôts de D16 comptent aussi ceux des Marocains résidant à l'étranger (MRE), qui suivent leur propre calendrier et ne disent rien de l'activité locale. Bank Al-Maghrib publie, pour chaque localité et chaque fin d'année, les comptes de dépôt séparés entre **résidents**, **MRE** et **autres non-résidents**. On peut donc refaire le test des dépôts avec les résidents seuls.
+- **Données :** « Ventilation par localités des comptes de dépôt de l'ensemble des banques », fin décembre 2014 à 2024 (11 PDF, 3,5 Mo, téléchargés le 30/11/2026 avec l'accord de Zakariae ; adresses et empreintes dans `data/raw/bam/bam_comptes_fichiers.csv`).
+  - Section « Total des comptes » : pour chaque localité, nombre et montant (milliers de DH) des comptes en dirhams et en devises, pour les résidents, les MRE et les autres non-résidents, et le total.
+  - **Contrôle :** le total doit égaler la somme des six montants, et des six nombres. Une ligne qui ne passe pas le contrôle est écartée et signalée.
+  - **Vu avant la règle, en lisant la structure des fichiers :** les lignes de Fnideq, M'diq et Martil pour 2014, 2019 et 2024. Aucun calcul face aux donneuses n'a été fait.
+- **Unités :** Fnideq, M'diq et Martil, face aux 15 donneuses bancaires de D16 (référence) et aux 37 de D27 (variante), par leur code de localité Bank Al-Maghrib.
+- **Statistique :** y = ln(dépôts des résidents en fin d'année), dirhams et devises.
+  - « Avant » = fin 2014 à fin 2018 ; « après » = fin 2019 à fin 2024. Fin 2019 vient deux mois après la fermeture du passage : elle compte « après ».
+  - Écart d'une commune = [moyenne de y après − moyenne avant], moins la même différence en moyenne chez les donneuses.
+  - **Test par permutation**, unilatéral (moins de dépôts) : chaque donneuse traitée à tort face aux autres ; p = rang ÷ (donneuses + 1).
+- **Variantes :** (a) donneuses de D27 ; (b) « après » limité à fin 2022 - fin 2024 ; (c) dépôts totaux (même test, pour comparer avec D16) ; (d) dépôts des MRE seuls.
+- **Description :** la part des MRE dans les dépôts de chaque traitée et des donneuses, chaque année.
+- **Lecture fixée d'avance :**
+  - **Écart des dépôts des résidents de Fnideq négatif, avec p ≤ 0,05 :** la baisse des dépôts ne vient pas des MRE ; c'est l'épargne des habitants qui a moins progressé.
+  - **Sinon :** pas de différence détectable sur les dépôts des résidents, en fin d'année ; on le dira. Avec 11 points par commune au lieu de 140 mois, ce test est moins puissant que celui de D16.
+  - M'diq et Martil sont présentées de la même façon.
+- **Fichiers prévus :** `src/collect/bam_comptes.py` → `data/raw/bam/comptes/` et `bam_comptes_fichiers.csv` ; `src/clean/bam_comptes.py` → `data/processed/bam_comptes_localites.csv` ; `src/causal/depots_residents.py` → `reports/tables/depots_residents_*.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
