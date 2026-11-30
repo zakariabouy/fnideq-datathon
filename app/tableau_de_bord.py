@@ -51,6 +51,7 @@ VARIANTES = {
     "Lumières NOAA, sans les mois de juin": ("elargi_sans-mois-6", "D28", "20 villes côtières"),
     "Lumières NOAA, sans l'été": ("elargi_sans-mois-6-7-8-9", "D28", "20 villes côtières"),
     "Lumières NASA Black Marble, masquées": ("bm_gee_elargi", "D33", "20 villes côtières"),
+    "Lumières NOAA, masque de population choisi par les données": ("pop_elargi", "D43", "20 villes côtières"),
     "Activité fusionnée lumière + dépôts, villes côtières": ("kalman", "D19", "15 villes côtières"),
     "Activité fusionnée lumière + dépôts, villes de tout le pays": ("kalman_elargi", "D34", "36 villes du pays"),
     "Dépôts bancaires, villes côtières": ("bam_depots", "D16", "15 villes côtières"),
