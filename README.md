@@ -362,6 +362,16 @@ python -m src.viz.attention_wikipedia
 
 Sorties : `data/raw/wikipedia/wikipedia_vues_mensuelles.csv`, `reports/tables/wikipedia_indice.csv` et `reports/figures/23_attention_wikipedia.png`.
 
+**31. Dépôts des résidents, sans les MRE** (voir `docs/DECISIONS.md`, D47). Demande les étapes 6 et 15 (donneuses bancaires de D16 et de D27). Le premier script télécharge 11 PDF de Bank Al-Maghrib (3,5 Mo, dans `data/raw/bam/comptes/`, non versionné) :
+
+```powershell
+python -m src.collect.bam_comptes
+python -m src.clean.bam_comptes
+python -m src.causal.depots_residents
+```
+
+Sorties : `data/raw/bam/bam_comptes_fichiers.csv`, `data/processed/bam_comptes_localites.csv`, `reports/tables/depots_residents_ecarts.csv` et `depots_residents_part_mre.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

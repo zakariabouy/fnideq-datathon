@@ -1921,6 +1921,36 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - M'diq et Martil sont présentées de la même façon.
 - **Fichiers prévus :** `src/collect/bam_comptes.py` → `data/raw/bam/comptes/` et `bam_comptes_fichiers.csv` ; `src/clean/bam_comptes.py` → `data/processed/bam_comptes_localites.csv` ; `src/causal/depots_residents.py` → `reports/tables/depots_residents_*.csv`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `81d607f`, poussé sur GitHub avant le calcul).
+
+- **Lecture des PDF :** de 228 à 406 localités par an (2017 compte aussi des localités plus petites) ; **toutes les lignes passent le contrôle des sommes**. Les trois traitées et toutes les donneuses ont leurs 11 années.
+  - Deux défauts de lecture corrigés avant tout calcul : en 2016 et 2017, le code, le nom et les nombres d'une même ligne ne sont pas à la même hauteur (un point d'écart). On regroupe donc autour de chaque nom, à ±1,6 point.
+- **Dépôts des résidents, « après » = fin 2019 à fin 2024 :**
+
+| Commune | Donneuses de D16 (15) | Donneuses de D27 (37) | Phase 4 seule, D16 (variante b) |
+|---|---|---|---|
+| **Fnideq** | **−23 %, 1ʳᵉ sur 16 (p = 0,0625)** | −18 %, 2ᵉ sur 38 (p = 0,053) | −31 %, 1ʳᵉ sur 16 (p = 0,0625) |
+| M'diq | −8 %, 7ᵉ sur 16 | −1 %, 19ᵉ sur 38 | −9 %, 8ᵉ |
+| Martil | +13 %, 13ᵉ sur 16 | +21 %, 36ᵉ sur 38 | +13 %, 13ᵉ |
+
+- **Selon la lecture fixée d'avance, le seuil de 0,05 n'est pas atteint, de justesse :** avec 15 donneuses, p ne peut pas descendre sous 1/16 = 0,0625, et Fnideq est 1ʳᵉ ; avec 37, elle est 2ᵉ (p = 0,053). On ne peut donc pas parler d'un écart significatif. On peut dire que **les dépôts des résidents de Fnideq ont moins progressé que ceux de toutes les villes côtières comparables**, et de presque toutes celles du pays.
+- **Variantes :**
+  - (c) dépôts totaux : Fnideq −22 %, 2ᵉ sur 16 (p = 0,125), le chiffre de D16 (−23 %, 2ᵉ sur 16) retrouvé avec une autre source et en fin d'année ;
+  - (d) dépôts des MRE : Fnideq −16 %, 4ᵉ sur 16 (p = 0,25). Les MRE de Fnideq déposent un peu moins qu'ailleurs, mais moins nettement que les résidents.
+- **Part des MRE dans les dépôts (%)** :
+
+| Année | Fnideq | M'diq | Martil | Médiane des donneuses de D16 | Médiane de D27 |
+|---|---|---|---|---|---|
+| 2014 | 28,3 | 24,3 | 34,9 | 19,1 | 21,1 |
+| 2019 | 27,1 | 26,3 | 33,8 | 19,0 | 22,0 |
+| 2024 | 26,6 | 25,1 | 30,9 | 15,0 | 16,6 |
+
+- **Ce que cela change :**
+  - **la baisse des dépôts de Fnideq ne vient pas des MRE.** Leur part y reste stable (26 à 28 %) quand elle baisse chez les donneuses ; sans eux, l'écart est le même, voire un peu plus grand (−23 % contre −22 %). C'est l'épargne des habitants qui a moins progressé ;
+  - **Martil :** ses dépôts de résidents progressent plus vite que ceux des donneuses (+13 %). L'écart de Martil en D16 (−28 %) venait du boom bancaire des banlieues de Casablanca dans sa jumelle (D38), pas d'un recul de l'épargne locale ;
+  - **M'diq :** rien de net, comme en D16.
+- **Fichiers :** `src/collect/bam_comptes.py` → `data/raw/bam/comptes/` (PDF, gitignorés) et `data/raw/bam/bam_comptes_fichiers.csv` ; `src/clean/bam_comptes.py` → `data/processed/bam_comptes_localites.csv` ; `src/causal/depots_residents.py` → `reports/tables/depots_residents_ecarts.csv` et `depots_residents_part_mre.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -961,3 +961,38 @@ Une ligne par ville, langue et mois, de 2015-07 à 2026-10. Produit par `python 
 ## `reports/tables/wikipedia_indice.csv` : attention portée aux villes
 
 Produit par `python -m src.viz.attention_wikipedia` (D46). Une ligne par mois ; une colonne par ville : vues des quatre langues additionnées, base 100 = moyenne de 2016 à 2018 ; plus `Moyenne des 5 villes de comparaison` (Larache, Assilah, Al Hoceima, Essaouira, El Jadida).
+
+---
+
+## `data/raw/bam/bam_comptes_fichiers.csv` : les PDF des comptes de dépôt de Bank Al-Maghrib
+
+Une ligne par fin d'année (11, de 2014 à 2024). Produit par `python -m src.collect.bam_comptes` (docs/DECISIONS.md, D47). Les PDF sont dans `data/raw/bam/comptes/`, non versionnés ; ce fichier permet de vérifier qu'une relance télécharge les mêmes.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `annee` | entier | Fin d'année du fichier (31 décembre). |
+| `url` | texte | Adresse du PDF sur bkam.ma. |
+| `fichier` | texte | Nom local (`comptes_depot_AAAA.pdf`). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du PDF. |
+
+---
+
+## `data/processed/bam_comptes_localites.csv` : comptes de dépôt par localité et par catégorie de déposant
+
+Une ligne par localité et par fin d'année, de 2014 à 2024. Produit par `python -m src.clean.bam_comptes` (D47), section « Total des comptes » des PDF. Chaque ligne passe le contrôle : le total égale la somme des six catégories, à 2 près.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `annee` | entier | | Fin d'année. |
+| `code_localite`, `localite` | texte | | Code et nom Bank Al-Maghrib (Fnideq 726, Martil 727, M'diq 728). |
+| `n_res_dh`, `mt_res_dh` | entier | comptes ; milliers de DH | Comptes en dirhams des résidents : nombre et montant. |
+| `n_mre_dh`, `mt_mre_dh` | entier | comptes ; milliers de DH | Comptes en dirhams des Marocains résidant à l'étranger. |
+| `n_autres_dh`, `mt_autres_dh` | entier | comptes ; milliers de DH | Comptes en dirhams des autres non-résidents. |
+| `n_res_devises`, `mt_res_devises`, `n_mre_devises`, `mt_mre_devises`, `n_autres_devises`, `mt_autres_devises` | entier | comptes ; milliers de DH | Les mêmes, pour les comptes en devises. |
+| `n_total`, `mt_total` | entier | comptes ; milliers de DH | Total de la localité. |
+
+---
+
+## `reports/tables/depots_residents_*.csv` : dépôts des résidents et part des MRE
+
+Produits par `python -m src.causal.depots_residents` (D47). `depots_residents_ecarts.csv` : une ligne par mesure (`residents`, `total (variante c)`, `MRE (variante d)`), groupe de donneuses (`D16`, `D27`), période « après » et traitée, avec `ecart_log`, `ecart_pct`, `rang_unilateral`, `n_unites`, `p_unilateral`. `depots_residents_part_mre.csv` : part des MRE dans les dépôts (%), par année, pour les trois traitées et la médiane des donneuses de D16 et de D27.

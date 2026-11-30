@@ -134,6 +134,13 @@ S2_SR = "COPERNICUS/S2_SR_HARMONIZED"
 S2_INDICES_CSV = DATA_RAW / "sentinel2" / "s2_indices_zones.csv"  # src.collect.s2_indices_gee
 WIKIPEDIA_CSV = DATA_RAW / "wikipedia" / "wikipedia_vues_mensuelles.csv"  # src.collect.wikipedia (D46)
 
+# --- Bank Al-Maghrib : comptes de dépôt par localité, fin d'année (tâche 7) ---------
+BAM_COMPTES_PAGE = ("https://www.bkam.ma/Statistiques/Statistiques-sur-le-secteur-bancaire/Repartition-regionale/"
+                    "Ventilation-par-localites-des-comptes-de-depot-de-l-ensemble-des-banques")
+BAM_COMPTES_DIR = DATA_RAW / "bam" / "comptes"                     # PDF, gitignorés (empreintes ci-dessous)
+BAM_COMPTES_FICHIERS_CSV = DATA_RAW / "bam" / "bam_comptes_fichiers.csv"  # src.collect.bam_comptes
+BAM_COMPTES_CSV = DATA_PROCESSED / "bam_comptes_localites.csv"            # src.clean.bam_comptes (D47)
+
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
 DATE_FIN_CONTREBANDE = "2019-10"
