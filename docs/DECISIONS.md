@@ -1977,6 +1977,25 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Phase 4 (description, pas un test) :** depuis juin 2022, les nuitées de Ceuta sont 22 % sous leur niveau de 2018-2019, par rapport aux provinces (2ᵉ sur 51) ; celles des résidents à l'étranger 33 % (1ʳᵉ sur 51). Melilla recule aussi (−12 % et −44 %). Les deux enclaves ont moins de visiteurs étrangers depuis la réouverture, mais cette comparaison mêle le Covid et la reprise ; elle ne mesure pas le choc de la contrebande.
 - **Fichiers :** `src/collect/ine_hotels.py` → `data/raw/ine/ine_hotels_mensuel.csv` ; `src/causal/sebta_hotels.py` → `reports/tables/sebta_hotels_ecarts.csv` et `reports/figures/24_sebta_hotels.png`.
 
+## D49 (30/11/2026, Zakariae, tâche 22 de Mouad) : la pêche débarquée, placebo sectoriel, règle fixée avant le calcul
+
+- **Pourquoi :** la pêche ne dépend pas de la contrebande. Si les débarquements de M'diq (et de Fnideq et Martil, s'ils ont leur ligne) suivent ceux des autres ports, la baisse d'activité mesurée par la lumière et les dépôts ne vient pas de la pêche. C'est un **placebo sectoriel**.
+- **Données :** les 12 rapports statistiques annuels de l'ONP, 2014 à 2025 (téléchargés le 30/11/2026 avec l'accord de Zakariae ; adresses et empreintes dans `data/raw/onp/onp_fichiers.csv`). Tableau « Produits commercialisés de la pêche côtière et artisanale par port » : poids (tonnes) et valeur (milliers de DH) de l'année N et de l'année N−1.
+  - On prend l'année N dans le rapport N, comme en D40. Le rapport d'octobre 2026, partiel, n'est pas utilisé.
+  - Les noms des ports sont harmonisés d'un rapport à l'autre (par exemple « M'DIQ » et « MDIQ »). Les lignes de sous-total (Méditerranée, Atlantique…) sont écartées.
+  - **Vu avant la règle, en lisant la structure des fichiers :** les lignes de M'diq des rapports 2019 et 2024. Aucune comparaison n'a été calculée.
+- **Unités :**
+  - **traitées :** M'diq, et Fnideq et Martil s'ils ont une valeur positive dans les 12 rapports ;
+  - **comparaison :** les ports et points de débarquement qui ont une valeur positive dans les 12 rapports, hors de la préfecture de M'diq-Fnideq et de la province de Tétouan (touchées par le choc, D10), et hors de Nador (choc de Melilla, D26).
+- **Statistique :** y = ln(valeur débarquée de l'année).
+  - Écart d'une unité = [moyenne de y de 2020 à 2025 − moyenne de 2014 à 2018], moins la même différence en moyenne chez les unités de comparaison. 2019 est écartée : la fermeture du passage tombe en octobre.
+  - **Test par permutation**, unilatéral (moins de pêche) et bilatéral : p = rang ÷ (unités de comparaison + 1).
+- **Variantes :** (a) le poids (tonnes) au lieu de la valeur ; (b) « après » limité à 2022-2025.
+- **Lecture fixée d'avance :**
+  - **Pas d'écart significatif à M'diq (p > 0,05) :** le placebo passe. La pêche, sans rapport avec la contrebande, n'a pas décroché ; elle n'explique pas la baisse de lumière.
+  - **Écart négatif avec p ≤ 0,05 :** la pêche de M'diq a aussi décroché. Soit le choc a touché la demande locale de poisson, soit un facteur propre à la pêche pèse aussi sur la lumière de M'diq ; on le discutera.
+- **Fichiers prévus :** `src/collect/onp.py` → `data/raw/onp/` ; `src/clean/onp.py` → `data/processed/onp_ports_annuel.csv` ; `src/causal/peche.py` → `reports/tables/peche_*.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
