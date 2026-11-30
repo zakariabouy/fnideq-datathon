@@ -326,6 +326,15 @@ python -m src.causal.elasticite_regionale
 
 Sorties : `data/raw/viirs/viirs_mensuel_regions.csv`, `viirs_annuel_regions.csv`, `data/raw/hcp/comptes_regionaux/sources.csv`, `data/processed/pib_regions.csv`, `reports/tables/elasticite_regionale.csv`, `elasticite_regionale_equivalent_pib.csv`, `elasticite_regionale_panel.csv` et `reports/figures/20_elasticite_regionale.png`.
 
+**27. Dioxyde d'azote vu par Sentinel-5P** (voir `docs/DECISIONS.md`, D42). Demande Earth Engine, GADM (étape 1) et les donneuses de D15 (étape 5). L'extraction prend une dizaine de minutes :
+
+```powershell
+python -m src.collect.no2_gee --project fnideq-datathon --fin 2026-10
+python -m src.causal.no2
+```
+
+Sorties : `data/raw/no2/no2_mensuel_communes.csv`, `reports/tables/no2_ecarts.csv`, `no2_series.csv` et `reports/figures/21_no2_tropomi.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

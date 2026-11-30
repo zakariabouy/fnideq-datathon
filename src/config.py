@@ -118,6 +118,11 @@ VIIRS_REGIONS_ANNUEL_CSV = DATA_RAW / "viirs" / "viirs_annuel_regions.csv"    # 
 COMPTES_REGIONAUX_DIR = DATA_RAW / "hcp" / "comptes_regionaux"  # src.collect.comptes_regionaux (fichiers du HCP)
 PIB_REGIONS_CSV = DATA_PROCESSED / "pib_regions.csv"           # src.clean.comptes_regionaux
 
+# --- NO2 troposphérique, Sentinel-5P TROPOMI (D42) ---------------------------
+# Vérifié dans le catalogue GEE le 30/11/2026 : 2018-06-28 -> 2026-11-19.
+S5P_NO2 = "COPERNICUS/S5P/OFFL/L3_NO2"
+NO2_CSV = DATA_RAW / "no2" / "no2_mensuel_communes.csv"  # src.collect.no2_gee
+
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
 DATE_FIN_CONTREBANDE = "2019-10"

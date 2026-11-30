@@ -1750,6 +1750,27 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - le Covid (phase 3) a fait baisser le NO₂ partout ; la phase 3 est donnée à titre descriptif.
 - **Fichiers prévus :** `src/collect/no2_gee.py` → `data/raw/no2/no2_mensuel_communes.csv` ; `src/causal/no2.py` → `reports/tables/no2_*.csv` et `reports/figures/21_no2_tropomi.png`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `52e8dbd`, poussé sur GitHub avant le calcul).
+
+- **Données :** 28 communes (les 4 traitées, les 15 donneuses de D4 et les 20 de D15, dont certaines communes en commun), 2 géométries, 100 mois de 2018-07 à 2026-10.
+  - 27 jours observés par mois en moyenne (minimum 5,4) : aucun mois n'est écarté.
+  - Aucune moyenne mensuelle n'est négative : aucune commune ne sort du panel.
+- **Écart de NO₂ de chaque traitée face aux donneuses, par rapport à octobre 2018 - septembre 2019** (contour de la commune, donneuses de D15, 21 unités) :
+
+| Commune | Phase 2 (frontière ouverte, sans contrebande) | Phase 3 (frontière fermée) | **Phase 4 (réouverture et zones)** | Rang unilatéral en phase 4 (p) |
+|---|---|---|---|---|
+| **Fnideq** | −6 % | −4 % (4ᵉ, p = 0,19) | **−1 %** | 11 sur 21 (0,52) |
+| M'diq | +2 % | −1 % | −0 % | 12 sur 21 (0,57) |
+| Martil | +2 % | −3 % | −3 % | 8 sur 21 (0,38) |
+
+- **Variantes :** rien non plus. En phase 4, Fnideq est à +0,5 % avec les donneuses de D4 (11ᵉ sur 16) et à +0,2 % dans la zone de 5 km (13ᵉ sur 21). Aucune traitée n'a p ≤ 0,05, quelle que soit la phase, la géométrie ou le groupe de donneuses.
+- **Selon la lecture fixée d'avance : pas de différence de NO₂ détectable.** Depuis la réouverture, le NO₂ au-dessus de Fnideq a évolué comme au-dessus des donneuses, par rapport à 2018-2019.
+- **Ce que ce résultat dit, et ne dit pas :**
+  - le NO₂ ne confirme pas le décrochage, mais il ne le contredit pas fortement. Le pixel natif de TROPOMI (environ 5,5 × 3,5 km) mêle le NO₂ de Fnideq à celui de Ceuta, de Tétouan et des routes. Les combustions d'une ville de 77 000 habitants y pèsent peu ;
+  - le décrochage mesuré par la lumière et les dépôts est celui de l'activité marchande (commerce, revenus). Les sources de NO₂ (circulation de tous les jours, chauffage, centrales) en dépendent moins ;
+  - la seule baisse visible de Fnideq va dans le sens attendu pendant la fermeture (−4 %, 4ᵉ sur 21, au plus bas en 2020-2021), sans être significative.
+- **Fichiers :** `src/collect/no2_gee.py` → `data/raw/no2/no2_mensuel_communes.csv` ; `src/causal/no2.py` → `reports/tables/no2_ecarts.csv`, `no2_series.csv` et `reports/figures/21_no2_tropomi.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -876,3 +876,24 @@ Produits par `python -m src.causal.elasticite_regionale` (D40).
 `elasticite_regionale_equivalent_pib.csv` : une ligne par période et par élasticité (Roberts 2021 et D40), avec `ecart_lumiere_pct` (écart de lumière de Fnideq, D15), `valeur_elasticite` et `equivalent_pib_pct` = 100 × [(1 + écart/100)^ε − 1].
 
 `elasticite_regionale_panel.csv` : le panel utilisé, une ligne par région et par année (2015-2024), avec les colonnes de `pib_regions.csv` et de `viirs_annuel_regions.csv`, plus `dln_pib`, `dln_pib_revise`, `dln_sol_masque` et `dln_sol_vnl` (différences de logarithmes d'une année à l'autre).
+
+---
+
+## `data/raw/no2/no2_mensuel_communes.csv` : NO₂ troposphérique par commune (Sentinel-5P)
+
+Une ligne par commune, géométrie et mois, de 2018-07 à 2026-10. Produit par `python -m src.collect.no2_gee --project fnideq-datathon --fin 2026-10` (docs/DECISIONS.md, D42). Source : Copernicus Sentinel-5P TROPOMI, produit hors ligne de niveau 3 dans Earth Engine (`COPERNICUS/S5P/OFFL/L3_NO2`), grille de 0,01° ; pixels de mauvaise qualité déjà retirés.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants GADM et statut (`traitee`, `donneuse`, `donneuse_elargie`). |
+| `donneuse_d4`, `donneuse_d15` | booléen | | Vrai si la commune est une donneuse de D4 ou de D15. |
+| `geometrie` | texte | | `commune` (contour GADM) ou `zone_5km` (contour élargi de 5 km, sans Ceuta ni Melilla). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `no2_mol_m2` | réel | mol/m² | Colonne troposphérique de NO₂ : moyenne des passages du mois, puis moyenne sur la géométrie. |
+| `jours_moy` | réel | passages | Nombre moyen de passages valides par pixel dans le mois. |
+
+---
+
+## `reports/tables/no2_*.csv` : test du NO₂ (Sentinel-5P)
+
+Produits par `python -m src.causal.no2` (D42). `no2_ecarts.csv` : une ligne par géométrie (`commune`, `zone_5km`), groupe de donneuses (`D15`, `D4`), phase et commune, avec `ecart_log` (moyenne de y sur la phase, moins celle des donneuses), `ecart_pct`, et pour les traitées `rang_unilateral`, `rang_bilateral`, `n_unites`, `p_unilateral`, `p_bilateral`. `no2_series.csv` : y = ln(NO₂ du mois) − ln(NO₂ du même mois d'octobre 2018 - septembre 2019), par commune et par mois, contour de la commune, traitées et donneuses de D15.
