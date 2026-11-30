@@ -1809,6 +1809,20 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** les cartes annuelles d'Esri changent d'une version du modèle à l'autre ; une part bâtie à 10 m varie avec la saison des images ; trois années seulement avant le choc.
 - **Fichiers prévus :** `src/collect/esri_lulc_gee.py` → `data/raw/esri/esri_bati_annuel.csv` ; `src/causal/bati_esri.py` → `reports/tables/esri_*.csv`.
 
+## D45 (30/11/2026, Zakariae, tâche 13 d'Adam) : les chantiers des zones d'activités vus par les indices Sentinel-2 (descriptif)
+
+- **Pourquoi :** Dynamic World (D21) et le radar (D35) datent la construction de la ZAEF (2021-2022) et de Haidara (2022-2024). Deux indices spectraux de Sentinel-2 suivent un chantier de plus près :
+  - l'**indice de sol nu (BSI)** monte quand on décape le terrain ;
+  - l'**indice de bâti (NDBI)** monte quand les toits et les surfaces dures remplacent le sol.
+- **Nature :** une analyse descriptive, sans test. Elle date les étapes du chantier ; elle ne mesure pas un effet.
+- **Données :** Sentinel-2 niveau 2A harmonisé (`COPERNICUS/S2_SR_HARMONIZED`), de 2017-04 à 2026-10. Nuages, ombres et neige retirés avec la classification de scène (SCL : on garde les classes 4, 5, 6, 7 et 11). Résolution 20 m.
+  - NDBI = (B11 − B8) / (B11 + B8).
+  - BSI = [(B11 + B4) − (B8 + B2)] / [(B11 + B4) + (B8 + B2)].
+- **Polygones :** la ZAEF, Haidara, leurs anneaux de 0-1 km et de 1-2 km et le reste de Fnideq (`anneaux_zones.geojson`, D21). Le contour de Haidara n'est pas validé (`validee = false`) : ses résultats restent provisoires.
+- **Calcul :** pour chaque polygone et chaque trimestre, la médiane des pixels valides de toutes les images du trimestre, puis la moyenne sur le polygone. Un trimestre est vide si moins de 30 % du polygone a un pixel valide.
+- **Lecture :** pour chaque zone, le trimestre où le BSI dépasse son niveau de 2017-2018 de plus de deux écarts-types de cette période (début du décapage), puis celui où le NDBI le fait (bâtiments). On compare ces dates à celles de D21 et de D35, et aux anneaux : un anneau qui bouge en même temps qu'une zone signalerait des chantiers aux abords.
+- **Fichiers prévus :** `src/collect/s2_indices_gee.py` → `data/raw/sentinel2/s2_indices_zones.csv` ; `src/causal/chantiers_zones.py` → `reports/tables/s2_chantiers.csv` et une figure.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
