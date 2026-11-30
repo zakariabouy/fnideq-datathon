@@ -129,7 +129,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
 | **Annonces en ligne** (Avito : locaux commerciaux à louer ; Rekrute, Emploi.ma : offres d'emploi) | Vacance commerciale, offres d'emploi | Aujourd'hui seulement | D | ❌ D36 : promis dans la candidature, non fait. Les conditions d'Avito et de Mubawab interdisent l'extraction, Rekrute l'interdit dans son `robots.txt`, Emploi.ma bloque les robots. |
-| Archives des annonces (Wayback Machine) | Nombre d'annonces par ville dans le passé | Captures irrégulières | A ou B | ❌ Les pages archivées restent celles d'Avito, dont les conditions interdisent l'extraction (D36). |
+| Archives des annonces (Wayback Machine) | Nombre d'annonces par ville dans le passé | Captures irrégulières | A ou B | ❌ D56 : 15 captures valides de la page d'Avito pour Fnideq, de mars 2015 à juillet 2017, puis des redirections ; les pages archivées restent celles d'Avito, dont les conditions interdisent l'extraction (D36). |
 | Facebook, Instagram, X, TikTok | Publications, commerces actifs | — | — | ❌ API fermées ou payantes, rien par commune. |
 | Google Trends | Intérêt de recherche | 2004 → | — | ❌ Niveau régional au mieux (critère 3). Peut illustrer l'attention portée à « Bab Sebta ». |
 | Consultations Wikipédia (API Wikimedia) | Attention portée aux pages « Fnideq », « M'diq » | 2015 → , quotidien | D | ✅ D46 : la fin de la contrebande n'attire pas l'attention ; Fnideq est regardée lors des crises (mai 2021, été 2026). |

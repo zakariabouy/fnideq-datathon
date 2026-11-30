@@ -2165,6 +2165,14 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Lecture :** à l'échelle de nos communes, cet indice n'est pas assez précis pour décrire leur richesse relative. On ne s'en sert ni dans le rapport ni dans le tableau de bord. Une photo d'après le choc n'aurait de toute façon rien dit de son effet.
 - **Fichiers :** `src/collect/meta_rwi.py` → `data/raw/meta/morocco_relative_wealth_index.csv` (fins de ligne converties en LF ; SHA-256 du fichier d'origine : `1e1f0c00f00c03f9e28cc84d4604f14c6dd605fdcd9c220029e0dcd21a4a1b63`) ; `src/viz/richesse_rwi.py` → `reports/tables/rwi_communes.csv`.
 
+## D56 (30/11/2026, Zakariae, tâche 21 de Mouad) : les archives d'annonces (Wayback Machine) ne sont pas exploitées
+
+- **L'idée :** retrouver, dans les pages d'Avito archivées par la Wayback Machine, un nombre d'annonces par ville avant 2019, pour avoir un historique que le scraping actuel ne donne pas (D36).
+- **Ce qui existe** (index CDX de la Wayback Machine, interrogé le 30/11/2026 ; aucune page d'annonces téléchargée) : la page `www.avito.ma/fr/fnideq/` a 15 captures valides de mars 2015 à juillet 2017, à peu près tous les deux mois. Après, l'adresse ne renvoie qu'une redirection (code 301) jusqu'en 2019. Il n'y a donc pas de série avant et après le choc à cette adresse.
+- **Pourquoi on ne va pas plus loin :** les pages archivées restent le contenu d'Avito. Ses conditions interdisent de reproduire ou de copier les éléments du site, base de données comprise, sans autorisation (D36). Archivées ou non, en extraire des comptes d'annonces revient à extraire sa base.
+- **Ce qui resterait possible :** demander l'accord d'Avito, ou ses statistiques agrégées par ville. C'est une démarche de l'équipe auprès de l'entreprise ; rien n'est envoyé sans l'accord de Zakariae.
+- **Conséquence :** aucun résultat ne dépend des annonces. Le rapport le dit avec D36.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
