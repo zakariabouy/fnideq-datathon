@@ -2048,6 +2048,35 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Pour aller plus loin :** une vérification sur le terrain, ou un plan de la zone demandé à la commune ou à la préfecture, trancherait. Les conclusions de D21 et D45 (rien ne se construit autour des zones) ne dépendent pas de ce détail : les anneaux restent stables avec les deux contours, à quelques hectares près.
 - **Fichiers :** `src/collect/haidara_validation.py` → `reports/tables/haidara_validation.csv` et `data/processed/haidara_contour_propose.geojson`.
 
+## D51 (30/11/2026, Zakariae, tâche 14 d'Adam) : les camions en mouvement vus par Sentinel-2, règle fixée avant le calcul
+
+- **Pourquoi :** la lumière, les dépôts et le bâti sont des stocks ou des niveaux. Un camion en mouvement est un **flux** : la marchandise qui circule. Les biens de la contrebande quittaient Fnideq par la route vers Tétouan et le reste du pays. Si ce trafic a baissé, on doit voir moins de camions sur les routes de Fnideq après 2019, sans rapport avec l'éclairage (piste LED).
+- **Méthode publiée :** Fisser, Khorsandi, Wegmann et Baier (2022), « Detecting Moving Trucks on Roads Using Sentinel-2 Data », *Remote Sensing* 14(7), 1595 ([doi:10.3390/rs14071595](https://doi.org/10.3390/rs14071595)).
+  - Les bandes bleue, verte et rouge de Sentinel-2 sont prises à quelques fractions de seconde d'écart : un camion qui roule apparaît comme une suite bleu, vert, rouge le long de la route.
+  - Une forêt aléatoire classe chaque pixel de route en fond, bleu, vert ou rouge, à partir de sept variables : les quatre bandes (bleu, vert, rouge, proche infrarouge) centrées sur leur moyenne, deux rapports normalisés (rouge/bleu, vert/bleu) et la variance des trois bandes visibles.
+  - Validation des auteurs : 84 % de pixels bien classés ; en Allemagne, corrélation de 0,82 avec les comptages routiers. Un camion sous 54 à 72 km/h n'est pas détecté ; la qualité varie selon le pays (F1 de 0,88 en Pologne, 0,36 au Kenya).
+- **Ce que nous reprenons :**
+  - **les données d'entraînement des auteurs** (10 000 pixels étiquetés, téléchargés le 30/11/2026 avec l'accord de Zakariae), **sans exécuter leur code** ;
+  - leurs hyperparamètres (`hyper_parameter_tuning.csv` : 800 arbres, profondeur maximale 90, 5 échantillons au moins par division) ;
+  - le masque routier : OpenStreetMap, routes `motorway`, `trunk` et `primary`, élargies de 20, 15 et 10 m ;
+  - les moyennes de centrage calculées sur les pixels du masque routier de chaque zone et de chaque image.
+- **Contrôle avant tout comptage :** notre forêt, appliquée aux 3 500 pixels de validation des auteurs, doit bien classer **au moins 75 %** d'entre eux (84 % dans le papier). Sinon, la méthode n'est pas reproduite et on s'arrête là.
+- **Ce que nous approchons, faute de détails publiés exploitables :**
+  - un **objet** = un groupe de pixels voisins classés bleu, vert ou rouge, qui contient **les trois couleurs**, compte **de 3 à 25 pixels**, et dont le score S = moyenne + maximum de la probabilité de la classe retenue atteint **1,2** (notre lecture de l'équation 6 du papier) ;
+  - l'ordre bleu, vert, rouge le long de la route et la vitesse ne sont pas vérifiés.
+- **Images :** Sentinel-2 niveau 2A (`COPERNICUS/S2_SR_HARMONIZED`), d'avril 2017 à octobre 2026. Une image compte pour une commune si au moins 80 % des pixels de son masque routier sont sans nuage ni ombre (classification de scène).
+- **Unités :** Fnideq, M'diq et Martil, face aux 20 donneuses de D15 ; chaque commune avec ses routes `motorway`, `trunk` et `primary` à l'intérieur de son contour GADM. Une commune sans de telles routes sort, et le script le dit.
+- **Mesure :** pour chaque commune, le nombre moyen de camions par image claire et par 10 km de route.
+- **Statistique :**
+  - « avant » = avril 2017 à septembre 2019 ; « après » = juin 2022 à octobre 2026 (réouverture et zones, comme D37 et D42) ;
+  - écart d'une commune = ln(après ÷ avant), moins la moyenne de ce logarithme chez les donneuses. Une commune sans aucun camion « avant » sort (logarithme impossible) ;
+  - **test par permutation**, unilatéral (moins de camions) : p = rang ÷ (donneuses + 1).
+- **Variante :** « après » = novembre 2019 à février 2020 (fin des porteurs, avant le Covid), avec peu d'images.
+- **Lecture fixée d'avance :**
+  - **Fnideq négatif, avec p ≤ 0,05 :** moins de camions sur les routes de Fnideq qu'ailleurs depuis la réouverture. C'est un flux de marchandises en baisse, mesuré sans la lumière ni les banques ;
+  - **sinon :** pas de baisse détectable du trafic de camions ; on le dira, avec les limites de la méthode au Maroc.
+- **Fichiers prévus :** `src/collect/camions_entrainement.py` → `data/raw/camions/` ; `src/collect/routes_osm.py` → `data/processed/routes_communes.geojson` ; `src/collect/camions_gee.py` → `data/raw/camions/camions_par_image.csv` ; `src/causal/camions.py` → `reports/tables/camions_*.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
