@@ -2138,6 +2138,16 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** quatre mois en phase 2 ; les exportations vers Ceuta comprennent aussi la consommation de ses habitants ; les biens venus d'autres pays de l'Union via l'Espagne peuvent être déclarés par leur pays d'origine.
 - **Fichiers prévus :** `src/collect/comext.py` → `data/raw/comext/comext_espagne_partenaires.csv` ; `src/causal/sebta_commerce.py` → `reports/tables/sebta_commerce_ecarts.csv`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `decd004`, poussé sur GitHub avant le calcul).
+
+- **Données :** 252 partenaires, de 2014-01 à 2026-09. **69 pays de comparaison** passent la règle.
+- **Exportations de l'Espagne vers Ceuta, glissement sur un an :** −12 % en octobre 2019, puis **−30 %, −26 %, −35 % et −40 %** de novembre 2019 à février 2020, avant le Covid.
+- **Phase 2 (test) : −33 % face aux 69 pays, 5ᵉ sur 70 (p = 0,071).**
+- **Selon la lecture fixée d'avance, le seuil de 0,05 n'est pas atteint.** La chute est forte, et du même ordre que celle du trafic de camions du port de Ceuta (−24 % à −33 %, D31). Mais quatre pays font pire, chacun pour une raison qui lui est propre : le Liban (−49 %, crise financière de l'automne 2019), le Panama (−49 %), l'Algérie (−37 %) et les Bahamas (−34 %). On ne peut donc pas dire que la baisse de Ceuta est inhabituelle au seuil de 5 %.
+- **Montrés sans être classés :** Melilla −4 % en phase 2 ; le Maroc +10 %.
+- **Phase 4 (description) :** depuis juin 2022, par rapport à 2018-2019, les exportations vers Ceuta restent 30 % sous l'évolution des pays de comparaison (9ᵉ sur 70), et celles vers Melilla 32 %. Celles vers le Maroc progressent de 35 % de plus. C'est compatible avec un commerce déclaré qui remplace en partie la contrebande, mais cette comparaison n'est pas un test : elle mêle le Covid, la reprise et la croissance propre du Maroc.
+- **Fichiers :** `src/collect/comext.py` → `data/raw/comext/comext_espagne_partenaires.csv` ; `src/causal/sebta_commerce.py` → `reports/tables/sebta_commerce_ecarts.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

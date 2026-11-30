@@ -155,6 +155,7 @@ CAMIONS_CSV = DATA_RAW / "camions" / "camions_par_image.csv"  # src.collect.cami
 OSM_HISTORIQUE_CSV = DATA_RAW / "osm" / "osm_historique_communes.csv"  # src.collect.osm_historique (D52)
 ESPAGNE_DIR = DATA_RAW / "espagne"
 ESPAGNE_EMPLOI_CSV = DATA_RAW / "espagne" / "emploi_provinces_mensuel.csv"  # src.collect.espagne_emploi (D53)
+COMEXT_CSV = DATA_RAW / "comext" / "comext_espagne_partenaires.csv"  # src.collect.comext (D54)
 
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.

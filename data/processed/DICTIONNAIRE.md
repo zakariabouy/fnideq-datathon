@@ -1113,3 +1113,22 @@ Non versionné (publié avec des fins de ligne Windows) ; adresse et empreinte d
 ## `reports/tables/sebta_emploi_ecarts.csv` : emploi de Ceuta face aux provinces
 
 Produit par `python -m src.causal.sebta_emploi` (D53). Une ligne par mesure (chômage inscrit, affiliés), phase (2 : test ; 4 : description) et unité (Ceuta, Melilla), avec `valeur_log`, `moyenne_provinces_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_sens_du_choc` (1 = la plus forte hausse du chômage ou la plus forte baisse des affiliés), `n_unites` (51), `p_unilateral`.
+
+---
+
+## `data/raw/comext/comext_espagne_partenaires.csv` : exportations mensuelles de l'Espagne par partenaire
+
+Une ligne par partenaire et par mois, de 2014-01 à 2026-09. Produit par `python -m src.collect.comext` (docs/DECISIONS.md, D54). Source : Eurostat, Comext, jeu DS-045409, déclarant Espagne, exportations, total des produits.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `partenaire` | texte | | Code Eurostat du partenaire (XC Ceuta, XL Melilla, MA Maroc ; les codes à plus de deux lettres sont des agrégats). |
+| `libelle` | texte | | Nom du partenaire selon Eurostat. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `valeur_eur` | réel | euros | Valeur des exportations espagnoles vers ce partenaire. |
+
+---
+
+## `reports/tables/sebta_commerce_ecarts.csv` : exportations vers Ceuta face aux autres partenaires
+
+Produit par `python -m src.causal.sebta_commerce` (D54). Une ligne par phase (2 : test ; 4 : description) et par partenaire montré (Ceuta, Melilla, Maroc), avec `valeur_log`, `moyenne_pays_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_unilateral`, `n_unites` (70) et `p_unilateral`.

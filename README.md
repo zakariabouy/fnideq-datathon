@@ -408,6 +408,15 @@ python -m src.causal.sebta_emploi
 
 Sorties : `data/raw/espagne/emploi_provinces_mensuel.csv`, `espagne_fichiers.csv` (le brut `ss_afiliados_brut.csv` n'est pas versionné) et `reports/tables/sebta_emploi_ecarts.csv`.
 
+**36. Les exportations de l'Espagne vers Ceuta** (voir `docs/DECISIONS.md`, D54). Aucune autre étape ; une minute (API d'Eurostat) :
+
+```powershell
+python -m src.collect.comext
+python -m src.causal.sebta_commerce
+```
+
+Sorties : `data/raw/comext/comext_espagne_partenaires.csv` et `reports/tables/sebta_commerce_ecarts.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
