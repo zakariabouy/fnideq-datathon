@@ -1,0 +1,9 @@
+{
+ "crs": "EPSG:32630",
+ "largeur": 1209,
+ "hauteur": 1471,
+ "pas_m": 10.0,
+ "x_min": -5132.488391387102,
+ "y_max": 7889.660379566718,
+ "source": "Copernicus Sentinel-2 L2A, m\u00e9diane mai-sept. 2025, < 5 % de nuages, via Google Earth Engine"
+}

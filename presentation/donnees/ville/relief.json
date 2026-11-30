@@ -1,0 +1,10 @@
+{
+ "crs": "EPSG:32630",
+ "lignes": 736,
+ "colonnes": 605,
+ "pas_m": 20.0,
+ "x_min": -5132.488391387102,
+ "y_max": 7889.660379566718,
+ "z_max": 599.751220703125,
+ "source": "Copernicus DEM GLO-30 2024 (COPERNICUS/DEM/GLO30_2024_1) via Google Earth Engine"
+}

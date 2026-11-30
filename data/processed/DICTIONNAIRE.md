@@ -791,3 +791,17 @@ Produits par `python -m src.causal.presence` (D37). `presence_ookla_ecarts.csv` 
 ## `reports/tables/el_jadida_*.csv` : le placebo d'El Jadida (dépôts)
 
 Produits par `python -m src.causal.placebo_el_jadida` (docs/DECISIONS.md, D38). `el_jadida_placebo.csv` : la jumelle d'El Jadida trimestre par trimestre (`observe`, `synthetique`, `ecart`, `ecart_pct`). `el_jadida_croissance.csv` : croissance annuelle moyenne des dépôts de chaque donneuse de D16, en %, de 2014 à 2018 et de 2018 à 2025, et leur différence (`ralentissement`). `el_jadida_guichets.csv` : guichets en juin de chaque année, pour El Jadida, ses localités voisines et le Maroc (`MAROC`). `el_jadida_dar_bouazza.csv` : poids de Dar Bouazza dans la synthétique des dépôts de chaque traitée (D16) et sa part dans le niveau de la synthétique en phase 4, en %.
+
+---
+
+## `data/raw/viirs/viirs_pixels_maquette.csv` : lumières nocturnes pixel par pixel, emprise de la maquette de nuit
+
+Une ligne par pixel et par mois, de 2014-01 à 2026-09 : les 3 547 pixels éclairés (masque de D2) du rectangle 5,47° O – 5,26° O, 35,595° N – 35,925° N (préfecture de M'diq-Fnideq et Ceuta). Produit par `python -m src.viz.pitch.lumiere_mesuree --project fnideq-datathon` (docs/DECISIONS.md, D41). Même collection, même grille et même masque que `viirs_pixels_traitees.csv` : sur les 629 pixels communs avec ce fichier, les valeurs sont identiques. Sert seulement à éclairer la maquette 3D du pitch ; aucune estimation ne l'utilise.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `zone` | texte | | Zone qui contient le centre du pixel : `Ceuta` (contour Overture ES-CE), sinon la commune de `data/processed/communes.geojson`, sinon `autre` (Belyounech, intérieur, mer côtière). |
+| `lon`, `lat` | réel | degrés (WGS 84) | Centre du pixel (pixel de 15 secondes d'arc, environ 375 × 463 m). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `avg_rad` | réel | nW/cm²/sr | Radiance moyenne du mois, brute (valeurs négatives comprises ; mises à 0 dans la maquette). |
+| `cf_cvg` | réel | observations | Nombre d'observations sans nuage du pixel dans le mois. 0 = pas d'observation. |
