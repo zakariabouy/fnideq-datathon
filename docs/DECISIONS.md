@@ -1791,6 +1791,24 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** Dynamic World commence en 2015 et classe mal les petites taches de bâti ; GHS-POP est une population modélisée, pas observée ; les seuils (10 %, 50 habitants) sont fixés sans les avoir essayés.
 - **Fichiers prévus :** `src/collect/viirs_masques_gee.py` → `data/raw/viirs/viirs_masques_communes.csv` ; `src/indicator/choix_masque.py` → `reports/tables/masque_*.csv`.
 
+## D44 (30/11/2026, Zakariae, tâche 10 d'Adam) : le bâti annuel d'Esri, contrôle de Dynamic World, règle fixée avant le calcul
+
+- **Pourquoi :** D21 (Dynamic World) et D35 (radar) ne trouvent pas de décrochage du bâti de Fnideq après 2019. Esri publie une autre carte d'occupation du sol, annuelle, faite avec un autre modèle à partir des mêmes images Sentinel-2. Si elle dit la même chose, le constat « la ville ne se vide pas, c'est l'activité qui baisse » ne dépend pas d'un seul produit.
+- **Données :** Esri, Impact Observatory et Microsoft, « 10m Annual Land Use Land Cover » (9 classes), de 2017 à 2025, dans le catalogue communautaire d'Earth Engine (`projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS`, vérifié le 30/11/2026). Classe 7 = bâti.
+- **Mesure :** pour chaque commune et chaque année, la part de la surface classée « bâti » (`part_bati`), à 10 m, sur le contour GADM. Même calcul pour la ZAEF, Haidara et leurs anneaux (`anneaux_zones.geojson`, D21), à titre descriptif.
+- **Unités :** Fnideq, M'diq et Martil, face aux 20 donneuses de D15 (référence) et aux donneuses de D4 (variante).
+- **Statistique :** y = ln(`part_bati`).
+  - Écart de différence-de-différences d'une commune = [moyenne de y de 2020 à 2025 − moyenne de 2017 à 2019], moins la même différence en moyenne chez les donneuses.
+  - La carte de 2019 est faite avec les images de toute l'année, avant pour l'essentiel le choc d'octobre : elle compte « avant ».
+  - **Test par permutation**, unilatéral (le choc prédit une construction plus lente, donc un écart négatif) : chaque donneuse traitée à tort face aux autres ; p = rang ÷ (donneuses + 1).
+  - Une commune avec une part bâtie nulle une année (log impossible) sort du panel, et le script le dit.
+- **Variantes :** (a) les donneuses de D4 ; (b) « après » limité à 2022-2025 (réouverture et zones).
+- **Lecture fixée d'avance :**
+  - **Écart de Fnideq négatif avec p ≤ 0,05 :** Esri voit un bâti qui progresse moins vite qu'ailleurs depuis 2019, contrairement à Dynamic World et au radar. On le dira, et D21 et D35 seront à relire.
+  - **Sinon :** Esri confirme D21 et D35 : pas de décrochage du bâti détectable.
+- **Limites, dites d'avance :** les cartes annuelles d'Esri changent d'une version du modèle à l'autre ; une part bâtie à 10 m varie avec la saison des images ; trois années seulement avant le choc.
+- **Fichiers prévus :** `src/collect/esri_lulc_gee.py` → `data/raw/esri/esri_bati_annuel.csv` ; `src/causal/bati_esri.py` → `reports/tables/esri_*.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
