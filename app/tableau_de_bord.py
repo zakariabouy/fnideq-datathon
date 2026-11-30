@@ -324,7 +324,7 @@ def page_temps_reel() -> None:
 
 
 def onglets_suite(onglets: list) -> None:
-    """Onglets ajoutés avec D42 à D54 : dépôts des résidents, Ceuta (hôtels, emploi, commerce), chantiers, NO₂, pêche, attention."""
+    """Onglets ajoutés avec D42 à D54 : dépôts des résidents, Ceuta (hôtels, emploi, commerce), chantiers, NO₂, pêche, attention, camions."""
     with onglets[1]:
         part = lire(str(TABLES_DIR / "depots_residents_part_mre.csv"))
         part = part.rename(columns={"médiane des donneuses de D16": "Médiane des 15 villes côtières",
@@ -414,13 +414,30 @@ def onglets_suite(onglets: list) -> None:
         st.caption("L'attention n'est pas l'activité : la fin de la contrebande n'a pas fait lire l'article de Fnideq ; "
                    "les crises, si (mai 2021, été 2026). Contexte, pas preuve (D46).")
         source("Wikimedia, API des consultations ; calculs de l'équipe.")
+    with onglets[11]:
+        c = lire(str(TABLES_DIR / "camions_communes.csv"))
+        c = c[c["periode"].isin(["avant", "reference : juin 2022 - octobre 2026"])]
+        large = c.pivot(index="commune", columns="periode", values="camions_10km")
+        large.columns = ["Avant (avril 2017 - sept. 2019)", "Après (juin 2022 - oct. 2026)"]
+        large["Variation (%)"] = 100 * (large.iloc[:, 1] / large.iloc[:, 0] - 1)
+        ordre = TRAITEES + sorted(i for i in large.index if i not in TRAITEES)
+        st.table(large.loc[ordre].style.format({large.columns[0]: "{:.2f}", large.columns[1]: "{:.2f}",
+                                                "Variation (%)": "{:+.0f}"}, decimal=",", na_rep="–"))
+        e = lire(str(TABLES_DIR / "camions_ecarts.csv"))
+        r = e[(e["commune"] == "Fnideq") & e["periode_apres"].str.startswith("reference")].iloc[0]
+        st.caption(f"Camions en mouvement par image claire et par 10 km de route. Depuis la réouverture, Fnideq : "
+                   f"{fr(r['ecart_pct'])} % face aux villes côtières, rang {int(r['rang_unilateral'])} sur "
+                   f"{int(r['n_unites'])} (p = {fr(r['p_unilateral'], 2, False)}) : pas de baisse détectable. Ses routes "
+                   "ne gagnent pas de camions quand celles des autres villes en gagnent (D51).")
+        source("Copernicus Sentinel-2 niveau 2A, Google Earth Engine ; méthode de Fisser et al. (2022) ; "
+               "routes OpenStreetMap ; calculs de l'équipe.")
 
 
 def page_sources() -> None:
     st.title("Ce que disent les autres sources")
     onglets = st.tabs(["Dépôts bancaires", "Dépôts sans les MRE", "Port de Ceuta", "Ceuta : hôtels, emploi, commerce",
                        "Zones d'activités (radar)", "Chantiers (Sentinel-2)", "Présence (Ookla)", "NO₂ (Sentinel-5P)",
-                       "Pêche", "Attention (Wikipédia)", "RGPH 2014-2024"])
+                       "Pêche", "Attention (Wikipédia)", "RGPH 2014-2024", "Camions (Sentinel-2)"])
     onglets_suite(onglets)
     onglets = [onglets[0], onglets[2], onglets[4], onglets[6], onglets[10]]
     with onglets[0]:
