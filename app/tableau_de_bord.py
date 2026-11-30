@@ -171,6 +171,9 @@ def page_accueil() -> None:
 
     pib = lire(str(TABLES_DIR / "equivalent_pib.csv"))
     p = pib[(pib["commune"] == "Fnideq") & (pib["periode"] == "depuis 2019Q4")].iloc[0]
+    el = lire(str(TABLES_DIR / "elasticite_regionale.csv")).iloc[0]  # modèle principal de D40
+    eq = lire(str(TABLES_DIR / "elasticite_regionale_equivalent_pib.csv"))
+    eq40 = eq[(eq["periode"] == "depuis 2019Q4") & (eq["elasticite"] == "D40, β")].iloc[0]
     ook = lire(str(TABLES_DIR / "presence_ookla_ecarts.csv"))
     o = ook[(ook["mesure"] == "devices") & (ook["groupe"] == "D15") & (ook["commune"] == "Fnideq")
             & (ook["phase"].str.startswith("4"))].iloc[0]
@@ -179,10 +182,10 @@ def page_accueil() -> None:
     dep_c = resultat_sc("bam_depots")["resume"]["Fnideq"]["ecart_p4_pct"]
     dep_n = resultat_sc("bam_depots_elargi")["resume"]["Fnideq"]["ecart_p4_pct"]
     d1, d2, d3, d4 = st.columns(4)
-    carte(d1, "Équivalent en activité (PIB) depuis fin 2019",
-          f"{fr(p['equivalent_pib_eps_0262_pct'])} à {fr(p['equivalent_pib_eps_036_pct'])} %",
-          "élasticité de la Banque mondiale, 0,26 à 0,36 (D29)",
-          "Écart de lumière de D15 traduit avec l'élasticité de Roberts (2021).")
+    carte(d1, "Équivalent en activité (PIB) depuis fin 2019", f"{fr(eq40['equivalent_pib_pct'])} %",
+          f"notre élasticité, {fr(el['beta'], 2, False)}, sur les régions du HCP (D40)",
+          f"Banque mondiale (0,26 à 0,36) : {fr(p['equivalent_pib_eps_0262_pct'])} à "
+          f"{fr(p['equivalent_pib_eps_036_pct'])} % (D29).")
     carte(d2, "Dépôts bancaires depuis mai 2022", f"{fr(dep_n)} à {fr(dep_c)} %",
           "villes de tout le pays ou villes côtières (D27, D16, D38)",
           "L'ampleur dépend des villes de comparaison ; la direction tient.")
