@@ -1809,6 +1809,30 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** les cartes annuelles d'Esri changent d'une version du modèle à l'autre ; une part bâtie à 10 m varie avec la saison des images ; trois années seulement avant le choc.
 - **Fichiers prévus :** `src/collect/esri_lulc_gee.py` → `data/raw/esri/esri_bati_annuel.csv` ; `src/causal/bati_esri.py` → `reports/tables/esri_*.csv`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `1d6ff21`, poussé sur GitHub avant le calcul).
+
+- **Données :** 32 communes et 7 polygones de zones, de 2017 à 2025. Les nuages couvrent au plus 0,02 % d'un polygone ; aucune commune n'a une part bâtie nulle, aucune ne sort du panel.
+- **Écart de Fnideq, face aux 20 donneuses de D15 : −10 %, 2ᵉ sur 21 (p = 0,095).** M'diq −6 % (6ᵉ), Martil −5 % (9ᵉ).
+  - Variante (a), donneuses de D4 : Fnideq −7 %, 4ᵉ sur 16 (p = 0,25).
+  - Variante (b), « après » limité à 2022-2025 : Fnideq −11 %, 2ᵉ sur 21 (p = 0,095).
+  - Seule El Ouatia, une donneuse, fait plus bas (−31 %).
+- **Selon la lecture fixée d'avance : Esri confirme D21 et D35, pas de décrochage du bâti détectable.**
+  - Le chiffre est presque celui de Dynamic World (−11 %, 2ᵉ sur 20, p = 0,10, D21) ; le radar donne −4 % (D35). Les trois mesures du bâti disent la même chose : Fnideq construit un peu moins vite que ses donneuses, sans rupture nette.
+- **Zones (descriptif), part bâtie en % :**
+
+| Polygone | 2017 | 2019 | 2020 | 2021 | 2022 | 2025 |
+|---|---|---|---|---|---|---|
+| ZAEF | 8 | 10 | 20 | 71 | 100 | 100 |
+| Anneau 0-1 km de la ZAEF | 40 | 44 | 43 | 45 | 43 | 45 |
+| Haidara (contour non validé) | 6 | 10 | 41 | 52 | 75 | 91 |
+| Anneau 0-1 km de Haidara | 25 | 31 | 32 | 28 | 29 | 28 |
+| Reste de Fnideq | 40 | 41 | 39 | 39 | 36 | 40 |
+
+  - La ZAEF est bâtie de 2020 à 2022, comme le disent Dynamic World et le radar.
+  - **Haidara commence plus tôt chez Esri (2020) que chez Dynamic World et au radar (2022).** Le décapage d'un terrain peut être classé « bâti » par Esri avant que les bâtiments n'existent ; les indices Sentinel-2 de D45 diront quand le sol a été mis à nu.
+  - Les anneaux ne bougent pas : rien ne se construit autour des zones, comme en D21 et D35.
+- **Fichiers :** `src/collect/esri_lulc_gee.py` → `data/raw/esri/esri_bati_annuel.csv` ; `src/causal/bati_esri.py` → `reports/tables/esri_ecarts.csv` et `esri_zones.csv`.
+
 ## D45 (30/11/2026, Zakariae, tâche 13 d'Adam) : les chantiers des zones d'activités vus par les indices Sentinel-2 (descriptif)
 
 - **Pourquoi :** Dynamic World (D21) et le radar (D35) datent la construction de la ZAEF (2021-2022) et de Haidara (2022-2024). Deux indices spectraux de Sentinel-2 suivent un chantier de plus près :

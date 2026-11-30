@@ -1,0 +1,352 @@
+id,nom,statut,type,annee,part_bati,part_nuages,n_pixels
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2017,0.39978619218544914,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2018,0.40996328710249513,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2019,0.46306941942121593,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2020,0.45936007167136456,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2021,0.48060486692641863,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2022,0.46920416632929773,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2023,0.5249145462854103,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2024,0.5363430113748461,0.0,408218
+MAR.11.4.6.1_1,Ain Attig,donneuse_elargie,commune,2025,0.5449977284342656,0.0,408218
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2017,0.47376911762783813,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2018,0.4932460779930218,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2019,0.5434132745038619,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2020,0.5772955606464636,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2021,0.5638413586057708,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2022,0.5615325895960469,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2023,0.5641029665701205,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2024,0.5526669161123794,0.0,324112
+MAR.5.1.5.1_1,Ain Harrouda,donneuse_elargie,commune,2025,0.5247369923230094,0.0,324112
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2017,0.5543277653809363,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2018,0.5885716927000311,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2019,0.6142988842843473,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2020,0.6021869301880771,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2021,0.5835152374880451,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2022,0.616615141855275,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2023,0.632992827542237,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2024,0.6394509085113157,0.0,124284
+MAR.15.1.3.1_1,Al Hoceima,donneuse,commune,2025,0.6548258527255332,0.0,124284
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2017,0.07002322148215863,8.552352682706563e-06,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2018,0.07279798276434758,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2019,0.07935683844260638,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2020,0.07556803034341801,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2021,0.06952949614361459,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2022,0.07328927502715515,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2023,0.07808109268248326,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2024,0.08391154402541086,0.0,1288870
+MAR.14.5.1.2_1,Alliyene,traitee,commune,2025,0.0885845037967354,0.0,1288870
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2017,0.24682241606370414,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2018,0.23626113967269097,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2019,0.254995356492278,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2020,0.24911327935763006,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2021,0.2568884912070832,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2022,0.25501919094016745,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2023,0.2633500220573882,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2024,0.2649893369410948,0.0,393235
+MAR.14.4.3.1_1,Assilah,donneuse,commune,2025,0.2873672976019878,0.0,393235
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2017,0.24814422945421513,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2018,0.25173236702581625,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2019,0.29995123228592296,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2020,0.28491625205274973,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2021,0.29725331752976686,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2022,0.2779603857738217,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2023,0.29529720211143007,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2024,0.2965726898680834,0.0,37414
+MAR.2.1.3.1_1,Azemmour,donneuse,commune,2025,0.2804615334053541,0.0,37414
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2017,0.33402660788340066,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2018,0.33879867978479455,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2019,0.3475173201112841,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2020,0.3493873563580027,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2021,0.34557746015087704,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2022,0.34642224392120813,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2023,0.3471509945246543,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2024,0.3406903038698504,0.0,338188
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,commune,2025,0.33769070711614585,0.0,338188
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2017,0.11639581187088721,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2018,0.12418740642728666,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2019,0.1390491034206464,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2020,0.14261596762443182,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2021,0.14213593028197613,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2022,0.14813217398523146,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2023,0.16266728755849696,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2024,0.17665051773465526,0.0,1061388
+MAR.1.1.4.1_1,Bouznika,donneuse,commune,2025,0.18221401737428541,0.0,1061388
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2017,0.3763491502907726,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2018,0.38010355658041645,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2019,0.4326196144087209,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2020,0.44763353882074425,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2021,0.44012501091426864,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2022,0.46089039092791656,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2023,0.47954292281442235,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2024,0.510716210282547,0.0,1808628
+MAR.5.1.1.2_1,Dar Bouazza,donneuse_elargie,commune,2025,0.5191360084551736,0.0,1808628
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2017,0.687403454351459,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2018,0.6718006764602504,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2019,0.691570271122723,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2020,0.6928823665135891,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2021,0.6917915023344918,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2022,0.6996248829747815,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2023,0.7134920325147852,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2024,0.7204239939213273,0.0,393166
+MAR.2.1.4.1_1,El Jadida,donneuse,commune,2025,0.7321668047461947,0.0,393166
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2017,0.12829002504286002,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2018,0.1321862575137715,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2019,0.14158785071677094,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2020,0.1462281922049886,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2021,0.13970049724047312,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2022,0.1503152190919806,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2023,0.1663176406212463,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2024,0.1728438405347503,0.0,730132
+MAR.1.1.2.3_1,El Mansouria,donneuse_elargie,commune,2025,0.17405979736639907,0.0,730132
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2017,0.013846288038057509,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2018,0.027535048463224715,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2019,0.025893263313110575,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2020,0.030613708241761035,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2021,0.025438636638483673,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2022,0.013262047192520903,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2023,0.03705392216139381,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2024,0.008275239780387638,0.0,927934
+MAR.6.3.2.1_1,El Ouatia,donneuse_elargie,commune,2025,0.007549218996517739,0.0,927934
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2017,0.08309675739912904,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2018,0.0904351165427838,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2019,0.09099249938189183,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2020,0.09286391319659192,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2021,0.09150801630202444,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2022,0.09234871356902437,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2023,0.09664598490640385,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2024,0.09721638230721438,0.0,707214
+MAR.8.4.4.1_1,Essaouira,donneuse,commune,2025,0.09361377015887698,0.0,707214
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2017,0.36393621989878505,2.595719679737732e-05,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2018,0.3795360427609927,0.0,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2019,0.3919646200353867,0.0,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2020,0.3857564163532559,0.0,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2021,0.37864232346838483,4.61461276397819e-05,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2022,0.3651315742595364,2.8841329774863687e-05,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2023,0.38536599523070747,0.0,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2024,0.37758357521783764,0.0,348197
+MAR.14.5.2.1_1,Fnideq,traitee,commune,2025,0.3845690470822383,3.1725462752350055e-05,348197
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2017,0.2551808378687027,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2018,0.26211196750297494,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2019,0.27039273641658496,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2020,0.2766088269712184,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2021,0.2873022271073077,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2022,0.2950769266415621,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2023,0.2968604949271852,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2024,0.299714741329869,0.0,2393096
+MAR.14.4.2.1_1,Gueznaia,donneuse_elargie,commune,2025,0.3200519339767117,0.0,2393096
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2017,0.4436524075710854,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2018,0.44177645259879894,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2019,0.4515150138149684,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2020,0.45540845807173697,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2021,0.46872969776014667,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2022,0.46890098762914045,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2023,0.4715289087741009,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2024,0.46448338178208487,0.0,152436
+MAR.11.4.3.1_1,Harhoura,donneuse,commune,2025,0.46523743240707405,0.0,152436
+MAR.14.3.4.1_1,Larache,donneuse,commune,2017,0.38529383181252197,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2018,0.3889798254523588,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2019,0.39675608057139944,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2020,0.3945985066859886,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2021,0.3956934645853496,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2022,0.39622067058824206,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2023,0.4059772450027914,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2024,0.40022228046440506,0.0,324200
+MAR.14.3.4.1_1,Larache,donneuse,commune,2025,0.41358598092184434,0.0,324200
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2017,0.13536818045213034,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2018,0.14830353774573357,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2019,0.14996817009810964,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2020,0.14612130228187836,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2021,0.1454016498982001,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2022,0.14573038600223925,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2023,0.14947595230078534,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2024,0.1563728193532287,0.0,1164921
+MAR.12.3.1.1_1,Lqliaa,donneuse_elargie,commune,2025,0.156333475155233,0.0,1164921
+MAR.14.5.3.1_1,M'diq,traitee,commune,2017,0.22951851701058748,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2018,0.2446346450755178,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2019,0.24709739300691216,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2020,0.2511244034509013,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2021,0.2388773176159704,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2022,0.23947677234608966,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2023,0.2573404631500885,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2024,0.25923172775453535,0.0,641716
+MAR.14.5.3.1_1,M'diq,traitee,commune,2025,0.26698426270668196,0.0,641716
+MAR.14.5.4.1_1,Martil,traitee,commune,2017,0.47725295969021203,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2018,0.4794214059309353,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2019,0.49549460860105693,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2020,0.49794213654725833,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2021,0.49749963344733955,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2022,0.506933448763706,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2023,0.5200638525833627,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2024,0.5358232906265767,0.0,389429
+MAR.14.5.4.1_1,Martil,traitee,commune,2025,0.5414089402274794,0.0,389429
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2017,0.021469271315960655,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2018,0.021184246542662075,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2019,0.022007679345874446,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2020,0.021904467731931086,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2021,0.023322643857988216,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2022,0.024221832144265255,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2023,0.026868000465414932,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2024,0.02481113446556393,0.0,47544
+MAR.4.1.4.1_1,Mehdia,donneuse,commune,2025,0.02579955517719671,0.0,47544
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2017,0.015253431161019236,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2018,0.018117641593384554,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2019,0.02014296010177114,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2020,0.018312694743004496,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2021,0.016034946567628328,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2022,0.013550255794460266,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2023,0.018498405805063057,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2024,0.01333757501533461,0.0,1484619
+MAR.12.6.2.4_1,Mirleft,donneuse,commune,2025,0.00848140802503222,0.0,1484619
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2017,0.08738297743533677,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2018,0.09021592460890945,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2019,0.09823808216910891,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2020,0.09719801518225879,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2021,0.09752952133806898,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2022,0.09574644720095943,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2023,0.10328711610449896,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2024,0.10263159464937419,0.0,879838
+MAR.4.1.10.4_1,Moulay Bousselham,donneuse,commune,2025,0.10448979635619444,0.0,879838
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2017,0.42149721178471733,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2018,0.43064017384106934,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2019,0.4410935487069323,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2020,0.4400254107008044,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2021,0.4342381645833003,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2022,0.44417495760273595,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2023,0.45650713847331165,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2024,0.45157417356546203,0.0,358425
+MAR.10.4.6.1_1,Nador,autre_frontaliere,commune,2025,0.44873878593382055,0.0,358425
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2017,0.0532723027395117,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2018,0.052222636040814494,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2019,0.05524206639809197,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2020,0.05270809188249499,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2021,0.05506234410456648,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2022,0.0528291718640335,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2023,0.0526445649542949,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2024,0.049307914484431774,0.0,2190217
+MAR.2.1.10.3_1,Oualidia,donneuse,commune,2025,0.05140885574961714,0.0,2190217
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2017,0.16241633495536834,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2018,0.16522451417352904,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2019,0.16590891363850105,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2020,0.15974656178560923,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2021,0.16807753253004903,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2022,0.15666948090966687,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2023,0.15540680704464277,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2024,0.14930195902288707,0.0,295961
+MAR.14.5.5.1_1,Oued Laou,donneuse,commune,2025,0.15658483654868927,0.0,295961
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2017,0.08909865648620809,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2018,0.10361277953061335,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2019,0.11690703689742216,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2020,0.11866595465452859,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2021,0.12460413582689828,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2022,0.12724396938808183,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2023,0.14976481468685404,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2024,0.1436702672059007,0.0,2652826
+MAR.11.3.6.2_1,Sidi Bouknadel,donneuse_elargie,commune,2025,0.13853898439465903,0.0,2652826
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2017,0.03584594958638264,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2018,0.05276382046923008,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2019,0.07225041648098407,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2020,0.07357795121939888,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2021,0.0736306018789665,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2022,0.07585881059708192,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2023,0.08774126056289444,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2024,0.08148240166013522,0.0,460765
+MAR.12.6.5.1_1,Sidi Ifni,donneuse,commune,2025,0.06433820897406446,0.0,460765
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2017,0.23318966002866548,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2018,0.2300492119246341,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2019,0.2626075435585338,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2020,0.26414364698847564,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2021,0.2510154954295777,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2022,0.2572333268954625,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2023,0.2644026769324911,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2024,0.27556768302623047,0.0,710740
+MAR.1.3.2.9_1,Sidi Rahal Chatai,donneuse_elargie,commune,2025,0.2731325845269482,0.0,710740
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2017,0.29205198473539884,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2018,0.29106367969009994,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2019,0.32408832596523074,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2020,0.33094649007830035,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2021,0.3591622816681478,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2022,0.3614969992351223,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2023,0.4063235645227915,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2024,0.40410042059131196,0.0,395230
+MAR.11.4.4.1_1,Skhirate,donneuse,commune,2025,0.41163203592929026,0.0,395230
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2017,0.6221021343348084,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2018,0.6164027138878361,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2019,0.6441629590001814,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2020,0.6388522028491663,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2021,0.6448773886081703,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2022,0.6378299159596853,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2023,0.6429194326088017,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2024,0.6540317676681665,0.0,347629
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,commune,2025,0.6624826137206662,0.0,347629
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2017,0.515316945498623,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2018,0.5134939773680562,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2019,0.5306049707958359,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2020,0.5234709648512673,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2021,0.5278947183119991,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2022,0.5183946941070481,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2023,0.5289546751286895,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2024,0.5532373755462093,0.0,375553
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,commune,2025,0.5614732935561809,0.0,375553
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2017,0.40011047745124173,8.04792174453379e-05,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2018,0.4021763868531829,0.0,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2019,0.4085663972677461,0.0,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2020,0.3924629792640954,0.0,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2021,0.3890274240429055,0.0001609584348906758,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2022,0.3633139984643458,0.00010059902180667238,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2023,0.4007535221788686,0.0,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2024,0.39172111079151717,0.0,100834
+Fnideq_reste,Fnideq : reste (> 2 km des zones),reste,zone,2025,0.4000486978166733,0.0001106589239873396,100834
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2017,0.25361335989796974,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2018,0.2713669940069398,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2019,0.3113046623383372,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2020,0.3150726938280027,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2021,0.28441772352247296,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2022,0.2891619806525458,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2023,0.27909693340363245,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2024,0.2723405259081648,0.0,54463
+Haidara_0-1km,Haidara : anneau 0-1 km,anneau_1km,zone,2025,0.28094047025696944,0.0,54463
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2017,0.4109620568236879,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2018,0.42905121878125835,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2019,0.4399231298974444,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2020,0.4334142563852249,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2021,0.4007891644462233,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2022,0.39154282480530433,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2023,0.4093015082701703,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2024,0.4127960791374952,0.0,76074
+Haidara_1-2km,Haidara : anneau 1-2 km,anneau_2km,zone,2025,0.40665292260937114,0.0,76074
+Haidara,Haidara : zone,zone,zone,2017,0.06493415842894866,0.0,1742
+Haidara,Haidara : zone,zone,zone,2018,0.08815140552679278,0.0,1742
+Haidara,Haidara : zone,zone,zone,2019,0.10275425003670573,0.0,1742
+Haidara,Haidara : zone,zone,zone,2020,0.40982316285047937,0.0,1742
+Haidara,Haidara : zone,zone,zone,2021,0.5215167510295646,0.0,1742
+Haidara,Haidara : zone,zone,zone,2022,0.7487718639506872,0.0,1742
+Haidara,Haidara : zone,zone,zone,2023,0.769302977131758,0.0,1742
+Haidara,Haidara : zone,zone,zone,2024,0.8964153591019266,0.0,1742
+Haidara,Haidara : zone,zone,zone,2025,0.9118245251728779,0.0,1742
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2017,0.4013820081060232,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2018,0.43133894259501404,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2019,0.43900735627021537,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2020,0.42818693836452476,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2021,0.44517112111586404,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2022,0.42923514348530023,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2023,0.4530496828944082,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2024,0.43888515018598956,0.0,54747
+ZAEF_0-1km,ZAEF : anneau 0-1 km,anneau_1km,zone,2025,0.4504929896302308,0.0,54747
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2017,0.3259605400124402,1.6309744432700717e-05,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2018,0.3459363951947015,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2019,0.349967268581516,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2020,0.3446912901167746,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2021,0.3475074393221542,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2022,0.321590679780554,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2023,0.34086348903809277,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2024,0.32228413173796316,0.0,62249
+ZAEF_1-2km,ZAEF : anneau 1-2 km,anneau_2km,zone,2025,0.33758734107992894,0.0,62249
+ZAEF,ZAEF : zone,zone,zone,2017,0.07760918774201694,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2018,0.0819152236610784,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2019,0.0973842052649116,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2020,0.20168277240919663,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2021,0.7137534614898475,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2022,1.0,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2023,1.0,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2024,1.0,0.0,1471
+ZAEF,ZAEF : zone,zone,zone,2025,1.0,0.0,1471

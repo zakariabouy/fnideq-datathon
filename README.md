@@ -335,6 +335,15 @@ python -m src.causal.no2
 
 Sorties : `data/raw/no2/no2_mensuel_communes.csv`, `reports/tables/no2_ecarts.csv`, `no2_series.csv` et `reports/figures/21_no2_tropomi.png`.
 
+**28. Bâti annuel d'Esri, contrôle de Dynamic World** (voir `docs/DECISIONS.md`, D44). Demande Earth Engine, GADM (étapes 1 et 5) et les anneaux des zones (étape 9). Quelques minutes :
+
+```powershell
+python -m src.collect.esri_lulc_gee --project fnideq-datathon
+python -m src.causal.bati_esri
+```
+
+Sorties : `data/raw/esri/esri_bati_annuel.csv`, `reports/tables/esri_ecarts.csv` et `esri_zones.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

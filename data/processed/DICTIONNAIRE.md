@@ -897,3 +897,25 @@ Une ligne par commune, géométrie et mois, de 2018-07 à 2026-10. Produit par `
 ## `reports/tables/no2_*.csv` : test du NO₂ (Sentinel-5P)
 
 Produits par `python -m src.causal.no2` (D42). `no2_ecarts.csv` : une ligne par géométrie (`commune`, `zone_5km`), groupe de donneuses (`D15`, `D4`), phase et commune, avec `ecart_log` (moyenne de y sur la phase, moins celle des donneuses), `ecart_pct`, et pour les traitées `rang_unilateral`, `rang_bilateral`, `n_unites`, `p_unilateral`, `p_bilateral`. `no2_series.csv` : y = ln(NO₂ du mois) − ln(NO₂ du même mois d'octobre 2018 - septembre 2019), par commune et par mois, contour de la commune, traitées et donneuses de D15.
+
+---
+
+## `data/raw/esri/esri_bati_annuel.csv` : part de bâti annuelle (carte Esri 10 m)
+
+Une ligne par polygone et par année, de 2017 à 2025. Produit par `python -m src.collect.esri_lulc_gee --project fnideq-datathon` (docs/DECISIONS.md, D44). Source : Esri, Impact Observatory et Microsoft, « 10m Annual Land Use Land Cover » (9 classes), catalogue communautaire d'Earth Engine.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `id` | texte | | `gid_4` GADM pour une commune ; identifiant de `anneaux_zones.geojson` pour une zone. |
+| `nom`, `statut` | texte | | Nom et statut (`traitee`, `donneuse`, `donneuse_elargie`, `zone`, `anneau_1km`, `anneau_2km`, `reste`). |
+| `type` | texte | | `commune` ou `zone`. |
+| `annee` | entier | | Année de la carte. |
+| `part_bati` | réel | part (0-1) | Part des pixels de 10 m classés « bâti » (classe 7). |
+| `part_nuages` | réel | part (0-1) | Part des pixels classés « nuages » (classe 10). |
+| `n_pixels` | réel | pixels | Nombre de pixels de 10 m du polygone. |
+
+---
+
+## `reports/tables/esri_*.csv` : test du bâti Esri
+
+Produits par `python -m src.causal.bati_esri` (D44). `esri_ecarts.csv` : une ligne par groupe de donneuses (`D15`, `D4`), période « après » (`2020-2025` ou `2022-2025 (variante b)`) et commune, avec `ecart_log` (différence-de-différences de ln(part bâtie) face à la moyenne des donneuses), `ecart_pct`, et pour les traitées `rang_unilateral`, `n_unites`, `p_unilateral`. `esri_zones.csv` : part bâtie en %, par année, de la ZAEF, de Haidara, de leurs anneaux et du reste de Fnideq.
