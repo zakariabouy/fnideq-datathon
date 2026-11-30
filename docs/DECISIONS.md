@@ -2082,6 +2082,17 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **sinon :** pas de baisse détectable du trafic de camions ; on le dira, avec les limites de la méthode au Maroc.
 - **Fichiers prévus :** `src/collect/camions_entrainement.py` → `data/raw/camions/` ; `src/collect/routes_osm.py` → `data/processed/routes_communes.geojson` ; `src/collect/camions_gee.py` → `data/raw/camions/camions_par_image.csv` ; `src/causal/camions.py` → `reports/tables/camions_*.csv`.
 
+## D52 (30/11/2026, Zakariae, tâche 25 de Mouad) : l'historique d'OpenStreetMap par commune (descriptif)
+
+- **Pourquoi :** D36 a écarté OpenStreetMap comme mesure de la situation actuelle (22 commerces cartographiés à Fnideq). La tâche 25 demande aussi son **historique** : la carte s'est-elle enrichie à Fnideq comme ailleurs depuis 2014 ?
+- **Nature :** une description, sans test. Le nombre d'objets cartographiés dépend d'abord des contributeurs (campagnes de cartographie, imports), pas de l'économie.
+- **Données :** API ohsome (HeiGIT, historique complet d'OpenStreetMap, © contributeurs d'OpenStreetMap, ODbL), sans téléchargement de fichier ; nombre d'objets au 1er de chaque mois, de janvier 2014 à octobre 2026, dans le contour GADM de chaque commune.
+  - **Bâtiments :** `building=*` (polygones).
+  - **Commerces et services :** `shop=*` ou `amenity=*` (points et polygones).
+- **Unités :** Fnideq, M'diq, Martil et les 20 donneuses de D15.
+- **Présentation :** pour chaque commune, le nombre d'objets en janvier 2019 et en octobre 2026, et sa croissance ; la courbe des trois traitées face à la médiane des donneuses, en indice (base 100 = janvier 2019).
+- **Fichiers prévus :** `src/collect/osm_historique.py` → `data/raw/osm/osm_historique_communes.csv` ; `src/viz/osm_historique.py` → `reports/tables/osm_historique.csv` et une figure.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
