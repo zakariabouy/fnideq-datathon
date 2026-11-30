@@ -2015,6 +2015,22 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Ce que cela dit :** la pêche, sans rapport avec la contrebande, n'a pas décroché de façon inhabituelle. La baisse d'activité mesurée par la lumière et les dépôts ne s'explique pas par elle.
 - **Fichiers :** `src/collect/onp.py` → `data/raw/onp/` (PDF, gitignorés) et `onp_fichiers.csv` ; `src/clean/onp.py` → `data/processed/onp_ports_annuel.csv` ; `src/causal/peche.py` → `reports/tables/peche_ecarts.csv`.
 
+## D50 (30/11/2026, Zakariae, tâche 17 d'Adam) : valider le contour de Haidara, règle fixée avant la mesure
+
+- **Pourquoi :** le contour de la zone industrielle de Haidara (D13) vient d'une détection Dynamic World (bâti et sol nu de 2020-2021 à 2025, enveloppe convexe), sans source officielle. Il porte `validee = false`, et tous les résultats qui l'utilisent restent provisoires (D21, D35, D44, D45). Adam devait le confirmer (fiche de mi-parcours, 27/11) ; Zakariae le fait à sa place.
+- **Ce que disent les sources publiques**, lues le 30/11/2026 :
+  - « S'étendant sur une superfine [sic] de 15 hectares », travaux annoncés par les autorités locales de Fnideq ([Bladi.net, 25/12/2021](https://www.bladi.net/contrebande-ceuta-fnideq,89140.html)) ;
+  - travaux « initiés à la fin de l'année 2021 », zone « située dans la commune de Fnideq », deuxième tranche de 27 unités ([Le360, revue de presse de Challenge, 03/04/2025](https://fr.le360.ma/economie/fnideq-une-deuxieme-tranche-pour-la-zone-dactivites-industrielles_5VSAIAIOIND7PPZRGA6NCMIAUU/)).
+  - Aucune source lue ne donne de plan ni de coordonnées. SNRTnews et Le Desk, qui traitent aussi de la zone, ont refusé la lecture automatique.
+- **Trois critères, tous nécessaires pour valider :**
+  1. **Surface :** celle du contour (13,2 ha) est à ±25 % des 15 ha annoncés, soit entre 11,25 et 18,75 ha.
+  2. **Emplacement :** le contour est dans la commune de Fnideq et à moins de 2 km du village de Haïdra (OpenStreetMap, nœud 9118269280).
+  3. **Le contour couvre le chantier :** sur la carte annuelle d'Esri (10 m, D44), on prend les pixels devenus « bâti » entre 2019 et 2025, dans un rayon de 1 km autour du contour. Au moins **70 %** de leur surface doit tomber dans le contour élargi de 50 m. Sinon, une partie du chantier est hors du contour.
+- **Conséquence :**
+  - **les trois critères passent :** `validee = true` dans `data/processed/zones_activites.geojson`. Le contour ne change pas : les résultats de D21, D35, D44 et D45 restent les mêmes ; seule la mention « provisoire » tombe ;
+  - **un critère échoue :** le contour reste non validé, et on dit lequel. Si c'est le critère 3, on propose un contour corrigé, sans l'utiliser dans les résultats déjà publiés.
+- **Fichiers prévus :** `src/collect/haidara_validation.py` → `reports/tables/haidara_validation.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
