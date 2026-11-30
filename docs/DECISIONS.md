@@ -2173,6 +2173,15 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Ce qui resterait possible :** demander l'accord d'Avito, ou ses statistiques agrégées par ville. C'est une démarche de l'équipe auprès de l'entreprise ; rien n'est envoyé sans l'accord de Zakariae.
 - **Conséquence :** aucun résultat ne dépend des annonces. Le rapport le dit avec D36.
 
+## D57 (30/11/2026, Zakariae, livrable) : le dataset final, un panel commune × mois et une table par commune
+
+- **Pourquoi :** le concours demande « un dataset propre avec son dictionnaire des variables ». Les séries propres existent déjà, mais dans une quinzaine de fichiers, une par mesure et par groupe de donneuses. Le dataset final les réunit en deux fichiers, sans rien recalculer.
+- **`data/processed/dataset_final_mensuel.csv` :** une ligne par commune et par mois, de 2014-01 à 2026-10 (9 808 lignes, 64 communes). Colonnes : lumière NOAA VIIRS (somme masquée et indice, D2, D7), Black Marble masqué (indice, D33), Bank Al-Maghrib (guichets, dépôts, crédits et leurs indices, D16, D27), activité fusionnée par le filtre de Kalman face aux villes du pays (D34), radar Sentinel-1 (VV, D35), bâti Dynamic World (part bâtie, D12), NO₂ Sentinel-5P (D42). Une case vide veut dire que la mesure n'existe pas pour cette commune ce mois-là (période non couverte, commune hors du groupe de la mesure, mois retiré par un filtre de qualité).
+- **`data/processed/dataset_final_communes.csv` :** une ligne par commune (64 communes) : son rôle (traitée, voisine, autre frontalière, comparaison), son appartenance aux groupes de donneuses de D4, D15, D16, D27 et D34, et les chiffres du HCP quand nous les avons (RGPH 2014 et 2024, pauvreté et vulnérabilité multidimensionnelles, D9, D23).
+- **Contrôle :** quand une commune figure dans plusieurs fichiers d'une même mesure (par exemple la lumière de Bouznika dans les fichiers de D4, D15 et D27), le script vérifie que les valeurs sont identiques avant d'en garder une. C'est le cas pour toutes les mesures.
+- **Ce qui n'y est pas :** les mesures annuelles ou trimestrielles (Esri, Ookla, pêche, Ceuta), les résultats des tests (dans `reports/tables/`) et les séries des zones d'activités. Chacune garde son propre fichier, décrit dans le dictionnaire.
+- **Fichiers :** `src/clean/dataset_final.py` → les deux fichiers ci-dessus.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

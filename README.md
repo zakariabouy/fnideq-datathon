@@ -11,6 +11,8 @@ Six ans après la fin de la contrebande avec Sebta (octobre 2019), l'économie d
 
 Équipe : Zakariae Bouyaknifen (INSEA), Adam Daoudi, Mouad Aoussar.
 
+**Le dataset final** (livrable du concours) : `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois) et `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md).
+
 **Nouveau sur le projet ?** Commence par [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) : le problème, la méthode, les données, les outils et les limites, expliqués simplement.
 
 **Pour contribuer :** branches, messages de commit (`feat`, `fix`, `docs`…), relectures et règles sur les données sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -425,6 +427,14 @@ python -m src.viz.richesse_rwi
 ```
 
 Sorties : `data/raw/meta/morocco_relative_wealth_index.csv` et `reports/tables/rwi_communes.csv`.
+
+**38. Dataset final** (voir `docs/DECISIONS.md`, D57). Réunit, sans les recalculer, les séries des étapes précédentes en un panel commune × mois et une table par commune :
+
+```powershell
+python -m src.clean.dataset_final
+```
+
+Sorties : `data/processed/dataset_final_mensuel.csv` et `data/processed/dataset_final_communes.csv`, décrits dans `data/processed/DICTIONNAIRE.md`.
 
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 

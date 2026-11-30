@@ -1151,3 +1151,41 @@ Une ligne par maille d'environ 2,4 km, vers 2021. Produit par `python -m src.col
 ## `reports/tables/rwi_communes.csv` : richesse relative par commune
 
 Produit par `python -m src.viz.richesse_rwi` (D55). Une ligne par commune (Fnideq, M'diq, Martil et les 20 donneuses de D15), avec `rwi_moyen`, `erreur_moyenne`, `n_mailles`, `statut`, `rang_du_plus_riche` et `taux_pauvrete_2024` (HCP, D23).
+
+---
+
+## `data/processed/dataset_final_mensuel.csv` : dataset final, une ligne par commune et par mois
+
+Le livrable « dataset propre » du concours. Produit par `python -m src.clean.dataset_final` (docs/DECISIONS.md, D57), à partir des fichiers décrits plus haut, sans rien recalculer. De 2014-01 à 2026-10 ; 9 808 lignes ; 64 communes. Une case vide veut dire que la mesure n'existe pas pour cette commune ce mois-là. Le rôle de chaque commune et ses groupes de donneuses sont dans `dataset_final_communes.csv`.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4` | texte | | Identifiant GADM de la commune ; vide pour Tétouan, localité bancaire qui couvre deux communes. |
+| `commune` | texte | | Nom de la commune. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `lumiere_noaa` | réel | nW·cm⁻²·sr⁻¹ × pixels | Somme de la radiance NOAA VIIRS sur les pixels éclairés de D2 ; vide si plus de la moitié de la commune est sans observation (`sol_masque` de `indice_mensuel.csv`). |
+| `indice_lumiere_noaa` | réel | base 100 | Lumière corrigée de la saison : 100 = le niveau habituel de ce mois calendaire en 2014-2018 (D7). |
+| `indice_lumiere_blackmarble` | réel | base 100 | Même indice avec Black Marble (NASA), composite mensuel refait dans Earth Engine et masqué (D33). |
+| `guichets` | entier | | Nombre de guichets bancaires de la localité (Bank Al-Maghrib). |
+| `depots_kdh`, `credits_kdh` | entier | milliers de dirhams | Dépôts de la clientèle et crédits des banques de la localité (Bank Al-Maghrib). |
+| `indice_depots`, `indice_credits` | réel | base 100 | 100 × montant du mois ÷ moyenne du même mois calendaire sur 2014, 2016, 2017 et 2018, pour la commune ; dirhams courants (D16). |
+| `indice_activite_kalman` | réel | base 100 | Activité estimée par le filtre de Kalman, qui fusionne lumière et dépôts, face aux 36 villes du pays de D34. |
+| `radar_vv` | réel | rétrodiffusion linéaire | Moyenne de la polarisation VV de Sentinel-1 sur la zone éclairée de D2, orbite fixe (D35). |
+| `part_bati_dw` | réel | part de 0 à 1 | Part des pixels classés bâtis par Dynamic World (D12). |
+| `no2_mol_m2` | réel | mol/m² | NO₂ troposphérique moyen de Sentinel-5P sur le contour de la commune (D42). |
+
+---
+
+## `data/processed/dataset_final_communes.csv` : dataset final, une ligne par commune
+
+Produit par `python -m src.clean.dataset_final` (D57). 64 communes.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune` | texte | | Identifiants, comme dans `dataset_final_mensuel.csv`. |
+| `role` | texte | | `traitee` (Fnideq, M'diq, Martil, Alliyene), `voisine` (Tétouan), `autre_frontaliere` (Nador, Beni Ansar, D26) ou `comparaison`. |
+| `donneuse_d4`, `donneuse_d15`, `donneuse_d16`, `donneuse_d27`, `donneuse_d34` | booléen | | Vrai si la commune est une donneuse du groupe fixé par cette décision : lumière côtière de base (D4, 15 villes), lumière côtière élargie (D15, 20), dépôts côtiers (D16, 15), dépôts du pays (D27, 37), Kalman du pays (D34, 36). |
+| `menages_2014`, `population_2014`, `menages_2024`, `population_2024` | entier | | RGPH 2014 et 2024 (HCP), quand nous les avons. |
+| `var_population_pct`, `var_menages_pct` | réel | % | Variation de 2014 à 2024. |
+| `mpi_2014`, `mpi_2024` | réel | indice | Indice de pauvreté multidimensionnelle (HCP). |
+| `taux_pauvrete_2014`, `taux_pauvrete_2024`, `taux_vulnerabilite_2014`, `taux_vulnerabilite_2024` | réel | % | Taux de pauvreté et de vulnérabilité multidimensionnelles (HCP, D9, D23). |
