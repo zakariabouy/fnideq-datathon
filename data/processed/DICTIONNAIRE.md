@@ -1217,3 +1217,43 @@ Mêmes variables et même calcul que `indice_mensuel.csv` (D7, avec le filtre de
 ## `reports/tables/masque_criteres.csv` et `reports/tables/masque_unites.csv` : choix du masque (D43)
 
 Produits par `python -m src.indicator.choix_masque`. `masque_criteres.csv` : une ligne par masque et par critère, avec `n`, `spearman`, `p`, `note_masque` et `retenu`. `masque_unites.csv` : une ligne par donneuse et par critère, avec Δln des ménages (C1) ou des dépôts (C2) et Δln de la lumière sous chaque masque (`dln_lum_d2`, `dln_lum_bati`, `dln_lum_pop`).
+
+---
+
+## `data/raw/camions/camions_fichiers.csv` : fichiers d'entraînement de Fisser et al. (2022)
+
+Produit par `python -m src.collect.camions_entrainement` (D51). Une ligne par fichier téléchargé depuis le Google Drive des auteurs : `fichier`, `id_drive`, `url`, `dossier`, `taille_octets`, `sha256`. Les quatre fichiers eux-mêmes (`hyper_parameter_tuning.csv`, `spectra_ml_training_tiles.csv`, `spectra_ml_validation_tiles.csv`, `Supplemental_random_forest.docx`) ne sont pas versionnés : leur licence n'est pas précisée. Le script les retélécharge.
+
+---
+
+## `data/processed/routes_communes.geojson` : routes principales de chaque commune
+
+Produit par `python -m src.collect.routes_osm` (D51). Une entité par commune et par type de route, dans le contour GADM de la commune ; 21 communes (Azemmour et Mehdia n'ont aucune de ces routes). Source : OpenStreetMap via Overpass, © contributeurs d'OpenStreetMap, ODbL.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants de la commune. |
+| `type` | texte | | `motorway`, `trunk` ou `primary`. |
+| `longueur_km` | réel | km | Longueur des routes de ce type dans la commune. |
+| `geometry` | polygone | WGS 84 | Routes élargies de 20 m (`motorway`), 15 m (`trunk`) ou 10 m (`primary`) : le masque routier. |
+
+---
+
+## `data/raw/camions/camions_par_image.csv` : camions en mouvement par image Sentinel-2
+
+Produit par `python -m src.collect.camions_gee --project <ID>` (D51). Une ligne par commune et par date retenue : la plus claire des images du jour, avec au moins 80 % de route sans nuage ni ombre, d'avril 2017 à octobre 2026 (11 038 lignes, 21 communes).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `commune` | texte | | Nom de la commune. |
+| `date` | texte | `AAAA-MM-JJ` | Date de l'image. |
+| `tuile` | texte | | Tuile Sentinel-2 (MGRS). |
+| `part_claire` | réel | part de 0 à 1 | Part du masque routier sans nuage ni ombre (classification de scène). |
+| `camions` | entier | | Nombre d'objets « camion » détectés (D51 : 3 à 25 pixels, les trois couleurs, score S ≥ 1,2). |
+| `longueur_km` | réel | km | Longueur totale des routes de la commune. |
+
+---
+
+## `reports/tables/camions_communes.csv` et `reports/tables/camions_ecarts.csv` : camions avant et après le choc (D51)
+
+Produits par `python -m src.causal.camions`. `camions_communes.csv` : une ligne par commune et par période (`avant`, référence, variante), avec `images`, `camions_total`, `camions_10km` (camions par image et par 10 km de route), `longueur_km` et `statut`. `camions_ecarts.csv` : une ligne par commune et par période « après », avec `log_apres_avant`, `ecart_log`, `ecart_pct`, et, pour les traitées, les rangs et les p-valeurs unilatérale et bilatérale.

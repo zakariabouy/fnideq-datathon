@@ -449,6 +449,17 @@ python -m src.causal.controle_synthetique --indicateur pop_elargi
 
 Sorties : `data/raw/viirs/viirs_masques_communes.csv`, `reports/tables/masque_*.csv`, `data/processed/indice_pop*.csv`, `reports/tables/sc_*_pop_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_pop_elargi.png`.
 
+**40. Camions en mouvement sur Sentinel-2** (voir `docs/DECISIONS.md`, D51). Demande Earth Engine et GADM. Le premier script télécharge les données d'entraînement des auteurs (4 fichiers, environ 4 Mo) ; le comptage prend une à deux heures et reprend là où il s'est arrêté :
+
+```powershell
+python -m src.collect.camions_entrainement
+python -m src.collect.routes_osm
+python -m src.collect.camions_gee --project <ID>
+python -m src.causal.camions
+```
+
+Sorties : `data/raw/camions/camions_par_image.csv`, `data/processed/routes_communes.geojson` et `reports/tables/camions_*.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

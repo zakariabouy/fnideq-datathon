@@ -2097,6 +2097,16 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **sinon :** pas de baisse détectable du trafic de camions ; on le dira, avec les limites de la méthode au Maroc.
 - **Fichiers prévus :** `src/collect/camions_entrainement.py` → `data/raw/camions/` ; `src/collect/routes_osm.py` → `data/processed/routes_communes.geojson` ; `src/collect/camions_gee.py` → `data/raw/camions/camions_par_image.csv` ; `src/causal/camions.py` → `reports/tables/camions_*.csv`.
 
+- **Résultats** (calcul du 30/11/2026).
+  - **Contrôle de la forêt :** 84,6 % des pixels de validation des auteurs bien classés (84 % publiés), au-dessus du seuil de 75 %. Le fichier de validation compte 1 400 pixels, et non 3 500 comme écrit plus haut.
+  - **Routes :** 21 communes sur 23 ont des routes `motorway`, `trunk` ou `primary` dans leur contour. Azemmour et Mehdia n'en ont pas et sortent, comme prévu.
+  - **Calcul, sans changer la règle :** une année d'images dans une seule requête dépasse la mémoire d'Earth Engine. Le script calcule d'abord la part claire de toutes les images, puis n'applique la forêt qu'aux images retenues par la règle (au moins 80 % de route claire, la plus claire de chaque jour), par lots de 10. 11 038 images retenues de 2017 à 2026 (entre 85 et 244 « avant » par commune).
+  - **Mesure :** camions par image claire et par 10 km de route. Avant le choc, Fnideq en compte 0,90 ; M'diq 0,67 ; Martil 1,29. El Ouatia (0,01) et Sidi Ifni (0,04) n'en voient presque aucun.
+  - **Référence, juin 2022 - octobre 2026 :** Fnideq 0,91 camion, pratiquement comme avant, quand la donneuse médiane progresse de 22 %. **Écart de Fnideq : −14 %, 7ᵉ sur 19 au test unilatéral (p = 0,37).** M'diq −13 % (7ᵉ, p = 0,37), Martil −20 % (6ᵉ, p = 0,32).
+  - **Variante, novembre 2019 - février 2020** (une quinzaine d'images par commune) : Fnideq +33 %, 14ᵉ sur 17 ; El Ouatia et Sidi Ifni sortent (aucun camion « après »).
+  - **Lecture fixée d'avance :** **pas de baisse détectable du trafic de camions.** Les routes de Fnideq ne gagnent pas de camions quand celles des donneuses en gagnent, mais l'écart reste dans la dispersion des placebos. Limites : une quinzaine de camions au plus par image, la méthode n'a été validée qu'en Europe (et au Kenya, F1 de 0,36), l'ordre bleu, vert, rouge n'est pas vérifié, et les routes nationales voient d'abord le transit, pas le commerce de la ville.
+  - **Fichiers :** `src/collect/camions_entrainement.py` → `data/raw/camions/camions_fichiers.csv` (les fichiers des auteurs, dont la licence n'est pas précisée, ne sont pas versionnés ; leurs empreintes sont gardées) ; `src/collect/routes_osm.py` → `data/processed/routes_communes.geojson` ; `src/collect/camions_gee.py` → `data/raw/camions/camions_par_image.csv` ; `src/causal/camions.py` → `reports/tables/camions_communes.csv` et `camions_ecarts.csv`.
+
 ## D52 (30/11/2026, Zakariae, tâche 25 de Mouad) : l'historique d'OpenStreetMap par commune (descriptif)
 
 - **Pourquoi :** D36 a écarté OpenStreetMap comme mesure de la situation actuelle (22 commerces cartographiés à Fnideq). La tâche 25 demande aussi son **historique** : la carte s'est-elle enrichie à Fnideq comme ailleurs depuis 2014 ?
