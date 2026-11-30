@@ -315,6 +315,17 @@ python -m src.causal.placebo_el_jadida
 
 Sorties : `reports/tables/el_jadida_placebo.csv`, `el_jadida_croissance.csv`, `el_jadida_guichets.csv` et `el_jadida_dar_bouazza.csv`.
 
+**26. Notre élasticité du PIB à la lumière, sur les régions** (voir `docs/DECISIONS.md`, D40). Demande Earth Engine et l'étape 17 (équivalent PIB de D29). Le deuxième script télécharge 8 fichiers du HCP (21 Mo, dans `data/raw/hcp/comptes_regionaux/`) ; l'extraction Earth Engine prend une dizaine de minutes :
+
+```powershell
+python -m src.collect.viirs_regions_gee --project fnideq-datathon
+python -m src.collect.comptes_regionaux
+python -m src.clean.comptes_regionaux
+python -m src.causal.elasticite_regionale
+```
+
+Sorties : `data/raw/viirs/viirs_mensuel_regions.csv`, `viirs_annuel_regions.csv`, `data/raw/hcp/comptes_regionaux/sources.csv`, `data/processed/pib_regions.csv`, `reports/tables/elasticite_regionale.csv`, `elasticite_regionale_equivalent_pib.csv`, `elasticite_regionale_panel.csv` et `reports/figures/20_elasticite_regionale.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

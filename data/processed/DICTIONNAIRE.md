@@ -791,3 +791,88 @@ Produits par `python -m src.causal.presence` (D37). `presence_ookla_ecarts.csv` 
 ## `reports/tables/el_jadida_*.csv` : le placebo d'El Jadida (dépôts)
 
 Produits par `python -m src.causal.placebo_el_jadida` (docs/DECISIONS.md, D38). `el_jadida_placebo.csv` : la jumelle d'El Jadida trimestre par trimestre (`observe`, `synthetique`, `ecart`, `ecart_pct`). `el_jadida_croissance.csv` : croissance annuelle moyenne des dépôts de chaque donneuse de D16, en %, de 2014 à 2018 et de 2018 à 2025, et leur différence (`ralentissement`). `el_jadida_guichets.csv` : guichets en juin de chaque année, pour El Jadida, ses localités voisines et le Maroc (`MAROC`). `el_jadida_dar_bouazza.csv` : poids de Dar Bouazza dans la synthétique des dépôts de chaque traitée (D16) et sa part dans le niveau de la synthétique en phase 4, en %.
+
+---
+
+## `data/raw/viirs/viirs_mensuel_regions.csv` et `data/raw/viirs/viirs_annuel_regions.csv` : lumières des régions du Maroc
+
+Produits par `python -m src.collect.viirs_regions_gee --project fnideq-datathon` (docs/DECISIONS.md, D40). Régions : geoBoundaries ADM1 (`WM/geoLab/geoBoundaries/600/ADM1`), sans Laâyoune-Sakia El Hamra (contour incomplet) ; Dakhla-Oued Ed-Dahab est absente de geoBoundaries. Mêmes définitions que `viirs_mensuel_communes.csv` (D2).
+
+`viirs_mensuel_regions.csv`, une ligne par région et par mois, de 2014-01 à 2024-12 :
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `region`, `id_region` | texte | | Nom et identifiant geoBoundaries de la région. |
+| `aire_km2` | réel | km² | Surface du contour. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_brut` | réel | nW/cm²/sr × pixels | Somme des radiances, sans filtre. |
+| `sol_masque` | réel | nW/cm²/sr × pixels | Somme des radiances positives sur les pixels éclairés (D2). |
+| `cf_cvg_moy` | réel | observations | Nombre moyen d'observations sans nuage par pixel. |
+| `part_sans_obs` | réel | part (0-1) | Part des pixels éclairés sans observation dans le mois. |
+| `n_pix_eclaires`, `n_pix_total` | réel | pixels | Pixels éclairés et pixels de la région (pondérés par leur part dans le contour). |
+
+`viirs_annuel_regions.csv`, une ligne par région et par année, de 2014 à 2024 :
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `region` | texte | | Nom geoBoundaries de la région. |
+| `annee` | entier | | Année. |
+| `sol_masque`, `sol_brut` | réel | nW/cm²/sr × pixels | Moyenne des mois retenus (`part_sans_obs` ≤ 0,5). |
+| `n_mois` | entier | mois | Mois retenus (12 pour toutes les régions et toutes les années). |
+| `sol_vnl` | réel | nW/cm²/sr × pixels | Somme de `average_masked` (positif) du composite annuel NOAA VNL V2.1 ou V2.2 de l'année. |
+
+---
+
+## `data/raw/hcp/comptes_regionaux/sources.csv` : les fichiers des comptes régionaux du HCP
+
+Une ligne par fichier téléchargé (8). Produit par `python -m src.collect.comptes_regionaux` (D40). Voir aussi `data/raw/hcp/SOURCE.md`.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `fichier` | texte | Nom du fichier dans `data/raw/hcp/comptes_regionaux/`. |
+| `adresse` | texte | Adresse du fichier sur le site du HCP. |
+| `page` | texte | Page de la publication qui donne ce lien. |
+| `octets`, `sha256` | entier, texte | Taille et empreinte du fichier. |
+| `type_reel` | texte | Format d'après les premiers octets : `.pdf`, `.zip` (xlsx, docx) ou `.ole` (Word 97-2003). |
+| `telecharge_le` | date | Date du téléchargement. |
+
+---
+
+## `data/processed/pib_regions.csv` : croissance du PIB des régions, 2015-2024
+
+Une ligne par région (les 12 du HCP) et par année. Produit par `python -m src.clean.comptes_regionaux` (D40).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `num_region` | entier | | Numéro de la région dans les publications du HCP (1 à 12). |
+| `region` | texte | | Nom HCP de la région. |
+| `region_geoboundaries` | texte | | Nom de la région dans geoBoundaries ; vide pour Laâyoune-Saguia al Hamra et Dakhla-Oued ed Dahab (pas de contour utilisable). |
+| `annee` | entier | | Année. |
+| `croissance_pct` | réel | % | Croissance du PIB en volume. 2015-2018 : tableau de la base 2007 ; 2019-2024 : publication de l'année (première estimation). |
+| `base_comptes` | entier | | Base des comptes nationaux (2007 ou 2014). |
+| `source` | texte | | Fichier d'où vient `croissance_pct`. |
+| `croissance_revisee_pct` | réel | % | Croissance de la même année révisée dans la publication suivante (2018 à 2023) ; vide sinon. Contrôle non prévu par D40. |
+| `source_revisee` | texte | | Fichier d'où vient la valeur révisée. |
+
+---
+
+## `reports/tables/elasticite_regionale*.csv` : élasticité du PIB à la lumière sur les régions
+
+Produits par `python -m src.causal.elasticite_regionale` (D40).
+
+`elasticite_regionale.csv`, une ligne par variante :
+
+| Variable | Type | Définition |
+|---|---|---|
+| `variante` | texte | Modèle principal, variantes (a) à (g) de D40, contrôle non prévu. |
+| `n_obs`, `n_regions`, `annees` | entier, entier, texte | Taille de l'échantillon. |
+| `beta` | réel | Élasticité du PIB à la lumière (coefficient de Δln(lumière) sur Δln(PIB)). |
+| `se_cr1` | réel | Écart-type groupé par région (CR1), indicatif. |
+| `t` | réel | `beta` / `se_cr1`. |
+| `p_wcr` | réel | p-valeur bilatérale du wild cluster bootstrap avec l'hypothèse nulle imposée. |
+| `ic95_bas`, `ic95_haut` | réel | Intervalle à 95 % par bootstrap-t non contraint. |
+| `n_combinaisons` | entier | Combinaisons de signes énumérées (2 puissance le nombre de régions). |
+
+`elasticite_regionale_equivalent_pib.csv` : une ligne par période et par élasticité (Roberts 2021 et D40), avec `ecart_lumiere_pct` (écart de lumière de Fnideq, D15), `valeur_elasticite` et `equivalent_pib_pct` = 100 × [(1 + écart/100)^ε − 1].
+
+`elasticite_regionale_panel.csv` : le panel utilisé, une ligne par région et par année (2015-2024), avec les colonnes de `pib_regions.csv` et de `viirs_annuel_regions.csv`, plus `dln_pib`, `dln_pib_revise`, `dln_sol_masque` et `dln_sol_vnl` (différences de logarithmes d'une année à l'autre).

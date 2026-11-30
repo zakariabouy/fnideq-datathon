@@ -1667,6 +1667,50 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Téléchargements nécessaires :** les deux tableaux Excel de la base 2007 (33 Ko) et les six publications de 2019 à 2024, à faire accepter par Zakariae avant le téléchargement.
 - **Fichiers prévus :** `src/collect/viirs_regions_gee.py` → `data/raw/viirs/viirs_annuel_regions.csv` ; `data/raw/hcp/comptes_regionaux/` (fichiers sources) ; `src/collect/comptes_regionaux.py` → `data/processed/pib_regions.csv` ; `src/causal/elasticite_regionale.py` → `reports/tables/elasticite_regionale*.csv`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `6fb7e5f`, poussé sur GitHub avant le calcul).
+
+- **Téléchargement accepté par Zakariae le 30/11/2026 :** 8 fichiers, 21 Mo (adresses, tailles et empreintes dans `data/raw/hcp/comptes_regionaux/sources.csv`).
+  - Les rapports 2020 et 2021 sont des fichiers Word 97-2003 (.doc). Leur texte est lu par `src/clean/texte_doc.py`, sans Word et sans exécuter aucune partie du fichier.
+  - Celui de 2022 est servi comme « .doc », mais c'est un .docx.
+- **Données :** 10 régions et 10 années, soit 100 observations. Aucun mois de lumière n'est écarté par la règle des 50 %.
+  - **Contrôle de jonction :** pour 2019, le tableau de la base 2007 et la publication 2019 concordent à 0,05 point près pour les 12 régions.
+- **Révisions, constatées en lisant les fichiers :** chaque publication révise l'année précédente, parfois beaucoup. Pour Tanger-Tétouan-Al Hoceima en 2020, la première estimation est −9,6 % et la révisée −11,1 %. La règle prend la première estimation ; la croissance révisée sert de contrôle, non prévu par la règle.
+
+| Variante | Obs. | β | Écart-type CR1 | p (bootstrap) | Intervalle à 95 % |
+|---|---|---|---|---|---|
+| **Principal : effets fixes année** | 100 | **0,32** | 0,09 | **0,015** | **0,10 à 0,55** |
+| (a) + effets fixes région | 100 | 0,34 | 0,10 | 0,021 | 0,13 à 0,55 |
+| (b) sans 2020 et 2021 | 80 | 0,24 | 0,11 | 0,078 | −0,04 à 0,52 |
+| (c) base 2014 seulement (2019-2024) | 60 | 0,39 | 0,11 | 0,006 | 0,15 à 0,64 |
+| (d) sans Tanger-Tétouan-Al Hoceima | 90 | 0,27 | 0,11 | 0,033 | 0,05 à 0,49 |
+| (e) sans Guelmim-Oued Noun | 90 | 0,29 | 0,09 | 0,027 | 0,06 à 0,52 |
+| (f) composites annuels NOAA (VNL) | 100 | 0,26 | 0,08 | 0,023 | 0,08 à 0,44 |
+| (g) différence longue 2014-2024 | 10 | 0,08 | 0,31 | 0,80 | −0,76 à 0,92 |
+| Contrôle non prévu : croissance révisée (2018-2023) | 60 | 0,38 | 0,14 | 0,031 | 0,10 à 0,66 |
+
+- **Selon la lecture fixée d'avance, notre élasticité est retenue :** l'intervalle exclut 0 et β = 0,32 est entre 0 et 1.
+- **Elle tombe au milieu de celle de la Banque mondiale** (0,262 à 0,36, Roberts 2021). Deux estimations indépendantes concordent : l'une sur le PIB trimestriel national, l'autre sur les écarts entre régions d'une même année.
+- **Les variantes :**
+  - sept des huit variantes donnent β de 0,24 à 0,39 ;
+  - sans 2020 et 2021, β = 0,24 reste dans la fourchette, mais l'intervalle touche 0 (p = 0,078). Les années Covid, très dispersées, apportent une bonne part de la précision ;
+  - **la différence longue ne trouve rien** (β = 0,08 sur 10 points, intervalle de −0,76 à 0,92). Sur dix ans, la lumière d'une région ne dit presque rien de la croissance cumulée de son PIB : le lien porte sur les écarts d'une année à l'autre. Cela rejoint D30 : la lumière donne la direction plus que l'ampleur.
+- **Équivalent PIB pour Fnideq** (écarts de lumière de D15, `reports/tables/elasticite_regionale_equivalent_pib.csv`) :
+
+| Période | Écart de lumière | Roberts, 0,262 à 0,36 | **D40, β = 0,32** | D40, bornes de l'intervalle |
+|---|---|---|---|---|
+| Depuis 2019T4 | −42 % | −13 % à −18 % | **−16 %** | −5 % à −26 % |
+| Phase 4 (depuis mai 2022) | −49 % | −16 % à −22 % | **−20 %** | −6 % à −31 % |
+
+- **Phrase à reprendre dans le rapport :** avec notre propre élasticité, estimée sur les comptes régionaux du HCP (0,32, proche de celle de la Banque mondiale), l'écart de lumière de Fnideq correspond à une activité environ **16 % plus basse** que sa trajectoire depuis fin 2019. La fourchette de D29 (−13 % à −20 %) est confirmée ; c'est un ordre de grandeur, pas une mesure.
+- **Limites, en plus de celles dites d'avance :**
+  - l'intervalle de notre β est large (0,10 à 0,55) ;
+  - la différence longue montre que l'élasticité vaut pour des écarts d'une année à l'autre. Appliquer β à un écart qui dure six ans, comme à Fnideq, reste une extrapolation, déjà signalée en D29.
+- **Fichiers :**
+  - `src/collect/viirs_regions_gee.py` → `data/raw/viirs/viirs_mensuel_regions.csv` et `viirs_annuel_regions.csv` ;
+  - `src/collect/comptes_regionaux.py` → `data/raw/hcp/comptes_regionaux/` ;
+  - `src/clean/comptes_regionaux.py` et `src/clean/texte_doc.py` → `data/processed/pib_regions.csv` ;
+  - `src/causal/elasticite_regionale.py` → `reports/tables/elasticite_regionale*.csv` et `reports/figures/20_elasticite_regionale.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

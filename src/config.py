@@ -109,6 +109,15 @@ VIIRS_SCALE_M = 463.83  # résolution native (15 secondes d'arc)
 DATE_DEBUT = "2014-01-01"
 DATE_FIN = "2026-12-01"  # borne exclusive ; le dernier mois disponible est pris automatiquement
 
+# --- Élasticité régionale du PIB à la lumière (D40) ------------------------
+GEOBOUNDARIES_ADM1 = "WM/geoLab/geoBoundaries/600/ADM1"
+# Contour sans la ville de Laâyoune (7 771 km²), alors que le PIB du HCP couvre toute la région (D40).
+REGIONS_EXCLUES = ["Laâyoune-Sakia El Hamra"]
+VIIRS_REGIONS_MENSUEL_CSV = DATA_RAW / "viirs" / "viirs_mensuel_regions.csv"  # src.collect.viirs_regions_gee
+VIIRS_REGIONS_ANNUEL_CSV = DATA_RAW / "viirs" / "viirs_annuel_regions.csv"    # src.collect.viirs_regions_gee
+COMPTES_REGIONAUX_DIR = DATA_RAW / "hcp" / "comptes_regionaux"  # src.collect.comptes_regionaux (fichiers du HCP)
+PIB_REGIONS_CSV = DATA_PROCESSED / "pib_regions.csv"           # src.clean.comptes_regionaux
+
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
 DATE_FIN_CONTREBANDE = "2019-10"
