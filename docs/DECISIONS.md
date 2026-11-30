@@ -1823,6 +1823,16 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Lecture :** pour chaque zone, le trimestre où le BSI dépasse son niveau de 2017-2018 de plus de deux écarts-types de cette période (début du décapage), puis celui où le NDBI le fait (bâtiments). On compare ces dates à celles de D21 et de D35, et aux anneaux : un anneau qui bouge en même temps qu'une zone signalerait des chantiers aux abords.
 - **Fichiers prévus :** `src/collect/s2_indices_gee.py` → `data/raw/sentinel2/s2_indices_zones.csv` ; `src/causal/chantiers_zones.py` → `reports/tables/s2_chantiers.csv` et une figure.
 
+## D46 (30/11/2026, Zakariae, tâche 25 de Mouad) : l'attention portée à Fnideq, mesurée par les consultations de Wikipédia (descriptif)
+
+- **Pourquoi :** la tâche 25 demande des traces d'attention pour le tableau de bord. Les consultations mensuelles des articles de Wikipédia sont publiques et remontent à juillet 2015, donc avant le choc.
+- **Nature :** une description, sans test. L'attention n'est pas l'activité : une crise fait lire l'article d'une ville sans y créer d'emploi (par exemple l'arrivée de milliers de personnes à Ceuta depuis Fnideq en mai 2021).
+- **Données :** API publique de Wikimedia (`wikimedia.org/api/rest_v1/metrics/pageviews`), vues mensuelles des utilisateurs (sans les robots), tous accès, de 2015-07 à 2026-10. Interrogée le 30/11/2026, sans téléchargement de fichier.
+  - Articles, en français, arabe, anglais et espagnol, d'après les liens entre langues de l'article français (vérifiés le 30/11/2026) : Fnideq, M'diq, Martil, Tétouan, et cinq villes de comparaison du littoral, toutes donneuses de D4 ou de D15 : Larache, Assilah, Al Hoceima, Essaouira, El Jadida.
+  - Les vues d'une ville = la somme de ses quatre articles. Les redirections ne sont pas comptées (l'API compte un titre exact).
+- **Présentation :** indice base 100 = moyenne de 2016 à 2018, moyenne glissante sur 3 mois, pour Fnideq, M'diq, Martil, Tétouan et la moyenne des cinq villes de comparaison. On marque la fin des porteurs (octobre 2019), la fermeture (mars 2020), mai 2021 et la réouverture (mai 2022).
+- **Fichiers prévus :** `src/collect/wikipedia.py` → `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` ; `src/viz/attention_wikipedia.py` → `reports/figures/23_attention_wikipedia.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
