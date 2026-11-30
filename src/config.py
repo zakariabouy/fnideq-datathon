@@ -59,6 +59,7 @@ INDICE_KALMAN_ELARGI_CSV = DATA_PROCESSED / "indice_kalman_elargi.csv"  # src.in
 
 # Zones d'activités et H3 (D21) : bâti Dynamic World et lumière pixel par pixel.
 ZONES_GEOJSON = DATA_PROCESSED / "zones_activites.geojson"     # src.collect.zones_activites
+HAIDARA_PROPOSE_GEOJSON = DATA_PROCESSED / "haidara_contour_propose.geojson"  # src.collect.haidara_validation (D50)
 ANNEAUX_GEOJSON = DATA_PROCESSED / "anneaux_zones.geojson"     # gitignoré (découpé dans GADM)
 DW_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_communes.csv"
 DW_ELARGI_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_elargi.csv"

@@ -391,6 +391,14 @@ python -m src.causal.peche
 
 Sorties : `data/raw/onp/onp_fichiers.csv`, `data/processed/onp_ports_annuel.csv` et `reports/tables/peche_ecarts.csv`.
 
+**34. Valider le contour de Haidara** (voir `docs/DECISIONS.md`, D50). Demande Earth Engine et `zones_activites.geojson` (étape 9). Une minute :
+
+```powershell
+python -m src.collect.haidara_validation --project fnideq-datathon
+```
+
+Sorties : `reports/tables/haidara_validation.csv` et `data/processed/haidara_contour_propose.geojson`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

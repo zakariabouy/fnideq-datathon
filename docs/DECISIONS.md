@@ -2031,6 +2031,23 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **un critère échoue :** le contour reste non validé, et on dit lequel. Si c'est le critère 3, on propose un contour corrigé, sans l'utiliser dans les résultats déjà publiés.
 - **Fichiers prévus :** `src/collect/haidara_validation.py` → `reports/tables/haidara_validation.csv`.
 
+**Résultats** (mesure du 30/11/2026, après le commit de la règle `7827ccd`, poussé sur GitHub avant la mesure).
+
+| Critère | Mesure | Seuil | Verdict |
+|---|---|---|---|
+| 1. Surface | 13,2 ha | 11,25 à 18,75 ha | passe |
+| 2. Emplacement | à 963 m du village de Haïdra, dans la commune de Fnideq | moins de 2 km | passe |
+| 3. Le contour couvre le chantier | 55 % des 25,2 ha devenus « bâti » dans un rayon de 1 km sont dans le contour élargi de 50 m | au moins 70 % | **échoue** |
+
+- **Selon la règle fixée d'avance, le contour de Haidara reste non validé** (`validee = false`), à cause du critère 3.
+- **Ce que montre le nouveau bâti autour du contour** (Esri, non bâti en 2019 et bâti en 2025, taches d'au moins 0,3 ha) :
+  - **une tache de 15,3 ha touche le contour**, au même endroit. C'est presque exactement la surface annoncée par la presse (15 ha). Le contour de D13 en couvre 10,7 ha, soit 70 % : il est **trop petit**, pas mal placé ;
+  - une tache de 3,9 ha à 110 m au sud-ouest, dont aucune source ne dit si elle fait partie de la zone (deuxième tranche annoncée en 2025 ?) ;
+  - le reste (environ 6 ha) est fait de petites taches dispersées jusqu'à 900 m, sans doute la croissance du village et des routes. Le critère 3 les compte avec la zone : il était plus strict que nécessaire, mais il est appliqué tel quel.
+- **Contour proposé** (`data/processed/haidara_contour_propose.geojson`) : la tache de 15,3 ha. Comme prévu par la règle, **il n'est pas utilisé dans les résultats déjà publiés** (D21, D35, D44, D45), qui gardent le contour de D13. Ces résultats restent provisoires pour Haidara ; ils décrivent environ 70 % de la zone.
+- **Pour aller plus loin :** une vérification sur le terrain, ou un plan de la zone demandé à la commune ou à la préfecture, trancherait. Les conclusions de D21 et D45 (rien ne se construit autour des zones) ne dépendent pas de ce détail : les anneaux restent stables avec les deux contours, à quelques hectares près.
+- **Fichiers :** `src/collect/haidara_validation.py` → `reports/tables/haidara_validation.csv` et `data/processed/haidara_contour_propose.geojson`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

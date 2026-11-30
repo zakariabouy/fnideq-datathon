@@ -1052,3 +1052,23 @@ Une ligne par port et par année, de 2014 à 2025. Produit par `python -m src.cl
 ## `reports/tables/peche_ecarts.csv` : placebo sectoriel de la pêche
 
 Produit par `python -m src.causal.peche` (D49). Une ligne par mesure (valeur, poids), période « après » et unité traitée, avec `ecart_log`, `ecart_pct`, `rang_unilateral`, `rang_bilateral`, `n_unites` (50), `p_unilateral`, `p_bilateral`.
+
+---
+
+## `data/processed/haidara_contour_propose.geojson` : contour proposé de la zone industrielle de Haidara
+
+Un polygone. Produit par `python -m src.collect.haidara_validation --project fnideq-datathon` (docs/DECISIONS.md, D50). Non validé et **non utilisé dans les résultats** : il est proposé parce que le contour de D13 n'a pas passé le critère 3 de D50.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `zone`, `nom`, `commune` | texte | | Identifiants (`Haidara`, Fnideq). |
+| `source` | texte | | Méthode : pixels Esri 10 m non bâtis en 2019 et bâtis en 2025, tache qui touche le contour de D13. |
+| `validee` | booléen | | Faux. |
+| `surface_ha` | réel | ha | Surface du polygone (15,34). |
+| `surface_commune_avec_contour_d13_ha` | réel | ha | Surface commune avec le contour de D13 (10,67). |
+
+---
+
+## `reports/tables/haidara_validation.csv` : critères de validation du contour de Haidara
+
+Produit par `python -m src.collect.haidara_validation` (D50). Deux colonnes, `mesure` et `valeur` : surface du contour (ha), distance au village de Haïdra (m), nouveau bâti dans un rayon de 1 km, dans le contour et dans le contour élargi de 50 m (ha), part dans le contour élargi, verdict de chacun des trois critères (vrai ou faux), coordonnées du village (OpenStreetMap).
