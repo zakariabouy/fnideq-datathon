@@ -52,5 +52,10 @@ data/raw/blackmarble/rasters/
 data/raw/blackmarble/_mois_gee/
 data/processed/communes_bam_elargi.geojson
 data/raw/sentinel1/_cache/
+data/raw/camions/_cache/
+# Données d'entraînement de Fisser et al. (2022) : licence non précisée, régénérées par src.collect.camions_entrainement (empreintes dans camions_fichiers.csv)
+data/raw/camions/hyper_parameter_tuning.csv
+data/raw/camions/spectra_ml_*.csv
+data/raw/camions/*.docx
 data/raw/ookla/_tuiles/
 data/raw/ookla/_parquet/

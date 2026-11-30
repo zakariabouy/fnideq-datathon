@@ -1189,3 +1189,31 @@ Produit par `python -m src.clean.dataset_final` (D57). 64 communes.
 | `var_population_pct`, `var_menages_pct` | réel | % | Variation de 2014 à 2024. |
 | `mpi_2014`, `mpi_2024` | réel | indice | Indice de pauvreté multidimensionnelle (HCP). |
 | `taux_pauvrete_2014`, `taux_pauvrete_2024`, `taux_vulnerabilite_2014`, `taux_vulnerabilite_2024` | réel | % | Taux de pauvreté et de vulnérabilité multidimensionnelles (HCP, D9, D23). |
+
+---
+
+## `data/raw/viirs/viirs_masques_communes.csv` : lumière mensuelle sous trois masques
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09 : les communes de `communes.geojson`, les donneuses de D15 et les donneuses bancaires de D27 (62 communes). Produit par `python -m src.collect.viirs_masques_gee --project <ID> --etape extraction --fin 2026-09`, après l'étape `--etape masques` qui enregistre les masques dans le projet Earth Engine (docs/DECISIONS.md, D43). Source : NOAA VIIRS DNB mensuel (VCMSLCFG) ; Esri, Impact Observatory et Microsoft, 10m Annual LULC (classe 7, bâti, 2017-2024) ; JRC, GHS-POP P2023A (2015 et 2020).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants. |
+| `jeux` | texte | | Fichiers de contours d'où vient la commune : `base`, `d15`, `d27`, joints par `+`. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_d2` | réel | nW·cm⁻²·sr⁻¹ (somme) | Radiance positive sommée sur les pixels éclairés de D2 ; identique à `sol_masque` des fichiers VIIRS. |
+| `sol_bati` | réel | nW·cm⁻²·sr⁻¹ (somme) | Même somme sur les pixels VIIRS bâtis à 10 % au moins une année de 2017 à 2024 (Esri). |
+| `sol_pop` | réel | nW·cm⁻²·sr⁻¹ (somme) | Même somme sur les pixels VIIRS d'au moins 50 habitants en 2015 ou en 2020 (GHS-POP). |
+| `n_pix_d2`, `n_pix_bati`, `n_pix_pop` | réel | pixels | Nombre de pixels gardés par chaque masque, pondéré par la part du pixel dans la commune. |
+
+---
+
+## `data/processed/indice_pop.csv` et `data/processed/indice_pop_elargi.csv` : indice sous le masque de population
+
+Mêmes variables et même calcul que `indice_mensuel.csv` (D7, avec le filtre de qualité de D2), à partir de `sol_pop` (repris dans `sol_masque`). `indice_pop.csv` : les 23 communes de `communes.geojson` ; `indice_pop_elargi.csv` : les 20 donneuses de D15 (statut `donneuse_elargie`). Produits par `python -m src.indicator.indice --jeu pop` et `--jeu pop_elargi` (D43).
+
+---
+
+## `reports/tables/masque_criteres.csv` et `reports/tables/masque_unites.csv` : choix du masque (D43)
+
+Produits par `python -m src.indicator.choix_masque`. `masque_criteres.csv` : une ligne par masque et par critère, avec `n`, `spearman`, `p`, `note_masque` et `retenu`. `masque_unites.csv` : une ligne par donneuse et par critère, avec Δln des ménages (C1) ou des dépôts (C2) et Δln de la lumière sous chaque masque (`dln_lum_d2`, `dln_lum_bati`, `dln_lum_pop`).

@@ -124,6 +124,8 @@ PIB_REGIONS_CSV = DATA_PROCESSED / "pib_regions.csv"           # src.clean.compt
 S5P_NO2 = "COPERNICUS/S5P/OFFL/L3_NO2"
 NO2_CSV = DATA_RAW / "no2" / "no2_mensuel_communes.csv"  # src.collect.no2_gee
 VIIRS_MASQUES_CSV = DATA_RAW / "viirs" / "viirs_masques_communes.csv"  # src.collect.viirs_masques_gee (D43)
+INDICE_POP_CSV = DATA_PROCESSED / "indice_pop.csv"                # src.indicator.indice --jeu pop (D43)
+INDICE_POP_ELARGI_CSV = DATA_PROCESSED / "indice_pop_elargi.csv"  # src.indicator.indice --jeu pop_elargi (D43)
 
 # --- Bâti annuel Esri 10 m (D44) ---------------------------------------------
 # Catalogue communautaire d'Earth Engine, vérifié le 30/11/2026 : 2017 -> 2025.

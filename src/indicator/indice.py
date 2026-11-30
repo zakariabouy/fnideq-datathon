@@ -6,6 +6,7 @@ Avec --jeu elargi (donneuses élargies, D15) : viirs_mensuel_elargi.csv -> indic
 Avec --jeu blackmarble (D18) : blackmarble_mensuel_communes.csv -> indice_blackmarble.csv
 Avec --jeu bm_gee, bm_gee_brut ou bm_gee_elargi (D33) : Black Marble refait dans Earth Engine,
   avec le masque de D2 (sol_masque) ou sans (sol_brut) -> indice_bm_gee*.csv
+Avec --jeu pop ou pop_elargi (D43) : lumière NOAA sous le masque de population -> indice_pop*.csv
 
 Calcul (docs/DECISIONS.md, D2 et D7) :
 1. Variable de base : sol_masque, la somme des radiances sur les pixels éclairés.
@@ -40,6 +41,8 @@ from src.config import (
     INDICE_BM_GEE_BRUT_CSV,
     INDICE_BM_GEE_CSV,
     INDICE_BM_GEE_ELARGI_CSV,
+    INDICE_POP_CSV,
+    INDICE_POP_ELARGI_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     INDICE_ENCLAVES_CSV,
@@ -48,6 +51,7 @@ from src.config import (
     VIIRS_ENCLAVES_CSV,
     VIIRS_CSV,
     VIIRS_ELARGI_CSV,
+    VIIRS_MASQUES_CSV,
 )
 
 SEUIL_SANS_OBS = 0.5
@@ -59,7 +63,9 @@ JEUX = {"base": (VIIRS_CSV, INDICE_CSV), "elargi": (VIIRS_ELARGI_CSV, INDICE_ELA
         "bm_gee_brut": (BM_GEE_CSV, INDICE_BM_GEE_BRUT_CSV),
         "bm_gee_elargi": (BM_GEE_ELARGI_CSV, INDICE_BM_GEE_ELARGI_CSV),
         # Lumières NOAA des donneuses bancaires de tout le pays (D34).
-        "bam": (VIIRS_BAM_CSV, INDICE_LUMIERE_BAM_CSV)}
+        "bam": (VIIRS_BAM_CSV, INDICE_LUMIERE_BAM_CSV),
+        # Masque de population choisi par D43 : communes de base, puis donneuses de D15.
+        "pop": (VIIRS_MASQUES_CSV, INDICE_POP_CSV), "pop_elargi": (VIIRS_MASQUES_CSV, INDICE_POP_ELARGI_CSV)}
 # Jeux dont l'indice ne part pas de sol_masque (D33 : version sans masque).
 VARIABLE = {"bm_gee_brut": "sol_brut"}
 BASE = ("2014-01", "2018-12")
@@ -79,6 +85,25 @@ def charger_viirs(chemin: Path = VIIRS_CSV, variable: str = "sol_masque") -> pd.
         return df.rename(columns={"sol_bm": "sol_masque"})
     if variable != "sol_masque":
         df["sol_masque"] = df[variable]
+    df.loc[df["part_sans_obs"] > SEUIL_SANS_OBS, "sol_masque"] = float("nan")
+    return df
+
+
+def charger_masque_pop(jeu: str) -> pd.DataFrame:
+    """Lumière sous le masque de population de D43 (sol_pop), au format de charger_viirs.
+
+    Le filtre de qualité de D2 (part_sans_obs) est repris des fichiers VIIRS de base et de D15.
+    jeu = "pop" : communes de communes.geojson ; "pop_elargi" : donneuses de D15 (statut donneuse_elargie).
+    """
+    df = pd.read_csv(VIIRS_MASQUES_CSV)
+    if jeu == "pop":
+        df = df[df["jeux"].str.contains("base")]
+    else:
+        df = df[df["jeux"].str.contains("d15")].assign(statut="donneuse_elargie")
+    qualite = pd.concat([pd.read_csv(VIIRS_CSV), pd.read_csv(VIIRS_ELARGI_CSV)]).drop_duplicates(["gid_4", "mois"])
+    df = df.merge(qualite[["gid_4", "mois", "part_sans_obs"]], on=["gid_4", "mois"], how="left")
+    df["mois"] = pd.to_datetime(df["mois"])
+    df["sol_masque"] = df["sol_pop"]
     df.loc[df["part_sans_obs"] > SEUIL_SANS_OBS, "sol_masque"] = float("nan")
     return df
 
@@ -118,7 +143,8 @@ def main() -> None:
     jeu = parser.parse_args().jeu
     entree, chemin_sortie = JEUX[jeu]
     variable = VARIABLE.get(jeu, "sol_masque")
-    sortie = indice_long(charger_viirs(entree, variable))
+    brut = charger_masque_pop(jeu) if jeu in ("pop", "pop_elargi") else charger_viirs(entree, variable)
+    sortie = indice_long(brut)
     if jeu == "blackmarble":
         sortie = sortie.rename(columns={"sol_masque": "sol_bm"})
     elif variable != "sol_masque":

@@ -436,6 +436,19 @@ python -m src.clean.dataset_final
 
 Sorties : `data/processed/dataset_final_mensuel.csv` et `data/processed/dataset_final_communes.csv`, décrits dans `data/processed/DICTIONNAIRE.md`.
 
+**39. Choisir le masque des lumières par les données** (voir `docs/DECISIONS.md`, D43). Demande Earth Engine et l'étape 5. La première commande enregistre les masques dans le projet Earth Engine (deux exports, une heure environ) ; les suivantes extraient les lumières, calculent les critères et refont le contrôle synthétique de D15 avec le masque retenu :
+
+```powershell
+python -m src.collect.viirs_masques_gee --project <ID> --etape masques
+python -m src.collect.viirs_masques_gee --project <ID> --etape extraction --fin 2026-09
+python -m src.indicator.choix_masque
+python -m src.indicator.indice --jeu pop
+python -m src.indicator.indice --jeu pop_elargi
+python -m src.causal.controle_synthetique --indicateur pop_elargi
+```
+
+Sorties : `data/raw/viirs/viirs_masques_communes.csv`, `reports/tables/masque_*.csv`, `data/processed/indice_pop*.csv`, `reports/tables/sc_*_pop_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_pop_elargi.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

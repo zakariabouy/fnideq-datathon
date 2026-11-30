@@ -1796,6 +1796,21 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - Le passage de 10 m à la grille VIIRS se fait en deux exports (grille intermédiaire de 100 m), avec une seule image par année.
   - Le reste de la règle ne change pas (masque de population, critères, seuil de 0,05, conséquences). Aucune lumière masquée n'avait été extraite, aucun critère calculé.
 
+- **Résultats** (calcul du 30/11/2026).
+  - **Export :** les deux exports Earth Engine ont abouti (grille de bâti Esri à 100 m, puis les deux masques sur la grille VIIRS). Lumières extraites pour 62 communes, de 2014-01 à 2026-09 (9 486 lignes). **Contrôle :** sous le masque de D2, la lumière recalculée est identique à `sol_masque` du projet (écart relatif maximal de 10⁻¹⁵).
+  - **Critères** (Spearman, donneuses seulement) :
+
+    | Masque | C1 ménages (RGPH), n = 24 | C2 dépôts (BAM) | Note |
+    |---|---|---|---|
+    | D2, pixels éclairés | 0,664 (p < 0,001) | 0,195 (p = 0,20, n = 44) | 0,430 |
+    | Bâti (Esri) | 0,645 (p < 0,001) | 0,187 (p = 0,24, n = 42) | 0,416 |
+    | **Population (GHS-POP)** | **0,671 (p < 0,001)** | **0,291 (p = 0,068, n = 40)** | **0,481** |
+
+  - **Choix selon la règle :** le masque de population dépasse D2 de 0,051, juste au-dessus du seuil de 0,05. Il est donc retenu pour la variante. L'écart vient surtout des dépôts (C2) ; avec les ménages (C1), les trois masques se valent.
+  - **Variante du contrôle synthétique** (D15, 20 donneuses, masque de population) : **Fnideq −42,4 % depuis 2019T4** (−42,2 % avec D2) et −50,2 % en phase 4 (−49,2 %) ; **1ʳᵉ sur 21 aux deux tests (p = 0,048)**, comme avec D2. M'diq −36,0 % (2ᵉ au test bilatéral, 1ʳᵉ à l'unilatéral), Martil −31,8 % (1ʳᵉ aux deux tests).
+  - **Lecture :** le masque le mieux validé par les données ne change ni le rang ni l'ampleur de Fnideq. Le résultat de référence (D15, masque D2) ne dépend pas du choix du masque.
+  - **Fichiers :** `src/collect/viirs_masques_gee.py` → `data/raw/viirs/viirs_masques_communes.csv` ; `src/indicator/choix_masque.py` → `reports/tables/masque_criteres.csv` et `masque_unites.csv` ; `python -m src.indicator.indice --jeu pop` et `--jeu pop_elargi` → `data/processed/indice_pop.csv` et `indice_pop_elargi.csv` ; `python -m src.causal.controle_synthetique --indicateur pop_elargi` → `reports/tables/sc_*_pop_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_pop_elargi.png`.
+
 ## D44 (30/11/2026, Zakariae, tâche 10 d'Adam) : le bâti annuel d'Esri, contrôle de Dynamic World, règle fixée avant le calcul
 
 - **Pourquoi :** D21 (Dynamic World) et D35 (radar) ne trouvent pas de décrochage du bâti de Fnideq après 2019. Esri publie une autre carte d'occupation du sol, annuelle, faite avec un autre modèle à partir des mêmes images Sentinel-2. Si elle dit la même chose, le constat « la ville ne se vide pas, c'est l'activité qui baisse » ne dépend pas d'un seul produit.
