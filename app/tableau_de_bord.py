@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.config import (  # noqa: E402
+    DATA_PROCESSED,
     FIGURES_DIR,
     HCP_CSV,
     HCP_ELARGI_CSV,
@@ -522,6 +523,16 @@ def page_methode() -> None:
     st.subheader("Reproduire")
     st.markdown(f"Tout le code, les données et les décisions sont sur [{DEPOT.removeprefix('https://')}]({DEPOT}). "
                 "Le README décrit chaque étape ; `docs/DECISIONS.md` justifie chaque choix.")
+    st.markdown("**Le dataset final** réunit les séries mensuelles de chaque commune (lumières, dépôts, activité "
+                "fusionnée, radar, bâti, NO₂) ; la table des communes donne leur rôle et les chiffres du HCP (D57). "
+                "Les variables sont définies dans `data/processed/DICTIONNAIRE.md`.")
+    col1, col2 = st.columns(2)
+    for col, nom, libelle in [(col1, "dataset_final_mensuel.csv", "Télécharger le panel commune × mois"),
+                              (col2, "dataset_final_communes.csv", "Télécharger la table des communes")]:
+        chemin = DATA_PROCESSED / nom
+        if chemin.exists():
+            col.download_button(libelle, chemin.read_bytes(), file_name=nom, mime="text/csv",
+                                icon=":material/download:")
 
 
 pages = [
