@@ -2121,6 +2121,23 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Phase 4 (description) :** depuis juin 2022, par rapport à 2018-2019, les affiliés de Ceuta progressent 4 % de moins que la moyenne des provinces (6ᵉ sur 51) ; le chômage baisse 4 % de moins (19ᵉ). Melilla est dans le même cas (−5 % et +10 %).
 - **Fichiers :** `src/collect/espagne_emploi.py` → `data/raw/espagne/emploi_provinces_mensuel.csv`, `espagne_fichiers.csv` (et `ss_afiliados_brut.csv`, non versionné) ; `src/causal/sebta_emploi.py` → `reports/tables/sebta_emploi_ecarts.csv`.
 
+## D54 (30/11/2026, Zakariae, tâche 19 de Mouad, partie Comext) : les exportations de l'Espagne vers Ceuta, règle fixée avant le calcul
+
+- **Pourquoi :** une grande part des marchandises de la contrebande arrivait d'abord à Ceuta, depuis l'Espagne et l'Europe, avant de passer à pied au Maroc. Si la fin des porteurs a coupé ce débouché, l'Espagne a dû exporter moins vers Ceuta dès la fin de 2019. C'est le **premier étage** du choc, comme le port (D31), mesuré en euros.
+- **Données :** Eurostat, Comext, « EU trade since 1988 by HS2-4-6 and CN8 » (DS-045409), par l'API publique, sans téléchargement de fichier. Déclarant : Espagne ; flux : exportations ; produits : total ; valeur en euros ; mensuel, de janvier 2014 au dernier mois publié. Ceuta et Melilla sont hors de l'union douanière : Comext les traite comme des partenaires à part (codes XC et XL).
+- **Unités :**
+  - **traitée :** Ceuta (XC) ;
+  - **montrés sans être classés :** Melilla (XL, son propre choc, D26) et le Maroc (MA, où la contrebande a pu devenir du commerce déclaré) ;
+  - **comparaison :** les pays partenaires de l'Espagne hors de l'Union européenne (et hors Royaume-Uni, qui la quitte pendant la période), avec au moins 100 millions d'euros d'exportations espagnoles en 2018 et une valeur positive chaque mois de novembre 2017 à février 2020. Les codes qui ne sont pas des pays (agrégats, avitaillement, pays non déterminés) sont écartés.
+- **Statistique principale, phase 2 (novembre 2019 à février 2020) :** g = moyenne sur ces mois de ln(exportations du mois) − ln(exportations du même mois un an plus tôt) ; écart de Ceuta = g de Ceuta − moyenne des pays de comparaison.
+  - **Test par permutation**, unilatéral (baisse) : p = rang ÷ (pays de comparaison + 1).
+- **Description, phase 4 (juin 2022 au dernier mois) :** ln(exportations du mois) − ln(même mois d'octobre 2018 - septembre 2019), en moyenne, face aux pays de comparaison, avec le rang.
+- **Lecture fixée d'avance :**
+  - **écart de Ceuta négatif, avec p ≤ 0,05 en phase 2 :** les exportations espagnoles vers Ceuta décrochent dès la fin des porteurs. Le premier étage du choc se voit dans le commerce, comme dans le port (D31) ;
+  - **sinon :** pas de décrochage détectable des exportations vers Ceuta en phase 2 ; on le dira.
+- **Limites, dites d'avance :** quatre mois en phase 2 ; les exportations vers Ceuta comprennent aussi la consommation de ses habitants ; les biens venus d'autres pays de l'Union via l'Espagne peuvent être déclarés par leur pays d'origine.
+- **Fichiers prévus :** `src/collect/comext.py` → `data/raw/comext/comext_espagne_partenaires.csv` ; `src/causal/sebta_commerce.py` → `reports/tables/sebta_commerce_ecarts.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
