@@ -2107,6 +2107,10 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Unités :** Fnideq, M'diq, Martil et les 20 donneuses de D15.
 - **Présentation :** pour chaque commune, le nombre d'objets en janvier 2019 et en octobre 2026, et sa croissance ; la courbe des trois traitées face à la médiane des donneuses, en indice (base 100 = janvier 2019).
 - **Fichiers prévus :** `src/collect/osm_historique.py` → `data/raw/osm/osm_historique_communes.csv` ; `src/viz/osm_historique.py` → `reports/tables/osm_historique.csv` et une figure.
+- **Amendement du 30/11/2026, avant tout calcul :** l'API ohsome répond « 503 » à toute requête de calcul les 29 et 30/11/2026 (ses métadonnées répondent, et ses données s'arrêtent au 27/07/2026). On passe par l'**historique d'Overpass** (requêtes datées, dites « attic », sur `overpass-api.de`), sans téléchargement de fichier.
+  - **Dates :** le 1er janvier de chaque année de 2014 à 2026, et le 1er juillet 2026, au lieu de chaque mois : une requête Overpass datée prend près d'une minute, et la tendance pluriannuelle suffit à une description.
+  - **Contours :** GADM simplifiés à 0,0005° (environ 50 m) pour tenir dans une requête ; les objets au bord du contour peuvent changer de côté.
+  - **Mesures inchangées** (bâtiments ; commerces et services), mêmes 23 communes. La présentation prend le 1er janvier 2019 comme base 100.
 
 ## D53 (30/11/2026, Zakariae, tâche 19 de Mouad, partie SEPE et Seguridad Social) : le marché du travail de Ceuta après la fin des porteurs, règle fixée avant le calcul
 
