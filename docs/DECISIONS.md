@@ -1878,6 +1878,29 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Présentation :** indice base 100 = moyenne de 2016 à 2018, moyenne glissante sur 3 mois, pour Fnideq, M'diq, Martil, Tétouan et la moyenne des cinq villes de comparaison. On marque la fin des porteurs (octobre 2019), la fermeture (mars 2020), mai 2021 et la réouverture (mai 2022).
 - **Fichiers prévus :** `src/collect/wikipedia.py` → `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` ; `src/viz/attention_wikipedia.py` → `reports/figures/23_attention_wikipedia.png`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la décision `ff1698f`).
+
+- **Données :** 9 villes, 4 langues, 2015-07 à 2026-10. Tous les articles existent depuis 2015, sauf deux de M'diq : l'article arabe depuis 2016-05 et l'article espagnol (« Rincón del Medik ») depuis 2021-07. **Une partie de la hausse de M'diq après 2021 vient donc de ce nouvel article**, pas d'un regain d'attention.
+- **Moyenne annuelle de l'indice (base 100 = 2016-2018) :**
+
+| Année | Fnideq | M'diq | Martil | Tétouan | 5 villes de comparaison |
+|---|---|---|---|---|---|
+| 2019 | 105 | 128 | 105 | 93 | 98 |
+| 2020 | 100 | 99 | 83 | 85 | 86 |
+| 2021 | 211 | 129 | 93 | 95 | 91 |
+| 2022 | 168 | 188 | 123 | 102 | 103 |
+| 2023 | 178 | 268 | 184 | 134 | 131 |
+| 2024 | 182 | 181 | 128 | 112 | 122 |
+| 2025 | 125 | 147 | 101 | 96 | 113 |
+| 2026 (jusqu'en octobre) | 417 | 135 | 82 | 93 | 109 |
+
+- **Lecture :**
+  - **la fin de la contrebande n'a pas attiré l'attention :** rien ne bouge en 2019-2020 ;
+  - l'attention portée à Fnideq monte par **crises** : mai 2021 (environ cinq fois le niveau habituel), puis un pic sans précédent en août 2026 (indice mensuel de 2 084). Leur cause n'est pas vérifiée dans ce travail ; la crise migratoire de l'été 2026 à Ceuta, évoquée dans le plan (tâche 6), reste « à vérifier » ;
+  - **M'diq et Martil** ont des pics d'été, ceux du tourisme, plus marqués après la réouverture.
+- **Conclusion :** cette mesure dit quand le monde regarde Fnideq, pas comment va son économie. Elle sert au tableau de bord comme contexte, pas comme preuve.
+- **Fichiers :** `src/collect/wikipedia.py` → `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` ; `src/viz/attention_wikipedia.py` → `reports/tables/wikipedia_indice.csv` et `reports/figures/23_attention_wikipedia.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

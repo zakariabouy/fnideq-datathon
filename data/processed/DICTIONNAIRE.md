@@ -941,3 +941,23 @@ Une ligne par polygone et par trimestre, de 2017T2 à 2026T3. Produit par `pytho
 ## `reports/tables/s2_*.csv` : chantiers des zones (Sentinel-2)
 
 Produits par `python -m src.causal.chantiers_zones` (D45). `s2_chantiers.csv` : la lecture prévue, par polygone et par indice (`BSI`, `NDBI`) : `ref_moyenne`, `ref_ecart_type` et `n_trimestres_ref` (2017-2018), `seuil` (moyenne + 2 écarts-types), `premier_depassement` (vide : aucun), `n_depassements`, `n_trimestres_apres`, `valeur_2026T3`. `s2_amplitude_saisonniere.csv` (constat non prévu par D45) : par polygone et par année, `bsi_amplitude` et `ndbi_amplitude` (trimestre le plus haut moins le plus bas), `n_trimestres` (au moins 3).
+
+---
+
+## `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` : consultations des articles de Wikipédia
+
+Une ligne par ville, langue et mois, de 2015-07 à 2026-10. Produit par `python -m src.collect.wikipedia --fin 2026-10` (docs/DECISIONS.md, D46). Source : API publique de Wikimedia (pageviews), vues des utilisateurs (sans les robots), tous accès. Les redirections ne sont pas comptées.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `ville` | texte | | Fnideq, M'diq, Martil, Tétouan, Larache, Assilah, Al Hoceima, Essaouira ou El Jadida. |
+| `langue` | texte | | `fr`, `ar`, `en` ou `es`. |
+| `article` | texte | | Titre exact de l'article dans cette langue. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `vues` | entier | vues | Consultations du mois. |
+
+---
+
+## `reports/tables/wikipedia_indice.csv` : attention portée aux villes
+
+Produit par `python -m src.viz.attention_wikipedia` (D46). Une ligne par mois ; une colonne par ville : vues des quatre langues additionnées, base 100 = moyenne de 2016 à 2018 ; plus `Moyenne des 5 villes de comparaison` (Larache, Assilah, Al Hoceima, Essaouira, El Jadida).

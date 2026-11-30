@@ -353,6 +353,15 @@ python -m src.causal.chantiers_zones
 
 Sorties : `data/raw/sentinel2/s2_indices_zones.csv`, `reports/tables/s2_chantiers.csv`, `s2_amplitude_saisonniere.csv` et `reports/figures/22_chantiers_zones_s2.png`.
 
+**30. Attention portée aux villes (Wikipédia)** (voir `docs/DECISIONS.md`, D46). Aucune autre étape ; quelques minutes (l'API limite le rythme) :
+
+```powershell
+python -m src.collect.wikipedia --fin 2026-10
+python -m src.viz.attention_wikipedia
+```
+
+Sorties : `data/raw/wikipedia/wikipedia_vues_mensuelles.csv`, `reports/tables/wikipedia_indice.csv` et `reports/figures/23_attention_wikipedia.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
