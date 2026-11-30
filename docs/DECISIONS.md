@@ -1996,6 +1996,25 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Écart négatif avec p ≤ 0,05 :** la pêche de M'diq a aussi décroché. Soit le choc a touché la demande locale de poisson, soit un facteur propre à la pêche pèse aussi sur la lumière de M'diq ; on le discutera.
 - **Fichiers prévus :** `src/collect/onp.py` → `data/raw/onp/` ; `src/clean/onp.py` → `data/processed/onp_ports_annuel.csv` ; `src/causal/peche.py` → `reports/tables/peche_*.csv`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `c3657ad`, poussé sur GitHub avant le calcul).
+
+- **Lecture des rapports :** toutes les lignes du tableau par port sont lues, sans rejet.
+  - Trois défauts corrigés avant tout calcul : les rapports 2014 à 2016 écrivent les nombres sans séparateur de milliers ; pour les petits ports, l'arrondi des tonnages décale le pourcentage affiché de plus d'un point (la tolérance suit donc l'arrondi de chaque nombre) ; quelques noms changent d'orthographe (ASILAH et ASSILAH, NTIRIFT et NTIREFT…).
+  - 66 ports et points de débarquement, dont 56 présents les 12 années ; M'diq, Fnideq et Martil y sont. **49 ports de comparaison** une fois retirés Belyounech, Oued Laou, Kaa Asras et Nador.
+- **Écart de la valeur débarquée, 2020-2025 face à 2014-2018 :**
+
+| Unité | Valeur | Rang unilatéral (p) | Poids (variante a) | Valeur, 2022-2025 (variante b) |
+|---|---|---|---|---|
+| **M'diq** | **−31 %** | 8ᵉ sur 50 (p = 0,16) | −47 %, 7ᵉ (p = 0,14) | −36 %, 9ᵉ (p = 0,18) |
+| Fnideq | −13 % | 20ᵉ (p = 0,40) | −18 %, 16ᵉ | −22 %, 16ᵉ |
+| Martil | +21 % | 36ᵉ (p = 0,72) | +28 %, 36ᵉ | +9 %, 29ᵉ |
+
+- **Selon la lecture fixée d'avance : le placebo passe.** Aucun écart n'est significatif, au test unilatéral comme au test bilatéral.
+  - À M'diq, la valeur débarquée reste stable en dirhams courants (entre 65 et 95 millions de DH par an), quand celle des autres ports augmente : d'où l'écart de −31 %. Mais 7 ports font pire, et les débarquements varient beaucoup d'un port à l'autre : ce n'est pas un écart inhabituel.
+  - Fnideq et Martil sont de petits points de débarquement (3 à 14 millions de DH par an), sans écart.
+- **Ce que cela dit :** la pêche, sans rapport avec la contrebande, n'a pas décroché de façon inhabituelle. La baisse d'activité mesurée par la lumière et les dépôts ne s'explique pas par elle.
+- **Fichiers :** `src/collect/onp.py` → `data/raw/onp/` (PDF, gitignorés) et `onp_fichiers.csv` ; `src/clean/onp.py` → `data/processed/onp_ports_annuel.csv` ; `src/causal/peche.py` → `reports/tables/peche_ecarts.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

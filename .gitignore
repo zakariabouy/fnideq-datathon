@@ -22,6 +22,8 @@ data/processed/anneaux_zones.geojson
 data/raw/bam/pdf/
 # Bank Al-Maghrib : comptes de dépôt de fin d'année (adresse et empreinte dans data/raw/bam/bam_comptes_fichiers.csv)
 data/raw/bam/comptes/
+# ONP : rapports statistiques (adresse et empreinte dans data/raw/onp/onp_fichiers.csv)
+data/raw/onp/*.pdf
 
 # Puertos del Estado : classeurs mensuels (adresse et empreinte dans data/raw/puertos/puertos_fichiers.csv)
 data/raw/puertos/xlsx/

@@ -381,6 +381,16 @@ python -m src.causal.sebta_hotels
 
 Sorties : `data/raw/ine/ine_hotels_mensuel.csv`, `reports/tables/sebta_hotels_ecarts.csv` et `reports/figures/24_sebta_hotels.png`.
 
+**33. La pêche, placebo sectoriel** (voir `docs/DECISIONS.md`, D49). Aucune autre étape. Le premier script télécharge 13 rapports de l'ONP (14,6 Mo, dans `data/raw/onp/`, non versionné) :
+
+```powershell
+python -m src.collect.onp
+python -m src.clean.onp
+python -m src.causal.peche
+```
+
+Sorties : `data/raw/onp/onp_fichiers.csv`, `data/processed/onp_ports_annuel.csv` et `reports/tables/peche_ecarts.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

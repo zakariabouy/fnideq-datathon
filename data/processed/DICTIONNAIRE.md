@@ -1019,3 +1019,36 @@ Une ligne par unité, mesure, résidence et mois, de 2014-01 à 2026-10. Produit
 ## `reports/tables/sebta_hotels_ecarts.csv` : hôtellerie de Ceuta face aux provinces
 
 Produit par `python -m src.causal.sebta_hotels` (D48). Une ligne par mesure, phase (2 : test ; 4 : description) et unité (Ceuta, Melilla), avec `valeur_log` (glissement annuel moyen en phase 2, écart au même mois de 2018-2019 en phase 4), `moyenne_provinces_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_unilateral`, `n_unites` (51) et `p_unilateral`.
+
+---
+
+## `data/raw/onp/onp_fichiers.csv` : les rapports statistiques de l'ONP
+
+Une ligne par rapport (13 : 2014 à 2025, et octobre 2026). Produit par `python -m src.collect.onp` (docs/DECISIONS.md, D49). Les PDF sont dans `data/raw/onp/`, non versionnés.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `periode` | texte | Année du rapport (`AAAA`), ou `2026-10` pour le rapport partiel d'octobre 2026. |
+| `url` | texte | Adresse du PDF sur onp.ma. |
+| `fichier` | texte | Nom local (`onp_rapport_….pdf`). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du PDF. |
+
+---
+
+## `data/processed/onp_ports_annuel.csv` : pêche côtière et artisanale débarquée par port
+
+Une ligne par port et par année, de 2014 à 2025. Produit par `python -m src.clean.onp` (D49), tableau « Produits commercialisés de la pêche côtière et artisanale par port » du rapport de l'année.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `annee` | entier | | Année du rapport (valeurs de l'année N). |
+| `port` | texte | | Nom harmonisé (majuscules, sans espaces ni apostrophes ; par exemple `MDIQ`, `FNIDEQ`, `MARTIL`). |
+| `nom_rapport` | texte | | Nom tel qu'écrit dans le rapport. |
+| `poids_t_annee_prec`, `poids_t` | entier | tonnes | Poids commercialisé l'année N−1 et l'année N. |
+| `valeur_kdh_annee_prec`, `valeur_kdh` | entier | milliers de DH | Valeur commercialisée l'année N−1 et l'année N. |
+
+---
+
+## `reports/tables/peche_ecarts.csv` : placebo sectoriel de la pêche
+
+Produit par `python -m src.causal.peche` (D49). Une ligne par mesure (valeur, poids), période « après » et unité traitée, avec `ecart_log`, `ecart_pct`, `rang_unilateral`, `rang_bilateral`, `n_unites` (50), `p_unilateral`, `p_bilateral`.

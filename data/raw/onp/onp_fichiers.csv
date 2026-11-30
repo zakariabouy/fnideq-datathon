@@ -1,0 +1,14 @@
+periode,url,fichier,taille_octets,sha256
+2014,https://www.onp.ma/wp-content/uploads/2019/02/RAPPORT_STATISTIQUE_2014-SD.pdf,onp_rapport_2014.pdf,1358102,8f33c7e29931f18649d0b92f9665f9dd7f1907e3f754d668a354809e7775a273
+2015,https://www.onp.ma/wp-content/uploads/2019/01/RAPPORT_STATISTIQUE_2015-SD.pdf,onp_rapport_2015.pdf,1340113,915cbacbc987fbe30e2a1fac17178b36f0ed5f7299965f1b2f9df55d67150136
+2016,https://www.onp.ma/wp-content/uploads/2019/01/RAPPORT-STATISTIQUE-2016-SD.pdf,onp_rapport_2016.pdf,1365590,a9415e7484b090b489aaaff69c339466b5a3be0c5f932884238ea99e20cc13db
+2017,https://www.onp.ma/wp-content/uploads/2019/01/RAPPORT-STATISTIQUE-DECEMBRE-2017-SD.pdf,onp_rapport_2017.pdf,1337728,c00ed157c63af046ad829992dbff4cc689c1a4693ff1368dcef84216f074144b
+2018,https://www.onp.ma/wp-content/uploads/2019/01/RAPPORT-STATISTIQUE-2018.pdf,onp_rapport_2018.pdf,606838,035eecf7da3df8da8fc51a68b75042d7ee3bc304ecf38f46fce54e61d2ceceb0
+2019,https://www.onp.ma/wp-content/uploads/2020/01/RAPPORT-STATISTIQUE-DECEMBRE-2019.pdf,onp_rapport_2019.pdf,442926,486979d7d3cf377f472ab013bb2c0d9a61e74867cc4a4e20cf3c76398d2e6695
+2020,https://www.onp.ma/wp-content/uploads/2021/01/RAPPORT-STATISTIQUE-2020.pdf,onp_rapport_2020.pdf,1127328,e091531e0e22b3f555789b9bfbd1cef9e5035c6d4677cc7eccd737530b26b469
+2021,https://www.onp.ma/wp-content/uploads/2022/02/RAPPORT-STATISTIQUE-2021.pdf,onp_rapport_2021.pdf,1172090,fc08a4b7a7e829e7f5ca04b13a8d0434a540e8b9ce8448f3eef4071bfaabb9e1
+2022,https://www.onp.ma/wp-content/uploads/2023/01/RAPPORT-STATISTIQUE-2022.pdf,onp_rapport_2022.pdf,1162919,4060172701720d33ef292457b17dde0577ea1867d560a4582247901044e3ab03
+2023,https://www.onp.ma/wp-content/uploads/2024/01/RAPPORT-STATISTIQUE-2023.pdf,onp_rapport_2023.pdf,1182515,2eb375d77a4e12ac3588bafef6181f8be5976d9d8da8744b2a3c27fe71393e93
+2024,https://www.onp.ma/wp-content/uploads/2025/03/RAPPORT-STATISTIQUE-2024.pdf,onp_rapport_2024.pdf,1201621,760ddef45abbf7d39649c0a9e3eb1a5fc32208ffe64269aa6b5f9e5e9e96ff35
+2025,https://www.onp.ma/wp-content/uploads/2026/01/RAPPORT-STATISTIQUE-2025.pdf,onp_rapport_2025.pdf,1184290,15cf0c6db7cccd7fba0c80f25b09f04afd540ac9037ab874302133f5e25b2460
+2026-10,https://www.onp.ma/wp-content/uploads/2026/11/RAPPORT-STATISTIQUE-OCTOBRE-20261.pdf,onp_rapport_2026-10.pdf,1110786,d3cc435c32035ce0e2ddab70b7b5c0b9d5520f807faa4c371cd04bacd8cbdb8f
