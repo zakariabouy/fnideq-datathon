@@ -919,3 +919,25 @@ Une ligne par polygone et par année, de 2017 à 2025. Produit par `python -m sr
 ## `reports/tables/esri_*.csv` : test du bâti Esri
 
 Produits par `python -m src.causal.bati_esri` (D44). `esri_ecarts.csv` : une ligne par groupe de donneuses (`D15`, `D4`), période « après » (`2020-2025` ou `2022-2025 (variante b)`) et commune, avec `ecart_log` (différence-de-différences de ln(part bâtie) face à la moyenne des donneuses), `ecart_pct`, et pour les traitées `rang_unilateral`, `n_unites`, `p_unilateral`. `esri_zones.csv` : part bâtie en %, par année, de la ZAEF, de Haidara, de leurs anneaux et du reste de Fnideq.
+
+---
+
+## `data/raw/sentinel2/s2_indices_zones.csv` : indices Sentinel-2 des zones d'activités
+
+Une ligne par polygone et par trimestre, de 2017T2 à 2026T3. Produit par `python -m src.collect.s2_indices_gee --project fnideq-datathon` (docs/DECISIONS.md, D45). Source : Sentinel-2 niveau 2A harmonisé ; pixels gardés d'après la classification de scène (classes 4, 5, 6, 7, 11) ; 20 m.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `id`, `nom`, `statut` | texte | | Polygone de `anneaux_zones.geojson` (zone, anneau, reste de Fnideq). |
+| `validee` | booléen | | Faux pour Haidara et ses anneaux (contour non validé). |
+| `trimestre` | texte | `AAAAQn` | Trimestre. |
+| `n_images` | entier | images | Images Sentinel-2 du trimestre sur l'ensemble des polygones. |
+| `ndbi` | réel | indice (−1 à 1) | (B11 − B8) / (B11 + B8) : médiane du trimestre par pixel, moyenne sur le polygone. |
+| `bsi` | réel | indice (−1 à 1) | [(B11 + B4) − (B8 + B2)] / [(B11 + B4) + (B8 + B2)] : même calcul. |
+| `part_valide` | réel | part (0-1) | Part du polygone avec au moins un pixel valide dans le trimestre. |
+
+---
+
+## `reports/tables/s2_*.csv` : chantiers des zones (Sentinel-2)
+
+Produits par `python -m src.causal.chantiers_zones` (D45). `s2_chantiers.csv` : la lecture prévue, par polygone et par indice (`BSI`, `NDBI`) : `ref_moyenne`, `ref_ecart_type` et `n_trimestres_ref` (2017-2018), `seuil` (moyenne + 2 écarts-types), `premier_depassement` (vide : aucun), `n_depassements`, `n_trimestres_apres`, `valeur_2026T3`. `s2_amplitude_saisonniere.csv` (constat non prévu par D45) : par polygone et par année, `bsi_amplitude` et `ndbi_amplitude` (trimestre le plus haut moins le plus bas), `n_trimestres` (au moins 3).

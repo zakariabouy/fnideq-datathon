@@ -1847,6 +1847,27 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Lecture :** pour chaque zone, le trimestre où le BSI dépasse son niveau de 2017-2018 de plus de deux écarts-types de cette période (début du décapage), puis celui où le NDBI le fait (bâtiments). On compare ces dates à celles de D21 et de D35, et aux anneaux : un anneau qui bouge en même temps qu'une zone signalerait des chantiers aux abords.
 - **Fichiers prévus :** `src/collect/s2_indices_gee.py` → `data/raw/sentinel2/s2_indices_zones.csv` ; `src/causal/chantiers_zones.py` → `reports/tables/s2_chantiers.csv` et une figure.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la décision `1bc6028`).
+
+- **Données :** 7 polygones, 38 trimestres (2017T2 à 2026T3), de 31 à 55 images par trimestre.
+- **La lecture prévue ne date rien :** aucun polygone ne dépasse son niveau de 2017-2018 de plus de deux écarts-types, ni au BSI ni au NDBI.
+  - **Pourquoi, constaté sur la figure :** les deux indices suivent d'abord la saison. La végétation verdit en hiver et sèche en été, si bien que l'écart-type de 2017-2018 est très grand et le seuil hors d'atteinte. La règle était mal choisie pour ce terrain.
+- **Constat après coup, non prévu par la règle :** le **cycle saisonnier** disparaît quand un terrain est recouvert (dalle, bitume, toits), puisqu'il n'y a plus de végétation. On mesure donc, chaque année, l'écart entre le trimestre le plus haut et le plus bas du BSI (`reports/tables/s2_amplitude_saisonniere.csv`).
+
+| Polygone | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| **ZAEF** | 0,21 | 0,24 | **0,04** | 0,02 | 0,03 | 0,02 | 0,03 | 0,03 |
+| **Haidara** (contour non validé) | 0,23 | 0,13 | 0,14 | 0,12 | 0,12 | 0,09 | **0,04** | 0,04 |
+| Anneaux 0-1 km (ZAEF ; Haidara) | 0,18 ; 0,22 | 0,17 ; 0,20 | 0,19 ; 0,21 | 0,15 ; 0,20 | 0,19 ; 0,23 | 0,19 ; 0,23 | 0,19 ; 0,19 | 0,19 ; 0,19 |
+| Reste de Fnideq | 0,18 | 0,14 | 0,16 | 0,16 | 0,16 | 0,18 | 0,16 | 0,18 |
+
+- **Lecture :**
+  - **ZAEF :** décapée en 2020 (pic du sol nu au 3ᵉ trimestre 2020, le plus haut de la série), recouverte dès 2021. Cela concorde avec Esri (bâtie de 2020 à 2022, D44), Dynamic World et le radar (2021-2022, D21, D35), et avec l'accueil des commerçants en février 2022 (D39).
+  - **Haidara :** le terrain change dès 2020 (le cycle est divisé par deux), puis il est recouvert peu à peu jusqu'en 2025. Cela réconcilie Esri (« bâti » dès 2020, sans doute le terrain décapé) et le radar (bâtiments de 2022 à 2024).
+  - **Les anneaux et le reste de Fnideq gardent leur cycle :** aucun chantier autour des zones, comme en D21, D35 et D44.
+- **Limites :** ce constat n'a pas été fixé d'avance ; il décrit, il ne teste rien. Le contour de Haidara n'est toujours pas validé.
+- **Fichiers :** `src/collect/s2_indices_gee.py` → `data/raw/sentinel2/s2_indices_zones.csv` ; `src/causal/chantiers_zones.py` → `reports/tables/s2_chantiers.csv`, `s2_amplitude_saisonniere.csv` et `reports/figures/22_chantiers_zones_s2.png`.
+
 ## D46 (30/11/2026, Zakariae, tâche 25 de Mouad) : l'attention portée à Fnideq, mesurée par les consultations de Wikipédia (descriptif)
 
 - **Pourquoi :** la tâche 25 demande des traces d'attention pour le tableau de bord. Les consultations mensuelles des articles de Wikipédia sont publiques et remontent à juillet 2015, donc avant le choc.

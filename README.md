@@ -344,6 +344,15 @@ python -m src.causal.bati_esri
 
 Sorties : `data/raw/esri/esri_bati_annuel.csv`, `reports/tables/esri_ecarts.csv` et `esri_zones.csv`.
 
+**29. Chantiers des zones vus par Sentinel-2** (voir `docs/DECISIONS.md`, D45). Demande Earth Engine et les anneaux des zones (étape 9). Une dizaine de minutes :
+
+```powershell
+python -m src.collect.s2_indices_gee --project fnideq-datathon
+python -m src.causal.chantiers_zones
+```
+
+Sorties : `data/raw/sentinel2/s2_indices_zones.csv`, `reports/tables/s2_chantiers.csv`, `s2_amplitude_saisonniere.csv` et `reports/figures/22_chantiers_zones_s2.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
