@@ -322,7 +322,7 @@ def page_temps_reel() -> None:
 
 
 def onglets_suite(onglets: list) -> None:
-    """Onglets ajoutés avec D42 à D49 : dépôts des résidents, hôtels de Ceuta, chantiers, NO₂, pêche, attention."""
+    """Onglets ajoutés avec D42 à D54 : dépôts des résidents, Ceuta (hôtels, emploi, commerce), chantiers, NO₂, pêche, attention."""
     with onglets[1]:
         part = lire(str(TABLES_DIR / "depots_residents_part_mre.csv"))
         part = part.rename(columns={"médiane des donneuses de D16": "Médiane des 15 villes côtières",
@@ -346,7 +346,26 @@ def onglets_suite(onglets: list) -> None:
         st.caption(f"De novembre 2019 à février 2020, les nuitées de Ceuta sont à {fr(r['ecart_pct'])} % face aux "
                    f"provinces espagnoles, rang {int(r['rang_unilateral'])} sur {int(r['n_unites'])} : pas de décrochage net. "
                    "Le choc se voit dans le port de Ceuta, pas dans ses hôtels (D48).")
-        source("INE, Encuesta de Ocupación Hotelera ; calculs de l'équipe.")
+        emploi = lire(str(TABLES_DIR / "sebta_emploi_ecarts.csv"))
+        commerce = lire(str(TABLES_DIR / "sebta_commerce_ecarts.csv")).drop_duplicates()
+        test = "2 (nov. 2019 - févr. 2020, test)"
+        lignes = [(f"Nuitées d'hôtel (INE, {int(r['n_unites'])} unités)", r["ecart_pct"], r["rang_unilateral"],
+                   r["p_unilateral"], "D48")]
+        for mesure, nom in [("affiliés (Seguridad Social)", "Affiliés à la Sécurité sociale"),
+                            ("chômage inscrit (SEPE)", "Chômeurs inscrits (sens du choc : hausse)")]:
+            e = emploi[(emploi["mesure"] == mesure) & (emploi["phase"] == test) & (emploi["unite"] == "Ceuta")].iloc[0]
+            lignes.append((f"{nom} ({int(e['n_unites'])} unités)", e["ecart_pct"], e["rang_sens_du_choc"],
+                           e["p_unilateral"], "D53"))
+        c = commerce[(commerce["phase"] == test) & (commerce["partenaire"] == "Ceuta")].iloc[0]
+        lignes.append((f"Exportations de l'Espagne vers Ceuta ({int(c['n_unites'])} pays)", c["ecart_pct"],
+                       c["rang_unilateral"], c["p_unilateral"], "D54"))
+        tab = pd.DataFrame(lignes, columns=["Mesure, nov. 2019 - févr. 2020", "Écart (%)", "Rang", "p unilatéral",
+                                            "Décision"]).set_index("Mesure, nov. 2019 - févr. 2020")
+        tab["Rang"] = tab["Rang"].astype(int)
+        st.table(tab.style.format({"Écart (%)": "{:+.1f}", "p unilatéral": "{:.3f}"}, decimal=","))
+        st.caption("Côté Sebta, le choc touche les flux de marchandises (port, D31 ; exportations espagnoles, D54), "
+                   "pas les hôtels ni l'emploi de l'enclave : les porteurs n'y étaient pas déclarés.")
+        source("INE, Encuesta de Ocupación Hotelera ; SEPE ; Seguridad Social ; Eurostat Comext ; calculs de l'équipe.")
     with onglets[5]:
         st.image(str(FIGURES_DIR / "22_chantiers_zones_s2.png"), width="stretch")
         st.caption("Un terrain recouvert perd le cycle saisonnier de la végétation : la ZAEF dès 2021, Haidara peu à peu "
@@ -397,7 +416,7 @@ def onglets_suite(onglets: list) -> None:
 
 def page_sources() -> None:
     st.title("Ce que disent les autres sources")
-    onglets = st.tabs(["Dépôts bancaires", "Dépôts sans les MRE", "Port de Ceuta", "Hôtels de Ceuta",
+    onglets = st.tabs(["Dépôts bancaires", "Dépôts sans les MRE", "Port de Ceuta", "Ceuta : hôtels, emploi, commerce",
                        "Zones d'activités (radar)", "Chantiers (Sentinel-2)", "Présence (Ookla)", "NO₂ (Sentinel-5P)",
                        "Pêche", "Attention (Wikipédia)", "RGPH 2014-2024"])
     onglets_suite(onglets)
