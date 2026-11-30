@@ -1635,6 +1635,38 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - D21 écrivait que le bâti de la ZAEF apparaît fin 2021, « avant la création officielle d'avril 2022 » : il apparaît en fait juste avant l'accueil des commerçants de février 2022, ce qui est cohérent avec un chantier achevé à ce moment-là.
   - Le tableau de bord, le rapport et les slides prennent ces dates et ces sources.
 
+## D40 (30/11/2026, Zakariae, tâche 31, partie 2) : notre propre élasticité du PIB à la lumière, sur les régions du Maroc, règle fixée avant le calcul
+
+- **Pourquoi :** D29 traduit l'écart de lumière de Fnideq en « équivalent PIB » avec l'élasticité de Roberts (2021), estimée sur les fluctuations trimestrielles du PIB **national**. Il manque une élasticité estimée sur des écarts **entre territoires** marocains, plus proche de notre usage (l'écart d'une commune à sa jumelle). Les comptes régionaux du HCP la permettent.
+- **Régions :** les régions de geoBoundaries (Earth Engine, `WM/geoLab/geoBoundaries/600/ADM1`) dont le contour correspond à la région du HCP. Elles sont **10** :
+  - Dakhla-Oued Ed-Dahab est absente de geoBoundaries ;
+  - **Laâyoune-Sakia El Hamra est écartée :** son contour ne couvre que 7 771 km², sans la ville de Laâyoune (vérifié le 30/11/2026), alors que son PIB couvre toute la région ;
+  - le contour de Guelmim-Oued Noun (40 811 km²) est un peu plus petit que la région ; ses villes y sont. On la garde, avec une variante sans elle.
+- **Lumière :** pour chaque région et chaque année de 2014 à 2024, la moyenne des 12 mois de `sol_masque` (NOAA VCMSLCFG, radiance positive sur les pixels éclairés de D2), comme l'indicateur du projet. Un mois où plus de 50 % des pixels éclairés n'ont aucune observation est écarté (règle de D2).
+- **PIB :** taux de croissance annuel du PIB régional **en volume** publié par le HCP. Pour 2015 à 2018, le tableau « Croissance du produit intérieur brut par région » de la base 2007 (`applications-web.hcp.ma/DCN`). Pour 2019 à 2024, les publications annuelles des comptes régionaux en base 2014 : chacune donne la croissance de son année. S'il n'y a que des valeurs aux prix courants pour une année, on les prend : avec les effets fixes année, un déflateur commun à toutes les régions s'annule.
+- **Modèle principal :** Δln(PIB) = β · Δln(lumière) + effet fixe année + erreur, pour 10 régions et 10 années (2015 à 2024), soit 100 observations, par MCO sans pondération. **β est l'élasticité du PIB à la lumière**, comme chez Roberts. Les effets fixes année retirent le Covid et tout choc national : β vient des écarts **entre régions** une même année.
+- **Inférence :** avec 10 régions, les écarts-types groupés classiques sont peu fiables.
+  - **p-valeur :** wild cluster bootstrap par région avec l'hypothèse nulle imposée, poids de Rademacher. Les 2¹⁰ = 1 024 combinaisons de signes sont toutes énumérées : il n'y a aucun tirage aléatoire, donc pas de graine.
+  - **Intervalle à 95 %** par le bootstrap-t non contraint, sur la même énumération. L'écart-type groupé classique (CR1) est donné à titre indicatif.
+- **Variantes, toutes publiées :**
+  - (a) avec des effets fixes région en plus (une tendance propre à chaque région) ;
+  - (b) sans 2020 et 2021 ;
+  - (c) années en base 2014 seulement (2019 à 2024) ;
+  - (d) sans Tanger-Tétouan-Al Hoceima, qui contient Fnideq ;
+  - (e) sans Guelmim-Oued Noun ;
+  - (f) lumière des composites annuels « masqués » de la NOAA (VNL V2.1 et V2.2, `average_masked`) à la place de la moyenne des mois ;
+  - (g) différence longue de 2014 à 2024, une observation par région (10 points) : ln(PIB 2024 / PIB 2014) en chaînant les taux de croissance, contre ln(lumière 2024 / lumière 2014).
+- **Lecture fixée d'avance :**
+  - **Si l'intervalle à 95 % du modèle principal exclut 0 et si β est entre 0 et 1 :** notre élasticité devient une référence de plus pour l'équivalent PIB. On convertit avec elle, et avec les bornes de son intervalle, les écarts de lumière de Fnideq de D29 (−42 % depuis 2019T4, −49 % en phase 4), à côté de ceux de Roberts.
+  - **Sinon :** les données régionales ne donnent pas d'élasticité assez précise. Les élasticités de Roberts restent la seule référence de D29, et on le dit.
+  - Les variantes disent si β tient. Aucune ne remplace le modèle principal.
+- **Limites, dites d'avance :**
+  - le bruit de mesure de la lumière biaise β vers 0. L'équivalent PIB qui en sort est donc plutôt prudent ;
+  - une région n'est pas une commune : l'élasticité régionale mêle des villes et des campagnes ;
+  - 2015 à 2018 et 2019 à 2024 viennent de deux bases des comptes (2007 et 2014), d'où la variante (c).
+- **Téléchargements nécessaires :** les deux tableaux Excel de la base 2007 (33 Ko) et les six publications de 2019 à 2024, à faire accepter par Zakariae avant le téléchargement.
+- **Fichiers prévus :** `src/collect/viirs_regions_gee.py` → `data/raw/viirs/viirs_annuel_regions.csv` ; `data/raw/hcp/comptes_regionaux/` (fichiers sources) ; `src/collect/comptes_regionaux.py` → `data/processed/pib_regions.csv` ; `src/causal/elasticite_regionale.py` → `reports/tables/elasticite_regionale*.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
