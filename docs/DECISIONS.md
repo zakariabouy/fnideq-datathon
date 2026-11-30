@@ -1711,6 +1711,45 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - `src/clean/comptes_regionaux.py` et `src/clean/texte_doc.py` → `data/processed/pib_regions.csv` ;
   - `src/causal/elasticite_regionale.py` → `reports/tables/elasticite_regionale*.csv` et `reports/figures/20_elasticite_regionale.png`.
 
+## D41 (30/11/2026, Zakariae) : le gel des analyses du 1er décembre est levé
+
+- **Ce que disait la fiche de mi-parcours :** « Gel des analyses, 01/12, Équipe ». CLAUDE.md le reprenait.
+- **Décision de Zakariae, le 30/11/2026 :** pas de contrainte de temps. On continue toutes les analyses faisables du plan (CLAUDE.md, §9), une après l'autre. Seul le dépôt du 4 décembre est une échéance ; il ordonne le travail, il ne retire aucune tâche.
+- **Ce qui ne change pas :** chaque test garde sa règle écrite et poussée avant le calcul. Un résultat déjà présenté qui change le dit dans le titre de la PR (`!`) et ici.
+
+## D42 (30/11/2026, Zakariae, tâche 15) : le dioxyde d'azote (NO₂) vu par Sentinel-5P, règle fixée avant le calcul
+
+- **Pourquoi :** le NO₂ vient surtout de la combustion (circulation, camions, chaudières, industrie). C'est une mesure d'activité prise dans l'atmosphère, sans rapport avec l'éclairage (pas de piste LED) ni avec les banques. Les files de voitures et de camions à Bab Sebta en faisaient partie avant 2019.
+- **Données :** Sentinel-5P TROPOMI, NO₂ troposphérique, produit hors ligne de niveau 3 dans Earth Engine (`COPERNICUS/S5P/OFFL/L3_NO2`, bande `tropospheric_NO2_column_number_density`, en mol/m²).
+  - Ce produit est disponible du 28/06/2018 au 19/11/2026 (vérifié le 30/11/2026).
+  - Une image par passage du satellite. Les pixels de mauvaise qualité sont déjà retirés.
+- **Unités :** Fnideq, M'diq et Martil, face aux 20 donneuses de D15 (référence) et aux donneuses de D4 (variante).
+- **Mesure :** pour chaque commune et chaque mois, la moyenne des images du mois sur le contour GADM de la commune (grille de 1,1 km), avec le nombre moyen de jours observés.
+  - Un mois avec moins de 3 jours observés en moyenne est écarté pour cette commune.
+  - Une commune avec une moyenne mensuelle négative ou nulle sort du panel (log impossible), et le script le dit.
+- **Statistique, sur le modèle de D37 :**
+  - **Année de référence :** octobre 2018 à septembre 2019, les 12 mois avant le choc. Chaque mois de l'année y figure une fois.
+  - Pour chaque mois t à partir de novembre 2019 : y = ln(NO₂ du mois) − ln(NO₂ du même mois de l'année de référence). La saison et le niveau propre à chaque commune s'annulent ainsi.
+  - **Écart de phase** d'une commune = moyenne de y sur la phase, moins la moyenne des donneuses.
+  - Phases :
+    - phase 2 (frontière ouverte, sans contrebande) : novembre 2019 à février 2020 ;
+    - phase 3 (frontière fermée) : mars 2020 à mai 2022 ;
+    - **phase 4 (réouverture et zones) : juin 2022 à octobre 2026, la statistique principale.**
+  - **Test par permutation :** chaque donneuse est traitée à tort face aux autres. Test unilatéral (moins de NO₂) et test bilatéral (écart en valeur absolue) ; p = rang ÷ (nombre de donneuses + 1).
+- **Variantes :**
+  - (a) une zone de 5 km autour de chaque commune, sans Ceuta ni Melilla, à cause du pixel natif de TROPOMI (environ 5,5 × 3,5 km) plus grand que plusieurs communes ;
+  - (b) les donneuses de D4.
+- **Lecture fixée d'avance :**
+  - **Écart de phase 4 de Fnideq négatif, avec p ≤ 0,05 au test unilatéral :** depuis la réouverture, le NO₂ de Fnideq a moins progressé qu'ailleurs par rapport à 2018-2019. C'est une quatrième mesure du décrochage, après la lumière, les dépôts et l'activité fusionnée, sans rapport avec elles.
+  - **Sinon :** pas de différence de NO₂ détectable, et on le dira.
+  - M'diq et Martil sont présentées de la même façon.
+- **Limites, dites d'avance :**
+  - le pixel natif est grand. Le NO₂ d'une ville de 77 000 habitants se mêle à celui des environs (Tétouan, Ceuta, la mer) ;
+  - **une seule année avant le choc**, et c'était déjà l'année des quotas de la contrebande (D31) ;
+  - les versions du traitement TROPOMI ont changé en 2021, avec des colonnes plus élevées ensuite. La comparaison aux donneuses retire ce changement s'il touche toutes les communes dans la même proportion ;
+  - le Covid (phase 3) a fait baisser le NO₂ partout ; la phase 3 est donnée à titre descriptif.
+- **Fichiers prévus :** `src/collect/no2_gee.py` → `data/raw/no2/no2_mensuel_communes.csv` ; `src/causal/no2.py` → `reports/tables/no2_*.csv` et `reports/figures/21_no2_tropomi.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

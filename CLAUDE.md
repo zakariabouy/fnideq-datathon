@@ -130,7 +130,7 @@ Tiens à jour `docs/DECISIONS.md` : chaque choix méthodologique, daté et justi
 - **N'invente jamais de données ni de chiffres.** Chaque statistique citée dans le rapport ou les slides doit avoir une source vérifiable. Si une donnée manque, dis-le.
 - Le code doit être reproductible : chemins relatifs, `requirements.txt`, seeds fixées, README qui explique comment tout relancer.
 - Garder la cohérence avec le dossier projet et les réponses de candidature ci-dessous. Si on s'en écarte, le noter dans `DECISIONS.md`.
-- Priorité au livrable qui marche avant le livrable parfait. Les analyses doivent être gelées le **1er décembre**.
+- Priorité au livrable qui marche avant le livrable parfait. Le gel des analyses du 1er décembre est levé (D41) : aucune contrainte de temps, on enchaîne toutes les analyses faisables ; seul le dépôt du 4 décembre est une échéance.
 
 ## 9. État d'avancement et engagements (fiche de mi-parcours du 25/11/2026)
 
@@ -151,7 +151,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 | Contrôle synthétique avec Black Marble ; DiD en secours | 30/11 | Zakariae |
 | Validation avec l'emploi du RGPH ; H4 avec la pauvreté 2014-2024 | 30/11 | Zakariae, Mouad |
 | Cartes des écarts par commune, figures finales | 30/11 | Adam |
-| **Gel des analyses** | **01/12** | Équipe |
+| ~~Gel des analyses~~ (levé, D41) | ~~01/12~~ | Équipe |
 | Tableau de bord Streamlit | 03/12 | Mouad |
 | Rapport, slides, dataset final, dictionnaire, README ; dépôt | 04/12 | Zakariae, équipe |
 | Pitch (finale à la FST Tanger) | 14/12 | Équipe |
@@ -182,7 +182,7 @@ La fiche envoyée aux organisateurs est dans `docs/Evaluation_mi-parcours_Datath
 
 ### Plan d'action complet (28/11/2026)
 
-**Règle d'équipe : on n'écarte aucune tâche faute de temps.** Chaque membre travaille avec Claude Code. Les sources, et la raison de chaque choix, sont dans `docs/SOURCES_DONNEES.md`. Chaque nouvelle analyse a sa décision dans `docs/DECISIONS.md`, écrite et commitée **avant** le calcul quand elle produit un test, comme D15 et D16. Les dates du concours ordonnent le travail : gel des analyses le 1/12, dépôt le 4/12.
+**Règle d'équipe : on n'écarte aucune tâche faute de temps.** Chaque membre travaille avec Claude Code. Les sources, et la raison de chaque choix, sont dans `docs/SOURCES_DONNEES.md`. Chaque nouvelle analyse a sa décision dans `docs/DECISIONS.md`, écrite et commitée **avant** le calcul quand elle produit un test, comme D15 et D16. Les dates du concours ordonnent le travail sans retirer de tâche : le gel du 1/12 est levé (D41), le dépôt est le 4/12.
 
 **1. Inférence causale (Zakariae)** : les lignes sont dans l'ordre logique de travail. Chaque tâche garde son numéro.
 
