@@ -1791,6 +1791,11 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** Dynamic World commence en 2015 et classe mal les petites taches de bâti ; GHS-POP est une population modélisée, pas observée ; les seuils (10 %, 50 habitants) sont fixés sans les avoir essayés.
 - **Fichiers prévus :** `src/collect/viirs_masques_gee.py` → `data/raw/viirs/viirs_masques_communes.csv` ; `src/indicator/choix_masque.py` → `reports/tables/masque_*.csv`.
 
+- **Amendement du 30/11/2026, avant tout résultat :** le calcul du masque de bâti par Dynamic World a échoué trois fois dans Earth Engine. D'abord « Reprojection output too large » (passage direct de 10 m à la grille VIIRS), puis « User memory limit exceeded » après 115 heures-processeur, sur une grille intermédiaire de 100 m (mode annuel de toutes les images de neuf années). Ce chemin est donc infaisable.
+  - **Le masque de bâti utilise la carte annuelle d'Esri** (10 m, classe 7 « bâti », déjà utilisée en D44) : pixel VIIRS dont au moins 10 % de la surface est bâtie au moins une année de 2017 à 2024.
+  - Le passage de 10 m à la grille VIIRS se fait en deux exports (grille intermédiaire de 100 m), avec une seule image par année.
+  - Le reste de la règle ne change pas (masque de population, critères, seuil de 0,05, conséquences). Aucune lumière masquée n'avait été extraite, aucun critère calculé.
+
 ## D44 (30/11/2026, Zakariae, tâche 10 d'Adam) : le bâti annuel d'Esri, contrôle de Dynamic World, règle fixée avant le calcul
 
 - **Pourquoi :** D21 (Dynamic World) et D35 (radar) ne trouvent pas de décrochage du bâti de Fnideq après 2019. Esri publie une autre carte d'occupation du sol, annuelle, faite avec un autre modèle à partir des mêmes images Sentinel-2. Si elle dit la même chose, le constat « la ville ne se vide pas, c'est l'activité qui baisse » ne dépend pas d'un seul produit.
