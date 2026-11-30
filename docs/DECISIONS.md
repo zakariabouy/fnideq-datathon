@@ -1771,6 +1771,26 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - la seule baisse visible de Fnideq va dans le sens attendu pendant la fermeture (−4 %, 4ᵉ sur 21, au plus bas en 2020-2021), sans être significative.
 - **Fichiers :** `src/collect/no2_gee.py` → `data/raw/no2/no2_mensuel_communes.csv` ; `src/causal/no2.py` → `reports/tables/no2_ecarts.csv`, `no2_series.csv` et `reports/figures/21_no2_tropomi.png`.
 
+## D43 (30/11/2026, Zakariae, tâche 32 d'Adam) : choisir le masque des lumières par les données, règle fixée avant le calcul
+
+- **Pourquoi :** D2 ne somme la radiance que sur les pixels « éclairés » au moins une année (composites annuels de la NOAA). Roberts (2021) compare plusieurs masques et garde celui qui suit le mieux l'activité. Un masque de bâti retire aussi l'éclairage des routes, là où Martil et Fnideq sont passés aux LED (D20).
+- **Trois masques**, sur la grille native VIIRS (environ 460 m) :
+  - **D2 (référence) :** pixel éclairé au moins une année de 2014 à 2024 ;
+  - **bâti :** pixel dont au moins 10 % de la surface est classée « bâti » par Dynamic World au moins une année de 2016 à 2024. Le classement d'une année est le classement le plus fréquent de ses images (mode). L'union des années garde les zones bâties après 2019, comme les zones d'activités ;
+  - **population :** pixel qui compte au moins 50 habitants selon GHS-POP (JRC, GHSL P2023A) en 2015 ou en 2020.
+  - Les deux nouveaux masques sont calculés une seule fois et enregistrés dans le projet Earth Engine, sur une zone qui couvre toutes les communes utilisées.
+- **Lumière :** pour chaque masque, la somme mensuelle des radiances positives sur les pixels gardés (comme `sol_masque`, D2), de 2014-01 à 2026-09. Communes : celles de `communes.geojson`, les donneuses de D15 et les donneuses bancaires de D27.
+- **Deux critères, calculés sur les donneuses seulement** (aucune traitée, aucun écart de Fnideq) :
+  - **C1 :** corrélation de Spearman entre Δln(lumière) et Δln(ménages) de 2014 à 2024 (RGPH). Lumière : moyenne annuelle de 2014 et de 2024, comme D10. Donneuses de D4 et de D15 avec des données du HCP ;
+  - **C2 :** corrélation de Spearman entre Δln(lumière) et Δln(dépôts bancaires) de 2014 à 2024 (moyennes annuelles). Donneuses bancaires de D16 et de D27.
+  - **Note** d'un masque = moyenne de ses deux corrélations.
+- **Choix fixé d'avance :** le masque à la meilleure note. S'il ne dépasse celle de D2 que de moins de 0,05, on garde D2, déjà utilisé partout.
+- **Conséquence :**
+  - **D2 gardé :** les données confirment le masque du projet. Rien d'autre ne change.
+  - **Un autre masque gagne :** on construit l'indice avec lui (même chaîne que D7) et on refait le contrôle synthétique de D15 (20 donneuses) en variante. On donne l'écart de Fnideq depuis 2019T4 et en phase 4, et son rang aux deux tests. **D15 reste le résultat de référence** ; la variante dit si le masque change la conclusion.
+- **Limites, dites d'avance :** Dynamic World commence en 2015 et classe mal les petites taches de bâti ; GHS-POP est une population modélisée, pas observée ; les seuils (10 %, 50 habitants) sont fixés sans les avoir essayés.
+- **Fichiers prévus :** `src/collect/viirs_masques_gee.py` → `data/raw/viirs/viirs_masques_communes.csv` ; `src/indicator/choix_masque.py` → `reports/tables/masque_*.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
