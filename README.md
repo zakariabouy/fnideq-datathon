@@ -399,6 +399,15 @@ python -m src.collect.haidara_validation --project fnideq-datathon
 
 Sorties : `reports/tables/haidara_validation.csv` et `data/processed/haidara_contour_propose.geojson`.
 
+**35. L'emploi de Ceuta après la fin des porteurs** (voir `docs/DECISIONS.md`, D53). Aucune autre étape. Le premier script télécharge 13 fichiers du SEPE (127 Mo, lus dans un dossier temporaire puis effacés) et un fichier de la Seguridad Social (2,2 Mo) :
+
+```powershell
+python -m src.collect.espagne_emploi
+python -m src.causal.sebta_emploi
+```
+
+Sorties : `data/raw/espagne/emploi_provinces_mensuel.csv`, `espagne_fichiers.csv` (le brut `ss_afiliados_brut.csv` n'est pas versionné) et `reports/tables/sebta_emploi_ecarts.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

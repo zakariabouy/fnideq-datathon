@@ -2109,6 +2109,18 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** quatre mois en phase 2 ; les travailleurs frontaliers marocains qui perdent leur emploi à Ceuta ne s'inscrivent pas au chômage espagnol ; la phase 4 mêle le Covid et la reprise.
 - **Fichiers prévus :** `src/collect/espagne_emploi.py` → `data/raw/espagne/` ; `src/causal/sebta_emploi.py` → `reports/tables/sebta_emploi_ecarts.csv`.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `6e22804`, poussé sur GitHub avant le calcul).
+
+- **Téléchargement :** 13 fichiers du SEPE (127 Mo, effacés après lecture ; adresses, tailles et empreintes dans `data/raw/espagne/espagne_fichiers.csv`) et le fichier de la Seguridad Social (2,2 Mo, gardé sur le disque mais non versionné : il est publié avec des fins de ligne Windows). 52 provinces, de 2012-01 (affiliés) ou 2014-01 (chômage) à 2026-10. Le fichier 2020 du SEPE n'a que 11 mois.
+- **Phase 2 (test), Ceuta face aux 50 provinces :**
+  - chômage inscrit : **+2,5 %**, 7ᵉ sur 51 dans le sens du choc (p = 0,14) ;
+  - affiliés : **−0,9 %**, 9ᵉ sur 51 (p = 0,18).
+- **Selon la lecture fixée d'avance : pas de décrochage détectable de l'emploi de Ceuta en phase 2.**
+  - Octobre 2019, le mois de la fermeture du passage, marque un à-coup : chômage +6,4 % sur un an, affiliés −1,5 %. Il se résorbe dès décembre.
+  - Comme pour les hôtels (D48), le choc ne se voit pas dans l'emploi de Ceuta : les porteurs étaient marocains et ne figuraient ni parmi les affiliés ni parmi les chômeurs inscrits de Ceuta. Il se voit dans les flux de marchandises (port, D31).
+- **Phase 4 (description) :** depuis juin 2022, par rapport à 2018-2019, les affiliés de Ceuta progressent 4 % de moins que la moyenne des provinces (6ᵉ sur 51) ; le chômage baisse 4 % de moins (19ᵉ). Melilla est dans le même cas (−5 % et +10 %).
+- **Fichiers :** `src/collect/espagne_emploi.py` → `data/raw/espagne/emploi_provinces_mensuel.csv`, `espagne_fichiers.csv` (et `ss_afiliados_brut.csv`, non versionné) ; `src/causal/sebta_emploi.py` → `reports/tables/sebta_emploi_ecarts.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

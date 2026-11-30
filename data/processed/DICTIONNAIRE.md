@@ -1072,3 +1072,44 @@ Un polygone. Produit par `python -m src.collect.haidara_validation --project fni
 ## `reports/tables/haidara_validation.csv` : critères de validation du contour de Haidara
 
 Produit par `python -m src.collect.haidara_validation` (D50). Deux colonnes, `mesure` et `valeur` : surface du contour (ha), distance au village de Haïdra (m), nouveau bâti dans un rayon de 1 km, dans le contour et dans le contour élargi de 50 m (ha), part dans le contour élargi, verdict de chacun des trois critères (vrai ou faux), coordonnées du village (OpenStreetMap).
+
+---
+
+## `data/raw/espagne/emploi_provinces_mensuel.csv` : chômage inscrit et affiliés par province espagnole
+
+Une ligne par province (52, dont Ceuta 51 et Melilla 52) et par mois. Produit par `python -m src.collect.espagne_emploi` (docs/DECISIONS.md, D53).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `code_province` | entier | | Code INE de la province (51 Ceuta, 52 Melilla). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `province_sepe` | texte | | Nom de la province dans les fichiers du SEPE. |
+| `paro_registrado` | entier | personnes | Chômeurs inscrits (somme des communes de la province, SEPE), à partir de 2014-01. |
+| `province_ss` | texte | | Nom de la province dans le fichier de la Seguridad Social. |
+| `afiliados` | réel | personnes | Affiliés moyens du mois, tous régimes, hommes et femmes (Seguridad Social), à partir de 2012-01. |
+
+---
+
+## `data/raw/espagne/espagne_fichiers.csv` : les fichiers espagnols téléchargés
+
+Une ligne par fichier (13 du SEPE, 1 de la Seguridad Social). Produit par `python -m src.collect.espagne_emploi` (D53).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `source` | texte | `SEPE` ou `Seguridad Social`. |
+| `periode` | texte | Année du fichier du SEPE, ou `2012-` pour la Seguridad Social. |
+| `url` | texte | Adresse du fichier. |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du fichier téléchargé. |
+| `garde` | booléen | Vrai si le fichier brut est gardé dans `data/raw/espagne/` (Seguridad Social), faux s'il a été effacé (SEPE). |
+
+---
+
+## `data/raw/espagne/ss_afiliados_brut.csv` : affiliés à la Sécurité sociale espagnole, fichier brut
+
+Non versionné (publié avec des fins de ligne Windows) ; adresse et empreinte dans `espagne_fichiers.csv`. Fichier tel que publié (séparateur point-virgule, encodage Windows-1252). Produit par `python -m src.collect.espagne_emploi` (D53). Colonnes `Periodo` (AAAAMM), `Provincia` (« code. nom »), puis, pour chaque régime (tous régimes, régime général, agricole, employés de maison, indépendants, mer, mines), le total et les effectifs des femmes et des hommes. Seule la colonne « TODOS LOS REGÍMENES Total Sexo » est utilisée.
+
+---
+
+## `reports/tables/sebta_emploi_ecarts.csv` : emploi de Ceuta face aux provinces
+
+Produit par `python -m src.causal.sebta_emploi` (D53). Une ligne par mesure (chômage inscrit, affiliés), phase (2 : test ; 4 : description) et unité (Ceuta, Melilla), avec `valeur_log`, `moyenne_provinces_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_sens_du_choc` (1 = la plus forte hausse du chômage ou la plus forte baisse des affiliés), `n_unites` (51), `p_unilateral`.

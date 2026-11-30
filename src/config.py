@@ -148,6 +148,14 @@ ONP_DIR = DATA_RAW / "onp"                                     # PDF gitignorés
 ONP_FICHIERS_CSV = DATA_RAW / "onp" / "onp_fichiers.csv"      # src.collect.onp
 ONP_PORTS_CSV = DATA_PROCESSED / "onp_ports_annuel.csv"       # src.clean.onp (D49)
 
+# --- Camions sur Sentinel-2 (Fisser et al. 2022 ; tâche 14) -------------------------
+CAMIONS_DIR = DATA_RAW / "camions"                             # exemples d'entraînement des auteurs
+ROUTES_GEOJSON = DATA_PROCESSED / "routes_communes.geojson"   # src.collect.routes_osm (D51)
+CAMIONS_CSV = DATA_RAW / "camions" / "camions_par_image.csv"  # src.collect.camions_gee (D51)
+OSM_HISTORIQUE_CSV = DATA_RAW / "osm" / "osm_historique_communes.csv"  # src.collect.osm_historique (D52)
+ESPAGNE_DIR = DATA_RAW / "espagne"
+ESPAGNE_EMPLOI_CSV = DATA_RAW / "espagne" / "emploi_provinces_mensuel.csv"  # src.collect.espagne_emploi (D53)
+
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.
 DATE_FIN_CONTREBANDE = "2019-10"

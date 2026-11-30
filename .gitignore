@@ -24,6 +24,8 @@ data/raw/bam/pdf/
 data/raw/bam/comptes/
 # ONP : rapports statistiques (adresse et empreinte dans data/raw/onp/onp_fichiers.csv)
 data/raw/onp/*.pdf
+# Seguridad Social : fichier brut publié en CRLF (adresse et empreinte dans data/raw/espagne/espagne_fichiers.csv)
+data/raw/espagne/ss_afiliados_brut.csv
 
 # Puertos del Estado : classeurs mensuels (adresse et empreinte dans data/raw/puertos/puertos_fichiers.csv)
 data/raw/puertos/xlsx/
