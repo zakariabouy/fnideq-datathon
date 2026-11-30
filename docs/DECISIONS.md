@@ -2148,6 +2148,15 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Phase 4 (description) :** depuis juin 2022, par rapport à 2018-2019, les exportations vers Ceuta restent 30 % sous l'évolution des pays de comparaison (9ᵉ sur 70), et celles vers Melilla 32 %. Celles vers le Maroc progressent de 35 % de plus. C'est compatible avec un commerce déclaré qui remplace en partie la contrebande, mais cette comparaison n'est pas un test : elle mêle le Covid, la reprise et la croissance propre du Maroc.
 - **Fichiers :** `src/collect/comext.py` → `data/raw/comext/comext_espagne_partenaires.csv` ; `src/causal/sebta_commerce.py` → `reports/tables/sebta_commerce_ecarts.csv`.
 
+## D55 (30/11/2026, Zakariae, tâche 25 de Mouad) : la richesse relative de Meta, une photo après le choc (descriptif)
+
+- **Pourquoi :** la tâche 25 cite le Relative Wealth Index de Meta. C'est une estimation de la richesse relative des ménages, maille par maille, faite à partir d'images satellite et de données de connectivité, validée sur les enquêtes démographiques et de santé.
+- **Nature :** une description, sans test. Il n'existe qu'une date (vers 2021), après le choc : on ne peut pas mesurer d'évolution.
+- **Données :** Meta (Data for Good), « Relative Wealth Index », fichier du Maroc (`morocco_relative_wealth_index.csv`, 2,1 Mo, data.humdata.org, licence CC BY 4.0), téléchargé le 30/11/2026 avec l'accord de Zakariae. Une ligne par maille d'environ 2,4 km : latitude, longitude, indice (`rwi`, centré sur le pays) et son erreur.
+- **Calcul :** pour chaque commune, la moyenne de l'indice des mailles dont le centre est dans son contour GADM, et le nombre de mailles. Fnideq, M'diq et Martil face aux 20 donneuses de D15, avec leur rang.
+- **Contrôle :** corrélation de Spearman, sur ces 23 communes, entre l'indice moyen et le taux de pauvreté multidimensionnelle de 2024 du HCP (D23). Une corrélation nettement négative dirait que l'indice classe les communes comme le HCP.
+- **Fichiers prévus :** `src/collect/meta_rwi.py` → `data/raw/meta/morocco_relative_wealth_index.csv` ; `src/viz/richesse_rwi.py` → `reports/tables/rwi_communes.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
