@@ -1951,6 +1951,22 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **M'diq :** rien de net, comme en D16.
 - **Fichiers :** `src/collect/bam_comptes.py` → `data/raw/bam/comptes/` (PDF, gitignorés) et `data/raw/bam/bam_comptes_fichiers.csv` ; `src/clean/bam_comptes.py` → `data/processed/bam_comptes_localites.csv` ; `src/causal/depots_residents.py` → `reports/tables/depots_residents_ecarts.csv` et `depots_residents_part_mre.csv`.
 
+## D48 (30/11/2026, Zakariae, tâche 19 de Mouad, partie INE) : l'hôtellerie de Ceuta après la fin des porteurs, règle fixée avant le calcul
+
+- **Pourquoi :** D31 montre le choc côté Sebta par le trafic de camions du port. L'hôtellerie de Ceuta est une deuxième mesure, de l'autre côté de la frontière : si la fin des porteurs a coupé une partie des échanges, Ceuta a pu perdre des clients avant même le Covid.
+- **Données :** INE, Encuesta de Ocupación Hotelera, table 2074 « Viajeros y pernoctaciones por comunidades autónomas y provincias », mensuelle, par l'API JSON de l'INE (`servicios.ine.es/wstempus`), sans téléchargement de fichier. De 2014-01 au dernier mois publié.
+  - Mesure principale : **nuitées** (pernoctaciones), total. Variantes : nuitées des résidents à l'étranger ; voyageurs (viajeros), total.
+- **Comparaison :** les 50 provinces espagnoles. Melilla est mise à part : son propre choc date d'août 2018 (D26) ; on la montre sans la classer.
+- **Statistique principale, phase 2 (après la fin des porteurs, avant le Covid) :** pour chaque unité, g = moyenne, de novembre 2019 à février 2020, de ln(nuitées du mois) − ln(nuitées du même mois un an plus tôt).
+  - Écart de Ceuta = g de Ceuta − moyenne des g des provinces.
+  - **Test par permutation**, unilatéral (moins de nuitées) : rang de Ceuta parmi les 51 unités (Ceuta et les 50 provinces) ; p = rang ÷ 51.
+- **Description, phase 4 (juin 2022 au dernier mois) :** y = ln(nuitées du mois) − ln(nuitées du même mois d'octobre 2018 - septembre 2019), en moyenne, face aux provinces, avec le rang. Le Covid et la reprise ont touché les régions de façon différente : ce n'est pas un test du choc.
+- **Lecture fixée d'avance :**
+  - **Écart de phase 2 de Ceuta négatif, avec p ≤ 0,05 :** l'hôtellerie de Ceuta décroche dès la fin des porteurs, avant le Covid, comme son port (D31). Le choc se voit des deux côtés de la frontière, par deux mesures.
+  - **Sinon :** pas de décrochage détectable de l'hôtellerie de Ceuta en phase 2 ; on le dira.
+- **Limites, dites d'avance :** quatre mois seulement en phase 2 ; les hôtels de Ceuta accueillent surtout des voyageurs venus d'Espagne, que la fin des porteurs touche peu.
+- **Fichiers prévus :** `src/collect/ine_hotels.py` → `data/raw/ine/ine_hotels_mensuel.csv` ; `src/causal/sebta_hotels.py` → `reports/tables/sebta_hotels_*.csv` et une figure.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
