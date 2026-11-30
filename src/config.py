@@ -140,6 +140,7 @@ BAM_COMPTES_PAGE = ("https://www.bkam.ma/Statistiques/Statistiques-sur-le-secteu
 BAM_COMPTES_DIR = DATA_RAW / "bam" / "comptes"                     # PDF, gitignorés (empreintes ci-dessous)
 BAM_COMPTES_FICHIERS_CSV = DATA_RAW / "bam" / "bam_comptes_fichiers.csv"  # src.collect.bam_comptes
 BAM_COMPTES_CSV = DATA_PROCESSED / "bam_comptes_localites.csv"            # src.clean.bam_comptes (D47)
+INE_HOTELS_CSV = DATA_RAW / "ine" / "ine_hotels_mensuel.csv"  # src.collect.ine_hotels (D48)
 
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.

@@ -372,6 +372,15 @@ python -m src.causal.depots_residents
 
 Sorties : `data/raw/bam/bam_comptes_fichiers.csv`, `data/processed/bam_comptes_localites.csv`, `reports/tables/depots_residents_ecarts.csv` et `depots_residents_part_mre.csv`.
 
+**32. L'hôtellerie de Ceuta après la fin des porteurs** (voir `docs/DECISIONS.md`, D48). Aucune autre étape ; une minute (API de l'INE) :
+
+```powershell
+python -m src.collect.ine_hotels
+python -m src.causal.sebta_hotels
+```
+
+Sorties : `data/raw/ine/ine_hotels_mensuel.csv`, `reports/tables/sebta_hotels_ecarts.csv` et `reports/figures/24_sebta_hotels.png`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

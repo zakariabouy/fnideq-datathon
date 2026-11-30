@@ -1967,6 +1967,16 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** quatre mois seulement en phase 2 ; les hôtels de Ceuta accueillent surtout des voyageurs venus d'Espagne, que la fin des porteurs touche peu.
 - **Fichiers prévus :** `src/collect/ine_hotels.py` → `data/raw/ine/ine_hotels_mensuel.csv` ; `src/causal/sebta_hotels.py` → `reports/tables/sebta_hotels_*.csv` et une figure.
 
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `228eb99`, poussé sur GitHub avant le calcul).
+
+- **Données :** 50 provinces, Ceuta et Melilla, 2014-01 à 2026-10 (les derniers mois sont provisoires). Aucune valeur nulle dans les mesures utilisées.
+- **Phase 2 (test) : nuitées de Ceuta −7 % face aux provinces, 4ᵉ sur 51 (p = 0,078).** Voyageurs : −6 %, 4ᵉ (p = 0,078). Nuitées des résidents à l'étranger : −2 %, 23ᵉ (p = 0,45).
+- **Selon la lecture fixée d'avance : pas de décrochage détectable de l'hôtellerie de Ceuta en phase 2.**
+  - Ses nuitées varient de ±20 % d'une année sur l'autre dès 2017 (figure 24) ; le creux de décembre 2019 et janvier 2020 (−13 % et −12 %) reste dans ce bruit.
+  - Le choc de 2019 se voit donc dans le port de Ceuta (D31), pas dans ses hôtels. C'est cohérent avec la limite dite d'avance : les clients des hôtels viennent surtout d'Espagne.
+- **Phase 4 (description, pas un test) :** depuis juin 2022, les nuitées de Ceuta sont 22 % sous leur niveau de 2018-2019, par rapport aux provinces (2ᵉ sur 51) ; celles des résidents à l'étranger 33 % (1ʳᵉ sur 51). Melilla recule aussi (−12 % et −44 %). Les deux enclaves ont moins de visiteurs étrangers depuis la réouverture, mais cette comparaison mêle le Covid et la reprise ; elle ne mesure pas le choc de la contrebande.
+- **Fichiers :** `src/collect/ine_hotels.py` → `data/raw/ine/ine_hotels_mensuel.csv` ; `src/causal/sebta_hotels.py` → `reports/tables/sebta_hotels_ecarts.csv` et `reports/figures/24_sebta_hotels.png`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

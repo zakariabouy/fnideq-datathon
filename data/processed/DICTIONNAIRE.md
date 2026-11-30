@@ -996,3 +996,26 @@ Une ligne par localité et par fin d'année, de 2014 à 2024. Produit par `pytho
 ## `reports/tables/depots_residents_*.csv` : dépôts des résidents et part des MRE
 
 Produits par `python -m src.causal.depots_residents` (D47). `depots_residents_ecarts.csv` : une ligne par mesure (`residents`, `total (variante c)`, `MRE (variante d)`), groupe de donneuses (`D16`, `D27`), période « après » et traitée, avec `ecart_log`, `ecart_pct`, `rang_unilateral`, `n_unites`, `p_unilateral`. `depots_residents_part_mre.csv` : part des MRE dans les dépôts (%), par année, pour les trois traitées et la médiane des donneuses de D16 et de D27.
+
+---
+
+## `data/raw/ine/ine_hotels_mensuel.csv` : hôtellerie mensuelle en Espagne, Ceuta et Melilla (INE)
+
+Une ligne par unité, mesure, résidence et mois, de 2014-01 à 2026-10. Produit par `python -m src.collect.ine_hotels` (docs/DECISIONS.md, D48). Source : INE, Encuesta de Ocupación Hotelera, table 2074, par l'API JSON de l'INE.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `code_serie` | texte | | Code INE de la série. |
+| `niveau` | texte | | `province` (50), `communaute` (17 communautés, Ceuta et Melilla) ou `national`. |
+| `unite` | texte | | Nom de la province, de la communauté ou de la ville autonome. |
+| `mesure` | texte | | `viajeros` (voyageurs) ou `pernoctaciones` (nuitées). |
+| `residence` | texte | | `Total`, `Residentes en España` ou `Residentes en el Extranjero`. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `type_donnee` | texte | | `Definitivo` ou `Provisional`, selon l'INE. |
+| `valeur` | réel | voyageurs ou nuitées | Valeur du mois. |
+
+---
+
+## `reports/tables/sebta_hotels_ecarts.csv` : hôtellerie de Ceuta face aux provinces
+
+Produit par `python -m src.causal.sebta_hotels` (D48). Une ligne par mesure, phase (2 : test ; 4 : description) et unité (Ceuta, Melilla), avec `valeur_log` (glissement annuel moyen en phase 2, écart au même mois de 2018-2019 en phase 4), `moyenne_provinces_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_unilateral`, `n_unites` (51) et `p_unilateral`.
