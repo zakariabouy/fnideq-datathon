@@ -2358,6 +2358,21 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - M'diq : M1 31,2 (13ᵉ), M3 40,1 % (13ᵉ) ; Martil : M3 55,4 % (4ᵉ).
   - **Fichier :** `src/viz/cee_communes.py` → `reports/tables/cee_communes.csv`.
 
+## D64 (01/12/2026, Zakariae, H4) : le chômage de 2024 de Fnideq face aux 20 villes côtières, règle fixée avant de voir les données
+
+- **Pourquoi :** D62 compare Fnideq aux seules municipalités de sa région (12 communes, p minimum 0,083, exploratoire). Le HCP publie le RGPH 2024 de tout le pays par commune, mais pas celui de 2014 hors de la région TTA. On peut donc comparer Fnideq aux 20 villes côtières de D15 sur le **niveau** de 2024, pas sur l'évolution.
+- **Données :** « Indicateurs démographiques et socioéconomiques du Royaume du Maroc selon les résultats du RGPH 2024 » (HCP, fichier Excel national, [page du HCP](https://www.hcp.ma/Indicateurs-demographiques-et-socioeconomiques-du-Royaume-du-Maroc-selon-les-resultats-du-RGPH-2024_a4022.html), `https://www.hcp.ma/file/242671/`, 7,6 Mo), téléchargé le 01/12/2026 avec l'accord de Zakariae. Aucune valeur des villes de comparaison n'a été vue avant cette règle (le fichier n'était pas téléchargé).
+- **Unités :** Fnideq, M'diq et Martil face aux 20 villes de D15. Feuille de l'ensemble (milieu urbain et rural), ensemble des deux sexes, ligne « Commune de … » de chaque municipalité.
+- **Mesures, 15 ans et plus :**
+  - **principale :** taux de chômage (%) ;
+  - **secondaire :** taux d'emploi = actifs occupés ÷ population de 15 ans et plus (%).
+- **Statistique :** rang de chaque traitée parmi elle et les 20 donneuses, dans le sens du choc (chômage le plus haut, emploi le plus bas) ; p = rang ÷ 21. M'diq et Martil sont classées chacune face aux 20 donneuses seulement.
+- **Lecture fixée d'avance :**
+  - **Fnideq 1ʳᵉ sur 21 pour le chômage (p = 0,048) :** en 2024, son chômage est le plus élevé des villes côtières comparables. Avec D62, cela concorde avec un choc sur l'emploi ;
+  - **sinon :** le chômage de Fnideq en 2024 n'est pas exceptionnel parmi les villes côtières.
+  - **Limite, dite d'avance :** un niveau de 2024 peut tenir à des différences anciennes, antérieures au choc. Seule l'évolution (D62, région TTA) parle du choc ; D64 dit si le niveau atteint est hors norme.
+- **Fichiers prévus :** `src/collect/rgph2024_national.py` → `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` ; `src/causal/chomage_2024.py` → `reports/tables/chomage_2024_communes.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
