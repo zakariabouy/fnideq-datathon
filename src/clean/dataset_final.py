@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.config import (DATA_PROCESSED, DW_CSV, DW_ELARGI_CSV, HCP_CSV, HCP_ELARGI_CSV, NO2_CSV,
+from src.config import (DATA_PROCESSED, DW_CSV, DW_ELARGI_CSV, HCP_CSV, HCP_ELARGI_CSV, NO2_CSV, TABLES_DIR,
                         SENTINEL1_CSV, SENTINEL1_ELARGI_CSV)
 
 MENSUEL_CSV = DATA_PROCESSED / "dataset_final_mensuel.csv"
@@ -81,6 +81,11 @@ def main() -> None:
               "var_menages_pct", "mpi_2014", "mpi_2024", "taux_pauvrete_2014", "taux_pauvrete_2024",
               "taux_vulnerabilite_2014", "taux_vulnerabilite_2024"]
     communes = communes.merge(hcp[garder], on="commune", how="left")
+    # Chômage et taux d'emploi de 2024 (D64), chômage de 2014 des municipalités de la région TTA (D62).
+    ch24 = pd.read_csv(TABLES_DIR / "chomage_2024_communes.csv")[["commune", "chomage", "taux_emploi"]]
+    ch24 = ch24.rename(columns={"chomage": "chomage_2024", "taux_emploi": "taux_emploi_2024"})
+    ch14 = pd.read_csv(TABLES_DIR / "emploi_rgph_communes.csv")[["commune", "chomage_2014"]]
+    communes = communes.merge(ch24, on="commune", how="left").merge(ch14, on="commune", how="left")
     ordre = {"traitee": 0, "voisine": 1, "autre_frontaliere": 2, "comparaison": 3}
     communes = communes.sort_values(["role", "commune"], key=lambda s: s.map(ordre) if s.name == "role" else s)
 

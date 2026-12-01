@@ -1189,6 +1189,8 @@ Produit par `python -m src.clean.dataset_final` (D57). 64 communes.
 | `var_population_pct`, `var_menages_pct` | réel | % | Variation de 2014 à 2024. |
 | `mpi_2014`, `mpi_2024` | réel | indice | Indice de pauvreté multidimensionnelle (HCP). |
 | `taux_pauvrete_2014`, `taux_pauvrete_2024`, `taux_vulnerabilite_2014`, `taux_vulnerabilite_2024` | réel | % | Taux de pauvreté et de vulnérabilité multidimensionnelles (HCP, D9, D23). |
+| `chomage_2024`, `taux_emploi_2024` | réel | % | Taux de chômage et taux d'emploi des 15 ans et plus, RGPH 2024 (D64) ; Fnideq, M'diq, Martil et les 20 donneuses de D15. |
+| `chomage_2014` | réel | % | Taux de chômage du RGPH 2014, municipalités de la région TTA seulement (D62). |
 
 ---
 
