@@ -20,10 +20,10 @@ Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'
 
 | Livrable | Où |
 |---|---|
-| Rapport (8 pages) | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
+| Rapport (9 pages) | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
 | Dataset final et dictionnaire | `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois), `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
 | Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app) ; en local : `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
-| Code et étapes | `src/`, et les étapes 1 à 40 ci-dessous, chacune avec ses commandes et ses sorties |
+| Code et étapes | `src/`, et les étapes 1 à 43 ci-dessous, chacune avec ses commandes et ses sorties |
 | Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D64, chaque règle de test publiée avant le calcul |
 | Figures | `reports/figures/`, produites par les scripts de `src/` |
 
