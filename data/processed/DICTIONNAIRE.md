@@ -1278,6 +1278,20 @@ Quatre classeurs Excel du HCP, reçus par courriel (forumdata@hcp.ma) et renomm�
 
 ---
 
+## `data/raw/hcp/reponse_2026-12-01/fichiers.csv` : table d'origine des fichiers du HCP
+
+Produit par `python -m src.collect.hcp_reponse` (D62). Une ligne par fichier reçu.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `fichier` | texte | | Nom du fichier dans le dépôt. |
+| `nom_envoye_par_le_hcp` | texte | | Nom de la pièce jointe envoyée par le HCP. |
+| `recu_le` | texte | `AAAA-MM-JJ` | Date du courriel du HCP. |
+| `taille_octets` | entier | octets | Taille du fichier. |
+| `sha256` | texte | | Empreinte SHA-256 du fichier. |
+
+---
+
 ## `reports/tables/emploi_rgph_communes.csv` et `reports/tables/emploi_rgph_ecarts.csv` : chômage et emploi, RGPH 2014 et 2024 (D62)
 
 Produits par `python -m src.causal.emploi_rgph`. `emploi_rgph_communes.csv` : une ligne par municipalité (3 traitées, 11 de comparaison), avec `chomage_2014`, `chomage_2024` (%), `occupes_2014` (actifs × (1 − chômage)), `occupes_2024` (actifs occupés de 15 ans et plus), `var_chomage_points` et `log_emploi` (ln de 2024 ÷ 2014). `emploi_rgph_ecarts.csv` : par mesure (`chômage (points)`, `emploi (log)`) et par commune, `valeur`, `ecart` à la moyenne de comparaison, `ecart_pct` (emploi), et pour les traitées `rang_sens_du_choc`, `n_unites`, `p_unilateral`.
