@@ -1,0 +1,29 @@
+mesure,commune,type,valeur,moyenne_comparaison,ecart,ecart_pct,rang_sens_du_choc,n_unites,p_unilateral
+chômage (points),Fnideq,traitee,16.3052,2.2091,14.0961,,1.0,12.0,0.0833
+chômage (points),M'diq,traitee,6.1768,2.2091,3.9678,,2.0,12.0,0.1667
+chômage (points),Martil,traitee,9.2281,2.2091,7.019,,1.0,12.0,0.0833
+chômage (points),Al Hoceima,placebo,-2.7366,,-5.4402,,,,
+chômage (points),Bni Bouayach,placebo,5.3147,,3.4162,,,,
+chômage (points),Imzouren,placebo,0.9027,,-1.437,,,,
+chômage (points),Targuist,placebo,1.507,,-0.7723,,,,
+chômage (points),Ajdir,placebo,7.0992,,5.3792,,,,
+chômage (points),Chefchaouen,placebo,3.902,,1.8622,,,,
+chômage (points),Ksar El Kebir,placebo,2.7029,,0.5432,,,,
+chômage (points),Larache,placebo,1.5242,,-0.7533,,,,
+chômage (points),Ouezzane,placebo,2.4581,,0.274,,,,
+chômage (points),Assilah,placebo,2.4324,,0.2457,,,,
+chômage (points),Gueznaia,placebo,-0.8069,,-3.3176,,,,
+emploi (log),Fnideq,traitee,-0.3804,0.026,-0.4064,-33.3941,1.0,12.0,0.0833
+emploi (log),M'diq,traitee,-0.0368,0.026,-0.0628,-6.0861,10.0,12.0,0.8333
+emploi (log),Martil,traitee,0.2155,0.026,0.1896,20.8711,11.0,12.0,0.9167
+emploi (log),Al Hoceima,placebo,-0.2097,,-0.2592,-22.8365,,,
+emploi (log),Bni Bouayach,placebo,-0.0669,,-0.1022,-9.7144,,,
+emploi (log),Imzouren,placebo,-0.1172,,-0.1575,-14.5685,,,
+emploi (log),Targuist,placebo,-0.0569,,-0.0912,-8.7132,,,
+emploi (log),Ajdir,placebo,-0.1053,,-0.1444,-13.4447,,,
+emploi (log),Chefchaouen,placebo,0.0255,,-0.0005,-0.0492,,,
+emploi (log),Ksar El Kebir,placebo,-0.1577,,-0.202,-18.2898,,,
+emploi (log),Larache,placebo,-0.0634,,-0.0983,-9.3656,,,
+emploi (log),Ouezzane,placebo,-0.1456,,-0.1888,-17.2028,,,
+emploi (log),Assilah,placebo,-0.0415,,-0.0743,-7.1561,,,
+emploi (log),Gueznaia,placebo,1.2244,,1.3183,273.7011,,,

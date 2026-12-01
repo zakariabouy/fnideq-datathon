@@ -2309,6 +2309,55 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Lancement :** `cd presentation`, puis `python -m http.server 8766`, puis ouvrir `http://127.0.0.1:8766/index.html` (un serveur local est nécessaire, car le navigateur bloque la lecture de fichiers JSON ouverts directement depuis le disque). Vidéo de secours : `presentation/blender/pitch_plan_sequence.mp4` (D60).
 - **Limite :** le contour de Haidara reste non validé (D13, D50) et il est affiché en pointillé.
 
+## D62 (01/12/2026, Zakariae, H4) : chômage et emploi du RGPH 2014 et 2024 par commune, règle écrite avant le calcul, exploratoire
+
+- **Données :** fichiers envoyés par le HCP (forumdata@hcp.ma) le 01/12/2026 en réponse à notre demande du 30/11, téléchargés avec l'accord de Zakariae : « Résultats du RGPH 2014 TTA.xlsx » (feuille `Ensemble`) et « Indicateurs démographiques et socioéconomiques de la région TTA selon le RGPH 2024.xlsx » (feuille `Population`). Une ligne par collectivité de la région Tanger-Tétouan-Al Hoceima seulement.
+- **Pourquoi exploratoire :** en ouvrant les fichiers pour repérer les colonnes, nous avons vu les taux de chômage de 2014 et de 2024 de plusieurs communes, dont Fnideq (18,2 % puis 34,5 %). La règle ci-dessous est écrite avant tout calcul d'écart ou de rang, mais pas à l'aveugle. Elle reprend les exclusions de D15 pour ne pas choisir les comparaisons.
+- **Unités :** les municipalités de la région présentes aux deux recensements. Traitées : Fnideq, M'diq et Martil. Comparaison : toutes les autres municipalités, **sauf** celles de la province de Tétouan (Tétouan, Oued Laou : zone du choc, comme D4 et D15) et Tanger (commune à arrondissements, au-dessus du plafond de taille de D15). Elles sont 11 : Al Hoceima, Bni Bouayach, Imzouren, Targuist, Ajdir, Chefchaouen, Ksar El Kebir, Larache, Ouezzane, Assilah, Gueznaia.
+- **Mesures :**
+  - **chômage :** taux de chômage, ensemble des deux sexes (2014 : « Taux de chômage » ; 2024 : « Taux de chômage (%) », 15 ans et plus) ;
+  - **emploi :** actifs occupés (2014 : population active × (1 − taux de chômage) ; 2024 : « Population active occupée de 15 ans et plus »).
+  - Les définitions changent entre les deux recensements (âge minimal, taux net d'activité en 2014). Elles sont les mêmes pour toutes les communes d'une année : on compare donc chaque commune à la moyenne des communes de comparaison, la même année.
+- **Statistiques :**
+  - **chômage :** écart d'une commune = (son taux 2024 − son taux 2014) − la même variation en moyenne chez les 11 communes de comparaison, en points ;
+  - **emploi :** écart = ln(actifs occupés 2024 ÷ 2014) − la moyenne de ce logarithme chez les communes de comparaison.
+  - **Test par permutation**, unilatéral dans le sens du choc (plus de chômage, moins d'emploi) : chaque commune de comparaison traitée à tort face aux 10 autres ; p = rang ÷ 12 (minimum 0,083).
+- **Lecture fixée d'avance :** Fnideq au rang 1 sur 12 pour le chômage → le choc se voit dans le marché du travail de la ville (H4), avec la réserve d'un test exploratoire et d'un p minimum de 0,083 ; sinon, H4 reste non tranchée par le chômage.
+- **Fichiers prévus :** `src/collect/hcp_reponse.py` → `data/raw/hcp/reponse_2026-12-01/` ; `src/causal/emploi_rgph.py` → `reports/tables/emploi_rgph_communes.csv` et `emploi_rgph_ecarts.csv`.
+
+- **Résultats** (calcul du 01/12/2026).
+  - **Chômage :** Fnideq passe de 18,2 % en 2014 à **34,5 % en 2024**, soit +16,3 points, contre +2,2 points en moyenne chez les 11 municipalités de comparaison. **Écart : +14,1 points, 1ʳᵉ sur 12 (p = 0,083, le minimum possible).** Martil +9,2 points (écart +7,0, 1ʳᵉ ex aequo, p = 0,083) ; M'diq +6,2 points (écart +4,0, 2ᵉ, p = 0,17).
+  - **Emploi :** les actifs occupés de Fnideq passent d'environ 23 500 à 16 061, soit **−33 % face à la comparaison, 1ʳᵉ sur 12 (p = 0,083).** M'diq −6 % (10ᵉ) ; Martil +21 % (11ᵉ), portée par sa croissance démographique (+49 % d'habitants).
+  - **Lecture fixée d'avance :** Fnideq est au rang 1 pour le chômage : **le choc se voit dans le marché du travail de la ville (H4)**, ce que la pauvreté multidimensionnelle ne montrait pas (D23). Réserves : test exploratoire (règle écrite après avoir vu des niveaux) ; 12 communes seulement, toutes de la région ; définitions de 2014 et 2024 différentes, mais communes à toutes les communes d'une même année. En 2024, le chômage de Fnideq est le plus élevé des municipalités de la région de plus de 15 000 habitants.
+  - **Fichiers :** `src/collect/hcp_reponse.py` → `data/raw/hcp/reponse_2026-12-01/fichiers.csv` ; `src/causal/emploi_rgph.py` → `reports/tables/emploi_rgph_communes.csv` et `emploi_rgph_ecarts.csv`.
+
+## D63 (01/12/2026, Zakariae, H3) : les établissements économiques de 2023 (CEE), une photo après le choc, règle fixée avant de voir les communes de comparaison
+
+- **Données :** « CEE2023_emploi permanent_LUP_Lucratif_par_commune.xlsx », cartographie des établissements économiques 2023/2024 du HCP, toutes les communes du pays, envoyée le 01/12/2026. Établissements géoréférencés, établissements à but lucratif (hors agriculture), leurs emplois permanents, leur répartition par secteur et par date de création. Seule la ligne de Fnideq et celle de Martil ont été vues avant cette règle.
+- **Nature :** une photo de 2023, après le choc ; on ne mesure pas d'évolution, sauf par la date de création des établissements.
+- **Unités :** Fnideq, M'diq et Martil face aux 20 donneuses de D15 (toutes au CEE, toutes au RGPH 2024 de leur région).
+- **Mesures, rapportées à la population légale du RGPH 2024 de la commune :**
+  - **M1 :** établissements à but lucratif pour 1 000 habitants ;
+  - **M2 :** emplois permanents de ces établissements pour 1 000 habitants ;
+  - **M3 :** part des établissements à but lucratif créés en 2020 ou après (dynamisme récent ; un établissement fermé n'est plus compté, ce qui favorise les créations récentes partout de la même façon) ;
+  - **M4 :** part du commerce parmi ces établissements (la contrebande alimentait surtout le commerce).
+- **Statistique :** rang de Fnideq parmi les 23 communes pour chaque mesure, sans p-valeur (une seule date). La population légale 2024 des donneuses hors de la région TTA vient du fichier RGPH 2024 national déjà utilisé en D23 (`data/processed/hcp_communes_elargi.csv`).
+- **Lecture fixée d'avance :** M3 de Fnideq au-dessus de la médiane des donneuses → des créations récentes, signe d'une reconversion en cours (H3) ; au-dessous → pas de rebond des créations. M1 et M2 décrivent le tissu économique d'après le choc, sans conclusion causale.
+- **Fichiers prévus :** `src/viz/cee_communes.py` → `reports/tables/cee_communes.csv`.
+
+- **Résultats** (calcul du 01/12/2026), 23 communes, toutes trouvées au CEE comme municipalités.
+
+  | Mesure | Fnideq | Rang sur 23 | Médiane des donneuses |
+  |---|---|---|---|
+  | M1 : établissements à but lucratif pour 1 000 habitants | 46,7 | 4ᵉ | 30,8 |
+  | M2 : emplois permanents pour 1 000 habitants | 78,4 | 16ᵉ | 129,4 |
+  | M3 : part des établissements créés en 2020 ou après | 41,4 % | 12ᵉ | 41,4 % |
+  | M4 : part du commerce | 64,5 % | 1ʳᵉ | 49,1 % |
+
+  - **Lecture fixée d'avance :** M3 de Fnideq est exactement à la médiane des donneuses : **pas de rebond des créations d'établissements depuis 2020**, ni de retard. Fnideq garde un tissu de petits établissements, d'abord commerciaux (la plus forte part des 23 communes), qui emploient peu (78 emplois permanents pour 1 000 habitants, contre 129 pour la donneuse médiane).
+  - M'diq : M1 31,2 (13ᵉ), M3 40,1 % (13ᵉ) ; Martil : M3 55,4 % (4ᵉ).
+  - **Fichier :** `src/viz/cee_communes.py` → `reports/tables/cee_communes.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

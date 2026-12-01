@@ -24,6 +24,7 @@ INDICE_CSV = DATA_PROCESSED / "indice_mensuel.csv"     # src.indicator.indice
 HCP_DIR = DATA_RAW / "hcp"                             # fichiers Excel du HCP (SOURCE.md)
 CORRESPONDANCE_HCP_CSV = CONFIG_DIR / "correspondance_hcp.csv"
 HCP_CSV = DATA_PROCESSED / "hcp_communes.csv"          # src.collect.hcp
+HCP_REPONSE_DIR = DATA_RAW / "hcp" / "reponse_2026-12-01"  # fichiers envoyés par le HCP le 01/12/2026 (D62, D63)
 
 # Donneuses élargies (docs/DECISIONS.md, D15) : jeu séparé, les fichiers de base ne changent pas.
 CORRESPONDANCE_LITTORAL_CSV = CONFIG_DIR / "correspondance_hcp_littoral.csv"
