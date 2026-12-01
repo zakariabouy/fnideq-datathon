@@ -484,6 +484,15 @@ python -m src.viz.cee_communes
 
 Sorties : `reports/tables/emploi_rgph_*.csv` et `reports/tables/cee_communes.csv`.
 
+**42. Le chômage de 2024 face aux villes côtières** (voir `docs/DECISIONS.md`, D64). Le premier script télécharge le RGPH 2024 de tout le pays depuis le site du HCP (7,6 Mo) :
+
+```powershell
+python -m src.collect.rgph2024_national
+python -m src.causal.chomage_2024
+```
+
+Sortie : `reports/tables/chomage_2024_communes.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

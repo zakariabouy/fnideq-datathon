@@ -1301,3 +1301,15 @@ Produits par `python -m src.causal.emploi_rgph`. `emploi_rgph_communes.csv` : un
 ## `reports/tables/cee_communes.csv` : établissements économiques de 2023 par commune (D63)
 
 Produit par `python -m src.viz.cee_communes`. Une ligne par commune (Fnideq, M'diq, Martil, 20 donneuses de D15) : `nom_cee`, `population_2024`, `etablissements` (à but lucratif, hors agriculture), `emplois` (permanents), `commerce`, `crees_2020_et_plus`, `etab_dates_renseignees`, puis `m1_etab_pour_1000_hab`, `m2_emplois_pour_1000_hab`, `m3_part_creees_2020_pct`, `m4_part_commerce_pct` et leurs rangs `rang_m1` à `rang_m4` (1 = la plus forte valeur).
+
+---
+
+## `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` : RGPH 2024, toutes les collectivités du pays
+
+Classeur Excel du HCP, téléchargé tel quel par `python -m src.collect.rgph2024_national` (D64). Même mise en page que le fichier régional de `data/raw/hcp/reponse_2026-12-01/` : une ligne par collectivité (région, province, commune, arrondissement), avec en colonnes la population, l'âge, l'éducation, l'activité et le logement, par sexe et par milieu. Les colonnes lues sont indiquées dans `src/causal/chomage_2024.py`.
+
+---
+
+## `reports/tables/chomage_2024_communes.csv` : chômage et emploi de 2024, Fnideq, M'diq, Martil et les 20 donneuses de D15 (D64)
+
+Produit par `python -m src.causal.chomage_2024`. Une ligne par commune : `commune`, `code` (géographique 2024), `nom` (libellé du HCP), `pop_legale`, `pop_15` (15 ans et plus), `taux_activite`, `chomage` (%), `occupes` (actifs occupés de 15 ans et plus), `taux_emploi` (occupés ÷ 15 ans et plus, %), `statut`, puis `rang_chomage`, `p_chomage`, `rang_taux_emploi`, `p_taux_emploi` (rang face aux 20 donneuses dans le sens du choc ; p = rang ÷ 21).

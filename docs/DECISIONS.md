@@ -2373,6 +2373,12 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Limite, dite d'avance :** un niveau de 2024 peut tenir à des différences anciennes, antérieures au choc. Seule l'évolution (D62, région TTA) parle du choc ; D64 dit si le niveau atteint est hors norme.
 - **Fichiers prévus :** `src/collect/rgph2024_national.py` → `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` ; `src/causal/chomage_2024.py` → `reports/tables/chomage_2024_communes.csv`.
 
+- **Résultats** (calcul du 01/12/2026), 23 communes toutes trouvées par leur code géographique 2024.
+  - **Chômage : Fnideq 34,5 %, 1ʳᵉ sur 21 (p = 0,048).** La donneuse la plus touchée, Azemmour, est à 25,8 % ; la médiane des donneuses à 17,6 %. M'diq (25,6 %) et Martil (25,4 %) sont 2ᵉˢ sur 21 (p = 0,095).
+  - **Taux d'emploi : Fnideq 29,5 % des 15 ans et plus, le plus bas des 21 (p = 0,048)** ; médiane des donneuses 37,3 %. M'diq 2ᵉ (32,3 %), Martil 5ᵉ (35,1 %).
+  - **Lecture fixée d'avance :** en 2024, le chômage de Fnideq est le plus élevé des villes côtières comparables, et de loin. Avec D62 (+16 points depuis 2014, 1ʳᵉ sur 12 dans la région), le choc sur l'emploi est établi. Un niveau seul ne date pas le choc : c'est D62 qui montre que l'écart s'est creusé depuis 2014.
+  - **Fichiers :** `src/collect/rgph2024_national.py` → `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` ; `src/causal/chomage_2024.py` → `reports/tables/chomage_2024_communes.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
