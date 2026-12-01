@@ -503,8 +503,23 @@ def page_sources() -> None:
                                   decimal=",", thousands=" "))
         st.caption("Pour les villes côtières, chaque colonne est la médiane des 20 villes de D15, calculée séparément. "
                    "La pauvreté multidimensionnelle de Fnideq baisse presque comme ailleurs ; sa population stagne "
-                   "(D23). L'emploi par commune du RGPH 2024 n'est pas encore disponible.")
-        source("HCP, RGPH 2014 et 2024, cartographie de la pauvreté multidimensionnelle.")
+                   "(D23).")
+        st.subheader("Chômage et emploi, municipalités de la région")
+        e = lire(str(TABLES_DIR / "emploi_rgph_communes.csv")).set_index("commune")
+        e = e.sort_values("var_chomage_points", ascending=False)
+        vue = pd.DataFrame({"Chômage 2014 (%)": e["chomage_2014"], "Chômage 2024 (%)": e["chomage_2024"],
+                            "Variation (points)": e["var_chomage_points"],
+                            "Actifs occupés, variation (%)": 100 * (np.exp(e["log_emploi"]) - 1)}).rename_axis(None)
+        st.table(vue.style.format({"Chômage 2014 (%)": "{:.1f}", "Chômage 2024 (%)": "{:.1f}",
+                                   "Variation (points)": "{:+.1f}", "Actifs occupés, variation (%)": "{:+.0f}"},
+                                  decimal=","))
+        r = lire(str(TABLES_DIR / "emploi_rgph_ecarts.csv"))
+        r = r[(r["commune"] == "Fnideq") & (r["mesure"] == "chômage (points)")].iloc[0]
+        st.caption(f"Le chômage de Fnideq monte de {fr(e.loc['Fnideq', 'var_chomage_points'], 1, False)} points, "
+                   f"{fr(r['ecart'], 1, False)} de plus que la moyenne des 11 autres municipalités de la région hors Tétouan : "
+                   f"rang {int(r['rang_sens_du_choc'])} sur {int(r['n_unites'])} (p = {fr(r['p_unilateral'], 3, False)}). "
+                   "Test exploratoire ; définitions de 2014 et 2024 différentes, mais communes à toutes les villes (D62).")
+        source("HCP, RGPH 2014 et 2024 (fichiers transmis le 01/12/2026), cartographie de la pauvreté multidimensionnelle.")
 
 
 def page_cartes() -> None:
