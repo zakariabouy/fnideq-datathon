@@ -65,8 +65,10 @@ def main() -> None:
     session = requests.Session()
     session.headers["User-Agent"] = "datathon-fnideq/1.0 (recherche)"
     lignes = []
-    for mesure in MESURES:
-        for date in DATES:
+    # Les deux dates de la présentation (janvier 2019, juillet 2026) d'abord, puis les autres années.
+    ordre = ["2019-01-01", "2026-07-01"] + [d for d in DATES if d not in ("2019-01-01", "2026-07-01")]
+    for date in ordre:
+        for mesure in MESURES:
             for commune, geom in zip(communes["commune"], communes.geometry):
                 cache = CACHE / f"{mesure}_{date}_{commune.replace(chr(39), '')}.txt"
                 if not cache.exists():

@@ -7,11 +7,25 @@ Six ans après la fin de la contrebande avec Sebta (octobre 2019), l'économie d
 **Méthode :**
 - un indicateur d'activité mensuel par commune, construit à partir des lumières nocturnes VIIRS (2014-2026) ;
 - sa validation avec le RGPH 2014/2024 du HCP ;
-- un contrôle synthétique, avec tests placebo, pour séparer l'effet de la fin de la contrebande de celui du Covid.
+- un contrôle synthétique, avec tests placebo, pour séparer l'effet de la fin de la contrebande de celui du Covid ;
+- des contrôles par d'autres sources : dépôts de Bank Al-Maghrib, radar et bâti, présence (Ookla), camions sur les routes, port, commerce et emploi de Ceuta.
 
 Équipe : Zakariae Bouyaknifen (INSEA), Adam Daoudi, Mouad Aoussar.
 
-**Le dataset final** (livrable du concours) : `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois) et `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md).
+## Le résultat en une phrase
+
+Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'elle aurait suivie sans le choc, et aucune des 20 villes côtières comparables ne fait pire (1ʳᵉ sur 21, p = 0,048). La rupture date du 26 octobre 2019 ; en activité, l'écart vaut de 16 % à 35 % depuis la réouverture de 2022. Les habitants sont restés : c'est l'activité qui a baissé, et la zone d'activités n'a pas refermé l'écart.
+
+## Livrables
+
+| Livrable | Où |
+|---|---|
+| Rapport (8 pages) | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
+| Dataset final et dictionnaire | `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois), `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
+| Tableau de bord | `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
+| Code et étapes | `src/`, et les étapes 1 à 40 ci-dessous, chacune avec ses commandes et ses sorties |
+| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D57, chaque règle de test publiée avant le calcul |
+| Figures | `reports/figures/`, produites par les scripts de `src/` |
 
 **Nouveau sur le projet ?** Commence par [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) : le problème, la méthode, les données, les outils et les limites, expliqués simplement.
 
@@ -480,11 +494,21 @@ Il s'ouvre sur http://localhost:8501. Sept pages :
 - **Lumière mois par mois** : l'indice de D7, commune par commune ;
 - **Fnideq face à sa jumelle** : le contrôle synthétique et ses placebos, pour chaque variante (lumières, NASA, avant les LED, activité fusionnée, dépôts) ;
 - **Suivi en temps quasi réel** : l'indice d'activité du filtre de Kalman, mois par mois ;
-- **Les autres sources** : dépôts, port de Ceuta, zones au radar, présence Ookla, RGPH ;
+- **Les autres sources** : dépôts (dont les résidents sans les MRE), Ceuta (port, hôtels, emploi, exportations), zones au radar et chantiers, présence Ookla, NO₂, pêche, attention, camions, RGPH ;
 - **Cartes** : les écarts par commune et pixel par pixel ;
-- **Méthode et limites** : toutes les variantes et les limites.
+- **Méthode et limites** : toutes les variantes, les limites et le téléchargement du dataset final.
 
 Pour le mettre à jour, relancer les étapes concernées : le tableau de bord lit les nouveaux fichiers au prochain chargement.
+
+**Mettre en ligne (Streamlit Community Cloud, gratuit).** Le tableau de bord n'a besoin que de `app/requirements.txt` (Streamlit, Altair, pandas, NumPy) : ni Earth Engine, ni geopandas, ni secret. Testé le 01/12/2026 dans un clone neuf du dépôt, avec ces seules dépendances : les sept pages s'affichent sans erreur.
+
+1. Aller sur [share.streamlit.io](https://share.streamlit.io) et se connecter avec le compte GitHub qui possède le dépôt.
+2. *Create app* → *Deploy a public app from GitHub*.
+3. Dépôt `zakariabouy/fnideq-datathon`, branche `main`, fichier principal `app/tableau_de_bord.py`. Choisir l'adresse, par exemple `fnideq-datathon.streamlit.app`.
+4. *Advanced settings* : Python 3.13. Aucun secret à ajouter.
+5. *Deploy*. Chaque fusion dans `main` met l'application à jour.
+
+Les sources des sections Lumières, Ookla et Bank Al-Maghrib restent soumises à leur licence (voir « Sources ») ; l'application n'affiche que des agrégats par commune.
 
 ## Sources
 
