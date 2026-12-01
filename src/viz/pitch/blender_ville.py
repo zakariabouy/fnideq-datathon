@@ -43,7 +43,7 @@ BLEU_FROID = (0.45, 0.7, 1.0, 1)
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 NUIT = "--nuit" in args
 # Éléments illustratifs (bâti complété, édicules de toit, parapets, teintes au hasard) : désactivés
-# par défaut depuis D41, car ils ne viennent d'aucune mesure.
+# par défaut depuis D59, car ils ne viennent d'aucune mesure.
 ILLUSTRATIF = "--illustratif" in args
 AMBIANCE = "nuit" if NUIT else "jour"
 

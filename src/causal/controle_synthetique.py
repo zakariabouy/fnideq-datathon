@@ -79,6 +79,8 @@ from src.config import (
     INDICE_BM_GEE_BRUT_CSV,
     INDICE_BM_GEE_CSV,
     INDICE_BM_GEE_ELARGI_CSV,
+    INDICE_POP_CSV,
+    INDICE_POP_ELARGI_CSV,
     INDICE_CSV,
     INDICE_ELARGI_CSV,
     INDICE_KALMAN_CSV,
@@ -102,6 +104,7 @@ INDICATEURS = {
     "bm_gee_brut": (INDICE_BM_GEE_BRUT_CSV, "indice"),
     "bm_gee": (INDICE_BM_GEE_CSV, "indice"),
     "bm_gee_elargi": (INDICE_BM_GEE_ELARGI_CSV, "indice"),
+    "pop_elargi": (INDICE_POP_ELARGI_CSV, "indice"),  # D43 : masque de population, donneuses de D15
 }
 SOURCE_BM_GEE = ("Indice trimestriel corrigé de la saisonnalité. Source : NASA Black Marble VNP46A2 "
                  "quotidien, composite mensuel (Earth Engine), GADM 4.1 ; calculs de l'équipe (pysyncon).")
@@ -128,6 +131,9 @@ TEXTES = {
                "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
     "bm_gee_elargi": {"titre": "Black Marble masqué, donneuses de D15 : Fnideq face à sa « jumelle »",
                       "axe": "Indice (100 = 2014-2018)", "source": SOURCE_BM_GEE},
+    "pop_elargi": {"titre": "Lumière sous le masque de population, donneuses de D15 : Fnideq face à sa « jumelle »",
+                   "axe": "Indice (100 = 2014-2018)",
+                   "source": "Indice trimestriel corrigé de la saisonnalité. Source : NOAA VIIRS (VCMSLCFG), pixels d'au moins 50 habitants (JRC GHS-POP 2015 ou 2020), GADM 4.1 ; calculs de l'équipe (pysyncon, D43)."},
     "kalman_elargi": {"titre": "Activité filtrée (Kalman), donneuses de tout le pays : Fnideq face à sa « jumelle »",
                       "axe": "Indice d'activité filtré\n(100 = niveau 2014-2018)",
                       "source": "Indice trimestriel de l'activité filtrée (lumières NOAA et dépôts Bank "
@@ -407,6 +413,8 @@ def main() -> None:
                            else charger_trimestriel(mois_exclus=mois_exclus))
     elif args.indicateur == "bm_gee_elargi":
         trim, donneuses = charger_elargi(mois_exclus, INDICE_BM_GEE_CSV, INDICE_BM_GEE_ELARGI_CSV)
+    elif args.indicateur == "pop_elargi":
+        trim, donneuses = charger_elargi(mois_exclus, INDICE_POP_CSV, INDICE_POP_ELARGI_CSV)
     else:
         chemin, colonne = INDICATEURS[args.indicateur]
         trim, donneuses = charger_trimestriel(chemin, statut="donneuse", colonne=colonne,

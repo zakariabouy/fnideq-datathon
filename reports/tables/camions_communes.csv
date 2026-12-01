@@ -1,0 +1,64 @@
+commune,images,camions_total,camions_10km,periode,longueur_km,statut
+Ain Attig,108,738,1.5201,avant,44.952,donneuse_d15
+Ain Harrouda,105,749,1.127,avant,63.294,donneuse_d15
+Al Hoceima,114,13,0.1151,avant,9.907,donneuse_d15
+Assilah,117,505,1.3597,avant,31.743,donneuse_d15
+Bouznika,105,750,1.0481,avant,68.151,donneuse_d15
+Dar Bouazza,113,291,0.2571,avant,100.169,donneuse_d15
+El Jadida,213,338,0.6603,avant,24.032,donneuse_d15
+El Mansouria,106,761,1.844,avant,38.934,donneuse_d15
+El Ouatia,85,1,0.005,avant,23.523,donneuse_d15
+Essaouira,130,98,0.5638,avant,13.37,donneuse_d15
+Fnideq,146,558,0.9034,avant,42.305,traitee
+Gueznaia,109,778,0.8262,avant,86.387,donneuse_d15
+Harhoura,106,747,2.2543,avant,31.261,donneuse_d15
+Larache,122,236,1.5401,avant,12.56,donneuse_d15
+Lqliaa,244,568,1.4989,avant,15.53,donneuse_d15
+M'diq,164,686,0.6737,avant,62.087,traitee
+Martil,176,832,1.2911,avant,36.613,traitee
+Sidi Bouknadel,124,1181,1.6093,avant,59.184,donneuse_d15
+Sidi Ifni,93,2,0.0403,avant,5.332,donneuse_d15
+Sidi Rahal Chatai,122,162,0.6163,avant,21.545,donneuse_d15
+Skhirate,104,733,1.2811,avant,55.017,donneuse_d15
+Ain Attig,212,1826,1.9161,reference : juin 2022 - octobre 2026,44.952,donneuse_d15
+Ain Harrouda,216,1842,1.3473,reference : juin 2022 - octobre 2026,63.294,donneuse_d15
+Al Hoceima,239,56,0.2365,reference : juin 2022 - octobre 2026,9.907,donneuse_d15
+Assilah,225,1404,1.9658,reference : juin 2022 - octobre 2026,31.743,donneuse_d15
+Bouznika,215,1954,1.3336,reference : juin 2022 - octobre 2026,68.151,donneuse_d15
+Dar Bouazza,238,308,0.1292,reference : juin 2022 - octobre 2026,100.169,donneuse_d15
+El Jadida,378,542,0.5966,reference : juin 2022 - octobre 2026,24.032,donneuse_d15
+El Mansouria,225,2010,2.2945,reference : juin 2022 - octobre 2026,38.934,donneuse_d15
+El Ouatia,188,12,0.0271,reference : juin 2022 - octobre 2026,23.523,donneuse_d15
+Essaouira,245,192,0.5861,reference : juin 2022 - octobre 2026,13.37,donneuse_d15
+Fnideq,320,1232,0.9101,reference : juin 2022 - octobre 2026,42.305,traitee
+Gueznaia,201,1918,1.1046,reference : juin 2022 - octobre 2026,86.387,donneuse_d15
+Harhoura,204,1804,2.8288,reference : juin 2022 - octobre 2026,31.261,donneuse_d15
+Larache,238,349,1.1675,reference : juin 2022 - octobre 2026,12.56,donneuse_d15
+Lqliaa,419,1039,1.5967,reference : juin 2022 - octobre 2026,15.53,donneuse_d15
+M'diq,309,1324,0.6901,reference : juin 2022 - octobre 2026,62.087,traitee
+Martil,336,1496,1.2161,reference : juin 2022 - octobre 2026,36.613,traitee
+Sidi Bouknadel,223,2047,1.551,reference : juin 2022 - octobre 2026,59.184,donneuse_d15
+Sidi Ifni,205,3,0.0274,reference : juin 2022 - octobre 2026,5.332,donneuse_d15
+Sidi Rahal Chatai,235,288,0.5688,reference : juin 2022 - octobre 2026,21.545,donneuse_d15
+Skhirate,217,1893,1.5856,reference : juin 2022 - octobre 2026,55.017,donneuse_d15
+Ain Attig,14,94,1.4937,variante : novembre 2019 - fevrier 2020,44.952,donneuse_d15
+Ain Harrouda,16,105,1.0368,variante : novembre 2019 - fevrier 2020,63.294,donneuse_d15
+Al Hoceima,11,3,0.2753,variante : novembre 2019 - fevrier 2020,9.907,donneuse_d15
+Assilah,17,81,1.501,variante : novembre 2019 - fevrier 2020,31.743,donneuse_d15
+Bouznika,15,111,1.0858,variante : novembre 2019 - fevrier 2020,68.151,donneuse_d15
+Dar Bouazza,15,75,0.4992,variante : novembre 2019 - fevrier 2020,100.169,donneuse_d15
+El Jadida,27,56,0.863,variante : novembre 2019 - fevrier 2020,24.032,donneuse_d15
+El Mansouria,17,116,1.7526,variante : novembre 2019 - fevrier 2020,38.934,donneuse_d15
+El Ouatia,12,0,0.0,variante : novembre 2019 - fevrier 2020,23.523,donneuse_d15
+Essaouira,16,6,0.2805,variante : novembre 2019 - fevrier 2020,13.37,donneuse_d15
+Fnideq,18,101,1.3263,variante : novembre 2019 - fevrier 2020,42.305,traitee
+Gueznaia,15,107,0.8257,variante : novembre 2019 - fevrier 2020,86.387,donneuse_d15
+Harhoura,16,109,2.1792,variante : novembre 2019 - fevrier 2020,31.261,donneuse_d15
+Larache,14,28,1.5924,variante : novembre 2019 - fevrier 2020,12.56,donneuse_d15
+Lqliaa,39,104,1.7171,variante : novembre 2019 - fevrier 2020,15.53,donneuse_d15
+M'diq,15,75,0.8053,variante : novembre 2019 - fevrier 2020,62.087,traitee
+Martil,19,99,1.4231,variante : novembre 2019 - fevrier 2020,36.613,traitee
+Sidi Bouknadel,17,134,1.3318,variante : novembre 2019 - fevrier 2020,59.184,donneuse_d15
+Sidi Ifni,18,0,0.0,variante : novembre 2019 - fevrier 2020,5.332,donneuse_d15
+Sidi Rahal Chatai,16,36,1.0443,variante : novembre 2019 - fevrier 2020,21.545,donneuse_d15
+Skhirate,13,91,1.2723,variante : novembre 2019 - fevrier 2020,55.017,donneuse_d15

@@ -1,11 +1,11 @@
-"""Données du récit 3D du pitch (presentation/index.html), lues dans le dépôt, jamais inventées (D41, D43).
+"""Données du récit 3D du pitch (presentation/index.html), lues dans le dépôt, jamais inventées (D59, D61).
 
 Prépare, pour le navigateur, à partir des couches mesurées de la maquette de nuit
 (src.viz.pitch.ville --emprise prefecture, src.viz.pitch.lumiere_mesuree, src.viz.pitch.indicateurs)
 et des tables de résultats (reports/tables) :
 
-- relief.bin : altitudes Copernicus DEM 2024 (D40), une maille sur PAS_RELIEF, en décimètres (Int16) ;
-- batiments.json : chaque empreinte Overture, sa hauteur (OSM ou GHSL brut, D41), sa zone et l'indice
+- relief.bin : altitudes Copernicus DEM 2024 (D58), une maille sur PAS_RELIEF, en décimètres (Int16) ;
+- batiments.json : chaque empreinte Overture, sa hauteur (OSM ou GHSL brut, D59), sa zone et l'indice
   de son pixel VIIRS éclairé dans indicateurs.json (−1 : hors des pixels éclairés, éteint) ;
 - recit.json : tout le reste. Pixels VIIRS (centre, taille, radiance annuelle), écart à la jumelle,
   Kalman, Black Marble, trajectoires et placebos du contrôle synthétique, spécifications de robustesse,
@@ -149,7 +149,7 @@ def main() -> None:
     # --- Bâtiments : anneau en décimètres, hauteur en décimètres, pixel, zone ---
     bat = json.loads((ville.SORTIE / "batiments.json").read_text(encoding="utf-8"))
     if not bat.get("mesure_seule"):
-        raise SystemExit("batiments.json doit venir de ville.py --emprise prefecture (D41)")
+        raise SystemExit("batiments.json doit venir de ville.py --emprise prefecture (D59)")
     lonlat = json.loads((ville.SORTIE / "lumiere_pixels.json").read_text(encoding="utf-8"))["lonlat"]
     sortie, eteints = [], 0
     for b in bat["batiments"]:

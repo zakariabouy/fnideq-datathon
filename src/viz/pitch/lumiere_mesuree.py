@@ -1,4 +1,4 @@
-"""Lumière VIIRS mesurée, pixel par pixel, sur toute l'emprise de la maquette de nuit (D41).
+"""Lumière VIIRS mesurée, pixel par pixel, sur toute l'emprise de la maquette de nuit (D59).
 
 La maquette « lumière et indicateurs » couvre la préfecture de M'diq-Fnideq et Ceuta. Pour que
 chaque bâtiment y brille selon une mesure, et jamais selon une valeur inventée, il faut la

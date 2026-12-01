@@ -7,9 +7,25 @@ Six ans après la fin de la contrebande avec Sebta (octobre 2019), l'économie d
 **Méthode :**
 - un indicateur d'activité mensuel par commune, construit à partir des lumières nocturnes VIIRS (2014-2026) ;
 - sa validation avec le RGPH 2014/2024 du HCP ;
-- un contrôle synthétique, avec tests placebo, pour séparer l'effet de la fin de la contrebande de celui du Covid.
+- un contrôle synthétique, avec tests placebo, pour séparer l'effet de la fin de la contrebande de celui du Covid ;
+- des contrôles par d'autres sources : dépôts de Bank Al-Maghrib, radar et bâti, présence (Ookla), camions sur les routes, port, commerce et emploi de Ceuta.
 
 Équipe : Zakariae Bouyaknifen (INSEA), Adam Daoudi, Mouad Aoussar.
+
+## Le résultat en une phrase
+
+Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'elle aurait suivie sans le choc, et aucune des 20 villes côtières comparables ne fait pire (1ʳᵉ sur 21, p = 0,048). La rupture date du 26 octobre 2019 ; en activité, l'écart vaut de 16 % à 35 % depuis la réouverture de 2022. Les habitants sont restés : c'est l'activité qui a baissé, et la zone d'activités n'a pas refermé l'écart.
+
+## Livrables
+
+| Livrable | Où |
+|---|---|
+| Rapport (8 pages) | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
+| Dataset final et dictionnaire | `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois), `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
+| Tableau de bord | `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
+| Code et étapes | `src/`, et les étapes 1 à 40 ci-dessous, chacune avec ses commandes et ses sorties |
+| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D57, chaque règle de test publiée avant le calcul |
+| Figures | `reports/figures/`, produites par les scripts de `src/` |
 
 **Nouveau sur le projet ?** Commence par [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) : le problème, la méthode, les données, les outils et les limites, expliqués simplement.
 
@@ -315,6 +331,149 @@ python -m src.causal.placebo_el_jadida
 
 Sorties : `reports/tables/el_jadida_placebo.csv`, `el_jadida_croissance.csv`, `el_jadida_guichets.csv` et `el_jadida_dar_bouazza.csv`.
 
+**26. Notre élasticité du PIB à la lumière, sur les régions** (voir `docs/DECISIONS.md`, D40). Demande Earth Engine et l'étape 17 (équivalent PIB de D29). Le deuxième script télécharge 8 fichiers du HCP (21 Mo, dans `data/raw/hcp/comptes_regionaux/`) ; l'extraction Earth Engine prend une dizaine de minutes :
+
+```powershell
+python -m src.collect.viirs_regions_gee --project fnideq-datathon
+python -m src.collect.comptes_regionaux
+python -m src.clean.comptes_regionaux
+python -m src.causal.elasticite_regionale
+```
+
+Sorties : `data/raw/viirs/viirs_mensuel_regions.csv`, `viirs_annuel_regions.csv`, `data/raw/hcp/comptes_regionaux/sources.csv`, `data/processed/pib_regions.csv`, `reports/tables/elasticite_regionale.csv`, `elasticite_regionale_equivalent_pib.csv`, `elasticite_regionale_panel.csv` et `reports/figures/20_elasticite_regionale.png`.
+
+**27. Dioxyde d'azote vu par Sentinel-5P** (voir `docs/DECISIONS.md`, D42). Demande Earth Engine, GADM (étape 1) et les donneuses de D15 (étape 5). L'extraction prend une dizaine de minutes :
+
+```powershell
+python -m src.collect.no2_gee --project fnideq-datathon --fin 2026-10
+python -m src.causal.no2
+```
+
+Sorties : `data/raw/no2/no2_mensuel_communes.csv`, `reports/tables/no2_ecarts.csv`, `no2_series.csv` et `reports/figures/21_no2_tropomi.png`.
+
+**28. Bâti annuel d'Esri, contrôle de Dynamic World** (voir `docs/DECISIONS.md`, D44). Demande Earth Engine, GADM (étapes 1 et 5) et les anneaux des zones (étape 9). Quelques minutes :
+
+```powershell
+python -m src.collect.esri_lulc_gee --project fnideq-datathon
+python -m src.causal.bati_esri
+```
+
+Sorties : `data/raw/esri/esri_bati_annuel.csv`, `reports/tables/esri_ecarts.csv` et `esri_zones.csv`.
+
+**29. Chantiers des zones vus par Sentinel-2** (voir `docs/DECISIONS.md`, D45). Demande Earth Engine et les anneaux des zones (étape 9). Une dizaine de minutes :
+
+```powershell
+python -m src.collect.s2_indices_gee --project fnideq-datathon
+python -m src.causal.chantiers_zones
+```
+
+Sorties : `data/raw/sentinel2/s2_indices_zones.csv`, `reports/tables/s2_chantiers.csv`, `s2_amplitude_saisonniere.csv` et `reports/figures/22_chantiers_zones_s2.png`.
+
+**30. Attention portée aux villes (Wikipédia)** (voir `docs/DECISIONS.md`, D46). Aucune autre étape ; quelques minutes (l'API limite le rythme) :
+
+```powershell
+python -m src.collect.wikipedia --fin 2026-10
+python -m src.viz.attention_wikipedia
+```
+
+Sorties : `data/raw/wikipedia/wikipedia_vues_mensuelles.csv`, `reports/tables/wikipedia_indice.csv` et `reports/figures/23_attention_wikipedia.png`.
+
+**31. Dépôts des résidents, sans les MRE** (voir `docs/DECISIONS.md`, D47). Demande les étapes 6 et 15 (donneuses bancaires de D16 et de D27). Le premier script télécharge 11 PDF de Bank Al-Maghrib (3,5 Mo, dans `data/raw/bam/comptes/`, non versionné) :
+
+```powershell
+python -m src.collect.bam_comptes
+python -m src.clean.bam_comptes
+python -m src.causal.depots_residents
+```
+
+Sorties : `data/raw/bam/bam_comptes_fichiers.csv`, `data/processed/bam_comptes_localites.csv`, `reports/tables/depots_residents_ecarts.csv` et `depots_residents_part_mre.csv`.
+
+**32. L'hôtellerie de Ceuta après la fin des porteurs** (voir `docs/DECISIONS.md`, D48). Aucune autre étape ; une minute (API de l'INE) :
+
+```powershell
+python -m src.collect.ine_hotels
+python -m src.causal.sebta_hotels
+```
+
+Sorties : `data/raw/ine/ine_hotels_mensuel.csv`, `reports/tables/sebta_hotels_ecarts.csv` et `reports/figures/24_sebta_hotels.png`.
+
+**33. La pêche, placebo sectoriel** (voir `docs/DECISIONS.md`, D49). Aucune autre étape. Le premier script télécharge 13 rapports de l'ONP (14,6 Mo, dans `data/raw/onp/`, non versionné) :
+
+```powershell
+python -m src.collect.onp
+python -m src.clean.onp
+python -m src.causal.peche
+```
+
+Sorties : `data/raw/onp/onp_fichiers.csv`, `data/processed/onp_ports_annuel.csv` et `reports/tables/peche_ecarts.csv`.
+
+**34. Valider le contour de Haidara** (voir `docs/DECISIONS.md`, D50). Demande Earth Engine et `zones_activites.geojson` (étape 9). Une minute :
+
+```powershell
+python -m src.collect.haidara_validation --project fnideq-datathon
+```
+
+Sorties : `reports/tables/haidara_validation.csv` et `data/processed/haidara_contour_propose.geojson`.
+
+**35. L'emploi de Ceuta après la fin des porteurs** (voir `docs/DECISIONS.md`, D53). Aucune autre étape. Le premier script télécharge 13 fichiers du SEPE (127 Mo, lus dans un dossier temporaire puis effacés) et un fichier de la Seguridad Social (2,2 Mo) :
+
+```powershell
+python -m src.collect.espagne_emploi
+python -m src.causal.sebta_emploi
+```
+
+Sorties : `data/raw/espagne/emploi_provinces_mensuel.csv`, `espagne_fichiers.csv` (le brut `ss_afiliados_brut.csv` n'est pas versionné) et `reports/tables/sebta_emploi_ecarts.csv`.
+
+**36. Les exportations de l'Espagne vers Ceuta** (voir `docs/DECISIONS.md`, D54). Aucune autre étape ; une minute (API d'Eurostat) :
+
+```powershell
+python -m src.collect.comext
+python -m src.causal.sebta_commerce
+```
+
+Sorties : `data/raw/comext/comext_espagne_partenaires.csv` et `reports/tables/sebta_commerce_ecarts.csv`.
+
+**37. Richesse relative de Meta** (voir `docs/DECISIONS.md`, D55). Demande GADM (étapes 1 et 5) et les tables du HCP (étape 11). Le premier script télécharge 2,1 Mo depuis HDX :
+
+```powershell
+python -m src.collect.meta_rwi
+python -m src.viz.richesse_rwi
+```
+
+Sorties : `data/raw/meta/morocco_relative_wealth_index.csv` et `reports/tables/rwi_communes.csv`.
+
+**38. Dataset final** (voir `docs/DECISIONS.md`, D57). Réunit, sans les recalculer, les séries des étapes précédentes en un panel commune × mois et une table par commune :
+
+```powershell
+python -m src.clean.dataset_final
+```
+
+Sorties : `data/processed/dataset_final_mensuel.csv` et `data/processed/dataset_final_communes.csv`, décrits dans `data/processed/DICTIONNAIRE.md`.
+
+**39. Choisir le masque des lumières par les données** (voir `docs/DECISIONS.md`, D43). Demande Earth Engine et l'étape 5. La première commande enregistre les masques dans le projet Earth Engine (deux exports, une heure environ) ; les suivantes extraient les lumières, calculent les critères et refont le contrôle synthétique de D15 avec le masque retenu :
+
+```powershell
+python -m src.collect.viirs_masques_gee --project <ID> --etape masques
+python -m src.collect.viirs_masques_gee --project <ID> --etape extraction --fin 2026-09
+python -m src.indicator.choix_masque
+python -m src.indicator.indice --jeu pop
+python -m src.indicator.indice --jeu pop_elargi
+python -m src.causal.controle_synthetique --indicateur pop_elargi
+```
+
+Sorties : `data/raw/viirs/viirs_masques_communes.csv`, `reports/tables/masque_*.csv`, `data/processed/indice_pop*.csv`, `reports/tables/sc_*_pop_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_pop_elargi.png`.
+
+**40. Camions en mouvement sur Sentinel-2** (voir `docs/DECISIONS.md`, D51). Demande Earth Engine et GADM. Le premier script télécharge les données d'entraînement des auteurs (4 fichiers, environ 4 Mo) ; le comptage prend une à deux heures et reprend là où il s'est arrêté :
+
+```powershell
+python -m src.collect.camions_entrainement
+python -m src.collect.routes_osm
+python -m src.collect.camions_gee --project <ID>
+python -m src.causal.camions
+```
+
+Sorties : `data/raw/camions/camions_par_image.csv`, `data/processed/routes_communes.geojson` et `reports/tables/camions_*.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell
@@ -335,11 +494,21 @@ Il s'ouvre sur http://localhost:8501. Sept pages :
 - **Lumière mois par mois** : l'indice de D7, commune par commune ;
 - **Fnideq face à sa jumelle** : le contrôle synthétique et ses placebos, pour chaque variante (lumières, NASA, avant les LED, activité fusionnée, dépôts) ;
 - **Suivi en temps quasi réel** : l'indice d'activité du filtre de Kalman, mois par mois ;
-- **Les autres sources** : dépôts, port de Ceuta, zones au radar, présence Ookla, RGPH ;
+- **Les autres sources** : dépôts (dont les résidents sans les MRE), Ceuta (port, hôtels, emploi, exportations), zones au radar et chantiers, présence Ookla, NO₂, pêche, attention, camions, RGPH ;
 - **Cartes** : les écarts par commune et pixel par pixel ;
-- **Méthode et limites** : toutes les variantes et les limites.
+- **Méthode et limites** : toutes les variantes, les limites et le téléchargement du dataset final.
 
 Pour le mettre à jour, relancer les étapes concernées : le tableau de bord lit les nouveaux fichiers au prochain chargement.
+
+**Mettre en ligne (Streamlit Community Cloud, gratuit).** Le tableau de bord n'a besoin que de `app/requirements.txt` (Streamlit, Altair, pandas, NumPy) : ni Earth Engine, ni geopandas, ni secret. Testé le 01/12/2026 dans un clone neuf du dépôt, avec ces seules dépendances : les sept pages s'affichent sans erreur.
+
+1. Aller sur [share.streamlit.io](https://share.streamlit.io) et se connecter avec le compte GitHub qui possède le dépôt.
+2. *Create app* → *Deploy a public app from GitHub*.
+3. Dépôt `zakariabouy/fnideq-datathon`, branche `main`, fichier principal `app/tableau_de_bord.py`. Choisir l'adresse, par exemple `fnideq-datathon.streamlit.app`.
+4. *Advanced settings* : Python 3.13. Aucun secret à ajouter.
+5. *Deploy*. Chaque fusion dans `main` met l'application à jour.
+
+Les sources des sections Lumières, Ookla et Bank Al-Maghrib restent soumises à leur licence (voir « Sources ») ; l'application n'affiche que des agrégats par commune.
 
 ## Sources
 

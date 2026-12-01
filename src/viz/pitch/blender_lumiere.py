@@ -1,4 +1,4 @@
-"""Maquette de nuit « lumière et indicateurs » (D41) : données mesurées seules.
+"""Maquette de nuit « lumière et indicateurs » (D59) : données mesurées seules.
 
 À lancer avec le Python de Blender, après src.viz.pitch.ville --emprise prefecture,
 src.viz.pitch.lumiere_mesuree et src.viz.pitch.indicateurs :

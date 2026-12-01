@@ -53,17 +53,17 @@ HAUTEUR_MIN = 3.0
 PIXEL_DEG = 15 / 3600                         # grille VIIRS DNB mensuelle : 15 secondes d'arc
 RESOLUTION_RELIEF = 20                        # m
 RESOLUTION_SOL = 10                           # m
-MESURE_SEULE = False                          # True : aucune valeur inventée (D41)
+MESURE_SEULE = False                          # True : aucune valeur inventée (D59)
 EMPRISES = {
-    # maquette de jour (D40) : Fnideq, Bab Sebta, Ceuta
+    # maquette de jour (D58) : Fnideq, Bab Sebta, Ceuta
     "fnideq": ((-5.40, 35.79, -5.27, 35.92), "ville", "_overture"),
-    # maquette de nuit « lumière et indicateurs » (D41) : préfecture de M'diq-Fnideq entière et Ceuta
+    # maquette de nuit « lumière et indicateurs » (D59) : préfecture de M'diq-Fnideq entière et Ceuta
     "prefecture": ((-5.47, 35.595, -5.26, 35.925), "prefecture", "_overture_prefecture"),
 }
 
 
 def configurer(nom: str) -> None:
-    """Choisit l'emprise. « prefecture » active aussi la règle des données mesurées seules (D41)."""
+    """Choisit l'emprise. « prefecture » active aussi la règle des données mesurées seules (D59)."""
     global BBOX, SORTIE, CACHE, MESURE_SEULE, RESOLUTION_SOL
     BBOX, dossier, cache = EMPRISES[nom]
     SORTIE = ROOT / "presentation" / "donnees" / dossier
@@ -168,9 +168,9 @@ def ceuta_et_maroc():
 
 
 def hauteurs(bati, centres, projet):
-    """Hauteur de chaque bâtiment : OSM/Overture, sinon GHSL 2018 brut, au moins 3 m (D41)."""
+    """Hauteur de chaque bâtiment : OSM/Overture, sinon GHSL 2018 brut, au moins 3 m (D59)."""
     h_ghsl = ghsl_hauteurs(centres, projet)
-    # D41 : OSM/Overture (hauteur, sinon étages), sinon la valeur GHSL brute de la maille ; rien d'autre
+    # D59 : OSM/Overture (hauteur, sinon étages), sinon la valeur GHSL brute de la maille ; rien d'autre
     h = np.where(bati["height"].notna(), bati["height"],
                  np.where(bati["num_floors"].notna(), bati["num_floors"].astype(float) * METRES_PAR_ETAGE, np.nan))
     origine = np.where(bati["height"].notna(), "osm_hauteur",
@@ -214,7 +214,7 @@ def main() -> None:
     parser.add_argument("--project", default=os.environ.get("EE_PROJECT"))
     parser.add_argument("--seulement-sol", action="store_true", help="ne télécharge que l'image Sentinel-2")
     parser.add_argument("--emprise", choices=sorted(EMPRISES), default="fnideq",
-                        help="fnideq : maquette de jour (D40) ; prefecture : maquette de nuit, données mesurées seules (D41)")
+                        help="fnideq : maquette de jour (D58) ; prefecture : maquette de nuit, données mesurées seules (D59)")
     args = parser.parse_args()
     configurer(args.emprise)
     if not args.project:
@@ -272,7 +272,7 @@ def main() -> None:
         {"crs": CRS, "origine_lonlat": ORIGINE_LONLAT, "batiments": sortie,
          "mesure_seule": MESURE_SEULE,
          "source": "Overture Maps (OSM ODbL, Microsoft ML Buildings, Google Open Buildings, IGN España) ; "
-                   + "hauteurs : OSM, sinon GHSL 2018 brut, au moins 3 m (D41)"},
+                   + "hauteurs : OSM, sinon GHSL 2018 brut, au moins 3 m (D59)"},
         separators=(",", ":")), encoding="utf-8")
     print(f"bâtiments : {len(sortie)}", bati.zone.value_counts().to_dict())
     print("  sources :", bati.source.value_counts().to_dict())

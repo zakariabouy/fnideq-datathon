@@ -794,9 +794,473 @@ Produits par `python -m src.causal.placebo_el_jadida` (docs/DECISIONS.md, D38). 
 
 ---
 
+## `data/raw/viirs/viirs_mensuel_regions.csv` et `data/raw/viirs/viirs_annuel_regions.csv` : lumières des régions du Maroc
+
+Produits par `python -m src.collect.viirs_regions_gee --project fnideq-datathon` (docs/DECISIONS.md, D40). Régions : geoBoundaries ADM1 (`WM/geoLab/geoBoundaries/600/ADM1`), sans Laâyoune-Sakia El Hamra (contour incomplet) ; Dakhla-Oued Ed-Dahab est absente de geoBoundaries. Mêmes définitions que `viirs_mensuel_communes.csv` (D2).
+
+`viirs_mensuel_regions.csv`, une ligne par région et par mois, de 2014-01 à 2024-12 :
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `region`, `id_region` | texte | | Nom et identifiant geoBoundaries de la région. |
+| `aire_km2` | réel | km² | Surface du contour. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_brut` | réel | nW/cm²/sr × pixels | Somme des radiances, sans filtre. |
+| `sol_masque` | réel | nW/cm²/sr × pixels | Somme des radiances positives sur les pixels éclairés (D2). |
+| `cf_cvg_moy` | réel | observations | Nombre moyen d'observations sans nuage par pixel. |
+| `part_sans_obs` | réel | part (0-1) | Part des pixels éclairés sans observation dans le mois. |
+| `n_pix_eclaires`, `n_pix_total` | réel | pixels | Pixels éclairés et pixels de la région (pondérés par leur part dans le contour). |
+
+`viirs_annuel_regions.csv`, une ligne par région et par année, de 2014 à 2024 :
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `region` | texte | | Nom geoBoundaries de la région. |
+| `annee` | entier | | Année. |
+| `sol_masque`, `sol_brut` | réel | nW/cm²/sr × pixels | Moyenne des mois retenus (`part_sans_obs` ≤ 0,5). |
+| `n_mois` | entier | mois | Mois retenus (12 pour toutes les régions et toutes les années). |
+| `sol_vnl` | réel | nW/cm²/sr × pixels | Somme de `average_masked` (positif) du composite annuel NOAA VNL V2.1 ou V2.2 de l'année. |
+
+---
+
+## `data/raw/hcp/comptes_regionaux/sources.csv` : les fichiers des comptes régionaux du HCP
+
+Une ligne par fichier téléchargé (8). Produit par `python -m src.collect.comptes_regionaux` (D40). Voir aussi `data/raw/hcp/SOURCE.md`.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `fichier` | texte | Nom du fichier dans `data/raw/hcp/comptes_regionaux/`. |
+| `adresse` | texte | Adresse du fichier sur le site du HCP. |
+| `page` | texte | Page de la publication qui donne ce lien. |
+| `octets`, `sha256` | entier, texte | Taille et empreinte du fichier. |
+| `type_reel` | texte | Format d'après les premiers octets : `.pdf`, `.zip` (xlsx, docx) ou `.ole` (Word 97-2003). |
+| `telecharge_le` | date | Date du téléchargement. |
+
+---
+
+## `data/processed/pib_regions.csv` : croissance du PIB des régions, 2015-2024
+
+Une ligne par région (les 12 du HCP) et par année. Produit par `python -m src.clean.comptes_regionaux` (D40).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `num_region` | entier | | Numéro de la région dans les publications du HCP (1 à 12). |
+| `region` | texte | | Nom HCP de la région. |
+| `region_geoboundaries` | texte | | Nom de la région dans geoBoundaries ; vide pour Laâyoune-Saguia al Hamra et Dakhla-Oued ed Dahab (pas de contour utilisable). |
+| `annee` | entier | | Année. |
+| `croissance_pct` | réel | % | Croissance du PIB en volume. 2015-2018 : tableau de la base 2007 ; 2019-2024 : publication de l'année (première estimation). |
+| `base_comptes` | entier | | Base des comptes nationaux (2007 ou 2014). |
+| `source` | texte | | Fichier d'où vient `croissance_pct`. |
+| `croissance_revisee_pct` | réel | % | Croissance de la même année révisée dans la publication suivante (2018 à 2023) ; vide sinon. Contrôle non prévu par D40. |
+| `source_revisee` | texte | | Fichier d'où vient la valeur révisée. |
+
+---
+
+## `reports/tables/elasticite_regionale*.csv` : élasticité du PIB à la lumière sur les régions
+
+Produits par `python -m src.causal.elasticite_regionale` (D40).
+
+`elasticite_regionale.csv`, une ligne par variante :
+
+| Variable | Type | Définition |
+|---|---|---|
+| `variante` | texte | Modèle principal, variantes (a) à (g) de D40, contrôle non prévu. |
+| `n_obs`, `n_regions`, `annees` | entier, entier, texte | Taille de l'échantillon. |
+| `beta` | réel | Élasticité du PIB à la lumière (coefficient de Δln(lumière) sur Δln(PIB)). |
+| `se_cr1` | réel | Écart-type groupé par région (CR1), indicatif. |
+| `t` | réel | `beta` / `se_cr1`. |
+| `p_wcr` | réel | p-valeur bilatérale du wild cluster bootstrap avec l'hypothèse nulle imposée. |
+| `ic95_bas`, `ic95_haut` | réel | Intervalle à 95 % par bootstrap-t non contraint. |
+| `n_combinaisons` | entier | Combinaisons de signes énumérées (2 puissance le nombre de régions). |
+
+`elasticite_regionale_equivalent_pib.csv` : une ligne par période et par élasticité (Roberts 2021 et D40), avec `ecart_lumiere_pct` (écart de lumière de Fnideq, D15), `valeur_elasticite` et `equivalent_pib_pct` = 100 × [(1 + écart/100)^ε − 1].
+
+`elasticite_regionale_panel.csv` : le panel utilisé, une ligne par région et par année (2015-2024), avec les colonnes de `pib_regions.csv` et de `viirs_annuel_regions.csv`, plus `dln_pib`, `dln_pib_revise`, `dln_sol_masque` et `dln_sol_vnl` (différences de logarithmes d'une année à l'autre).
+
+---
+
+## `data/raw/no2/no2_mensuel_communes.csv` : NO₂ troposphérique par commune (Sentinel-5P)
+
+Une ligne par commune, géométrie et mois, de 2018-07 à 2026-10. Produit par `python -m src.collect.no2_gee --project fnideq-datathon --fin 2026-10` (docs/DECISIONS.md, D42). Source : Copernicus Sentinel-5P TROPOMI, produit hors ligne de niveau 3 dans Earth Engine (`COPERNICUS/S5P/OFFL/L3_NO2`), grille de 0,01° ; pixels de mauvaise qualité déjà retirés.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants GADM et statut (`traitee`, `donneuse`, `donneuse_elargie`). |
+| `donneuse_d4`, `donneuse_d15` | booléen | | Vrai si la commune est une donneuse de D4 ou de D15. |
+| `geometrie` | texte | | `commune` (contour GADM) ou `zone_5km` (contour élargi de 5 km, sans Ceuta ni Melilla). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `no2_mol_m2` | réel | mol/m² | Colonne troposphérique de NO₂ : moyenne des passages du mois, puis moyenne sur la géométrie. |
+| `jours_moy` | réel | passages | Nombre moyen de passages valides par pixel dans le mois. |
+
+---
+
+## `reports/tables/no2_*.csv` : test du NO₂ (Sentinel-5P)
+
+Produits par `python -m src.causal.no2` (D42). `no2_ecarts.csv` : une ligne par géométrie (`commune`, `zone_5km`), groupe de donneuses (`D15`, `D4`), phase et commune, avec `ecart_log` (moyenne de y sur la phase, moins celle des donneuses), `ecart_pct`, et pour les traitées `rang_unilateral`, `rang_bilateral`, `n_unites`, `p_unilateral`, `p_bilateral`. `no2_series.csv` : y = ln(NO₂ du mois) − ln(NO₂ du même mois d'octobre 2018 - septembre 2019), par commune et par mois, contour de la commune, traitées et donneuses de D15.
+
+---
+
+## `data/raw/esri/esri_bati_annuel.csv` : part de bâti annuelle (carte Esri 10 m)
+
+Une ligne par polygone et par année, de 2017 à 2025. Produit par `python -m src.collect.esri_lulc_gee --project fnideq-datathon` (docs/DECISIONS.md, D44). Source : Esri, Impact Observatory et Microsoft, « 10m Annual Land Use Land Cover » (9 classes), catalogue communautaire d'Earth Engine.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `id` | texte | | `gid_4` GADM pour une commune ; identifiant de `anneaux_zones.geojson` pour une zone. |
+| `nom`, `statut` | texte | | Nom et statut (`traitee`, `donneuse`, `donneuse_elargie`, `zone`, `anneau_1km`, `anneau_2km`, `reste`). |
+| `type` | texte | | `commune` ou `zone`. |
+| `annee` | entier | | Année de la carte. |
+| `part_bati` | réel | part (0-1) | Part des pixels de 10 m classés « bâti » (classe 7). |
+| `part_nuages` | réel | part (0-1) | Part des pixels classés « nuages » (classe 10). |
+| `n_pixels` | réel | pixels | Nombre de pixels de 10 m du polygone. |
+
+---
+
+## `reports/tables/esri_*.csv` : test du bâti Esri
+
+Produits par `python -m src.causal.bati_esri` (D44). `esri_ecarts.csv` : une ligne par groupe de donneuses (`D15`, `D4`), période « après » (`2020-2025` ou `2022-2025 (variante b)`) et commune, avec `ecart_log` (différence-de-différences de ln(part bâtie) face à la moyenne des donneuses), `ecart_pct`, et pour les traitées `rang_unilateral`, `n_unites`, `p_unilateral`. `esri_zones.csv` : part bâtie en %, par année, de la ZAEF, de Haidara, de leurs anneaux et du reste de Fnideq.
+
+---
+
+## `data/raw/sentinel2/s2_indices_zones.csv` : indices Sentinel-2 des zones d'activités
+
+Une ligne par polygone et par trimestre, de 2017T2 à 2026T3. Produit par `python -m src.collect.s2_indices_gee --project fnideq-datathon` (docs/DECISIONS.md, D45). Source : Sentinel-2 niveau 2A harmonisé ; pixels gardés d'après la classification de scène (classes 4, 5, 6, 7, 11) ; 20 m.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `id`, `nom`, `statut` | texte | | Polygone de `anneaux_zones.geojson` (zone, anneau, reste de Fnideq). |
+| `validee` | booléen | | Faux pour Haidara et ses anneaux (contour non validé). |
+| `trimestre` | texte | `AAAAQn` | Trimestre. |
+| `n_images` | entier | images | Images Sentinel-2 du trimestre sur l'ensemble des polygones. |
+| `ndbi` | réel | indice (−1 à 1) | (B11 − B8) / (B11 + B8) : médiane du trimestre par pixel, moyenne sur le polygone. |
+| `bsi` | réel | indice (−1 à 1) | [(B11 + B4) − (B8 + B2)] / [(B11 + B4) + (B8 + B2)] : même calcul. |
+| `part_valide` | réel | part (0-1) | Part du polygone avec au moins un pixel valide dans le trimestre. |
+
+---
+
+## `reports/tables/s2_*.csv` : chantiers des zones (Sentinel-2)
+
+Produits par `python -m src.causal.chantiers_zones` (D45). `s2_chantiers.csv` : la lecture prévue, par polygone et par indice (`BSI`, `NDBI`) : `ref_moyenne`, `ref_ecart_type` et `n_trimestres_ref` (2017-2018), `seuil` (moyenne + 2 écarts-types), `premier_depassement` (vide : aucun), `n_depassements`, `n_trimestres_apres`, `valeur_2026T3`. `s2_amplitude_saisonniere.csv` (constat non prévu par D45) : par polygone et par année, `bsi_amplitude` et `ndbi_amplitude` (trimestre le plus haut moins le plus bas), `n_trimestres` (au moins 3).
+
+---
+
+## `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` : consultations des articles de Wikipédia
+
+Une ligne par ville, langue et mois, de 2015-07 à 2026-10. Produit par `python -m src.collect.wikipedia --fin 2026-10` (docs/DECISIONS.md, D46). Source : API publique de Wikimedia (pageviews), vues des utilisateurs (sans les robots), tous accès. Les redirections ne sont pas comptées.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `ville` | texte | | Fnideq, M'diq, Martil, Tétouan, Larache, Assilah, Al Hoceima, Essaouira ou El Jadida. |
+| `langue` | texte | | `fr`, `ar`, `en` ou `es`. |
+| `article` | texte | | Titre exact de l'article dans cette langue. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `vues` | entier | vues | Consultations du mois. |
+
+---
+
+## `reports/tables/wikipedia_indice.csv` : attention portée aux villes
+
+Produit par `python -m src.viz.attention_wikipedia` (D46). Une ligne par mois ; une colonne par ville : vues des quatre langues additionnées, base 100 = moyenne de 2016 à 2018 ; plus `Moyenne des 5 villes de comparaison` (Larache, Assilah, Al Hoceima, Essaouira, El Jadida).
+
+---
+
+## `data/raw/bam/bam_comptes_fichiers.csv` : les PDF des comptes de dépôt de Bank Al-Maghrib
+
+Une ligne par fin d'année (11, de 2014 à 2024). Produit par `python -m src.collect.bam_comptes` (docs/DECISIONS.md, D47). Les PDF sont dans `data/raw/bam/comptes/`, non versionnés ; ce fichier permet de vérifier qu'une relance télécharge les mêmes.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `annee` | entier | Fin d'année du fichier (31 décembre). |
+| `url` | texte | Adresse du PDF sur bkam.ma. |
+| `fichier` | texte | Nom local (`comptes_depot_AAAA.pdf`). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du PDF. |
+
+---
+
+## `data/processed/bam_comptes_localites.csv` : comptes de dépôt par localité et par catégorie de déposant
+
+Une ligne par localité et par fin d'année, de 2014 à 2024. Produit par `python -m src.clean.bam_comptes` (D47), section « Total des comptes » des PDF. Chaque ligne passe le contrôle : le total égale la somme des six catégories, à 2 près.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `annee` | entier | | Fin d'année. |
+| `code_localite`, `localite` | texte | | Code et nom Bank Al-Maghrib (Fnideq 726, Martil 727, M'diq 728). |
+| `n_res_dh`, `mt_res_dh` | entier | comptes ; milliers de DH | Comptes en dirhams des résidents : nombre et montant. |
+| `n_mre_dh`, `mt_mre_dh` | entier | comptes ; milliers de DH | Comptes en dirhams des Marocains résidant à l'étranger. |
+| `n_autres_dh`, `mt_autres_dh` | entier | comptes ; milliers de DH | Comptes en dirhams des autres non-résidents. |
+| `n_res_devises`, `mt_res_devises`, `n_mre_devises`, `mt_mre_devises`, `n_autres_devises`, `mt_autres_devises` | entier | comptes ; milliers de DH | Les mêmes, pour les comptes en devises. |
+| `n_total`, `mt_total` | entier | comptes ; milliers de DH | Total de la localité. |
+
+---
+
+## `reports/tables/depots_residents_*.csv` : dépôts des résidents et part des MRE
+
+Produits par `python -m src.causal.depots_residents` (D47). `depots_residents_ecarts.csv` : une ligne par mesure (`residents`, `total (variante c)`, `MRE (variante d)`), groupe de donneuses (`D16`, `D27`), période « après » et traitée, avec `ecart_log`, `ecart_pct`, `rang_unilateral`, `n_unites`, `p_unilateral`. `depots_residents_part_mre.csv` : part des MRE dans les dépôts (%), par année, pour les trois traitées et la médiane des donneuses de D16 et de D27.
+
+---
+
+## `data/raw/ine/ine_hotels_mensuel.csv` : hôtellerie mensuelle en Espagne, Ceuta et Melilla (INE)
+
+Une ligne par unité, mesure, résidence et mois, de 2014-01 à 2026-10. Produit par `python -m src.collect.ine_hotels` (docs/DECISIONS.md, D48). Source : INE, Encuesta de Ocupación Hotelera, table 2074, par l'API JSON de l'INE.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `code_serie` | texte | | Code INE de la série. |
+| `niveau` | texte | | `province` (50), `communaute` (17 communautés, Ceuta et Melilla) ou `national`. |
+| `unite` | texte | | Nom de la province, de la communauté ou de la ville autonome. |
+| `mesure` | texte | | `viajeros` (voyageurs) ou `pernoctaciones` (nuitées). |
+| `residence` | texte | | `Total`, `Residentes en España` ou `Residentes en el Extranjero`. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `type_donnee` | texte | | `Definitivo` ou `Provisional`, selon l'INE. |
+| `valeur` | réel | voyageurs ou nuitées | Valeur du mois. |
+
+---
+
+## `reports/tables/sebta_hotels_ecarts.csv` : hôtellerie de Ceuta face aux provinces
+
+Produit par `python -m src.causal.sebta_hotels` (D48). Une ligne par mesure, phase (2 : test ; 4 : description) et unité (Ceuta, Melilla), avec `valeur_log` (glissement annuel moyen en phase 2, écart au même mois de 2018-2019 en phase 4), `moyenne_provinces_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_unilateral`, `n_unites` (51) et `p_unilateral`.
+
+---
+
+## `data/raw/onp/onp_fichiers.csv` : les rapports statistiques de l'ONP
+
+Une ligne par rapport (13 : 2014 à 2025, et octobre 2026). Produit par `python -m src.collect.onp` (docs/DECISIONS.md, D49). Les PDF sont dans `data/raw/onp/`, non versionnés.
+
+| Variable | Type | Définition |
+|---|---|---|
+| `periode` | texte | Année du rapport (`AAAA`), ou `2026-10` pour le rapport partiel d'octobre 2026. |
+| `url` | texte | Adresse du PDF sur onp.ma. |
+| `fichier` | texte | Nom local (`onp_rapport_….pdf`). |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du PDF. |
+
+---
+
+## `data/processed/onp_ports_annuel.csv` : pêche côtière et artisanale débarquée par port
+
+Une ligne par port et par année, de 2014 à 2025. Produit par `python -m src.clean.onp` (D49), tableau « Produits commercialisés de la pêche côtière et artisanale par port » du rapport de l'année.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `annee` | entier | | Année du rapport (valeurs de l'année N). |
+| `port` | texte | | Nom harmonisé (majuscules, sans espaces ni apostrophes ; par exemple `MDIQ`, `FNIDEQ`, `MARTIL`). |
+| `nom_rapport` | texte | | Nom tel qu'écrit dans le rapport. |
+| `poids_t_annee_prec`, `poids_t` | entier | tonnes | Poids commercialisé l'année N−1 et l'année N. |
+| `valeur_kdh_annee_prec`, `valeur_kdh` | entier | milliers de DH | Valeur commercialisée l'année N−1 et l'année N. |
+
+---
+
+## `reports/tables/peche_ecarts.csv` : placebo sectoriel de la pêche
+
+Produit par `python -m src.causal.peche` (D49). Une ligne par mesure (valeur, poids), période « après » et unité traitée, avec `ecart_log`, `ecart_pct`, `rang_unilateral`, `rang_bilateral`, `n_unites` (50), `p_unilateral`, `p_bilateral`.
+
+---
+
+## `data/processed/haidara_contour_propose.geojson` : contour proposé de la zone industrielle de Haidara
+
+Un polygone. Produit par `python -m src.collect.haidara_validation --project fnideq-datathon` (docs/DECISIONS.md, D50). Non validé et **non utilisé dans les résultats** : il est proposé parce que le contour de D13 n'a pas passé le critère 3 de D50.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `zone`, `nom`, `commune` | texte | | Identifiants (`Haidara`, Fnideq). |
+| `source` | texte | | Méthode : pixels Esri 10 m non bâtis en 2019 et bâtis en 2025, tache qui touche le contour de D13. |
+| `validee` | booléen | | Faux. |
+| `surface_ha` | réel | ha | Surface du polygone (15,34). |
+| `surface_commune_avec_contour_d13_ha` | réel | ha | Surface commune avec le contour de D13 (10,67). |
+
+---
+
+## `reports/tables/haidara_validation.csv` : critères de validation du contour de Haidara
+
+Produit par `python -m src.collect.haidara_validation` (D50). Deux colonnes, `mesure` et `valeur` : surface du contour (ha), distance au village de Haïdra (m), nouveau bâti dans un rayon de 1 km, dans le contour et dans le contour élargi de 50 m (ha), part dans le contour élargi, verdict de chacun des trois critères (vrai ou faux), coordonnées du village (OpenStreetMap).
+
+---
+
+## `data/raw/espagne/emploi_provinces_mensuel.csv` : chômage inscrit et affiliés par province espagnole
+
+Une ligne par province (52, dont Ceuta 51 et Melilla 52) et par mois. Produit par `python -m src.collect.espagne_emploi` (docs/DECISIONS.md, D53).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `code_province` | entier | | Code INE de la province (51 Ceuta, 52 Melilla). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `province_sepe` | texte | | Nom de la province dans les fichiers du SEPE. |
+| `paro_registrado` | entier | personnes | Chômeurs inscrits (somme des communes de la province, SEPE), à partir de 2014-01. |
+| `province_ss` | texte | | Nom de la province dans le fichier de la Seguridad Social. |
+| `afiliados` | réel | personnes | Affiliés moyens du mois, tous régimes, hommes et femmes (Seguridad Social), à partir de 2012-01. |
+
+---
+
+## `data/raw/espagne/espagne_fichiers.csv` : les fichiers espagnols téléchargés
+
+Une ligne par fichier (13 du SEPE, 1 de la Seguridad Social). Produit par `python -m src.collect.espagne_emploi` (D53).
+
+| Variable | Type | Définition |
+|---|---|---|
+| `source` | texte | `SEPE` ou `Seguridad Social`. |
+| `periode` | texte | Année du fichier du SEPE, ou `2012-` pour la Seguridad Social. |
+| `url` | texte | Adresse du fichier. |
+| `taille_octets`, `sha256` | entier, texte | Taille et empreinte du fichier téléchargé. |
+| `garde` | booléen | Vrai si le fichier brut est gardé dans `data/raw/espagne/` (Seguridad Social), faux s'il a été effacé (SEPE). |
+
+---
+
+## `data/raw/espagne/ss_afiliados_brut.csv` : affiliés à la Sécurité sociale espagnole, fichier brut
+
+Non versionné (publié avec des fins de ligne Windows) ; adresse et empreinte dans `espagne_fichiers.csv`. Fichier tel que publié (séparateur point-virgule, encodage Windows-1252). Produit par `python -m src.collect.espagne_emploi` (D53). Colonnes `Periodo` (AAAAMM), `Provincia` (« code. nom »), puis, pour chaque régime (tous régimes, régime général, agricole, employés de maison, indépendants, mer, mines), le total et les effectifs des femmes et des hommes. Seule la colonne « TODOS LOS REGÍMENES Total Sexo » est utilisée.
+
+---
+
+## `reports/tables/sebta_emploi_ecarts.csv` : emploi de Ceuta face aux provinces
+
+Produit par `python -m src.causal.sebta_emploi` (D53). Une ligne par mesure (chômage inscrit, affiliés), phase (2 : test ; 4 : description) et unité (Ceuta, Melilla), avec `valeur_log`, `moyenne_provinces_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_sens_du_choc` (1 = la plus forte hausse du chômage ou la plus forte baisse des affiliés), `n_unites` (51), `p_unilateral`.
+
+---
+
+## `data/raw/comext/comext_espagne_partenaires.csv` : exportations mensuelles de l'Espagne par partenaire
+
+Une ligne par partenaire et par mois, de 2014-01 à 2026-09. Produit par `python -m src.collect.comext` (docs/DECISIONS.md, D54). Source : Eurostat, Comext, jeu DS-045409, déclarant Espagne, exportations, total des produits.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `partenaire` | texte | | Code Eurostat du partenaire (XC Ceuta, XL Melilla, MA Maroc ; les codes à plus de deux lettres sont des agrégats). |
+| `libelle` | texte | | Nom du partenaire selon Eurostat. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `valeur_eur` | réel | euros | Valeur des exportations espagnoles vers ce partenaire. |
+
+---
+
+## `reports/tables/sebta_commerce_ecarts.csv` : exportations vers Ceuta face aux autres partenaires
+
+Produit par `python -m src.causal.sebta_commerce` (D54). Une ligne par phase (2 : test ; 4 : description) et par partenaire montré (Ceuta, Melilla, Maroc), avec `valeur_log`, `moyenne_pays_log`, `ecart_log`, `ecart_pct`, et pour Ceuta `rang_unilateral`, `n_unites` (70) et `p_unilateral`.
+
+---
+
+## `data/raw/meta/morocco_relative_wealth_index.csv` : richesse relative de Meta, Maroc
+
+Une ligne par maille d'environ 2,4 km, vers 2021. Produit par `python -m src.collect.meta_rwi` (docs/DECISIONS.md, D55). Source : Meta Data for Good, Relative Wealth Index (HDX, CC BY 4.0).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `quadkey` | texte | | Identifiant de la maille (tuile Bing de niveau 14). |
+| `latitude`, `longitude` | réel | degrés | Centre de la maille. |
+| `rwi` | réel | écarts-types | Richesse relative estimée, centrée sur le pays. |
+| `error` | réel | écarts-types | Erreur de l'estimation. |
+
+---
+
+## `reports/tables/rwi_communes.csv` : richesse relative par commune
+
+Produit par `python -m src.viz.richesse_rwi` (D55). Une ligne par commune (Fnideq, M'diq, Martil et les 20 donneuses de D15), avec `rwi_moyen`, `erreur_moyenne`, `n_mailles`, `statut`, `rang_du_plus_riche` et `taux_pauvrete_2024` (HCP, D23).
+
+---
+
+## `data/processed/dataset_final_mensuel.csv` : dataset final, une ligne par commune et par mois
+
+Le livrable « dataset propre » du concours. Produit par `python -m src.clean.dataset_final` (docs/DECISIONS.md, D57), à partir des fichiers décrits plus haut, sans rien recalculer. De 2014-01 à 2026-10 ; 9 808 lignes ; 64 communes. Une case vide veut dire que la mesure n'existe pas pour cette commune ce mois-là. Le rôle de chaque commune et ses groupes de donneuses sont dans `dataset_final_communes.csv`.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4` | texte | | Identifiant GADM de la commune ; vide pour Tétouan, localité bancaire qui couvre deux communes. |
+| `commune` | texte | | Nom de la commune. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `lumiere_noaa` | réel | nW·cm⁻²·sr⁻¹ × pixels | Somme de la radiance NOAA VIIRS sur les pixels éclairés de D2 ; vide si plus de la moitié de la commune est sans observation (`sol_masque` de `indice_mensuel.csv`). |
+| `indice_lumiere_noaa` | réel | base 100 | Lumière corrigée de la saison : 100 = le niveau habituel de ce mois calendaire en 2014-2018 (D7). |
+| `indice_lumiere_blackmarble` | réel | base 100 | Même indice avec Black Marble (NASA), composite mensuel refait dans Earth Engine et masqué (D33). |
+| `guichets` | entier | | Nombre de guichets bancaires de la localité (Bank Al-Maghrib). |
+| `depots_kdh`, `credits_kdh` | entier | milliers de dirhams | Dépôts de la clientèle et crédits des banques de la localité (Bank Al-Maghrib). |
+| `indice_depots`, `indice_credits` | réel | base 100 | 100 × montant du mois ÷ moyenne du même mois calendaire sur 2014, 2016, 2017 et 2018, pour la commune ; dirhams courants (D16). |
+| `indice_activite_kalman` | réel | base 100 | Activité estimée par le filtre de Kalman, qui fusionne lumière et dépôts, face aux 36 villes du pays de D34. |
+| `radar_vv` | réel | rétrodiffusion linéaire | Moyenne de la polarisation VV de Sentinel-1 sur la zone éclairée de D2, orbite fixe (D35). |
+| `part_bati_dw` | réel | part de 0 à 1 | Part des pixels classés bâtis par Dynamic World (D12). |
+| `no2_mol_m2` | réel | mol/m² | NO₂ troposphérique moyen de Sentinel-5P sur le contour de la commune (D42). |
+
+---
+
+## `data/processed/dataset_final_communes.csv` : dataset final, une ligne par commune
+
+Produit par `python -m src.clean.dataset_final` (D57). 64 communes.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune` | texte | | Identifiants, comme dans `dataset_final_mensuel.csv`. |
+| `role` | texte | | `traitee` (Fnideq, M'diq, Martil, Alliyene), `voisine` (Tétouan), `autre_frontaliere` (Nador, Beni Ansar, D26) ou `comparaison`. |
+| `donneuse_d4`, `donneuse_d15`, `donneuse_d16`, `donneuse_d27`, `donneuse_d34` | booléen | | Vrai si la commune est une donneuse du groupe fixé par cette décision : lumière côtière de base (D4, 15 villes), lumière côtière élargie (D15, 20), dépôts côtiers (D16, 15), dépôts du pays (D27, 37), Kalman du pays (D34, 36). |
+| `menages_2014`, `population_2014`, `menages_2024`, `population_2024` | entier | | RGPH 2014 et 2024 (HCP), quand nous les avons. |
+| `var_population_pct`, `var_menages_pct` | réel | % | Variation de 2014 à 2024. |
+| `mpi_2014`, `mpi_2024` | réel | indice | Indice de pauvreté multidimensionnelle (HCP). |
+| `taux_pauvrete_2014`, `taux_pauvrete_2024`, `taux_vulnerabilite_2014`, `taux_vulnerabilite_2024` | réel | % | Taux de pauvreté et de vulnérabilité multidimensionnelles (HCP, D9, D23). |
+
+---
+
+## `data/raw/viirs/viirs_masques_communes.csv` : lumière mensuelle sous trois masques
+
+Une ligne par commune et par mois, de 2014-01 à 2026-09 : les communes de `communes.geojson`, les donneuses de D15 et les donneuses bancaires de D27 (62 communes). Produit par `python -m src.collect.viirs_masques_gee --project <ID> --etape extraction --fin 2026-09`, après l'étape `--etape masques` qui enregistre les masques dans le projet Earth Engine (docs/DECISIONS.md, D43). Source : NOAA VIIRS DNB mensuel (VCMSLCFG) ; Esri, Impact Observatory et Microsoft, 10m Annual LULC (classe 7, bâti, 2017-2024) ; JRC, GHS-POP P2023A (2015 et 2020).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants. |
+| `jeux` | texte | | Fichiers de contours d'où vient la commune : `base`, `d15`, `d27`, joints par `+`. |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `sol_d2` | réel | nW·cm⁻²·sr⁻¹ (somme) | Radiance positive sommée sur les pixels éclairés de D2 ; identique à `sol_masque` des fichiers VIIRS. |
+| `sol_bati` | réel | nW·cm⁻²·sr⁻¹ (somme) | Même somme sur les pixels VIIRS bâtis à 10 % au moins une année de 2017 à 2024 (Esri). |
+| `sol_pop` | réel | nW·cm⁻²·sr⁻¹ (somme) | Même somme sur les pixels VIIRS d'au moins 50 habitants en 2015 ou en 2020 (GHS-POP). |
+| `n_pix_d2`, `n_pix_bati`, `n_pix_pop` | réel | pixels | Nombre de pixels gardés par chaque masque, pondéré par la part du pixel dans la commune. |
+
+---
+
+## `data/processed/indice_pop.csv` et `data/processed/indice_pop_elargi.csv` : indice sous le masque de population
+
+Mêmes variables et même calcul que `indice_mensuel.csv` (D7, avec le filtre de qualité de D2), à partir de `sol_pop` (repris dans `sol_masque`). `indice_pop.csv` : les 23 communes de `communes.geojson` ; `indice_pop_elargi.csv` : les 20 donneuses de D15 (statut `donneuse_elargie`). Produits par `python -m src.indicator.indice --jeu pop` et `--jeu pop_elargi` (D43).
+
+---
+
+## `reports/tables/masque_criteres.csv` et `reports/tables/masque_unites.csv` : choix du masque (D43)
+
+Produits par `python -m src.indicator.choix_masque`. `masque_criteres.csv` : une ligne par masque et par critère, avec `n`, `spearman`, `p`, `note_masque` et `retenu`. `masque_unites.csv` : une ligne par donneuse et par critère, avec Δln des ménages (C1) ou des dépôts (C2) et Δln de la lumière sous chaque masque (`dln_lum_d2`, `dln_lum_bati`, `dln_lum_pop`).
+
+---
+
+## `data/raw/camions/camions_fichiers.csv` : fichiers d'entraînement de Fisser et al. (2022)
+
+Produit par `python -m src.collect.camions_entrainement` (D51). Une ligne par fichier téléchargé depuis le Google Drive des auteurs : `fichier`, `id_drive`, `url`, `dossier`, `taille_octets`, `sha256`. Les quatre fichiers eux-mêmes (`hyper_parameter_tuning.csv`, `spectra_ml_training_tiles.csv`, `spectra_ml_validation_tiles.csv`, `Supplemental_random_forest.docx`) ne sont pas versionnés : leur licence n'est pas précisée. Le script les retélécharge.
+
+---
+
+## `data/processed/routes_communes.geojson` : routes principales de chaque commune
+
+Produit par `python -m src.collect.routes_osm` (D51). Une entité par commune et par type de route, dans le contour GADM de la commune ; 21 communes (Azemmour et Mehdia n'ont aucune de ces routes). Source : OpenStreetMap via Overpass, © contributeurs d'OpenStreetMap, ODbL.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune`, `statut` | texte | | Identifiants de la commune. |
+| `type` | texte | | `motorway`, `trunk` ou `primary`. |
+| `longueur_km` | réel | km | Longueur des routes de ce type dans la commune. |
+| `geometry` | polygone | WGS 84 | Routes élargies de 20 m (`motorway`), 15 m (`trunk`) ou 10 m (`primary`) : le masque routier. |
+
+---
+
+## `data/raw/camions/camions_par_image.csv` : camions en mouvement par image Sentinel-2
+
+Produit par `python -m src.collect.camions_gee --project <ID>` (D51). Une ligne par commune et par date retenue : la plus claire des images du jour, avec au moins 80 % de route sans nuage ni ombre, d'avril 2017 à octobre 2026 (11 038 lignes, 21 communes).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `commune` | texte | | Nom de la commune. |
+| `date` | texte | `AAAA-MM-JJ` | Date de l'image. |
+| `tuile` | texte | | Tuile Sentinel-2 (MGRS). |
+| `part_claire` | réel | part de 0 à 1 | Part du masque routier sans nuage ni ombre (classification de scène). |
+| `camions` | entier | | Nombre d'objets « camion » détectés (D51 : 3 à 25 pixels, les trois couleurs, score S ≥ 1,2). |
+| `longueur_km` | réel | km | Longueur totale des routes de la commune. |
+
+---
+
+## `reports/tables/camions_communes.csv` et `reports/tables/camions_ecarts.csv` : camions avant et après le choc (D51)
+
+Produits par `python -m src.causal.camions`. `camions_communes.csv` : une ligne par commune et par période (`avant`, référence, variante), avec `images`, `camions_total`, `camions_10km` (camions par image et par 10 km de route), `longueur_km` et `statut`. `camions_ecarts.csv` : une ligne par commune et par période « après », avec `log_apres_avant`, `ecart_log`, `ecart_pct`, et, pour les traitées, les rangs et les p-valeurs unilatérale et bilatérale.
+
 ## `data/raw/viirs/viirs_pixels_maquette.csv` : lumières nocturnes pixel par pixel, emprise de la maquette de nuit
 
-Une ligne par pixel et par mois, de 2014-01 à 2026-09 : les 3 547 pixels éclairés (masque de D2) du rectangle 5,47° O – 5,26° O, 35,595° N – 35,925° N (préfecture de M'diq-Fnideq et Ceuta). Produit par `python -m src.viz.pitch.lumiere_mesuree --project fnideq-datathon` (docs/DECISIONS.md, D41). Même collection, même grille et même masque que `viirs_pixels_traitees.csv` : sur les 629 pixels communs avec ce fichier, les valeurs sont identiques. Sert seulement à éclairer la maquette 3D du pitch ; aucune estimation ne l'utilise.
+Une ligne par pixel et par mois, de 2014-01 à 2026-09 : les 3 547 pixels éclairés (masque de D2) du rectangle 5,47° O – 5,26° O, 35,595° N – 35,925° N (préfecture de M'diq-Fnideq et Ceuta). Produit par `python -m src.viz.pitch.lumiere_mesuree --project fnideq-datathon` (docs/DECISIONS.md, D59). Même collection, même grille et même masque que `viirs_pixels_traitees.csv` : sur les 629 pixels communs avec ce fichier, les valeurs sont identiques. Sert seulement à éclairer la maquette 3D du pitch ; aucune estimation ne l'utilise.
 
 | Variable | Type | Unité | Définition |
 |---|---|---|---|

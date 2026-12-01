@@ -59,6 +59,7 @@ INDICE_KALMAN_ELARGI_CSV = DATA_PROCESSED / "indice_kalman_elargi.csv"  # src.in
 
 # Zones d'activités et H3 (D21) : bâti Dynamic World et lumière pixel par pixel.
 ZONES_GEOJSON = DATA_PROCESSED / "zones_activites.geojson"     # src.collect.zones_activites
+HAIDARA_PROPOSE_GEOJSON = DATA_PROCESSED / "haidara_contour_propose.geojson"  # src.collect.haidara_validation (D50)
 ANNEAUX_GEOJSON = DATA_PROCESSED / "anneaux_zones.geojson"     # gitignoré (découpé dans GADM)
 DW_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_communes.csv"
 DW_ELARGI_CSV = DATA_RAW / "dynamicworld" / "dynamicworld_mensuel_elargi.csv"
@@ -108,6 +109,56 @@ VIIRS_ANNUAL = ["NOAA/VIIRS/DNB/ANNUAL_V21", "NOAA/VIIRS/DNB/ANNUAL_V22"]
 VIIRS_SCALE_M = 463.83  # résolution native (15 secondes d'arc)
 DATE_DEBUT = "2014-01-01"
 DATE_FIN = "2026-12-01"  # borne exclusive ; le dernier mois disponible est pris automatiquement
+
+# --- Élasticité régionale du PIB à la lumière (D40) ------------------------
+GEOBOUNDARIES_ADM1 = "WM/geoLab/geoBoundaries/600/ADM1"
+# Contour sans la ville de Laâyoune (7 771 km²), alors que le PIB du HCP couvre toute la région (D40).
+REGIONS_EXCLUES = ["Laâyoune-Sakia El Hamra"]
+VIIRS_REGIONS_MENSUEL_CSV = DATA_RAW / "viirs" / "viirs_mensuel_regions.csv"  # src.collect.viirs_regions_gee
+VIIRS_REGIONS_ANNUEL_CSV = DATA_RAW / "viirs" / "viirs_annuel_regions.csv"    # src.collect.viirs_regions_gee
+COMPTES_REGIONAUX_DIR = DATA_RAW / "hcp" / "comptes_regionaux"  # src.collect.comptes_regionaux (fichiers du HCP)
+PIB_REGIONS_CSV = DATA_PROCESSED / "pib_regions.csv"           # src.clean.comptes_regionaux
+
+# --- NO2 troposphérique, Sentinel-5P TROPOMI (D42) ---------------------------
+# Vérifié dans le catalogue GEE le 30/11/2026 : 2018-06-28 -> 2026-11-19.
+S5P_NO2 = "COPERNICUS/S5P/OFFL/L3_NO2"
+NO2_CSV = DATA_RAW / "no2" / "no2_mensuel_communes.csv"  # src.collect.no2_gee
+VIIRS_MASQUES_CSV = DATA_RAW / "viirs" / "viirs_masques_communes.csv"  # src.collect.viirs_masques_gee (D43)
+INDICE_POP_CSV = DATA_PROCESSED / "indice_pop.csv"                # src.indicator.indice --jeu pop (D43)
+INDICE_POP_ELARGI_CSV = DATA_PROCESSED / "indice_pop_elargi.csv"  # src.indicator.indice --jeu pop_elargi (D43)
+
+# --- Bâti annuel Esri 10 m (D44) ---------------------------------------------
+# Catalogue communautaire d'Earth Engine, vérifié le 30/11/2026 : 2017 -> 2025.
+ESRI_LULC = "projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS"
+ESRI_BATI_CSV = DATA_RAW / "esri" / "esri_bati_annuel.csv"  # src.collect.esri_lulc_gee
+
+# --- Indices Sentinel-2 sur les zones d'activités (D45) ------------------------
+S2_SR = "COPERNICUS/S2_SR_HARMONIZED"
+S2_INDICES_CSV = DATA_RAW / "sentinel2" / "s2_indices_zones.csv"  # src.collect.s2_indices_gee
+WIKIPEDIA_CSV = DATA_RAW / "wikipedia" / "wikipedia_vues_mensuelles.csv"  # src.collect.wikipedia (D46)
+
+# --- Bank Al-Maghrib : comptes de dépôt par localité, fin d'année (tâche 7) ---------
+BAM_COMPTES_PAGE = ("https://www.bkam.ma/Statistiques/Statistiques-sur-le-secteur-bancaire/Repartition-regionale/"
+                    "Ventilation-par-localites-des-comptes-de-depot-de-l-ensemble-des-banques")
+BAM_COMPTES_DIR = DATA_RAW / "bam" / "comptes"                     # PDF, gitignorés (empreintes ci-dessous)
+BAM_COMPTES_FICHIERS_CSV = DATA_RAW / "bam" / "bam_comptes_fichiers.csv"  # src.collect.bam_comptes
+BAM_COMPTES_CSV = DATA_PROCESSED / "bam_comptes_localites.csv"            # src.clean.bam_comptes (D47)
+INE_HOTELS_CSV = DATA_RAW / "ine" / "ine_hotels_mensuel.csv"  # src.collect.ine_hotels (D48)
+
+# --- Office National des Pêches : rapports statistiques annuels (tâche 22) -----------
+ONP_DIR = DATA_RAW / "onp"                                     # PDF gitignorés
+ONP_FICHIERS_CSV = DATA_RAW / "onp" / "onp_fichiers.csv"      # src.collect.onp
+ONP_PORTS_CSV = DATA_PROCESSED / "onp_ports_annuel.csv"       # src.clean.onp (D49)
+
+# --- Camions sur Sentinel-2 (Fisser et al. 2022 ; tâche 14) -------------------------
+CAMIONS_DIR = DATA_RAW / "camions"                             # exemples d'entraînement des auteurs
+ROUTES_GEOJSON = DATA_PROCESSED / "routes_communes.geojson"   # src.collect.routes_osm (D51)
+CAMIONS_CSV = DATA_RAW / "camions" / "camions_par_image.csv"  # src.collect.camions_gee (D51)
+OSM_HISTORIQUE_CSV = DATA_RAW / "osm" / "osm_historique_communes.csv"  # src.collect.osm_historique (D52)
+ESPAGNE_DIR = DATA_RAW / "espagne"
+ESPAGNE_EMPLOI_CSV = DATA_RAW / "espagne" / "emploi_provinces_mensuel.csv"  # src.collect.espagne_emploi (D53)
+COMEXT_CSV = DATA_RAW / "comext" / "comext_espagne_partenaires.csv"  # src.collect.comext (D54)
+META_RWI_CSV = DATA_RAW / "meta" / "morocco_relative_wealth_index.csv"  # src.collect.meta_rwi (D55)
 
 # --- Chronologie du choc (mois, format AAAA-MM) ---------------------------
 # Fin de la contrebande : octobre 2019 (FNH ; Yabiladi cité par BIG Review). Voir docs/DECISIONS.md.

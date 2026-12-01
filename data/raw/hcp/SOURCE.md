@@ -16,3 +16,18 @@ Téléchargés le 23/11/2026 par Zakariae, avec les commandes `Invoke-WebRequest
 - **Certaines communes rurales changent de code** d'un fichier à l'autre (Allyene, Loualidia, Mirleft). La correspondance est fixée dans `config/correspondance_hcp.csv`.
 
 Les empreintes SHA-256 sont dans [data/MANIFEST.md](../../MANIFEST.md).
+
+## Comptes régionaux (D40)
+
+Dossier `comptes_regionaux/`, téléchargé le 30/11/2026 par `python -m src.collect.comptes_regionaux`, avec l'accord de Zakariae. Adresses, pages, tailles et empreintes : `comptes_regionaux/sources.csv`.
+
+| Fichier local | Contenu | Page HCP |
+|---|---|---|
+| `b2007_croissance_pib_regions.xlsx` | Croissance du PIB par région, 2015-2019 (Direction de la comptabilité nationale, rubrique base 2007) | [DCN, PIB régional](https://applications-web.hcp.ma/DCN/CRegPIB.html) |
+| `b2007_pib_regions_prix_courants.xlsx` | PIB par région aux prix courants, 2012-2019 (même page) | [DCN, PIB régional](https://applications-web.hcp.ma/DCN/CRegPIB.html) |
+| `comptes_regionaux_2019.pdf` à `comptes_regionaux_2024.pdf` (2020 et 2021 en .doc, 2022 en .docx) | « Les comptes régionaux. Produit intérieur brut et dépenses de consommation finale des ménages », une publication par année, base 2014, version française | voir `sources.csv` |
+
+**Constaté à l'ouverture (30/11/2026) :**
+- chaque publication donne la croissance en volume de son année et celle de l'année précédente, révisée ;
+- le tableau de la base 2007 et la publication 2019 donnent la même croissance 2019, à 0,05 point près ;
+- les fichiers 2020 et 2021 sont au format Word 97-2003 ; leur texte est lu sans Word (`src/clean/texte_doc.py`).

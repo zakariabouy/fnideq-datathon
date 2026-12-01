@@ -1,4 +1,4 @@
-"""Indicateurs de la maquette de nuit (D41) : lus dans les tables du dépôt, jamais recalculés.
+"""Indicateurs de la maquette de nuit (D59) : lus dans les tables du dépôt, jamais recalculés.
 
 Écrit presentation/donnees/prefecture/indicateurs.json, que lit Blender
 (src/viz/pitch/blender_lumiere.py). Toutes les coordonnées sont en mètres, UTM 30N, centrées

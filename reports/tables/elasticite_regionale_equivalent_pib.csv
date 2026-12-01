@@ -1,0 +1,13 @@
+commune,periode,ecart_lumiere_pct,elasticite,valeur_elasticite,equivalent_pib_pct
+Fnideq,depuis 2019Q4,-42.19,"Roberts, ε = 0,262",0.262,-13.37
+Fnideq,depuis 2019Q4,-42.19,"Roberts, ε = 0,295",0.295,-14.93
+Fnideq,depuis 2019Q4,-42.19,"Roberts, ε = 0,36",0.36,-17.9
+Fnideq,depuis 2019Q4,-42.19,"D40, β",0.3209,-16.12
+Fnideq,depuis 2019Q4,-42.19,"D40, borne basse",0.0964,-5.15
+Fnideq,depuis 2019Q4,-42.19,"D40, borne haute",0.5453,-25.83
+Fnideq,phase 4 (depuis mai 2022),-49.23,"Roberts, ε = 0,262",0.262,-16.27
+Fnideq,phase 4 (depuis mai 2022),-49.23,"Roberts, ε = 0,295",0.295,-18.12
+Fnideq,phase 4 (depuis mai 2022),-49.23,"Roberts, ε = 0,36",0.36,-21.65
+Fnideq,phase 4 (depuis mai 2022),-49.23,"D40, β",0.3209,-19.55
+Fnideq,phase 4 (depuis mai 2022),-49.23,"D40, borne basse",0.0964,-6.33
+Fnideq,phase 4 (depuis mai 2022),-49.23,"D40, borne haute",0.5453,-30.9

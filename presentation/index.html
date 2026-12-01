@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fnideq, après la contrebande</title>
 <!--
-  Récit 3D du pitch (D41, D42, D43). Tout tourne hors ligne : three.js et les polices sont dans vendor/.
+  Récit 3D du pitch (D59, D60, D61). Tout tourne hors ligne : three.js et les polices sont dans vendor/.
   Données : donnees/recit/ (src.viz.pitch.recit) et donnees/prefecture/sol.png (Sentinel-2 2025).
   Aucun chiffre n'est écrit ici : tous viennent de recit.json, lu dans les tables du dépôt.
   Touches : → / espace avancer · ← revenir · L explorer librement · F plein écran · ?scene=N pour ouvrir une scène.
@@ -182,7 +182,7 @@ composer.addPass(new OutputPass());
 const E = { nuit: 0, annee: 2014, couche: {} };
 
 // =====================================================================================
-// Maquette : relief drapé de Sentinel-2, mer, socle plein (D40)
+// Maquette : relief drapé de Sentinel-2, mer, socle plein (D58)
 // =====================================================================================
 const FOND = -0.45;                                   // bas du bloc (km de scène)
 const texSol = await new THREE.TextureLoader().loadAsync("donnees/prefecture/sol.png");
@@ -247,7 +247,7 @@ const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, me
 }
 
 // =====================================================================================
-// Bâtiments : empreintes Overture, hauteur mesurée, lumière du pixel VIIRS (D41)
+// Bâtiments : empreintes Overture, hauteur mesurée, lumière du pixel VIIRS (D59)
 // =====================================================================================
 const NP = R.pixels.length, NA = ANNEES.length;
 const radTab = new Float32Array(NP * NA);
@@ -310,7 +310,7 @@ const U = {
 }
 
 // =====================================================================================
-// Couches d'indicateurs (D41) : chaque couche a une opacité animée E.couche[nom]
+// Couches d'indicateurs (D59) : chaque couche a une opacité animée E.couche[nom]
 // =====================================================================================
 const couches = {};
 function couche(nom) { const g = new THREE.Group(); g.visible = false; scene.add(g); couches[nom] = g; E.couche[nom] = 0; return g; }
@@ -630,19 +630,19 @@ const SCENES = [
   { vue: "large", nuit: 0, couches: [], an: [0, 0],
     titre: "Fnideq, après la contrebande",
     recit: "Six ans après la fermeture de Bab Sebta, la lumière d'une ville raconte ce que les statistiques ne voient pas.",
-    source: "Maquette : bâtiments Overture Maps, relief Copernicus DEM 2024, image Sentinel-2 été 2025 (D40, D41). Rien n'y est inventé." },
+    source: "Maquette : bâtiments Overture Maps, relief Copernicus DEM 2024, image Sentinel-2 été 2025 (D58, D59). Rien n'y est inventé." },
   { vue: "frontiere", nuit: 0, couches: ["lieux", "frontiere"],
     titre: "Une ville collée à une frontière",
     recit: "Fnideq, M'diq et Martil, face à Sebta. Pendant des décennies, la contrebande dite vivrière fait vivre le territoire.",
-    source: "Frontière : contours Overture Maps (Ceuta ES-CE, préfecture de M'diq-Fnideq), 7,9 km (D40)." },
+    source: "Frontière : contours Overture Maps (Ceuta ES-CE, préfecture de M'diq-Fnideq), 7,9 km (D58)." },
   { vue: "fnideq", nuit: 1, couches: ["lieux"], an: [0, 0], compteur: true,
     titre: "Vue de l'espace, chaque nuit",
     recit: "Un satellite mesure la lumière de chaque quartier. Ici, chaque bâtiment brille à la radiance mesurée au-dessus de lui.",
-    source: "NOAA VIIRS DNB mensuel, pixels éclairés (D1, D2), moyenne de chaque année ; un pixel ≈ 375 × 463 m (D41). Bleu : Sebta." },
+    source: "NOAA VIIRS DNB mensuel, pixels éclairés (D1, D2), moyenne de chaque année ; un pixel ≈ 375 × 463 m (D59). Bleu : Sebta." },
   { vue: "fnideq", nuit: 1, couches: [], an: [0, an(2019)], duree: 8, compteur: true,
     titre: "Le monde d'avant",
     recit: "De 2014 à 2019, la lumière de Fnideq tient. La frontière fait tourner la ville.",
-    source: "Radiance annuelle de chaque pixel, en ligne droite d'une année mesurée à la suivante (D41)." },
+    source: "Radiance annuelle de chaque pixel, en ligne droite d'une année mesurée à la suivante (D59)." },
   { vue: "frontiere", nuit: 1, couches: ["frontiere"], an: [an(2019), an(2019)], flash: true, compteur: true,
     titre: "Octobre 2019",
     recit: "Le passage des porteurs ferme à Bab Sebta. La contrebande s'arrête du jour au lendemain.",
@@ -658,11 +658,11 @@ const SCENES = [
   { vue: "zones", nuit: 1, couches: ["zones"], an: [an(2022), NA - 1], duree: 7, compteur: true,
     titre: "La réouverture, les zones d'activités",
     recit: "Deux zones d'activités sortent de terre. Autour d'elles, la lumière ne revient pas.",
-    source: "ZAEF (OpenStreetMap) et Haidara (détectée, contour à confirmer), D13. Pas d'effet d'entraînement mesurable autour d'elles (D21, D35)." },
+    source: "ZAEF (OpenStreetMap) et Haidara (détectée, contour non validé), D13, D50. Pas d'effet d'entraînement mesurable autour d'elles (D21, D35)." },
   { vue: "colonnes", nuit: 1, couches: ["colonnes"], an: [an(2018), NA - 1], duree: 6, compteur: true, colonnes: true,
     titre: "Tout le littoral, pixel par pixel",
     recit: "Chaque colonne est un pixel de lumière. En bleu, son niveau de 2018 : le vide, c'est ce qui s'est éteint.",
-    source: () => `${NP} pixels VIIRS éclairés de la préfecture et de Sebta, hauteur proportionnelle à la radiance de l'année (D41).` },
+    source: () => `${NP} pixels VIIRS éclairés de la préfecture et de Sebta, hauteur proportionnelle à la radiance de l'année (D59).` },
   { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1], graphe: "jumelle", voile: true,
     titre: "Une jumelle, sans le choc",
     recit: "Nous comparons Fnideq à un mélange de villes côtières qui la suivaient pas à pas avant 2019.",

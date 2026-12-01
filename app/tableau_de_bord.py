@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.config import (  # noqa: E402
+    DATA_PROCESSED,
     FIGURES_DIR,
     HCP_CSV,
     HCP_ELARGI_CSV,
@@ -50,6 +51,7 @@ VARIANTES = {
     "Lumières NOAA, sans les mois de juin": ("elargi_sans-mois-6", "D28", "20 villes côtières"),
     "Lumières NOAA, sans l'été": ("elargi_sans-mois-6-7-8-9", "D28", "20 villes côtières"),
     "Lumières NASA Black Marble, masquées": ("bm_gee_elargi", "D33", "20 villes côtières"),
+    "Lumières NOAA, masque de population choisi par les données": ("pop_elargi", "D43", "20 villes côtières"),
     "Activité fusionnée lumière + dépôts, villes côtières": ("kalman", "D19", "15 villes côtières"),
     "Activité fusionnée lumière + dépôts, villes de tout le pays": ("kalman_elargi", "D34", "36 villes du pays"),
     "Dépôts bancaires, villes côtières": ("bam_depots", "D16", "15 villes côtières"),
@@ -171,6 +173,9 @@ def page_accueil() -> None:
 
     pib = lire(str(TABLES_DIR / "equivalent_pib.csv"))
     p = pib[(pib["commune"] == "Fnideq") & (pib["periode"] == "depuis 2019Q4")].iloc[0]
+    el = lire(str(TABLES_DIR / "elasticite_regionale.csv")).iloc[0]  # modèle principal de D40
+    eq = lire(str(TABLES_DIR / "elasticite_regionale_equivalent_pib.csv"))
+    eq40 = eq[(eq["periode"] == "depuis 2019Q4") & (eq["elasticite"] == "D40, β")].iloc[0]
     ook = lire(str(TABLES_DIR / "presence_ookla_ecarts.csv"))
     o = ook[(ook["mesure"] == "devices") & (ook["groupe"] == "D15") & (ook["commune"] == "Fnideq")
             & (ook["phase"].str.startswith("4"))].iloc[0]
@@ -179,10 +184,10 @@ def page_accueil() -> None:
     dep_c = resultat_sc("bam_depots")["resume"]["Fnideq"]["ecart_p4_pct"]
     dep_n = resultat_sc("bam_depots_elargi")["resume"]["Fnideq"]["ecart_p4_pct"]
     d1, d2, d3, d4 = st.columns(4)
-    carte(d1, "Équivalent en activité (PIB) depuis fin 2019",
-          f"{fr(p['equivalent_pib_eps_0262_pct'])} à {fr(p['equivalent_pib_eps_036_pct'])} %",
-          "élasticité de la Banque mondiale, 0,26 à 0,36 (D29)",
-          "Écart de lumière de D15 traduit avec l'élasticité de Roberts (2021).")
+    carte(d1, "Équivalent en activité (PIB) depuis fin 2019", f"{fr(eq40['equivalent_pib_pct'])} %",
+          f"notre élasticité, {fr(el['beta'], 2, False)}, sur les régions du HCP (D40)",
+          f"Banque mondiale (0,26 à 0,36) : {fr(p['equivalent_pib_eps_0262_pct'])} à "
+          f"{fr(p['equivalent_pib_eps_036_pct'])} % (D29).")
     carte(d2, "Dépôts bancaires depuis mai 2022", f"{fr(dep_n)} à {fr(dep_c)} %",
           "villes de tout le pays ou villes côtières (D27, D16, D38)",
           "L'ampleur dépend des villes de comparaison ; la direction tient.")
@@ -318,9 +323,123 @@ def page_temps_reel() -> None:
     source("NOAA VIIRS et Bank Al-Maghrib ; modèle espace-état de l'équipe (statsmodels).")
 
 
+def onglets_suite(onglets: list) -> None:
+    """Onglets ajoutés avec D42 à D54 : dépôts des résidents, Ceuta (hôtels, emploi, commerce), chantiers, NO₂, pêche, attention, camions."""
+    with onglets[1]:
+        part = lire(str(TABLES_DIR / "depots_residents_part_mre.csv"))
+        part = part.rename(columns={"médiane des donneuses de D16": "Médiane des 15 villes côtières",
+                                    "médiane des donneuses de D27": "Médiane des 37 villes du pays"})
+        df = part.melt(id_vars="annee", var_name="commune", value_name="part")
+        df["date"] = pd.to_datetime(df["annee"].astype(str) + "-12-31")
+        st.altair_chart(courbes(df, "date", "part", "commune", "Part des MRE dans les dépôts, fin d'année (%)",
+                                format_y=".1f"), width="stretch")
+        e = lire(str(TABLES_DIR / "depots_residents_ecarts.csv"))
+        r = e[(e["mesure"] == "residents") & (e["groupe"] == "D16") & (e["apres"] == "2019-2024")
+              & (e["commune"] == "Fnideq")].iloc[0]
+        st.caption(f"Dépôts des résidents seuls (sans les MRE) : Fnideq {fr(r['ecart_pct'])} % depuis fin 2019, "
+                   f"rang {int(r['rang_unilateral'])} sur {int(r['n_unites'])} villes côtières "
+                   f"(p = {fr(r['p_unilateral'], 4, False)}, le minimum possible avec 15 villes). La part des MRE reste "
+                   "stable à Fnideq quand elle baisse ailleurs : la baisse des dépôts ne vient pas d'eux (D47).")
+        source("Bank Al-Maghrib, ventilation par localités des comptes de dépôt ; calculs de l'équipe.")
+    with onglets[3]:
+        st.image(str(FIGURES_DIR / "24_sebta_hotels.png"), width="stretch")
+        h = lire(str(TABLES_DIR / "sebta_hotels_ecarts.csv"))
+        r = h[(h["mesure"] == "nuitées, total") & h["phase"].str.startswith("2") & (h["unite"] == "Ceuta")].iloc[0]
+        st.caption(f"De novembre 2019 à février 2020, les nuitées de Ceuta sont à {fr(r['ecart_pct'])} % face aux "
+                   f"provinces espagnoles, rang {int(r['rang_unilateral'])} sur {int(r['n_unites'])} : pas de décrochage net. "
+                   "Le choc se voit dans le port de Ceuta, pas dans ses hôtels (D48).")
+        emploi = lire(str(TABLES_DIR / "sebta_emploi_ecarts.csv"))
+        commerce = lire(str(TABLES_DIR / "sebta_commerce_ecarts.csv")).drop_duplicates()
+        test = "2 (nov. 2019 - févr. 2020, test)"
+        lignes = [(f"Nuitées d'hôtel (INE, {int(r['n_unites'])} unités)", r["ecart_pct"], r["rang_unilateral"],
+                   r["p_unilateral"], "D48")]
+        for mesure, nom in [("affiliés (Seguridad Social)", "Affiliés à la Sécurité sociale"),
+                            ("chômage inscrit (SEPE)", "Chômeurs inscrits (sens du choc : hausse)")]:
+            e = emploi[(emploi["mesure"] == mesure) & (emploi["phase"] == test) & (emploi["unite"] == "Ceuta")].iloc[0]
+            lignes.append((f"{nom} ({int(e['n_unites'])} unités)", e["ecart_pct"], e["rang_sens_du_choc"],
+                           e["p_unilateral"], "D53"))
+        c = commerce[(commerce["phase"] == test) & (commerce["partenaire"] == "Ceuta")].iloc[0]
+        lignes.append((f"Exportations de l'Espagne vers Ceuta ({int(c['n_unites'])} pays)", c["ecart_pct"],
+                       c["rang_unilateral"], c["p_unilateral"], "D54"))
+        tab = pd.DataFrame(lignes, columns=["Mesure, nov. 2019 - févr. 2020", "Écart (%)", "Rang", "p unilatéral",
+                                            "Décision"]).set_index("Mesure, nov. 2019 - févr. 2020")
+        tab["Rang"] = tab["Rang"].astype(int)
+        st.table(tab.style.format({"Écart (%)": "{:+.1f}", "p unilatéral": "{:.3f}"}, decimal=","))
+        st.caption("Côté Sebta, le choc touche les flux de marchandises (port, D31 ; exportations espagnoles, D54), "
+                   "pas les hôtels ni l'emploi de l'enclave : les porteurs n'y étaient pas déclarés.")
+        source("INE, Encuesta de Ocupación Hotelera ; SEPE ; Seguridad Social ; Eurostat Comext ; calculs de l'équipe.")
+    with onglets[5]:
+        st.image(str(FIGURES_DIR / "22_chantiers_zones_s2.png"), width="stretch")
+        st.caption("Un terrain recouvert perd le cycle saisonnier de la végétation : la ZAEF dès 2021, Haidara peu à peu "
+                   "jusqu'en 2025. Les anneaux autour des zones gardent leur cycle : rien ne s'y construit (D45, D44). "
+                   "Le contour de Haidara n'est pas validé ; la zone fait environ 15 ha (D50).")
+        source("Copernicus Sentinel-2 niveau 2A, Google Earth Engine ; calculs de l'équipe.")
+    with onglets[7]:
+        s = lire(str(TABLES_DIR / "no2_series.csv"))
+        s["date"] = pd.PeriodIndex(s["mois"], freq="M").to_timestamp()
+        long = s.melt(id_vars=["mois", "date"], var_name="commune", value_name="y")
+        moy = long[~long["commune"].isin(TRAITEES)].groupby("date", as_index=False)["y"].mean()
+        df = pd.concat([long[long["commune"].isin(TRAITEES)][["commune", "date", "y"]],
+                        moy.assign(commune="Moyenne des villes côtières")])
+        df = df.sort_values("date")
+        df["pct"] = 100 * (np.exp(df.groupby("commune")["y"].transform(lambda v: v.rolling(6, min_periods=4).mean())) - 1)
+        st.altair_chart(courbes(df.dropna(subset=["pct"]), "date", "pct", "commune",
+                                "NO₂, écart au même mois de 2018-2019 (%, sur 6 mois)"), width="stretch")
+        e = lire(str(TABLES_DIR / "no2_ecarts.csv"))
+        r = e[(e["geometrie"] == "commune") & (e["groupe"] == "D15") & e["phase"].str.startswith("4")
+              & (e["commune"] == "Fnideq")].iloc[0]
+        st.caption(f"Depuis la réouverture, NO₂ de Fnideq : {fr(r['ecart_pct'])} % face aux villes côtières, rang "
+                   f"{int(r['rang_unilateral'])} sur {int(r['n_unites'])} : pas de différence détectable. Le pixel du satellite "
+                   "(5,5 × 3,5 km) mêle Fnideq à Ceuta et à Tétouan (D42).")
+        source("Copernicus Sentinel-5P TROPOMI, Google Earth Engine ; calculs de l'équipe.")
+    with onglets[8]:
+        e = lire(str(TABLES_DIR / "peche_ecarts.csv"))
+        t = e[e["mesure"].str.startswith("valeur") & (e["apres"] == "2020-2025")].set_index("unite")
+        tab = pd.DataFrame({"Écart de la valeur débarquée (%)": t["ecart_pct"].round(0),
+                            "Rang (sur 50 ports)": t["rang_unilateral"].astype(int),
+                            "p unilatéral": t["p_unilateral"].round(2)}).rename_axis(None)
+        st.table(tab.style.format({"Écart de la valeur débarquée (%)": "{:+.0f}", "p unilatéral": "{:.2f}"},
+                                  decimal=","))
+        st.caption("Placebo sectoriel : la pêche n'a pas de lien avec la contrebande. Elle n'a pas décroché de façon "
+                   "inhabituelle (2020-2025 face à 2014-2018, 49 ports de comparaison, D49).")
+        source("Office National des Pêches, rapports statistiques annuels ; calculs de l'équipe.")
+    with onglets[9]:
+        w = lire(str(TABLES_DIR / "wikipedia_indice.csv"))
+        w["date"] = pd.PeriodIndex(w["mois"], freq="M").to_timestamp()
+        long = w.melt(id_vars=["mois", "date"], var_name="commune", value_name="indice")
+        long = long[long["commune"].isin(TRAITEES + ["Moyenne des 5 villes de comparaison"])].sort_values("date")
+        long["indice"] = long.groupby("commune")["indice"].transform(lambda v: v.rolling(3, min_periods=3).mean())
+        st.altair_chart(courbes(long.dropna(), "date", "indice", "commune",
+                                "Consultations Wikipédia (100 = 2016-2018, sur 3 mois)"), width="stretch")
+        st.caption("L'attention n'est pas l'activité : la fin de la contrebande n'a pas fait lire l'article de Fnideq ; "
+                   "les crises, si (mai 2021, été 2026). Contexte, pas preuve (D46).")
+        source("Wikimedia, API des consultations ; calculs de l'équipe.")
+    with onglets[11]:
+        c = lire(str(TABLES_DIR / "camions_communes.csv"))
+        c = c[c["periode"].isin(["avant", "reference : juin 2022 - octobre 2026"])]
+        large = c.pivot(index="commune", columns="periode", values="camions_10km")
+        large.columns = ["Avant (avril 2017 - sept. 2019)", "Après (juin 2022 - oct. 2026)"]
+        large["Variation (%)"] = 100 * (large.iloc[:, 1] / large.iloc[:, 0] - 1)
+        ordre = TRAITEES + sorted(i for i in large.index if i not in TRAITEES)
+        st.table(large.loc[ordre].style.format({large.columns[0]: "{:.2f}", large.columns[1]: "{:.2f}",
+                                                "Variation (%)": "{:+.0f}"}, decimal=",", na_rep="–"))
+        e = lire(str(TABLES_DIR / "camions_ecarts.csv"))
+        r = e[(e["commune"] == "Fnideq") & e["periode_apres"].str.startswith("reference")].iloc[0]
+        st.caption(f"Camions en mouvement par image claire et par 10 km de route. Depuis la réouverture, Fnideq : "
+                   f"{fr(r['ecart_pct'])} % face aux villes côtières, rang {int(r['rang_unilateral'])} sur "
+                   f"{int(r['n_unites'])} (p = {fr(r['p_unilateral'], 2, False)}) : pas de baisse détectable. Ses routes "
+                   "ne gagnent pas de camions quand celles des autres villes en gagnent (D51).")
+        source("Copernicus Sentinel-2 niveau 2A, Google Earth Engine ; méthode de Fisser et al. (2022) ; "
+               "routes OpenStreetMap ; calculs de l'équipe.")
+
+
 def page_sources() -> None:
     st.title("Ce que disent les autres sources")
-    onglets = st.tabs(["Dépôts bancaires", "Port de Ceuta", "Zones d'activités (radar)", "Présence (Ookla)", "RGPH 2014-2024"])
+    onglets = st.tabs(["Dépôts bancaires", "Dépôts sans les MRE", "Port de Ceuta", "Ceuta : hôtels, emploi, commerce",
+                       "Zones d'activités (radar)", "Chantiers (Sentinel-2)", "Présence (Ookla)", "NO₂ (Sentinel-5P)",
+                       "Pêche", "Attention (Wikipédia)", "RGPH 2014-2024", "Camions (Sentinel-2)"])
+    onglets_suite(onglets)
+    onglets = [onglets[0], onglets[2], onglets[4], onglets[6], onglets[10]]
     with onglets[0]:
         b = lire(str(INDICE_BAM_CSV))
         med = b[b["statut"] == "donneuse"].groupby("mois", as_index=False)["indice_depots"].median()
@@ -422,6 +541,16 @@ def page_methode() -> None:
     st.subheader("Reproduire")
     st.markdown(f"Tout le code, les données et les décisions sont sur [{DEPOT.removeprefix('https://')}]({DEPOT}). "
                 "Le README décrit chaque étape ; `docs/DECISIONS.md` justifie chaque choix.")
+    st.markdown("**Le dataset final** réunit les séries mensuelles de chaque commune (lumières, dépôts, activité "
+                "fusionnée, radar, bâti, NO₂) ; la table des communes donne leur rôle et les chiffres du HCP (D57). "
+                "Les variables sont définies dans `data/processed/DICTIONNAIRE.md`.")
+    col1, col2 = st.columns(2)
+    for col, nom, libelle in [(col1, "dataset_final_mensuel.csv", "Télécharger le panel commune × mois"),
+                              (col2, "dataset_final_communes.csv", "Télécharger la table des communes")]:
+        chemin = DATA_PROCESSED / nom
+        if chemin.exists():
+            col.download_button(libelle, chemin.read_bytes(), file_name=nom, mime="text/csv",
+                                icon=":material/download:")
 
 
 pages = [
