@@ -60,3 +60,11 @@ data/raw/camions/spectra_ml_*.csv
 data/raw/camions/*.docx
 data/raw/ookla/_tuiles/
 data/raw/ookla/_parquet/
+
+# Pitch 3D : caches et fichiers régénérables
+data/raw/pitch/_overture/
+data/raw/pitch/_overture_prefecture/
+data/raw/pitch/_pixels_maquette/
+presentation/blender/*.blend
+presentation/blender/*.blend1
+.playwright-mcp/

@@ -2211,6 +2211,104 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Ce qui n'y est pas :** les mesures annuelles ou trimestrielles (Esri, Ookla, pêche, Ceuta), les résultats des tests (dans `reports/tables/`) et les séries des zones d'activités. Chacune garde son propre fichier, décrit dans le dictionnaire.
 - **Fichiers :** `src/clean/dataset_final.py` → les deux fichiers ci-dessus.
 
+## D58 (30/11/2026, Adam) : modèle 3D de Fnideq pour le pitch, sources et règles
+
+- **Pourquoi :** le pitch montre la ville en 3D, de jour (vérifier) et de nuit (le récit : fenêtres allumées selon la lumière VIIRS). Le modèle doit être réel, reproductible et utilisable hors ligne. Il ne produit aucun chiffre : c'est une illustration des résultats D15 à D39.
+- **Pas d'images Apple Plans ni Google 3D :** Apple n'exporte pas la 3D, et les conditions de Google interdisent de stocker les tuiles photoréalistes et de s'en servir hors ligne. Google Earth sert seulement de référence visuelle.
+- **Sources** (`python -m src.viz.pitch.ville`, `python -m src.viz.pitch.lacunes`, puis Blender avec `src/viz/pitch/blender_ville.py`) :
+  - bâtiments : Overture Maps, qui fusionne OpenStreetMap, Microsoft ML Buildings, Google Open Buildings et l'IGN espagnol ; 20 313 empreintes sur Fnideq, Belyounech et Ceuta ;
+  - limites : divisions Overture (Ceuta ES-CE, préfecture de M'diq-Fnideq). La frontière terrestre mesure 7,9 km, contre 4,6 km avec les contours geoBoundaries et GADM, trop grossiers à cette échelle. Les 525 bâtiments de l'IGN situés côté marocain sont bien au Maroc : l'IGN cartographie aussi les abords de Ceuta ;
+  - routes, clôtures, postes frontière, miradors et minarets : Overture (OpenStreetMap) ;
+  - relief : Copernicus DEM GLO-30, version 2024, à 20 m ; sol : médiane Sentinel-2 de mai à septembre 2025, à 10 m.
+- **Hauteurs, dans l'ordre :**
+  1. la hauteur ou le nombre d'étages OSM et Overture (5 735 bâtiments, surtout à Ceuta) ;
+  2. une valeur par type de bâtiment (175 bâtiments) ;
+  3. sinon, la hauteur moyenne GHSL 2018 de la maille de 100 m, en étages de 3 m, plus ou moins un étage au hasard (graine fixe), et 2 étages au plus sous 40 m².
+  - Toits-terrasses avec un parapet de 1 m ; édicules de toit sur 30 % des bâtiments d'au moins deux étages (graine fixe). Ces détails sont décoratifs.
+- **Bâti récent absent des empreintes (`lacunes.py`) :** côté marocain, 78 % des mailles de 10 m que Dynamic World voit bâties en 2025 (probabilité moyenne ≥ 0,65) sont couvertes par une empreinte ou une route.
+  - Les taches non couvertes de 300 à 20 000 m², dans Fnideq ou dans une zone d'activités, reçoivent des bâtiments « complétés » : 1 411 bâtiments, 0,12 km², soit environ 9 % de surface bâtie en plus.
+  - Ils sont **illustratifs** : ils montrent que la ville déborde des empreintes, pas où se trouve chaque bâtiment. Ils sont rangés à part dans Blender (collection « Bâti complété »), avec une part fixe et faible de fenêtres allumées la nuit.
+  - Écarté : combler toutes les mailles au seuil de 0,5. Cela ajoutait 1,5 km² à Fnideq, plus que les empreintes existantes (1,3 km²), parce que Dynamic World compte aussi les sols nus, les chantiers et les parkings.
+- **Zones d'activités :**
+  - la ZAEF est cartographiée dans OpenStreetMap : 7 grands blocs d'entrepôts, cohérents avec les 10 ha et les 76 entrepôts de la première phase ([Tanger Med, 05/04/2022](https://www.tangermed.ma/en/launch-of-the-new-fnideq-economic-activity-zone/)). Rien n'est inventé ;
+  - Haidara n'a que 9 empreintes. Le comblement y ajoute des hangars de 9 m sur ce que Dynamic World voit bâti ; le contour reste à confirmer (`validee = false`, D13).
+- **Lumière de nuit :** la part de fenêtres allumées d'un bâtiment de Fnideq est la radiance moyenne de son pixel VIIRS (D21) divisée par 160 nW/cm²/sr, environ le 99ᵉ centile de 2018, pour 2018 et pour 2025. La radiance médiane des bâtiments passe de 68 à 37. Ceuta n'a pas de pixel dans nos données : part fixe, en bleu froid. Les bâtiments hors des pixels mesurés (Belyounech, bâti complété) ont une part fixe et faible.
+- **Crédits à afficher :** © contributeurs OpenStreetMap (ODbL), Overture Maps Foundation, Microsoft, Google, IGN España, Copernicus (DEM et Sentinel-2), JRC GHSL, Dynamic World (Google et WRI).
+
+## D59 (30/11/2026, Adam) : maquette de nuit « lumière et indicateurs », données mesurées seules
+
+- **Pourquoi :** la nuit est le cœur du récit. Règle fixée par Adam : **rien de généré**, chaque élément vient d'une mesure ou d'une table du dépôt. La version de nuit de D58 ne la respectait pas.
+- **Retiré de la maquette, et désactivé par défaut dans celle de D58** (option `--illustratif` de `blender_ville.py` pour le remettre) :
+  - les 1 411 bâtiments « complétés » ;
+  - les fenêtres allumées au hasard, les édicules de toit, les parapets, les teintes au hasard ;
+  - l'étage tiré au hasard (± 1) et les hauteurs par type de bâtiment ;
+  - les parts de lumière fixées pour Ceuta et Belyounech ;
+  - les minarets de 26 m ;
+  - les routes qui brillent, les clôtures et les miradors à hauteur supposée.
+  - **Hauteurs de la maquette de jour aussi :** la règle de D58 (type de bâtiment, ± 1 étage au hasard) est remplacée par celle ci-dessous. La maquette de jour est reconstruite : 20 313 bâtiments, 5 735 hauteurs OSM, 14 577 GHSL brut, médiane 5,2 m (6,5 m avant).
+- **Emprise :** la préfecture de M'diq-Fnideq entière et Ceuta (5,47° O – 5,26° O, 35,595° N – 35,925° N), parce que les indicateurs portent sur Fnideq, M'diq et Martil. Couches de `python -m src.viz.pitch.ville --emprise prefecture` : 48 386 bâtiments Overture, routes OSM, relief GLO-30 2024 à 20 m, Sentinel-2 2025 à 15 m (limite de taille d'Earth Engine).
+- **Hauteurs :**
+  - hauteur ou étages OSM pour 5 786 bâtiments ;
+  - sinon la hauteur GHSL 2018 brute de la maille de 100 m (42 600) ;
+  - **au moins 3 m**, une convention d'affichage : 27 647 bâtiments n'ont ni hauteur OSM ni hauteur GHSL (maille GHSL à 0) et sont montrés sur un niveau.
+- **Lumière :** `python -m src.viz.pitch.lumiere_mesuree` extrait les 3 547 pixels éclairés de l'emprise. C'est la même collection, la même grille et le même masque que D1, D2 et D21 : sur les 629 pixels communs avec D21, l'écart est de 0,0.
+  - Chaque bâtiment brille à la radiance moyenne annuelle de son pixel, de 2014 à 2026 (2026 jusqu'en septembre), avec une émission proportionnelle et sans motif de fenêtres.
+  - Bâtiment hors des pixels éclairés : éteint (818 sur 48 386).
+  - Entre deux années, la lumière passe en ligne droite d'une moyenne mesurée à l'autre.
+  - Contrôle : l'attribut d'un bâtiment est égal à la moyenne recalculée dans le CSV brut.
+- **Indicateurs, une collection Blender chacun.** Ils sont lus par `python -m src.viz.pitch.indicateurs` dans les tables, jamais recalculés :
+  1. **colonnes VIIRS :** le carré exact de chaque pixel, hauteur proportionnelle à la radiance de l'année ;
+  2. **variation 2018 → 2025 par pixel :** le rapport des deux moyennes ; gris si la radiance de 2018 est sous 1 nW/cm²/sr, où le rapport ne veut rien dire (864 pixels sur 3 547) ; l'échelle de couleur sature à ± 60 % ;
+  3. **écart à la jumelle :** barres observé et synthétique de chaque phase (`sc_phases_elargi.csv`, D15), étiquette avec l'écart de la phase 4, le rang et le p unilatéral (`carte_ecarts_communes.csv`, D25) ;
+  4. **indice de Kalman :** un pilier par commune, hauteur = `indice_activite` du mois (D19), plaque au niveau 100 ;
+  5. **Black Marble nuit par nuit, septembre à décembre 2019 :** une barre par nuit valide avec la règle de D24 (71 nuits sur 122) ; nuit sans mesure, pas de barre ; mât sur la date de rupture de `rupture_quotidienne_resultats.csv` (26 octobre 2019).
+- **Animation :** ligne droite entre deux mesures (années, mois) ; marche d'escalier pour les nuits et les phases. Les marqueurs de la ligne de temps séparent les cinq segments.
+- **Limites :**
+  - moyennes annuelles pour les bâtiments : la rupture d'octobre 2019 se lit dans le segment Black Marble, pas dans l'animation annuelle ;
+  - un pixel VIIRS fait environ 375 × 463 m : tous les bâtiments d'un pixel ont la même lumière, ce n'est pas la lumière de chaque bâtiment ;
+  - hauteurs GHSL de 2018 ;
+  - les échelles visuelles (m par nW, intensité par nW) sont des choix d'affichage, linéaires et les mêmes partout.
+- **Ce qui change :** aucun résultat. Nouveau fichier `data/raw/viirs/viirs_pixels_maquette.csv` (MANIFEST, DICTIONNAIRE).
+
+## D60 (30/11/2026, Adam) : plan-séquence du pitch dans la maquette de nuit
+
+- **Pourquoi :** le pitch raconte le choc en un seul mouvement de caméra sur la maquette mesurée (D59), plutôt qu'en images fixes.
+- **Quatre segments**, dans `presentation/blender/fnideq_lumiere.blend` (24 images par seconde, 810 images, environ 34 s) :
+
+  | Images | Plan | Indicateur |
+  |---|---|---|
+  | 1 – 289 | vue d'ensemble, puis descente sur Fnideq | lumière des bâtiments, 2014 → 2026, une année par seconde |
+  | 340 – 461 | graphique des nuits, sur la mer à l'est de Fnideq | Black Marble, une nuit par image, rupture du 26/10/2019 (D24) |
+  | 500 – 652 | les trois communes | indice de Kalman, un mois par image (D19) |
+  | 690 – 810 | les trois communes, recul final | observé / synthétique par phase, étiquettes de la phase 4 (D15, D25) |
+
+- **Règles :**
+  - la caméra suit des courbes douces : ce n'est pas une donnée ;
+  - les indicateurs gardent leurs règles de D59 (ligne droite entre deux mesures, marche d'escalier pour les nuits et les phases) ;
+  - chaque indicateur n'est visible que pendant son segment. Les clés `hide_render` n'étant pas suivies au rendu par Blender 5, chaque collection est rattachée à un interrupteur sous le socle, d'échelle 0 ou 1.
+- **Sorties :** `--film` donne un aperçu (`pitch_apercu.mp4`, 960 × 540, 8 échantillons) ; `--film-final` donne la vidéo en 1920 × 1080 (`pitch_plan_sequence.mp4`), à garder comme vidéo de secours de la finale.
+- **Limite :** les titres de segment et la date affichée ne sont pas dans la vidéo. Le texte de Blender ne s'anime pas sans script ; ils seront posés par le deck, au-dessus de la vidéo.
+
+## D61 (30/11/2026, Adam) : récit 3D interactif du pitch, dans le navigateur
+
+- **Pourquoi :** le format en diapositives à puces (Quarto) a été écarté par l'équipe. Le pitch reprend le prototype immersif du 30/11 (`presentation/prototype_v0.html`) : une maquette 3D plein écran, un récit en 15 scènes, du texte posé par-dessus. Il y ajoute la maquette mesurée (D58, D59) et les indicateurs.
+- **Fichiers :**
+  - `presentation/index.html` : le récit (three.js r160) ;
+  - `src/viz/pitch/recit.py` : écrit `presentation/donnees/recit/` (`relief.bin`, `batiments.json`, `recit.json`) à partir des tables du dépôt ;
+  - `presentation/vendor/` : three.js et ses modules, polices Cormorant Garamond et Inter, avec leurs licences (MIT, SIL OFL). Le récit tourne **hors ligne**, sans CDN.
+- **Aucun chiffre écrit à la main.** Les valeurs affichées (écarts, rangs, p, date de rupture, fourchettes des dépôts et du PIB, H1 à H4) sont lues dans `recit.json`, lui-même produit par `recit.py` depuis `reports/tables/` et `data/processed/`. Chaque scène cite sa source et sa décision.
+- **Ce qui est montré, et comment :**
+  - bâtiments : empreintes Overture et hauteurs mesurées de D59 ; chaque bâtiment brille à la radiance VIIRS annuelle de son pixel, en ligne droite d'une année mesurée à la suivante (règle de D59) ;
+  - colonnes VIIRS (une par pixel) et leur niveau de 2018 en bleu ;
+  - Black Marble nuit par nuit (D24) : une barre par nuit valide, aucune barre pour une nuit sans mesure ;
+  - écart à la jumelle par phase (D15), indice de Kalman mois par mois (D19), en ligne droite d'un mois mesuré au suivant ;
+  - graphiques SVG : trajectoire observée / synthétique par commune, placebos, neuf spécifications de robustesse.
+- **Écart à D59 (à signaler) :** dans la scène du verdict, la barre passe d'une phase à la suivante en une transition d'environ 0,6 s, puis reste à la valeur de la phase. Les hauteurs vues pendant la transition ne sont pas des données ; seules les hauteurs au repos le sont.
+- **Conventions d'affichage, pas des données :** exagération du relief (× 1,3), couleurs, lueur (bloom), mouvements de caméra, colonne d'au moins 0,05 nW pour rester visible.
+- **Interactions :** points de progression cliquables ; flèches, espace, `?scene=N` ; `L` pour tourner librement autour de la maquette ; survol des graphiques (valeurs par trimestre, nom et ratio de chaque donneuse, détail de chaque spécification) ; boutons Fnideq / M'diq / Martil sur la trajectoire ; clic sur une barre de commune pour ses trois mesures (lumière, dépôts, Kalman, D25).
+- **Lancement :** `cd presentation`, puis `python -m http.server 8766`, puis ouvrir `http://127.0.0.1:8766/index.html` (un serveur local est nécessaire, car le navigateur bloque la lecture de fichiers JSON ouverts directement depuis le disque). Vidéo de secours : `presentation/blender/pitch_plan_sequence.mp4` (D60).
+- **Limite :** le contour de Haidara reste non validé (D13, D50) et il est affiché en pointillé.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

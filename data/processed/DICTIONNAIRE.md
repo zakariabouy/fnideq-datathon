@@ -1257,3 +1257,15 @@ Produit par `python -m src.collect.camions_gee --project <ID>` (D51). Une ligne 
 ## `reports/tables/camions_communes.csv` et `reports/tables/camions_ecarts.csv` : camions avant et après le choc (D51)
 
 Produits par `python -m src.causal.camions`. `camions_communes.csv` : une ligne par commune et par période (`avant`, référence, variante), avec `images`, `camions_total`, `camions_10km` (camions par image et par 10 km de route), `longueur_km` et `statut`. `camions_ecarts.csv` : une ligne par commune et par période « après », avec `log_apres_avant`, `ecart_log`, `ecart_pct`, et, pour les traitées, les rangs et les p-valeurs unilatérale et bilatérale.
+
+## `data/raw/viirs/viirs_pixels_maquette.csv` : lumières nocturnes pixel par pixel, emprise de la maquette de nuit
+
+Une ligne par pixel et par mois, de 2014-01 à 2026-09 : les 3 547 pixels éclairés (masque de D2) du rectangle 5,47° O – 5,26° O, 35,595° N – 35,925° N (préfecture de M'diq-Fnideq et Ceuta). Produit par `python -m src.viz.pitch.lumiere_mesuree --project fnideq-datathon` (docs/DECISIONS.md, D59). Même collection, même grille et même masque que `viirs_pixels_traitees.csv` : sur les 629 pixels communs avec ce fichier, les valeurs sont identiques. Sert seulement à éclairer la maquette 3D du pitch ; aucune estimation ne l'utilise.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `zone` | texte | | Zone qui contient le centre du pixel : `Ceuta` (contour Overture ES-CE), sinon la commune de `data/processed/communes.geojson`, sinon `autre` (Belyounech, intérieur, mer côtière). |
+| `lon`, `lat` | réel | degrés (WGS 84) | Centre du pixel (pixel de 15 secondes d'arc, environ 375 × 463 m). |
+| `mois` | texte | `AAAA-MM` | Mois. |
+| `avg_rad` | réel | nW/cm²/sr | Radiance moyenne du mois, brute (valeurs négatives comprises ; mises à 0 dans la maquette). |
+| `cf_cvg` | réel | observations | Nombre d'observations sans nuage du pixel dans le mois. 0 = pas d'observation. |

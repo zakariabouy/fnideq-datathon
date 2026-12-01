@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq, après la contrebande</title>
+<!--
+  Récit 3D du pitch (D59, D60, D61). Tout tourne hors ligne : three.js et les polices sont dans vendor/.
+  Données : donnees/recit/ (src.viz.pitch.recit) et donnees/prefecture/sol.png (Sentinel-2 2025).
+  Aucun chiffre n'est écrit ici : tous viennent de recit.json, lu dans les tables du dépôt.
+  Touches : → / espace avancer · ← revenir · L explorer librement · F plein écran · ?scene=N pour ouvrir une scène.
+-->
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(vendor/polices/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(vendor/polices/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(vendor/polices/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 300; src: url(vendor/polices/inter-latin-300-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 400; src: url(vendor/polices/inter-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(vendor/polices/inter-latin-600-normal.woff2) format("woff2"); }
+  :root {
+    --nuit: #05070d; --ambre: #ffb347; --ambre-2: #ff8a5c; --bleu: #8cc4ff; --texte: #ece6da; --texte-2: #9a968c;
+    --serif: "Cormorant Garamond", Baskerville, Georgia, serif; --sans: Inter, "Avenir Next", Helvetica, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; color: var(--texte); font-family: var(--sans); }
+  canvas { display: block; }
+  .calque { position: fixed; inset: 0; pointer-events: none; transition: opacity 1.5s; }
+  #vignette { background: radial-gradient(ellipse at 62% 42%, transparent 48%, #05070dcc 100%), linear-gradient(to top, #05070df0 0%, transparent 36%); }
+  #voile-droit { background: linear-gradient(to left, #05070df2 0%, #05070dc0 44%, transparent 66%); opacity: 0; }
+  #date { position: fixed; top: 6vh; left: 6vw; font: 300 clamp(13px, 1.2vw, 20px)/1 var(--sans);
+          letter-spacing: .38em; text-transform: uppercase; color: var(--ambre); transition: opacity .8s; }
+  #compteur { position: fixed; top: 9.5vh; left: 6vw; font: 600 clamp(40px, 5vw, 88px)/1 var(--serif); color: var(--texte);
+              opacity: 0; transition: opacity 1s; font-variant-numeric: lining-nums; }
+  #bas { position: fixed; left: 6vw; bottom: 8.5vh; max-width: 44vw; display: flex; flex-direction: column; gap: 1.6vh; pointer-events: none; }
+  #titre { max-width: 44vw; font: 600 clamp(30px, 4vw, 70px)/1.04 var(--serif);
+           transition: opacity 1.1s ease, transform 1.1s ease; }
+  #recit { max-width: 40vw; font: italic 500 clamp(16px, 1.45vw, 25px)/1.38 var(--serif);
+           transition: opacity 1.1s ease .25s, transform 1.1s ease .25s; }
+  .cache { opacity: 0 !important; transform: translateY(14px); pointer-events: none !important; }
+  #source { position: fixed; right: 2vw; bottom: 2vh; max-width: 42vw; text-align: right; font: 300 11px/1.45 var(--sans); color: var(--texte-2); }
+  #points { position: fixed; right: 2.2vw; top: 50%; transform: translateY(-50%); display: grid; gap: 11px; pointer-events: auto; }
+  #points i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff2e; transition: all .6s; cursor: pointer; }
+  #points i:hover { background: #ffffff80; }
+  #points i.actif { background: var(--ambre); box-shadow: 0 0 12px var(--ambre); transform: scale(1.3); }
+  #chiffre { position: fixed; right: 6vw; bottom: 11vh; text-align: right; font: 600 clamp(64px, 9.5vw, 170px)/.95 var(--serif);
+             color: var(--ambre); text-shadow: 0 0 48px #ffb34766; transition: opacity 1.4s ease 1.2s, transform 1.4s ease 1.2s; }
+  #chiffre small { display: block; margin-top: 2vh; font: 300 clamp(12px, 1vw, 18px)/1.45 var(--sans); color: var(--texte); letter-spacing: .03em; }
+  #flash { position: fixed; inset: 0; background: #fff; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
+  #aide { position: fixed; left: 50%; bottom: 2vh; transform: translateX(-50%); font: 300 11px var(--sans); color: var(--texte-2); transition: opacity 2s; }
+  #chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
+                font: italic 500 22px var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
+  /* graphiques */
+  #graphe { position: fixed; right: 5vw; top: 11vh; width: 48vw; height: 58vh; transition: opacity 1.2s ease .4s, transform 1.2s ease .4s; pointer-events: auto; }
+  #graphe svg { width: 100%; height: 100%; overflow: visible; }
+  #graphe .axe text, #graphe .libelle { font: 300 12px var(--sans); fill: var(--texte-2); }
+  #graphe .titre-axe { font: 400 12px var(--sans); fill: var(--texte-2); letter-spacing: .04em; }
+  #graphe .grille line { stroke: #ffffff10; }
+  #graphe .ligne-zero { stroke: #ffffff40; }
+  #graphe .phase-texte { font: 300 11px var(--sans); fill: #c8c2b4; letter-spacing: .06em; text-transform: uppercase; }
+  #graphe .nom-serie { font: 600 15px var(--serif); }
+  #boutons { position: absolute; right: 0; top: -5.4vh; display: flex; gap: 8px; }
+  #boutons button { font: 400 13px var(--sans); color: var(--texte); background: #0b1220; border: 1px solid #ffffff30; border-radius: 99px;
+                    padding: 6px 14px; cursor: pointer; transition: all .3s; }
+  #boutons button.actif, #boutons button:hover { border-color: var(--ambre); color: var(--ambre); box-shadow: 0 0 14px #ffb34740; }
+  #info { position: fixed; pointer-events: none; padding: 9px 12px; background: #0a1220f0; border: 1px solid #ffb34780; border-radius: 8px;
+          font: 400 13px/1.5 var(--sans); color: var(--texte); opacity: 0; transition: opacity .2s; z-index: 5; max-width: 300px; }
+  #info b { color: var(--ambre); font-weight: 600; }
+  /* étiquettes 3D */
+  .etiquette { position: fixed; left: 0; top: 0; pointer-events: none; transform: translate(-50%, -100%); text-align: center; white-space: nowrap;
+               transition: opacity .9s; opacity: 0; text-shadow: 0 2px 10px #000c; }
+  .etiquette .nom { font: 600 clamp(15px, 1.5vw, 26px)/1.1 var(--serif); color: var(--texte); }
+  .etiquette .val { font: 600 clamp(18px, 2vw, 34px)/1.1 var(--serif); color: var(--ambre); }
+  .etiquette .sous { font: 300 clamp(10px, .8vw, 13px)/1.4 var(--sans); color: #c9d6dc; letter-spacing: .04em; }
+  .etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .25em; text-transform: uppercase; color: #d9d3c6; }
+  .etiquette.bleue .nom { color: var(--bleu); }
+  /* panneau de commune */
+  #panneau { position: fixed; left: 6vw; top: 16vh; z-index: 4; width: 330px; padding: 18px 20px; background: #070c16e8; border-left: 3px solid var(--ambre);
+             border-radius: 0 10px 10px 0; transition: opacity .6s, transform .6s; pointer-events: auto; font: 300 13px/1.5 var(--sans); }
+  #panneau h3 { margin: 0 0 10px; font: 600 30px/1 var(--serif); color: var(--ambre); }
+  #panneau table { width: 100%; border-collapse: collapse; }
+  #panneau td { padding: 7px 4px; border-bottom: 1px solid #ffffff12; vertical-align: top; }
+  #panneau td.v { font: 600 18px var(--serif); color: var(--ambre); white-space: nowrap; text-align: right; }
+  #panneau .aide { margin-top: 10px; color: var(--texte-2); font-size: 11px; }
+  #cartes { position: fixed; right: 5vw; top: 13vh; width: 40vw; z-index: 4; display: grid; gap: 12px; transition: opacity 1.2s .5s, transform 1.2s .5s; }
+  #cartes div { padding: 12px 16px; background: #070c16d8; border-left: 3px solid #ffffff30; border-radius: 0 8px 8px 0; font: 300 14px/1.45 var(--sans); }
+  #cartes div b { font: 600 20px var(--serif); color: var(--texte); display: block; }
+  #cartes div.oui { border-color: var(--ambre); } #cartes div.oui em { color: var(--ambre); }
+  #cartes div.non { border-color: var(--bleu); } #cartes div.non em { color: var(--bleu); }
+  #cartes em { font-style: normal; font-weight: 600; }
+  #libre { position: fixed; left: 6vw; top: 6vh; font: 300 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); opacity: 0; transition: opacity .6s; }
+</style>
+</head>
+<body>
+<div id="vignette" class="calque"></div>
+<div id="voile-droit" class="calque"></div>
+<div id="date"></div>
+<div id="compteur"></div>
+<div id="libre">exploration libre · glisser pour tourner · molette pour zoomer · L pour reprendre</div>
+<div id="bas"><div id="titre" class="cache"></div><div id="recit" class="cache"></div></div>
+<div id="graphe" class="cache"><div id="boutons"></div><svg></svg></div>
+<div id="chiffre" class="cache"></div>
+<div id="panneau" class="cache"></div>
+<div id="cartes" class="cache"></div>
+<div id="etiquettes"></div>
+<div id="info"></div>
+<div id="points"></div>
+<div id="source"></div>
+<div id="flash"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · L : explorer · F : plein écran</div>
+<div id="chargement">Fnideq, après la contrebande…</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+// =====================================================================================
+// Données (toutes mesurées ou lues dans les tables du dépôt)
+// =====================================================================================
+const [R, B, ZB] = await Promise.all([
+  fetch("donnees/recit/recit.json").then(r => r.json()),
+  fetch("donnees/recit/batiments.json").then(r => r.json()),
+  fetch("donnees/recit/relief.bin").then(r => r.arrayBuffer()),
+]);
+const Z = new Int16Array(ZB), RL = R.relief, C = R.chiffres, ANNEES = R.annees;
+const EXAG = 1.3, KM = 1 / 1000;
+const X0 = RL.x_min, X1 = RL.x_min + RL.colonnes * RL.pas_m, Y1 = RL.y_max, Y0 = RL.y_max - RL.lignes * RL.pas_m;
+
+// format français
+const fr = (v, n = 0, signe = true) => (signe && v > 0 ? "+" : "") + v.toFixed(n).replace("-", "−").replace(".", ",");
+const pfr = p => p.toFixed(3).replace(".", ",");
+const rangFr = r => r + (r === 1 ? "ʳᵉ" : "ᵉ");
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const dateFr = iso => { const [a, m, j] = iso.split("-"); return `${+j} ${MOIS[+m - 1]} ${a}`; };
+
+// altitude mesurée (m), bilinéaire sur la grille de 40 m
+function altM(x, y) {
+  const fj = Math.min(Math.max((x - RL.x_min) / RL.pas_m - 0.5, 0), RL.colonnes - 1.001);
+  const fi = Math.min(Math.max((RL.y_max - y) / RL.pas_m - 0.5, 0), RL.lignes - 1.001);
+  const i = Math.floor(fi), j = Math.floor(fj), di = fi - i, dj = fj - j, c = RL.colonnes;
+  return (Z[i * c + j] * (1 - di) * (1 - dj) + Z[i * c + j + 1] * (1 - di) * dj
+        + Z[(i + 1) * c + j] * di * (1 - dj) + Z[(i + 1) * c + j + 1] * di * dj) / 10;
+}
+const sY = m => m * EXAG * KM;                     // altitude (m) → scène (km, relief exagéré 1,3)
+const v3 = (x, y, z = altM(x, y)) => new THREE.Vector3(x * KM, sY(z), -y * KM);
+
+// =====================================================================================
+// Rendu
+// =====================================================================================
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const FOND_JOUR = new THREE.Color(0x9fb4c8), FOND_NUIT = new THREE.Color(0x05070d);
+scene.background = FOND_NUIT.clone();
+scene.fog = new THREE.FogExp2(0x05070d, 0.012);
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.02, 400);
+
+const hemi = new THREE.HemisphereLight(0xdde8ff, 0x3a3026, 0.4); scene.add(hemi);
+const soleil = new THREE.DirectionalLight(0xfff1dc, 2.2); soleil.position.set(30, 40, 25); scene.add(soleil);
+const lune = new THREE.DirectionalLight(0x8fa6d8, 0.35); lune.position.set(-20, 30, -10); scene.add(lune);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.4, 0.72);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// état global animé
+const E = { nuit: 0, annee: 2014, couche: {} };
+
+// =====================================================================================
+// Maquette : relief drapé de Sentinel-2, mer, socle plein (D58)
+// =====================================================================================
+const FOND = -0.45;                                   // bas du bloc (km de scène)
+const texSol = await new THREE.TextureLoader().loadAsync("donnees/prefecture/sol.png");
+texSol.colorSpace = THREE.SRGBColorSpace; texSol.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, metalness: 0 });
+{
+  const nc = RL.colonnes, nl = RL.lignes, pos = new Float32Array(nc * nl * 3), uv = new Float32Array(nc * nl * 2);
+  const S = R.sol;
+  for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) {
+    const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m, z = Z[k] / 10;
+    pos[3 * k] = x * KM; pos[3 * k + 1] = z <= 0.6 ? -0.03 : sY(z); pos[3 * k + 2] = -y * KM;
+    uv[2 * k] = (x - S.x_min) / (S.largeur * S.pas_m); uv[2 * k + 1] = 1 - (S.y_max - y) / (S.hauteur * S.pas_m);
+  }
+  const idx = new Uint32Array((nc - 1) * (nl - 1) * 6); let n = 0;
+  for (let i = 0; i < nl - 1; i++) for (let j = 0; j < nc - 1; j++) {
+    const a = i * nc + j, b = a + 1, c = a + nc, d = c + 1;
+    idx.set([a, c, b, b, c, d], n); n += 6;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, matSol));
+
+  // mer, découpée au rectangle de la maquette
+  const ax = (X0 + RL.pas_m / 2) * KM, bx = (X1 - RL.pas_m / 2) * KM, az = -(Y1 - RL.pas_m / 2) * KM, bz = -(Y0 + RL.pas_m / 2) * KM;
+  const gm = new THREE.PlaneGeometry(bx - ax, bz - az); gm.rotateX(-Math.PI / 2); gm.translate((ax + bx) / 2, 0.0006, (az + bz) / 2);
+  const matMer = new THREE.MeshStandardMaterial({ color: 0x1f5878, roughness: 0.32, metalness: 0.15 });
+  scene.add(new THREE.Mesh(gm, matMer));
+  E.matMer = matMer;
+
+  // flancs : coupe du sol (strates) ou de la mer, puis plinthe
+  const bord = [];
+  for (let j = 0; j < nc; j++) bord.push([0, j]);
+  for (let i = 1; i < nl; i++) bord.push([i, nc - 1]);
+  for (let j = nc - 2; j >= 0; j--) bord.push([nl - 1, j]);
+  for (let i = nl - 2; i > 0; i--) bord.push([i, 0]);
+  const fp = [], fc = [], strates = [0x6b5a44, 0x8c7458, 0x5a4734, 0x7a6450, 0x4a3a2a].map(c => new THREE.Color(c));
+  const eauH = new THREE.Color(0x2a6f96), eauB = new THREE.Color(0x041526);
+  const sommet = ([i, j]) => { const z = Z[i * nc + j] / 10; return [pos[3 * (i * nc + j)], z <= 0.6 ? 0.0006 : sY(z), pos[3 * (i * nc + j) + 2], z <= 0.6]; };
+  for (let k = 0; k < bord.length; k++) {
+    const p = sommet(bord[k]), q = sommet(bord[(k + 1) % bord.length]), mer = p[3] && q[3];
+    // bandes horizontales : 6 tranches de la surface au fond
+    const T = 6;
+    for (let t = 0; t < T; t++) {
+      const f0 = t / T, f1 = (t + 1) / T;
+      const yp0 = p[1] + (FOND - p[1]) * f0, yp1 = p[1] + (FOND - p[1]) * f1, yq0 = q[1] + (FOND - q[1]) * f0, yq1 = q[1] + (FOND - q[1]) * f1;
+      fp.push(p[0], yp0, p[2], q[0], yq0, q[2], q[0], yq1, q[2], p[0], yp0, p[2], q[0], yq1, q[2], p[0], yp1, p[2]);
+      const col = mer ? eauH.clone().lerp(eauB, (f0 + f1) / 2) : strates[t % strates.length].clone().multiplyScalar(1 - 0.08 * t);
+      for (let r = 0; r < 6; r++) fc.push(col.r, col.g, col.b);
+    }
+  }
+  const gf = new THREE.BufferGeometry();
+  gf.setAttribute("position", new THREE.Float32BufferAttribute(fp, 3)); gf.setAttribute("color", new THREE.Float32BufferAttribute(fc, 3));
+  gf.computeVertexNormals();
+  const matFlanc = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide });
+  scene.add(new THREE.Mesh(gf, matFlanc));
+  E.matFlanc = matFlanc;
+  const pl = new THREE.Mesh(new THREE.BoxGeometry(bx - ax + 0.5, 0.08, bz - az + 0.5),
+                            new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.4, metalness: 0.2 }));
+  pl.position.set((ax + bx) / 2, FOND - 0.04, (az + bz) / 2); scene.add(pl);
+  E.centre = new THREE.Vector3((ax + bx) / 2, 0, (az + bz) / 2);
+}
+
+// =====================================================================================
+// Bâtiments : empreintes Overture, hauteur mesurée, lumière du pixel VIIRS (D59)
+// =====================================================================================
+const NP = R.pixels.length, NA = ANNEES.length;
+const radTab = new Float32Array(NP * NA);
+R.pixels.forEach((p, k) => p.rad.forEach((v, a) => { radTab[a * NP + k] = v == null ? 0 : v; }));
+const texRad = new THREE.DataTexture(radTab, NP, NA, THREE.RedFormat, THREE.FloatType);
+texRad.minFilter = texRad.magFilter = THREE.NearestFilter; texRad.needsUpdate = true;
+
+const U = {
+  uRad: { value: texRad }, uNP: { value: NP }, uNA: { value: NA }, uAn: { value: 0 }, uNuit: { value: 0 },
+  uSoleil: { value: new THREE.Vector3(30, 40, 25).normalize() }, uK: { value: 0.0085 },
+  uFog: { value: new THREE.Color(0x05070d) }, uFogD: { value: 0.012 },
+};
+{
+  const pos = [], aPix = [], aZone = [];
+  for (const [zone, hdm, k, a] of B.b) {
+    const n = a.length / 2, pts = [];
+    let cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { const x = a[2 * i] / 10, y = a[2 * i + 1] / 10; pts.push([x, y]); cx += x; cy += y; }
+    cx /= n; cy /= n;
+    const z0 = sY(altM(cx, cy) - 1), z1 = z0 + sY(hdm / 10 + 1);
+    const pousser = (x, y, z) => { pos.push(x * KM, z, -y * KM); aPix.push(k); aZone.push(zone); };
+    for (let i = 0; i < n; i++) {
+      const [xa, ya] = pts[i], [xb, yb] = pts[(i + 1) % n];
+      pousser(xa, ya, z0); pousser(xb, yb, z0); pousser(xb, yb, z1);
+      pousser(xa, ya, z0); pousser(xb, yb, z1); pousser(xa, ya, z1);
+    }
+    const tri = THREE.ShapeUtils.triangulateShape(pts.map(([x, y]) => new THREE.Vector2(x, y)), []);
+    for (const t of tri) for (const v of t) pousser(pts[v][0], pts[v][1], z1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("aPix", new THREE.Float32BufferAttribute(aPix, 1));
+  g.setAttribute("aZone", new THREE.Float32BufferAttribute(aZone, 1));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: U, side: THREE.DoubleSide,
+    vertexShader: `
+      attribute float aPix; attribute float aZone;
+      varying vec3 vW; varying float vPix; varying float vZone; varying float vProf;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vPix = aPix; vZone = aZone;
+        vec4 mv = viewMatrix * w; vProf = -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `
+      uniform sampler2D uRad; uniform float uNP, uNA, uAn, uNuit, uK, uFogD; uniform vec3 uSoleil, uFog;
+      varying vec3 vW; varying float vPix; varying float vZone; varying float vProf;
+      float rad(float a) { return texture2D(uRad, vec2((vPix + 0.5) / uNP, (a + 0.5) / uNA)).r; }
+      void main() {
+        vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+        float l = 0.0;
+        if (vPix >= 0.0) { float a0 = floor(uAn); l = mix(rad(a0), rad(min(a0 + 1.0, uNA - 1.0)), uAn - a0); }
+        float toit = step(0.6, abs(n.y));
+        vec3 jour = vec3(0.92, 0.9, 0.86) * (0.42 + 0.62 * max(dot(n, uSoleil), 0.0)) * (1.0 - 0.06 * toit);
+        vec3 teinte = vZone > 0.5 ? vec3(0.55, 0.76, 1.0) : vec3(1.0, 0.6, 0.26);
+        vec3 nuit = vec3(0.018, 0.02, 0.028) + teinte * l * uK * (0.75 + 0.25 * toit);
+        vec3 c = mix(jour, nuit, uNuit);
+        float f = 1.0 - exp(-uFogD * uFogD * vProf * vProf);
+        gl_FragColor = vec4(mix(c, uFog, f), 1.0);
+      }`,
+  });
+  scene.add(new THREE.Mesh(g, mat));
+  E.nTri = pos.length / 9;
+}
+
+// =====================================================================================
+// Couches d'indicateurs (D59) : chaque couche a une opacité animée E.couche[nom]
+// =====================================================================================
+const couches = {};
+function couche(nom) { const g = new THREE.Group(); g.visible = false; scene.add(g); couches[nom] = g; E.couche[nom] = 0; return g; }
+const matsCouche = {};      // matériaux à fondre par couche
+const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.userData.base = base; (matsCouche[nom] ??= []).push(m); return m; };
+
+// --- frontière de Ceuta (Overture) : un trait lumineux posé sur le relief
+{
+  const g = couche("frontiere");
+  for (const ligne of R.frontiere) {
+    const pts = [];
+    for (let k = 0; k < ligne.length - 1; k++) {
+      const [xa, ya] = ligne[k], [xb, yb] = ligne[k + 1], n = Math.max(1, Math.ceil(Math.hypot(xb - xa, yb - ya) / 20));
+      for (let s = 0; s < n; s++) { const x = xa + (xb - xa) * s / n, y = ya + (yb - ya) * s / n; pts.push(v3(x, y, altM(x, y) + 12)); }
+    }
+    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.012, 6, false);
+    g.add(new THREE.Mesh(tube, fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.95, 1.2), toneMapped: false }))));
+  }
+}
+
+// --- zones d'activités (D13) : contour pulsant ; Haidara en pointillé (contour à confirmer)
+{
+  const g = couche("zones");
+  for (const z of R.zones) {
+    const pts = z.anneau.concat([z.anneau[0]]).map(([x, y]) => v3(x, y, altM(x, y) + 15));
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const m = z.validee ? new THREE.LineBasicMaterial({ color: 0x7dffcf, toneMapped: false })
+                        : new THREE.LineDashedMaterial({ color: 0x7dffcf, dashSize: 0.04, gapSize: 0.03, toneMapped: false });
+    const l = new THREE.Line(geo, fondre("zones", m)); if (!z.validee) l.computeLineDistances(); g.add(l);
+  }
+}
+
+// --- 1. colonnes VIIRS : chaque pixel, hauteur = radiance mesurée de l'année
+const K_COL = 0.009;          // km de colonne par nW/cm²/sr
+const geoBoite = new THREE.BoxGeometry(1, 1, 1); geoBoite.translate(0, 0.5, 0);
+const colonnes = new THREE.InstancedMesh(geoBoite, fondre("colonnes", new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), 0.85), NP);
+const memoire = new THREE.InstancedMesh(geoBoite, fondre("colonnes", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, toneMapped: false, depthWrite: false }), 0.16), NP);
+couche("colonnes").add(colonnes, memoire);
+const basePix = R.pixels.map(p => v3(p.x, p.y));
+const radPix = (k, an) => { const a0 = Math.floor(an), f = an - a0, a1 = Math.min(a0 + 1, NA - 1); return radTab[a0 * NP + k] * (1 - f) + radTab[a1 * NP + k] * f; };
+const mtx = new THREE.Matrix4(), coul = new THREE.Color();
+function poserColonnes(an) {
+  for (let k = 0; k < NP; k++) {
+    const p = R.pixels[k], v = radPix(k, an), b = basePix[k];
+    mtx.makeScale(p.l * KM * 0.92, Math.max(v, 0.05) * K_COL, p.h * KM * 0.92).setPosition(b);
+    colonnes.setMatrixAt(k, mtx);
+    const t = Math.min(1, v / 120);
+    coul.setRGB(0.35 + 1.4 * t, 0.16 + 0.9 * t, 0.05 + 0.45 * t);
+    if (p.z === "Ceuta") coul.setRGB(0.3 + 0.6 * t, 0.5 + 0.8 * t, 0.8 + 1.0 * t);
+    colonnes.setColorAt(k, coul);
+  }
+  colonnes.instanceMatrix.needsUpdate = true; colonnes.instanceColor.needsUpdate = true;
+}
+{ const a18 = ANNEES.indexOf(2018);
+  R.pixels.forEach((p, k) => { mtx.makeScale(p.l * KM * 0.96, Math.max(radTab[a18 * NP + k], 0.05) * K_COL, p.h * KM * 0.96).setPosition(basePix[k]); memoire.setMatrixAt(k, mtx); });
+  memoire.instanceMatrix.needsUpdate = true; }
+
+// --- 5. Black Marble nuit par nuit (D24) : une barre par nuit valide, sur la mer à l'est de Fnideq
+const BMX = 3.5, BMZ0 = 9.5, BMPAS = 0.07, K_NUIT = 0.04;
+const BM = R.blackmarble, nuitsValides = BM.rad.map((v, i) => [v, i]).filter(([v]) => v != null);
+const barresNuit = new THREE.InstancedMesh(geoBoite, fondre("nuits", new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })), nuitsValides.length);
+couche("nuits").add(barresNuit);
+const iRupture = BM.jours.indexOf(BM.rupture);
+{
+  const g = couches.nuits, bl = fondre("nuits", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.6), toneMapped: false }));
+  const vmax = Math.max(...nuitsValides.map(([v]) => v)), vmin = Math.min(...nuitsValides.map(([v]) => v));
+  const mat = new THREE.Mesh(new THREE.BoxGeometry(0.012, 1, 0.012).translate(0, 0.5, 0), bl);
+  mat.scale.y = vmax * K_NUIT * 1.3; mat.position.set(BMX, 0, BMZ0 - iRupture * BMPAS); g.add(mat);
+  const axe = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.004, BM.jours.length * BMPAS + 0.1),
+                             fondre("nuits", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, toneMapped: false }), 0.6));
+  axe.position.set(BMX, 0.002, BMZ0 - (BM.jours.length - 1) * BMPAS / 2); g.add(axe);
+  nuitsValides.forEach(([v], n) => { const t = (v - vmin) / (vmax - vmin);
+    barresNuit.setColorAt(n, new THREE.Color(0.62 + 0.4 * t, 0.26 + 0.3 * t, 0.06 + 0.14 * t)); });
+  E.bmMax = vmax;
+}
+function poserNuits(jusqua) {          // jusqua : index de nuit (fractionnaire) déjà « tombée »
+  nuitsValides.forEach(([v, i], n) => {
+    const h = i <= jusqua ? v * K_NUIT : 0.002;
+    mtx.makeScale(BMPAS * 0.72, h, BMPAS * 0.72).setPosition(BMX, 0.0006, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
+  });
+  barresNuit.instanceMatrix.needsUpdate = true;
+}
+
+// --- 3. écart à la jumelle (D15) et 4. Kalman (D19) : barres posées au centre de chaque commune
+const K_BARRE = 0.016, COTE = 0.6;
+const barres = {};
+{
+  const ge = couche("ecart"), gk = couche("kalman");
+  for (const [c, e] of Object.entries(R.ecart)) {
+    const [cx, cy] = R.communes[c].centre, b = v3(cx, cy, altM(cx, cy) + 20);
+    const obs = new THREE.Mesh(geoBoite, fondre("ecart", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.42, 0.08), toneMapped: false })));
+    obs.scale.set(COTE, 1, COTE); obs.position.copy(b); obs.userData.commune = c;
+    const fant = new THREE.Group(); fant.position.copy(b);
+    const fill = new THREE.Mesh(geoBoite, fondre("ecart", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, depthWrite: false, toneMapped: false }), 0.07));
+    const bords = new THREE.LineSegments(new THREE.EdgesGeometry(geoBoite), fondre("ecart", new THREE.LineBasicMaterial({ color: new THREE.Color(0.8, 1.1, 1.6), toneMapped: false })));
+    fant.add(fill, bords); fant.scale.set(COTE * 1.22, 1, COTE * 1.22);
+    const disque = new THREE.Mesh(new THREE.RingGeometry(COTE * 1.05, COTE * 1.12, 96).rotateX(-Math.PI / 2),
+                                  fondre("ecart", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, side: THREE.DoubleSide, toneMapped: false }), 0.8));
+    disque.position.copy(b);
+    ge.add(obs, fant, disque);
+    const kal = new THREE.Mesh(geoBoite, fondre("kalman", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.42, 0.08), toneMapped: false })));
+    kal.scale.set(COTE, 1, COTE); kal.position.copy(b); kal.userData.commune = c;
+    const ref = new THREE.Mesh(new THREE.RingGeometry(COTE * 0.85, COTE * 0.95, 96).rotateX(-Math.PI / 2),
+                               fondre("kalman", new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 1.1, 1.6), side: THREE.DoubleSide, toneMapped: false })));
+    ref.position.copy(b).add(new THREE.Vector3(0, 100 * K_BARRE, 0));
+    const disqueK = new THREE.Mesh(disque.geometry, fondre("kalman", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, side: THREE.DoubleSide, toneMapped: false }), 0.8));
+    disqueK.position.copy(b);
+    gk.add(kal, ref, disqueK);
+    barres[c] = { obs, fant, kal, base: b };
+  }
+}
+function poserEcart(t) {               // t : index de phase fractionnaire (0..3), hauteur en ligne droite entre phases affichées
+  for (const [c, e] of Object.entries(R.ecart)) {
+    const i0 = Math.floor(t), i1 = Math.min(i0 + 1, e.phases.length - 1), f = t - i0, P0 = e.phases[i0], P1 = e.phases[i1];
+    barres[c].obs.scale.y = (P0.observe * (1 - f) + P1.observe * f) * K_BARRE;
+    barres[c].fant.scale.y = (P0.synthetique * (1 - f) + P1.synthetique * f) * K_BARRE;
+  }
+}
+const MOISK = R.kalman.Fnideq.mois;
+function poserKalman(t) {              // t : index de mois fractionnaire, ligne droite d'un mois mesuré à l'autre
+  for (const [c, s] of Object.entries(R.kalman)) {
+    const i0 = Math.floor(t), i1 = Math.min(i0 + 1, s.indice.length - 1), f = t - i0;
+    barres[c].kal.scale.y = (s.indice[i0] * (1 - f) + s.indice[i1] * f) * K_BARRE;
+  }
+}
+
+// =====================================================================================
+// Étiquettes 3D (texte HTML projeté : net à toute taille)
+// =====================================================================================
+const etiquettes = [];
+function etiquette(html, pos, couches_, classe = "") {
+  const el = document.createElement("div"); el.className = "etiquette " + classe; el.innerHTML = html;
+  document.getElementById("etiquettes").appendChild(el);
+  const e = { el, pos, couches: couches_ }; etiquettes.push(e); return e;
+}
+const posCommune = (c, dy) => () => barres[c].base.clone().add(new THREE.Vector3(0, dy(), 0));
+for (const c of Object.keys(R.ecart)) {
+  const e = R.ecart[c], d = e.phases.at(-1);
+  etiquette(`<div class="nom">${c}</div><div class="val">${fr(d.ecart_pct)} %</div><div class="sous">${rangFr(e.rang)} sur ${e.n} · p = ${pfr(e.p)}</div>`,
+            posCommune(c, () => barres[c].fant.scale.y + 0.25), ["ecart"]);
+  E["etqK_" + c] = etiquette(`<div class="nom">${c}</div><div class="sous"></div>`, posCommune(c, () => barres[c].kal.scale.y + 0.2), ["kalman"]);
+}
+const etqLieux = [
+  ["Fnideq", R.communes.Fnideq.centre], ["M'diq", R.communes["M'diq"].centre], ["Martil", R.communes.Martil.centre],
+];
+for (const [nom, [x, y]] of etqLieux) etiquette(`<div class="nom">${nom}</div>`, () => v3(x, y, altM(x, y) + 120), ["lieux"], "petite");
+{ // Sebta : au-dessus des bâtiments de Ceuta (pixels de la zone Ceuta)
+  const ps = R.pixels.filter(p => p.z === "Ceuta"), x = ps.reduce((s, p) => s + p.x, 0) / ps.length, y = ps.reduce((s, p) => s + p.y, 0) / ps.length;
+  etiquette(`<div class="nom">Sebta</div>`, () => v3(x, y, altM(x, y) + 150), ["lieux"], "petite bleue");
+  const f = R.frontiere[0][Math.floor(R.frontiere[0].length / 2)];
+  etiquette(`<div class="nom">Frontière</div>`, () => v3(f[0], f[1], altM(f[0], f[1]) + 80), ["frontiere"], "petite bleue");
+}
+for (const z of R.zones) {
+  const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length;
+  etiquette(`<div class="nom">${z.nom}${z.validee ? "" : " · contour à confirmer"}</div>`, () => v3(x, y, altM(x, y) + 90), ["zones"], "petite");
+}
+etiquette(`<div class="val">${dateFr(BM.rupture)}</div><div class="sous">rupture détectée nuit par nuit (D24)</div>`,
+          () => new THREE.Vector3(BMX, E.bmMax * K_NUIT * 1.3 + 0.08, BMZ0 - iRupture * BMPAS), ["nuits"]);
+BM.jours.forEach((j, i) => { if (j.endsWith("-01")) etiquette(`<div class="sous">${MOIS[+j.slice(5, 7) - 1]}</div>`,
+  () => new THREE.Vector3(BMX + 0.25, 0.02, BMZ0 - i * BMPAS), ["nuits"]); });
+
+const vp = new THREE.Vector3();
+function poserEtiquettes() {
+  for (const e of etiquettes) {
+    const o = Math.max(...e.couches.map(c => E.couche[c] ?? 0));
+    if (o < 0.01) { e.el.style.opacity = 0; continue; }
+    vp.copy(e.pos()).project(camera);
+    const dedans = vp.z < 1 && Math.abs(vp.x) < 1.1 && Math.abs(vp.y) < 1.1;
+    e.el.style.opacity = dedans ? o : 0;
+    e.el.style.left = ((vp.x + 1) / 2 * innerWidth) + "px"; e.el.style.top = ((1 - vp.y) / 2 * innerHeight) + "px";
+  }
+}
+
+// =====================================================================================
+// Graphiques du récit (SVG, dessinés à l'écran, survol interactif)
+// =====================================================================================
+const elG = document.getElementById("graphe"), svg = elG.querySelector("svg"), elBtn = document.getElementById("boutons");
+const info = document.getElementById("info");
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, at = {}, parent = svg) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); parent.appendChild(e); return e; };
+function montrerInfo(html, x, y) { info.innerHTML = html; info.style.opacity = 1; info.style.left = Math.min(x + 16, innerWidth - 320) + "px"; info.style.top = (y + 16) + "px"; }
+const cacherInfo = () => { info.style.opacity = 0; };
+function tracer(path, d = 2600, retard = 300) {
+  const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+  path.getBoundingClientRect(); path.style.transition = `stroke-dashoffset ${d}ms cubic-bezier(.65,0,.35,1) ${retard}ms`; path.style.strokeDashoffset = 0;
+}
+function cadre() { svg.innerHTML = ""; elBtn.innerHTML = ""; const r = elG.getBoundingClientRect(); return { W: r.width, H: r.height, m: { l: 56, r: 24, t: 34, b: 34 } }; }
+const TR = R.trajectoires, Q = TR.trimestres;
+function axesTemps(W, H, m, X) {
+  const g = el("g", { class: "axe" });
+  Q.forEach((q, i) => { if (q.endsWith("Q1") && +q.slice(0, 4) % 2 === 0) el("text", { x: X(i), y: H - m.b + 20, "text-anchor": "middle" }, g).textContent = q.slice(0, 4); });
+}
+function axeY(W, H, m, Y, vals, suffixe = "") {
+  const g = el("g", { class: "grille" }), ga = el("g", { class: "axe" });
+  for (const v of vals) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g); el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ga).textContent = fr(v, 0, false) + suffixe; }
+}
+function phases(W, H, m, X) {
+  const d = TR.debut_phases, libs = { 2: "fin de la contrebande", 3: "frontière fermée", 4: "réouverture" };
+  el("rect", { x: X(Q.indexOf(d[3])), y: m.t, width: X(Q.indexOf(d[4])) - X(Q.indexOf(d[3])), height: H - m.t - m.b, fill: "#8cc4ff0c" });
+  const x3 = X(Q.indexOf(d[3])), x4 = X(Q.indexOf(d[4]));
+  const pose = { 2: [-6, "end", 0], 3: [(x4 - x3) / 2, "middle", -14], 4: [6, "start", 0] };
+  for (const k of [2, 3, 4]) {
+    const x = X(Q.indexOf(d[k])), [dx, ancre, dy] = pose[k];
+    el("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: "#ffffff30", "stroke-dasharray": "2 5" });
+    el("text", { x: x + dx, y: m.t - 8 + dy, "text-anchor": ancre, class: "phase-texte" }).textContent = libs[k];
+  }
+}
+function survolTemps(W, H, m, X, rendu) {
+  const ligne = el("line", { y1: m.t, y2: H - m.b, stroke: "#ffb34780", opacity: 0 });
+  const zone = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+  zone.addEventListener("mousemove", e => {
+    const r = svg.getBoundingClientRect(), i = Math.round((e.clientX - r.left - m.l) / (W - m.l - m.r) * (Q.length - 1));
+    if (i < 0 || i >= Q.length) return;
+    ligne.setAttribute("x1", X(i)); ligne.setAttribute("x2", X(i)); ligne.setAttribute("opacity", 1);
+    montrerInfo(rendu(i), e.clientX, e.clientY);
+  });
+  zone.addEventListener("mouseleave", () => { ligne.setAttribute("opacity", 0); cacherInfo(); });
+}
+
+function grapheJumelle(commune = "Fnideq") {
+  const { W, H, m } = cadre(), s = TR.communes[commune];
+  const tous = s.observe.concat(s.synthetique), y0 = Math.floor(Math.min(...tous) / 20) * 20, y1 = Math.ceil(Math.max(...tous) / 20) * 20;
+  const X = i => m.l + i / (Q.length - 1) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  axeY(W, H, m, Y, Array.from({ length: (y1 - y0) / 20 + 1 }, (_, k) => y0 + 20 * k)); phases(W, H, m, X); axesTemps(W, H, m, X);
+  const ch = v => v.map((y, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join("");
+  const i2 = Q.indexOf(TR.debut_phases[2]);
+  const aire = el("path", { d: ch(s.observe.slice(i2).map((v, k) => v)).replace(/^M/, "M") , fill: "none" });
+  aire.remove();
+  const pts = s.observe.map((v, i) => [X(i), Y(v)]).slice(i2), pts2 = s.synthetique.map((v, i) => [X(i), Y(v)]).slice(i2).reverse();
+  const gap = el("path", { d: "M" + pts.concat(pts2).map(p => p.join(",")).join("L") + "Z", fill: "#ef6f5e", opacity: 0 });
+  gap.style.transition = "opacity 1.6s ease 2.6s"; requestAnimationFrame(() => gap.setAttribute("opacity", 0.16));
+  const pj = el("path", { d: ch(s.synthetique), fill: "none", stroke: "#8cc4ff", "stroke-width": 2.2, "stroke-dasharray": "0" });
+  const po = el("path", { d: ch(s.observe), fill: "none", stroke: "#ffb347", "stroke-width": 3 });
+  tracer(pj, 2600, 200); tracer(po, 2600, 500);
+  el("text", { x: W - m.r, y: Y(s.synthetique.at(-1)) - 12, "text-anchor": "end", class: "nom-serie", fill: "#8cc4ff" }).textContent = `${commune} sans le choc (jumelle)`;
+  el("text", { x: W - m.r, y: Y(s.observe.at(-1)) + 24, "text-anchor": "end", class: "nom-serie", fill: "#ffb347" }).textContent = `${commune} observée`;
+  el("text", { x: m.l, y: m.t - 30, class: "titre-axe" }).textContent = "LUMIÈRE, INDICE 100 = 2014-2018";
+  survolTemps(W, H, m, X, i => `<b>${Q[i]}</b><br>${commune} : ${fr(s.observe[i], 0, false)}<br>jumelle : ${fr(s.synthetique[i], 0, false)}<br>écart : <b>${fr(s.ecart[i])} pts</b>`);
+  for (const c of Object.keys(TR.communes)) {
+    const b = document.createElement("button"); b.textContent = c; b.className = c === commune ? "actif" : "";
+    b.onclick = () => grapheJumelle(c); elBtn.appendChild(b);
+  }
+}
+
+function graphePlacebos() {
+  const { W, H, m } = cadre(), P = TR.placebos, T = TR.communes;
+  const tous = Object.values(P).flat().concat(T.Fnideq.ecart), y0 = Math.floor(Math.min(...tous) / 20) * 20, y1 = Math.ceil(Math.max(...tous) / 20) * 20;
+  const X = i => m.l + i / (Q.length - 1) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  axeY(W, H, m, Y, Array.from({ length: (y1 - y0) / 20 + 1 }, (_, k) => y0 + 20 * k)); phases(W, H, m, X); axesTemps(W, H, m, X);
+  el("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), class: "ligne-zero" });
+  const ch = v => v.map((y, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join("");
+  let n = 0;
+  for (const [nom, v] of Object.entries(P)) {
+    const p = el("path", { d: ch(v), fill: "none", stroke: "#6d7f88", "stroke-width": 1.2, opacity: 0.55 });
+    tracer(p, 1800, 100 + 40 * n++);
+    p.style.cursor = "pointer";
+    p.addEventListener("mouseenter", e => { p.setAttribute("stroke", "#ece6da"); p.setAttribute("stroke-width", 2.4); p.setAttribute("opacity", 1);
+      montrerInfo(`<b>${nom}</b> (donneuse)<br>rapport après / avant : ${fr(TR.ratios[nom], 1, false)}`, e.clientX, e.clientY); });
+    p.addEventListener("mouseleave", () => { p.setAttribute("stroke", "#6d7f88"); p.setAttribute("stroke-width", 1.2); p.setAttribute("opacity", 0.55); cacherInfo(); });
+  }
+  const pf = el("path", { d: ch(T.Fnideq.ecart), fill: "none", stroke: "#ffb347", "stroke-width": 3.4 });
+  tracer(pf, 2400, 1400);
+  pf.addEventListener("mouseenter", e => montrerInfo(`<b>Fnideq</b><br>rapport après / avant : ${fr(TR.ratios.Fnideq, 1, false)}<br>${rangFr(C.communes.Fnideq.rang)} sur ${C.n_unites}, p = ${pfr(C.communes.Fnideq.p)}`, e.clientX, e.clientY));
+  pf.addEventListener("mouseleave", cacherInfo);
+  el("text", { x: W - m.r, y: Y(T.Fnideq.ecart.at(-1)) + 22, "text-anchor": "end", class: "nom-serie", fill: "#ffb347" }).textContent = "Fnideq";
+  el("text", { x: W - m.r, y: m.t + 14, "text-anchor": "end", class: "nom-serie", fill: "#8e9ea6" }).textContent = `${Object.keys(P).length} donneuses, chacune traitée comme si elle avait subi le choc`;
+  el("text", { x: m.l, y: m.t - 30, class: "titre-axe" }).textContent = "ÉCART À SA JUMELLE (POINTS D'INDICE)";
+}
+
+function grapheRobustesse() {
+  const { W, H, m: m0 } = cadre(), m = { ...m0, l: 290 }, L = R.robustesse;
+  const xs = L.map(r => r.ecart), x0 = Math.floor(Math.min(...xs, 0) / 10) * 10, x1 = 5;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = i => m.t + (i + 0.5) / L.length * (H - m.t - m.b);
+  const gg = el("g", { class: "grille" }), ga = el("g", { class: "axe" });
+  for (let v = x0; v <= 0; v += 10) { el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }, gg); el("text", { x: X(v), y: H - m.b + 20, "text-anchor": "middle" }, ga).textContent = fr(v, 0, false) + " %"; }
+  el("line", { x1: X(0), x2: X(0), y1: m.t, y2: H - m.b, class: "ligne-zero" });
+  L.forEach((r, i) => {
+    const sig = r.p <= 0.05, c = sig ? "#ffb347" : "#8e9ea6";
+    el("text", { x: m.l - 16, y: Y(i) + 4, "text-anchor": "end", class: "libelle", fill: sig ? "#ece6da" : "#9a968c" }).textContent = `${r.spec} (${r.decision})`;
+    const t = el("line", { x1: X(0), x2: X(0), y1: Y(i), y2: Y(i), stroke: c, "stroke-width": 2, opacity: 0.5 });
+    const d = el("circle", { cx: X(0), cy: Y(i), r: 8, fill: c, stroke: "#05070d", "stroke-width": 2 });
+    [t, d].forEach(e => e.style.transition = `all 1.4s cubic-bezier(.65,0,.35,1) ${300 + i * 140}ms`);
+    requestAnimationFrame(() => requestAnimationFrame(() => { t.setAttribute("x2", X(r.ecart)); d.setAttribute("cx", X(r.ecart)); }));
+    d.style.cursor = "pointer";
+    d.addEventListener("mouseenter", e => { d.setAttribute("r", 11); montrerInfo(`<b>${r.spec}</b><br>${r.phase}<br>écart : <b>${fr(r.ecart)} %</b><br>${rangFr(r.rang)} sur ${r.n}, p = ${pfr(r.p)}<br><span style="color:#9a968c">${r.decision} · ${r.source}</span>`, e.clientX, e.clientY); });
+    d.addEventListener("mouseleave", () => { d.setAttribute("r", 8); cacherInfo(); });
+  });
+  el("text", { x: m.l, y: m.t - 14, class: "titre-axe" }).textContent = "ÉCART DE FNIDEQ À SA JUMELLE · ORANGE : P ≤ 0,05";
+}
+
+// panneau d'une commune (clic sur sa barre)
+const elPanneau = document.getElementById("panneau");
+function panneau(c) {
+  const lignes = C.mesures[c].map(r => `<tr><td>${r.mesure}<br><span style="color:#9a968c">${rangFr(r.rang)} sur ${r.n} · p = ${pfr(r.p)}</span></td><td class="v">${fr(r.ecart)} %</td></tr>`).join("");
+  elPanneau.innerHTML = `<h3>${c}</h3><table>${lignes}</table><div class="aide">Écart à la jumelle depuis la réouverture (phase 4), test placebo unilatéral. Source : reports/tables/carte_ecarts_communes.csv (D25).</div>`;
+  elPanneau.classList.remove("cache");
+}
+
+// =====================================================================================
+// Récit : scènes
+// =====================================================================================
+const FN = R.communes.Fnideq.centre, MD = R.communes["M'diq"].centre;
+const VUES = {
+  large:    [[E.centre.x + 20, 21, E.centre.z + 27], [E.centre.x, -1.2, E.centre.z]],
+  frontiere:[[3.4, 1.7, 2.4], [-0.5, 0.1, -1.7]],
+  fnideq:   [[3.0, 2.4, 6.4], [-1.3, 0.05, 2.0]],
+  nuits:    [[13.5, 2.6, 8.6], [2.2, 0.55, 5.2]],
+  zones:    [[2.2, 2.0, 4.6], [-1.7, 0.1, 1.0]],
+  haut:     [[1.5, 11, 18], [-3.5, -0.5, 8]],
+  communes: [[26, 11, 17], [0.4, 0.8, 12.2]],
+  verdict:  [[23, 7.5, 12.4], [0.2, 1.4, 12.2]],
+  colonnes: [[14, 9, 24], [0.5, 0.2, 10]],
+};
+const an = a => ANNEES.indexOf(a);
+const iFermeture = an(2019) + 9 / 12;      // repère d'affichage du compteur
+const SCENES = [
+  { vue: "large", nuit: 0, couches: [], an: [0, 0],
+    titre: "Fnideq, après la contrebande",
+    recit: "Six ans après la fermeture de Bab Sebta, la lumière d'une ville raconte ce que les statistiques ne voient pas.",
+    source: "Maquette : bâtiments Overture Maps, relief Copernicus DEM 2024, image Sentinel-2 été 2025 (D58, D59). Rien n'y est inventé." },
+  { vue: "frontiere", nuit: 0, couches: ["lieux", "frontiere"],
+    titre: "Une ville collée à une frontière",
+    recit: "Fnideq, M'diq et Martil, face à Sebta. Pendant des décennies, la contrebande dite vivrière fait vivre le territoire.",
+    source: "Frontière : contours Overture Maps (Ceuta ES-CE, préfecture de M'diq-Fnideq), 7,9 km (D58)." },
+  { vue: "fnideq", nuit: 1, couches: ["lieux"], an: [0, 0], compteur: true,
+    titre: "Vue de l'espace, chaque nuit",
+    recit: "Un satellite mesure la lumière de chaque quartier. Ici, chaque bâtiment brille à la radiance mesurée au-dessus de lui.",
+    source: "NOAA VIIRS DNB mensuel, pixels éclairés (D1, D2), moyenne de chaque année ; un pixel ≈ 375 × 463 m (D59). Bleu : Sebta." },
+  { vue: "fnideq", nuit: 1, couches: [], an: [0, an(2019)], duree: 8, compteur: true,
+    titre: "Le monde d'avant",
+    recit: "De 2014 à 2019, la lumière de Fnideq tient. La frontière fait tourner la ville.",
+    source: "Radiance annuelle de chaque pixel, en ligne droite d'une année mesurée à la suivante (D59)." },
+  { vue: "frontiere", nuit: 1, couches: ["frontiere"], an: [an(2019), an(2019)], flash: true, compteur: true,
+    titre: "Octobre 2019",
+    recit: "Le passage des porteurs ferme à Bab Sebta. La contrebande s'arrête du jour au lendemain.",
+    source: "Fermeture du passage des porteurs : D5, D39. Fermeture totale en mars 2020, réouverture aux personnes en mai 2022 (D39)." },
+  { vue: "nuits", nuit: 1, couches: ["nuits"], nuits: true,
+    titre: "La nuit où tout bascule",
+    recit: () => `Les images quotidiennes de la NASA datent la rupture au ${dateFr(BM.rupture)}, quelques semaines après la fermeture.`,
+    source: () => `NASA Black Marble VNP46A2, Fnideq, une barre par nuit valide (${nuitsValides.length} sur ${BM.jours.length}) ; nuit sans mesure : pas de barre. Intervalle à 90 % : ${dateFr(C.rupture.ic90[0])} – ${dateFr(C.rupture.ic90[1])} (D24).` },
+  { vue: "fnideq", nuit: 1, couches: [], an: [an(2019), an(2022)], duree: 7, compteur: true,
+    titre: "La frontière fermée",
+    recit: "Le Covid frappe partout. Ailleurs sur le littoral, la lumière revient. À Fnideq, non.",
+    source: "Même mesure, 2019 → 2022. La frontière est fermée de mars 2020 à mai 2022 (D39)." },
+  { vue: "zones", nuit: 1, couches: ["zones"], an: [an(2022), NA - 1], duree: 7, compteur: true,
+    titre: "La réouverture, les zones d'activités",
+    recit: "Deux zones d'activités sortent de terre. Autour d'elles, la lumière ne revient pas.",
+    source: "ZAEF (OpenStreetMap) et Haidara (détectée, contour non validé), D13, D50. Pas d'effet d'entraînement mesurable autour d'elles (D21, D35)." },
+  { vue: "colonnes", nuit: 1, couches: ["colonnes"], an: [an(2018), NA - 1], duree: 6, compteur: true, colonnes: true,
+    titre: "Tout le littoral, pixel par pixel",
+    recit: "Chaque colonne est un pixel de lumière. En bleu, son niveau de 2018 : le vide, c'est ce qui s'est éteint.",
+    source: () => `${NP} pixels VIIRS éclairés de la préfecture et de Sebta, hauteur proportionnelle à la radiance de l'année (D59).` },
+  { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1], graphe: "jumelle", voile: true,
+    titre: "Une jumelle, sans le choc",
+    recit: "Nous comparons Fnideq à un mélange de villes côtières qui la suivaient pas à pas avant 2019.",
+    source: "Contrôle synthétique, 20 donneuses côtières choisies par une règle fixée avant le calcul (D15). reports/tables/sc_trajectoires_elargi.csv." },
+  { vue: "haut", nuit: 1, couches: [], graphe: "placebos", voile: true,
+    titre: "Le hasard peut-il l'expliquer ?",
+    recit: () => `Appliquée à chaque donneuse, la même méthode ne trouve rien de pareil. Fnideq est ${rangFr(C.communes.Fnideq.rang)} sur ${C.n_unites}.`,
+    source: () => `Test placebo (rapport RMSPE après / avant) : p = ${pfr(C.communes.Fnideq.p)}, la plus petite valeur possible avec ${C.n_unites} communes (D15).` },
+  { vue: "verdict", nuit: 1, couches: ["ecart"], ecart: true, chiffre: true, libre: true,
+    titre: "Le verdict",
+    recit: "Le plein : la lumière observée. Le contour : sa jumelle. Le vide entre les deux : ce que la fin de la contrebande a coûté.",
+    source: "Barres : moyenne de chaque phase, observé et synthétique (reports/tables/sc_phases_elargi.csv, D15). Cliquer une barre pour le détail." },
+  { vue: "haut", nuit: 1, couches: [], graphe: "robustesse", voile: true,
+    titre: "Est-ce solide ?",
+    recit: () => `Changez la saison, la période, le satellite ou la mesure : la direction ne bouge pas. Avec l'élasticité de la Banque mondiale, ${fr(C.pib[0])} % à ${fr(C.pib[1])} % d'activité.`,
+    source: () => `Équivalent PIB depuis 2019T4 (Roberts 2021, D29). Halo de Sebta retiré : ${fr(C.sans_halo)} % (D22). LED : ${rangFr(C.avant_led.rang)} sur ${C.avant_led.n} avant 2022T3 (D32).` },
+  { vue: "communes", nuit: 1, couches: ["kalman"], kalman: true, libre: true,
+    titre: "L'activité, mois par mois",
+    recit: () => `Lumière et dépôts bancaires fusionnés. Un indice au-dessus de 100 peut encore être un retard : face à des villes de tout le pays, Fnideq reste ${fr(C.kalman_national)} % sous sa trajectoire.`,
+    source: "Indice de Kalman (data/processed/indice_kalman.csv, D19, D34). Anneau : niveau 100 (moyenne 2014-2018)." },
+  { vue: "large", nuit: 1, couches: [], cartes: true, libre: true, an: [NA - 1, NA - 1],
+    titre: "Ce que nous livrons",
+    recit: "Un indicateur mensuel par commune, sans attendre le recensement, et l'écart à la trajectoire attendue, testé contre le hasard.",
+    source: "Pour la préfecture, le Conseil régional, le CRI, la zone d'activités, l'ANAPEC et le HCP. Code et données : github.com/zakariabouy/fnideq-datathon." },
+];
+const val = v => typeof v === "function" ? v() : v;
+
+const elTitre = document.getElementById("titre"), elRecit = document.getElementById("recit"), elSource = document.getElementById("source"),
+      elDate = document.getElementById("date"), elCompteur = document.getElementById("compteur"), elChiffre = document.getElementById("chiffre"),
+      elFlash = document.getElementById("flash"), elPoints = document.getElementById("points"), elCartes = document.getElementById("cartes"),
+      elVoile = document.getElementById("voile-droit"), elLibre = document.getElementById("libre");
+SCENES.forEach((s, i) => { const p = document.createElement("i"); p.title = s.titre; p.onclick = () => allerA(i); elPoints.appendChild(p); });
+
+// cartes des hypothèses (scène finale)
+{
+  const F = C.communes.Fnideq;
+  elCartes.innerHTML = [
+    ["oui", "H1 · Décrochage", `<em>confirmé</em> : ${fr(F.phase4)} % face à la jumelle, ${rangFr(F.rang)} sur ${C.n_unites} (D15)`],
+    ["non", "H2 · Fnideq la plus touchée", `<em>à nuancer</em> : M'diq ${fr(C.communes["M'diq"].phase4)} %, Martil ${fr(C.communes.Martil.phase4)} %`],
+    ["non", "H3 · Reconversion partielle", `<em>faible</em> : zones construites, sans effet d'entraînement mesurable (D21, D35)`],
+    ["non", "H4 · Impact social", `<em>non confirmé</em> : pauvreté ${fr(C.pauvrete.valeur)} %, ${rangFr(C.pauvrete.rang)} sur ${C.pauvrete.n} (D23) ; présence stable (Ookla ${fr(C.ookla.valeur)} %, D37)`],
+  ].map(([c, t, d]) => `<div class="${c}"><b>${t}</b>${d}</div>`).join("");
+}
+
+// ---------- moteur ----------
+let courant = -1, cam = null, animAn = null, animNuits = null, animEcart = null, animKalman = null, libre = false;
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const cible = new THREE.Vector3(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
+const controles = new OrbitControls(camera, renderer.domElement);
+controles.enabled = false; controles.enableDamping = true; controles.dampingFactor = 0.06; controles.maxPolarAngle = Math.PI * 0.49;
+controles.minDistance = 0.8; controles.maxDistance = 80;
+
+function poserLibre(on) {
+  libre = on; controles.enabled = on; elLibre.style.opacity = on ? 1 : 0;
+  if (on) { cam = null; controles.target.copy(cible); }
+}
+
+function allerA(n, instant = false) {
+  n = Math.max(0, Math.min(SCENES.length - 1, n)); if (n === courant) return;
+  const s = SCENES[n], avant = n > courant; courant = n;
+  poserLibre(false); E.dateFixe = undefined;
+  [...elPoints.children].forEach((p, i) => p.classList.toggle("actif", i === n));
+  [elTitre, elRecit].forEach(e => e.classList.add("cache"));
+  setTimeout(() => {
+    elTitre.textContent = val(s.titre); elRecit.textContent = val(s.recit); elSource.textContent = val(s.source);
+    [elTitre, elRecit].forEach(e => e.classList.remove("cache"));
+  }, instant ? 0 : 650);
+  const [p1, c1] = VUES[s.vue];
+  cam = { t0: performance.now(), d: instant ? 1 : 4600, p0: camera.position.clone(), c0: cible.clone(),
+          p1: new THREE.Vector3(...p1), c1: new THREE.Vector3(...c1) };
+  E.cibleNuit = s.nuit ?? 1;
+  for (const k of Object.keys(E.couche)) E.couche["_" + k] = 0;
+  const lc = s.couches.map(c => c === "colonnesMem" ? "colonnes" : c);
+  for (const k of Object.keys(couches)) couches[k].userData.cible = lc.includes(k) ? 1 : 0;
+  E.cibleLieux = s.couches.includes("lieux") ? 1 : 0;
+  memoire.visible = s.couches.includes("colonnesMem") || s.colonnes;
+  colonnes.visible = !!s.colonnes;
+  if (s.an) {
+    const enAvant = avant && !instant;
+    animAn = { t0: performance.now() + (enAvant ? 1500 : 0), d: instant ? 1 : (enAvant ? (s.duree ?? 1.2) : 1.2) * 1000,
+               de: enAvant ? s.an[0] : E.annee, a: s.an[1] };
+  }
+  elCompteur.style.opacity = s.compteur ? 1 : 0;
+  if (s.flash && avant && !instant) { setTimeout(() => elFlash.style.opacity = 0.75, 2300); setTimeout(() => elFlash.style.opacity = 0, 2700); }
+  animNuits = s.nuits ? { t0: performance.now() + (instant ? 0 : 2600), d: instant ? 1 : 9000 } : null;
+  if (!s.nuits) poserNuits(BM.jours.length);
+  animEcart = s.ecart ? { t0: performance.now() + (instant ? 0 : 2400), d: instant ? 1 : 6500 } : null;
+  animKalman = s.kalman ? { t0: performance.now() + (instant ? 0 : 2400), d: instant ? 1 : 11000 } : null;
+  elG.classList.toggle("cache", !s.graphe); elVoile.style.opacity = s.voile ? 1 : 0;
+  if (s.graphe) setTimeout(() => ({ jumelle: grapheJumelle, placebos: graphePlacebos, robustesse: grapheRobustesse })[s.graphe](), instant ? 0 : 900);
+  cacherInfo();
+  elChiffre.style.transitionDelay = ""; elChiffre.classList.toggle("cache", !s.chiffre);
+  if (s.chiffre) { const F = C.communes.Fnideq;
+    elChiffre.innerHTML = `${fr(F.phase4)} %<small>de lumière face à sa jumelle depuis la réouverture de 2022<br>${rangFr(F.rang)} sur ${C.n_unites} au test placebo · p = ${pfr(F.p)} (D15)</small>`; }
+  elPanneau.classList.add("cache");
+  elCartes.classList.toggle("cache", !s.cartes);
+  document.getElementById("aide").style.opacity = n ? 0 : 1;
+  history.replaceState(null, "", "?scene=" + n);
+}
+
+addEventListener("keydown", e => {
+  if (["ArrowRight", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); allerA(courant + 1); }
+  if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); allerA(courant - 1); }
+  if (e.key === "l" || e.key === "L") poserLibre(!libre);
+  if (e.key === "f" || e.key === "F") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+});
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+  const s = SCENES[courant]; if (s?.graphe) ({ jumelle: grapheJumelle, placebos: graphePlacebos, robustesse: grapheRobustesse })[s.graphe]();
+});
+
+// clic sur une barre : détail de la commune ; survol : curseur
+const ray = new THREE.Raycaster(), souris = new THREE.Vector2();
+const cliquables = () => Object.values(barres).flatMap(b => [b.obs, b.kal]).filter(o => o.parent.visible && (E.couche[o.parent === couches.ecart ? "ecart" : "kalman"] > 0.5));
+renderer.domElement.addEventListener("pointermove", e => {
+  souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, camera);
+  renderer.domElement.style.cursor = ray.intersectObjects(cliquables(), false).length ? "pointer" : (libre ? "grab" : "default");
+});
+renderer.domElement.addEventListener("click", e => {
+  souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, camera);
+  const h = ray.intersectObjects(cliquables(), false);
+  if (h.length) { panneau(h[0].object.userData.commune); elChiffre.style.transitionDelay = "0s"; elChiffre.classList.add("cache");
+    [elTitre, elRecit].forEach(e => e.classList.add("cache")); }
+});
+
+// départ
+camera.position.set(...VUES.large[0]); cible.set(...VUES.large[1]); camera.lookAt(cible);
+poserColonnes(0); poserNuits(BM.jours.length); poserEcart(3); poserKalman(MOISK.length - 1);
+const depart = +(new URLSearchParams(location.search).get("scene") ?? 0);
+allerA(depart, depart > 0);
+const chargement = document.getElementById("chargement"); chargement.style.opacity = 0; setTimeout(() => chargement.remove(), 1300);
+console.log(`récit prêt : ${B.b.length} bâtiments, ${E.nTri | 0} triangles, ${NP} pixels`);
+
+const horloge = new THREE.Clock(), cJour = new THREE.Color(), blanc = new THREE.Color(1, 1, 1), sombre = new THREE.Color(0x3b4763);
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), t = horloge.getElapsedTime();
+  // caméra
+  if (cam) {
+    const k = ease(Math.min(1, (now - cam.t0) / cam.d));
+    vA.lerpVectors(cam.p0, cam.p1, k); vB.lerpVectors(cam.c0, cam.c1, k);
+    vA.x += Math.sin(t * 0.11) * 0.25 * k; vA.y += Math.sin(t * 0.15) * 0.12 * k;     // respiration lente
+    camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
+  } else if (libre) { controles.update(); cible.copy(controles.target); }
+  // jour → nuit
+  E.nuit += ((E.cibleNuit ?? 0) - E.nuit) * 0.025;
+  U.uNuit.value = E.nuit;
+  scene.background.lerpColors(FOND_JOUR, FOND_NUIT, E.nuit); scene.fog.color.copy(scene.background); U.uFog.value.copy(scene.background);
+  scene.fog.density = 0.006 + 0.006 * E.nuit; U.uFogD.value = scene.fog.density;
+  soleil.intensity = 2.4 * (1 - E.nuit); hemi.intensity = 0.55 * (1 - E.nuit) + 0.08; lune.intensity = 0.55 * E.nuit;
+  matSol.color.lerpColors(blanc, sombre, E.nuit);
+  E.matMer.color.setRGB(0.12 - 0.105 * E.nuit, 0.35 - 0.33 * E.nuit, 0.47 - 0.43 * E.nuit);
+  E.matFlanc.color.lerpColors(blanc, new THREE.Color(0x3a4252), E.nuit);
+  bloom.strength = 0.15 + 0.5 * E.nuit;
+  renderer.toneMappingExposure = 1.0 + 0.15 * E.nuit;
+  // années
+  if (animAn && now >= animAn.t0) {
+    const k = Math.min(1, (now - animAn.t0) / animAn.d); E.annee = animAn.de + (animAn.a - animAn.de) * k;
+    if (k === 1) animAn = null;
+  }
+  U.uAn.value = E.annee;
+  if (colonnes.visible || memoire.visible) poserColonnes(E.annee);
+  elDate.textContent = E.dateFixe ?? (SCENES[courant].nuits ? "nuit par nuit · 2019" : (SCENES[courant].compteur ? "lumière mesurée par satellite" : ""));
+  elCompteur.textContent = Math.round(ANNEES[0] + E.annee);
+  // couches
+  for (const [k, g] of Object.entries(couches)) {
+    E.couche[k] += ((g.userData.cible ?? 0) - E.couche[k]) * 0.05; g.visible = E.couche[k] > 0.01;
+    for (const m of matsCouche[k] ?? []) m.opacity = m.userData.base * E.couche[k];
+  }
+  E.couche.lieux = (E.couche.lieux ?? 0) + ((E.cibleLieux ?? 0) - (E.couche.lieux ?? 0)) * 0.05;
+  for (const m of matsCouche.zones ?? []) m.opacity *= 0.55 + 0.45 * Math.sin(t * 2.4);
+  // nuits, écart, Kalman
+  if (animNuits && now >= animNuits.t0) { const k = Math.min(1, (now - animNuits.t0) / animNuits.d); poserNuits(k * (BM.jours.length - 1));
+    elDate.textContent = "nuit du " + dateFr(BM.jours[Math.round(k * (BM.jours.length - 1))]); if (k === 1) { animNuits = null; E.dateFixe = "septembre – décembre 2019"; } }
+  else if (animNuits) poserNuits(-1);
+  if (animEcart && now >= animEcart.t0) {
+    const k = Math.min(1, (now - animEcart.t0) / animEcart.d), ph = R.ecart.Fnideq.phases, seg = 1 / ph.length;
+    const i = Math.min(ph.length - 1, Math.floor(k / seg)), f = Math.min(1, ((k - i * seg) / seg) / 0.35);   // chaque phase : passage puis maintien
+    poserEcart(i === 0 ? 0 : i - 1 + ease(f));
+    elDate.textContent = ph[i].phase.replace(/^\d\. /, "").toLowerCase();
+    if (k === 1) { animEcart = null; E.dateFixe = elDate.textContent; }
+  }
+  if (animKalman && now >= animKalman.t0) {
+    const k = Math.min(1, (now - animKalman.t0) / animKalman.d), tm = k * (MOISK.length - 1); poserKalman(tm);
+    const m = MOISK[Math.round(tm)]; elDate.textContent = MOIS[+m.slice(5) - 1] + " " + m.slice(0, 4);
+    for (const c of Object.keys(R.kalman)) E["etqK_" + c].el.querySelector(".sous").textContent = "indice " + Math.round(barres[c].kal.scale.y / K_BARRE);
+    if (k === 1) { animKalman = null; E.dateFixe = elDate.textContent; }
+  }
+  poserEtiquettes();
+  composer.render();
+});
+</script>
+</body>
+</html>
