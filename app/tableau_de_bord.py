@@ -30,6 +30,7 @@ from src.config import (  # noqa: E402
     INDICE_ELARGI_CSV,
     INDICE_KALMAN_CSV,
     INDICE_KALMAN_ELARGI_CSV,
+    OSM_HISTORIQUE_CSV,
     PUERTOS_CSV,
     TABLES_DIR,
 )
@@ -431,13 +432,41 @@ def onglets_suite(onglets: list) -> None:
                    "ne gagnent pas de camions quand celles des autres villes en gagnent (D51).")
         source("Copernicus Sentinel-2 niveau 2A, Google Earth Engine ; méthode de Fisser et al. (2022) ; "
                "routes OpenStreetMap ; calculs de l'équipe.")
+    with onglets[12]:
+        h = lire(str(OSM_HISTORIQUE_CSV))
+        mesure = st.radio("Objets cartographiés", ["batiments", "commerces_services"], horizontal=True,
+                          format_func={"batiments": "Bâtiments", "commerces_services": "Commerces et services"}.get)
+        s = h[h["mesure"] == mesure].pivot(index="commune", columns="date", values="nombre")
+        s = s[s["2019-01-01"] >= 10]
+        indice = 100 * s.div(s["2019-01-01"], axis=0)
+        donneuses = indice.drop(index=[c for c in TRAITEES if c in indice.index])
+        indice.loc[f"Médiane des {len(donneuses)} donneuses"] = donneuses.median()
+        long = indice.loc[[c for c in TRAITEES if c in indice.index] + [indice.index[-1]]].reset_index()
+        long = long.melt(id_vars="commune", var_name="date", value_name="indice")
+        long["date"] = pd.to_datetime(long["date"])
+        st.altair_chart(courbes(long, "date", "indice", "commune", "Objets cartographiés (100 = janvier 2019)"),
+                        width="stretch")
+        t = lire(str(TABLES_DIR / "osm_historique.csv"))
+        t = t[t["mesure"] == mesure].set_index("commune")
+        tab = t[["objets_2019", "objets_2026", "croissance_pct", "rang_croissance"]].rename(columns={
+            "objets_2019": "Janvier 2019", "objets_2026": "Juillet 2026", "croissance_pct": "Croissance (%)",
+            "rang_croissance": "Rang"}).rename_axis(None)
+        ordre = TRAITEES + [i for i in tab.index if i not in TRAITEES]
+        st.table(tab.loc[ordre].style.format({"Janvier 2019": "{:.0f}", "Juillet 2026": "{:.0f}",
+                                              "Croissance (%)": "{:+.0f}", "Rang": "{:.0f}"},
+                                             decimal=",", thousands=" ", na_rep="–"))
+        st.caption("La carte de Fnideq s'enrichit au rythme des villes côtières. Les comptes suivent l'effort des "
+                   "contributeurs (imports en bloc, campagnes), pas l'économie : description, sans test (D52). "
+                   "Rang parmi les communes ayant au moins 10 objets en 2019.")
+        source("© contributeurs d'OpenStreetMap (ODbL), historique Overpass ; calculs de l'équipe.")
 
 
 def page_sources() -> None:
     st.title("Ce que disent les autres sources")
     onglets = st.tabs(["Dépôts bancaires", "Dépôts sans les MRE", "Port de Ceuta", "Ceuta : hôtels, emploi, commerce",
                        "Zones d'activités (radar)", "Chantiers (Sentinel-2)", "Présence (Ookla)", "NO₂ (Sentinel-5P)",
-                       "Pêche", "Attention (Wikipédia)", "RGPH 2014-2024", "Camions (Sentinel-2)"])
+                       "Pêche", "Attention (Wikipédia)", "RGPH 2014-2024", "Camions (Sentinel-2)",
+                       "OpenStreetMap"])
     onglets_suite(onglets)
     onglets = [onglets[0], onglets[2], onglets[4], onglets[6], onglets[10]]
     with onglets[0]:
