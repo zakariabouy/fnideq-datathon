@@ -1,0 +1,8 @@
+# Dépendances du seul tableau de bord, pour Streamlit Community Cloud (Python 3.13).
+# Le tableau de bord lit les fichiers déjà produits par src/ ; il ne calcule rien
+# et n'a besoin ni d'Earth Engine ni de geopandas. Le requirements.txt de la racine
+# reste celui de toute la chaîne de calcul.
+streamlit==1.67.0
+altair==6.3.0
+pandas==3.1.1
+numpy==2.5.5
