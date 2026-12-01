@@ -157,7 +157,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
 | **OpenStreetMap** | Contours, commerces, routes | — | C | ✅ Contour de la zone d'activités (D13). |
-| Historique d'OpenStreetMap (API ohsome) | Nombre de commerces cartographiés, date par date | 2007 → | D | 🔜 D52 décidé : historique par commune, descriptif. Les calculs de l'API ohsome répondaient « 503 » les 29 et 30/11. Mesure surtout l'effort des cartographes bénévoles. |
+| Historique d'OpenStreetMap (API ohsome) | Nombre de commerces cartographiés, date par date | 2007 → | D | ✅ D52 fait par l'historique d'Overpass (ohsome indisponible les 29 et 30/11) : la carte de Fnideq s'enrichit comme celle des donneuses (bâtiments +516 %, 8ᵉ sur 18 ; commerces +113 %, 9ᵉ sur 19). Mesure surtout l'effort des cartographes bénévoles. |
 | Mapillary (photos de rue) | Devantures, commerces fermés | Irrégulier | D | ❓ Couverture de Fnideq à vérifier. |
 
 ---

@@ -1,0 +1,645 @@
+commune,mesure,date,nombre
+Ain Attig,batiments,2014-01-01,0
+Ain Attig,batiments,2015-01-01,9
+Ain Attig,batiments,2016-01-01,10
+Ain Attig,batiments,2017-01-01,17
+Ain Attig,batiments,2018-01-01,17
+Ain Attig,batiments,2019-01-01,37
+Ain Attig,batiments,2020-01-01,36
+Ain Attig,batiments,2021-01-01,81
+Ain Attig,batiments,2022-01-01,82
+Ain Attig,batiments,2023-01-01,221
+Ain Attig,batiments,2024-01-01,230
+Ain Attig,batiments,2025-01-01,3962
+Ain Attig,batiments,2026-01-01,3986
+Ain Attig,batiments,2026-07-01,3979
+Ain Harrouda,batiments,2014-01-01,1
+Ain Harrouda,batiments,2015-01-01,1
+Ain Harrouda,batiments,2016-01-01,1
+Ain Harrouda,batiments,2017-01-01,85
+Ain Harrouda,batiments,2018-01-01,188
+Ain Harrouda,batiments,2019-01-01,206
+Ain Harrouda,batiments,2020-01-01,211
+Ain Harrouda,batiments,2021-01-01,241
+Ain Harrouda,batiments,2022-01-01,243
+Ain Harrouda,batiments,2023-01-01,390
+Ain Harrouda,batiments,2024-01-01,401
+Ain Harrouda,batiments,2025-01-01,412
+Ain Harrouda,batiments,2026-01-01,415
+Ain Harrouda,batiments,2026-07-01,477
+Al Hoceima,batiments,2014-01-01,978
+Al Hoceima,batiments,2015-01-01,1008
+Al Hoceima,batiments,2016-01-01,1044
+Al Hoceima,batiments,2017-01-01,1045
+Al Hoceima,batiments,2018-01-01,1046
+Al Hoceima,batiments,2019-01-01,1096
+Al Hoceima,batiments,2020-01-01,1107
+Al Hoceima,batiments,2021-01-01,1107
+Al Hoceima,batiments,2022-01-01,1107
+Al Hoceima,batiments,2023-01-01,1507
+Al Hoceima,batiments,2024-01-01,1614
+Al Hoceima,batiments,2025-01-01,1627
+Al Hoceima,batiments,2026-01-01,1626
+Al Hoceima,batiments,2026-07-01,1626
+Assilah,batiments,2014-01-01,0
+Assilah,batiments,2015-01-01,0
+Assilah,batiments,2016-01-01,0
+Assilah,batiments,2017-01-01,3
+Assilah,batiments,2018-01-01,6
+Assilah,batiments,2019-01-01,8
+Assilah,batiments,2020-01-01,10
+Assilah,batiments,2021-01-01,30
+Assilah,batiments,2022-01-01,30
+Assilah,batiments,2023-01-01,50
+Assilah,batiments,2024-01-01,376
+Assilah,batiments,2025-01-01,526
+Assilah,batiments,2026-01-01,563
+Assilah,batiments,2026-07-01,574
+Azemmour,batiments,2014-01-01,0
+Azemmour,batiments,2015-01-01,0
+Azemmour,batiments,2016-01-01,0
+Azemmour,batiments,2017-01-01,0
+Azemmour,batiments,2018-01-01,0
+Azemmour,batiments,2019-01-01,0
+Azemmour,batiments,2020-01-01,0
+Azemmour,batiments,2021-01-01,0
+Azemmour,batiments,2022-01-01,0
+Azemmour,batiments,2023-01-01,0
+Azemmour,batiments,2024-01-01,0
+Azemmour,batiments,2025-01-01,0
+Azemmour,batiments,2026-01-01,0
+Azemmour,batiments,2026-07-01,0
+Bouznika,batiments,2014-01-01,241
+Bouznika,batiments,2015-01-01,241
+Bouznika,batiments,2016-01-01,243
+Bouznika,batiments,2017-01-01,243
+Bouznika,batiments,2018-01-01,253
+Bouznika,batiments,2019-01-01,253
+Bouznika,batiments,2020-01-01,253
+Bouznika,batiments,2021-01-01,253
+Bouznika,batiments,2022-01-01,253
+Bouznika,batiments,2023-01-01,284
+Bouznika,batiments,2024-01-01,297
+Bouznika,batiments,2025-01-01,299
+Bouznika,batiments,2026-01-01,300
+Bouznika,batiments,2026-07-01,300
+Dar Bouazza,batiments,2014-01-01,5
+Dar Bouazza,batiments,2015-01-01,10
+Dar Bouazza,batiments,2016-01-01,22
+Dar Bouazza,batiments,2017-01-01,32
+Dar Bouazza,batiments,2018-01-01,33
+Dar Bouazza,batiments,2019-01-01,305
+Dar Bouazza,batiments,2020-01-01,377
+Dar Bouazza,batiments,2021-01-01,411
+Dar Bouazza,batiments,2022-01-01,467
+Dar Bouazza,batiments,2023-01-01,756
+Dar Bouazza,batiments,2024-01-01,781
+Dar Bouazza,batiments,2025-01-01,907
+Dar Bouazza,batiments,2026-01-01,1123
+Dar Bouazza,batiments,2026-07-01,1146
+El Jadida,batiments,2014-01-01,5
+El Jadida,batiments,2015-01-01,5
+El Jadida,batiments,2016-01-01,7
+El Jadida,batiments,2017-01-01,7
+El Jadida,batiments,2018-01-01,75
+El Jadida,batiments,2019-01-01,177
+El Jadida,batiments,2020-01-01,187
+El Jadida,batiments,2021-01-01,187
+El Jadida,batiments,2022-01-01,260
+El Jadida,batiments,2023-01-01,259
+El Jadida,batiments,2024-01-01,2787
+El Jadida,batiments,2025-01-01,10365
+El Jadida,batiments,2026-01-01,10816
+El Jadida,batiments,2026-07-01,10816
+El Mansouria,batiments,2014-01-01,0
+El Mansouria,batiments,2015-01-01,0
+El Mansouria,batiments,2016-01-01,1
+El Mansouria,batiments,2017-01-01,1
+El Mansouria,batiments,2018-01-01,1
+El Mansouria,batiments,2019-01-01,1
+El Mansouria,batiments,2020-01-01,1
+El Mansouria,batiments,2021-01-01,1
+El Mansouria,batiments,2022-01-01,1
+El Mansouria,batiments,2023-01-01,1
+El Mansouria,batiments,2024-01-01,30
+El Mansouria,batiments,2025-01-01,31
+El Mansouria,batiments,2026-01-01,31
+El Mansouria,batiments,2026-07-01,32
+El Ouatia,batiments,2014-01-01,0
+El Ouatia,batiments,2015-01-01,0
+El Ouatia,batiments,2016-01-01,0
+El Ouatia,batiments,2017-01-01,2
+El Ouatia,batiments,2018-01-01,31
+El Ouatia,batiments,2019-01-01,31
+El Ouatia,batiments,2020-01-01,77
+El Ouatia,batiments,2021-01-01,108
+El Ouatia,batiments,2022-01-01,112
+El Ouatia,batiments,2023-01-01,1109
+El Ouatia,batiments,2024-01-01,2107
+El Ouatia,batiments,2025-01-01,2182
+El Ouatia,batiments,2026-01-01,2186
+El Ouatia,batiments,2026-07-01,2191
+Essaouira,batiments,2014-01-01,203
+Essaouira,batiments,2015-01-01,200
+Essaouira,batiments,2016-01-01,284
+Essaouira,batiments,2017-01-01,298
+Essaouira,batiments,2018-01-01,313
+Essaouira,batiments,2019-01-01,325
+Essaouira,batiments,2020-01-01,353
+Essaouira,batiments,2021-01-01,356
+Essaouira,batiments,2022-01-01,411
+Essaouira,batiments,2023-01-01,506
+Essaouira,batiments,2024-01-01,507
+Essaouira,batiments,2025-01-01,536
+Essaouira,batiments,2026-01-01,647
+Essaouira,batiments,2026-07-01,648
+Fnideq,batiments,2014-01-01,14
+Fnideq,batiments,2015-01-01,16
+Fnideq,batiments,2016-01-01,19
+Fnideq,batiments,2017-01-01,365
+Fnideq,batiments,2018-01-01,418
+Fnideq,batiments,2019-01-01,435
+Fnideq,batiments,2020-01-01,439
+Fnideq,batiments,2021-01-01,458
+Fnideq,batiments,2022-01-01,464
+Fnideq,batiments,2023-01-01,519
+Fnideq,batiments,2024-01-01,2618
+Fnideq,batiments,2025-01-01,2643
+Fnideq,batiments,2026-01-01,2674
+Fnideq,batiments,2026-07-01,2680
+Gueznaia,batiments,2014-01-01,200
+Gueznaia,batiments,2015-01-01,239
+Gueznaia,batiments,2016-01-01,243
+Gueznaia,batiments,2017-01-01,591
+Gueznaia,batiments,2018-01-01,618
+Gueznaia,batiments,2019-01-01,923
+Gueznaia,batiments,2020-01-01,942
+Gueznaia,batiments,2021-01-01,955
+Gueznaia,batiments,2022-01-01,982
+Gueznaia,batiments,2023-01-01,1646
+Gueznaia,batiments,2024-01-01,1682
+Gueznaia,batiments,2025-01-01,1914
+Gueznaia,batiments,2026-01-01,1994
+Gueznaia,batiments,2026-07-01,1998
+Harhoura,batiments,2014-01-01,146
+Harhoura,batiments,2015-01-01,150
+Harhoura,batiments,2016-01-01,157
+Harhoura,batiments,2017-01-01,161
+Harhoura,batiments,2018-01-01,181
+Harhoura,batiments,2019-01-01,192
+Harhoura,batiments,2020-01-01,199
+Harhoura,batiments,2021-01-01,209
+Harhoura,batiments,2022-01-01,230
+Harhoura,batiments,2023-01-01,352
+Harhoura,batiments,2024-01-01,356
+Harhoura,batiments,2025-01-01,2854
+Harhoura,batiments,2026-01-01,2880
+Harhoura,batiments,2026-07-01,2883
+Larache,batiments,2014-01-01,3
+Larache,batiments,2015-01-01,4
+Larache,batiments,2016-01-01,4
+Larache,batiments,2017-01-01,10
+Larache,batiments,2018-01-01,120
+Larache,batiments,2019-01-01,126
+Larache,batiments,2020-01-01,133
+Larache,batiments,2021-01-01,137
+Larache,batiments,2022-01-01,137
+Larache,batiments,2023-01-01,149
+Larache,batiments,2024-01-01,374
+Larache,batiments,2025-01-01,488
+Larache,batiments,2026-01-01,492
+Larache,batiments,2026-07-01,493
+Lqliaa,batiments,2014-01-01,77
+Lqliaa,batiments,2015-01-01,80
+Lqliaa,batiments,2016-01-01,100
+Lqliaa,batiments,2017-01-01,115
+Lqliaa,batiments,2018-01-01,115
+Lqliaa,batiments,2019-01-01,119
+Lqliaa,batiments,2020-01-01,556
+Lqliaa,batiments,2021-01-01,556
+Lqliaa,batiments,2022-01-01,557
+Lqliaa,batiments,2023-01-01,557
+Lqliaa,batiments,2024-01-01,557
+Lqliaa,batiments,2025-01-01,557
+Lqliaa,batiments,2026-01-01,592
+Lqliaa,batiments,2026-07-01,603
+M'diq,batiments,2014-01-01,0
+M'diq,batiments,2015-01-01,1
+M'diq,batiments,2016-01-01,1
+M'diq,batiments,2017-01-01,136
+M'diq,batiments,2018-01-01,465
+M'diq,batiments,2019-01-01,498
+M'diq,batiments,2020-01-01,498
+M'diq,batiments,2021-01-01,773
+M'diq,batiments,2022-01-01,776
+M'diq,batiments,2023-01-01,809
+M'diq,batiments,2024-01-01,2625
+M'diq,batiments,2025-01-01,2651
+M'diq,batiments,2026-01-01,2653
+M'diq,batiments,2026-07-01,2653
+Martil,batiments,2014-01-01,7
+Martil,batiments,2015-01-01,7
+Martil,batiments,2016-01-01,7
+Martil,batiments,2017-01-01,13
+Martil,batiments,2018-01-01,13
+Martil,batiments,2019-01-01,25
+Martil,batiments,2020-01-01,327
+Martil,batiments,2021-01-01,327
+Martil,batiments,2022-01-01,377
+Martil,batiments,2023-01-01,492
+Martil,batiments,2024-01-01,2108
+Martil,batiments,2025-01-01,2110
+Martil,batiments,2026-01-01,2114
+Martil,batiments,2026-07-01,2120
+Mehdia,batiments,2014-01-01,0
+Mehdia,batiments,2015-01-01,0
+Mehdia,batiments,2016-01-01,0
+Mehdia,batiments,2017-01-01,0
+Mehdia,batiments,2018-01-01,0
+Mehdia,batiments,2019-01-01,1
+Mehdia,batiments,2020-01-01,1
+Mehdia,batiments,2021-01-01,1
+Mehdia,batiments,2022-01-01,3
+Mehdia,batiments,2023-01-01,3
+Mehdia,batiments,2024-01-01,3
+Mehdia,batiments,2025-01-01,3
+Mehdia,batiments,2026-01-01,3
+Mehdia,batiments,2026-07-01,3
+Sidi Bouknadel,batiments,2014-01-01,0
+Sidi Bouknadel,batiments,2015-01-01,0
+Sidi Bouknadel,batiments,2016-01-01,34
+Sidi Bouknadel,batiments,2017-01-01,35
+Sidi Bouknadel,batiments,2018-01-01,51
+Sidi Bouknadel,batiments,2019-01-01,56
+Sidi Bouknadel,batiments,2020-01-01,57
+Sidi Bouknadel,batiments,2021-01-01,57
+Sidi Bouknadel,batiments,2022-01-01,58
+Sidi Bouknadel,batiments,2023-01-01,91
+Sidi Bouknadel,batiments,2024-01-01,93
+Sidi Bouknadel,batiments,2025-01-01,99
+Sidi Bouknadel,batiments,2026-01-01,105
+Sidi Bouknadel,batiments,2026-07-01,105
+Sidi Ifni,batiments,2014-01-01,7
+Sidi Ifni,batiments,2015-01-01,7
+Sidi Ifni,batiments,2016-01-01,7
+Sidi Ifni,batiments,2017-01-01,7
+Sidi Ifni,batiments,2018-01-01,35
+Sidi Ifni,batiments,2019-01-01,44
+Sidi Ifni,batiments,2020-01-01,46
+Sidi Ifni,batiments,2021-01-01,66
+Sidi Ifni,batiments,2022-01-01,66
+Sidi Ifni,batiments,2023-01-01,66
+Sidi Ifni,batiments,2024-01-01,69
+Sidi Ifni,batiments,2025-01-01,71
+Sidi Ifni,batiments,2026-01-01,82
+Sidi Ifni,batiments,2026-07-01,380
+Sidi Rahal Chatai,batiments,2014-01-01,0
+Sidi Rahal Chatai,batiments,2015-01-01,0
+Sidi Rahal Chatai,batiments,2016-01-01,7
+Sidi Rahal Chatai,batiments,2017-01-01,7
+Sidi Rahal Chatai,batiments,2018-01-01,7
+Sidi Rahal Chatai,batiments,2019-01-01,7
+Sidi Rahal Chatai,batiments,2020-01-01,7
+Sidi Rahal Chatai,batiments,2021-01-01,7
+Sidi Rahal Chatai,batiments,2022-01-01,7
+Sidi Rahal Chatai,batiments,2023-01-01,7
+Sidi Rahal Chatai,batiments,2024-01-01,19
+Sidi Rahal Chatai,batiments,2025-01-01,31
+Sidi Rahal Chatai,batiments,2026-01-01,33
+Sidi Rahal Chatai,batiments,2026-07-01,42
+Skhirate,batiments,2014-01-01,0
+Skhirate,batiments,2015-01-01,0
+Skhirate,batiments,2016-01-01,10
+Skhirate,batiments,2017-01-01,10
+Skhirate,batiments,2018-01-01,11
+Skhirate,batiments,2019-01-01,16
+Skhirate,batiments,2020-01-01,16
+Skhirate,batiments,2021-01-01,16
+Skhirate,batiments,2022-01-01,20
+Skhirate,batiments,2023-01-01,313
+Skhirate,batiments,2024-01-01,431
+Skhirate,batiments,2025-01-01,691
+Skhirate,batiments,2026-01-01,777
+Skhirate,batiments,2026-07-01,778
+Ain Attig,commerces_services,2014-01-01,0
+Ain Attig,commerces_services,2015-01-01,2
+Ain Attig,commerces_services,2016-01-01,2
+Ain Attig,commerces_services,2017-01-01,4
+Ain Attig,commerces_services,2018-01-01,7
+Ain Attig,commerces_services,2019-01-01,10
+Ain Attig,commerces_services,2020-01-01,11
+Ain Attig,commerces_services,2021-01-01,12
+Ain Attig,commerces_services,2022-01-01,29
+Ain Attig,commerces_services,2023-01-01,34
+Ain Attig,commerces_services,2024-01-01,36
+Ain Attig,commerces_services,2025-01-01,40
+Ain Attig,commerces_services,2026-01-01,42
+Ain Attig,commerces_services,2026-07-01,52
+Ain Harrouda,commerces_services,2014-01-01,0
+Ain Harrouda,commerces_services,2015-01-01,2
+Ain Harrouda,commerces_services,2016-01-01,2
+Ain Harrouda,commerces_services,2017-01-01,15
+Ain Harrouda,commerces_services,2018-01-01,15
+Ain Harrouda,commerces_services,2019-01-01,34
+Ain Harrouda,commerces_services,2020-01-01,34
+Ain Harrouda,commerces_services,2021-01-01,40
+Ain Harrouda,commerces_services,2022-01-01,55
+Ain Harrouda,commerces_services,2023-01-01,55
+Ain Harrouda,commerces_services,2024-01-01,55
+Ain Harrouda,commerces_services,2025-01-01,60
+Ain Harrouda,commerces_services,2026-01-01,61
+Ain Harrouda,commerces_services,2026-07-01,66
+Al Hoceima,commerces_services,2014-01-01,34
+Al Hoceima,commerces_services,2015-01-01,37
+Al Hoceima,commerces_services,2016-01-01,38
+Al Hoceima,commerces_services,2017-01-01,38
+Al Hoceima,commerces_services,2018-01-01,38
+Al Hoceima,commerces_services,2019-01-01,51
+Al Hoceima,commerces_services,2020-01-01,55
+Al Hoceima,commerces_services,2021-01-01,57
+Al Hoceima,commerces_services,2022-01-01,71
+Al Hoceima,commerces_services,2023-01-01,75
+Al Hoceima,commerces_services,2024-01-01,76
+Al Hoceima,commerces_services,2025-01-01,78
+Al Hoceima,commerces_services,2026-01-01,78
+Al Hoceima,commerces_services,2026-07-01,79
+Assilah,commerces_services,2014-01-01,29
+Assilah,commerces_services,2015-01-01,32
+Assilah,commerces_services,2016-01-01,34
+Assilah,commerces_services,2017-01-01,45
+Assilah,commerces_services,2018-01-01,54
+Assilah,commerces_services,2019-01-01,70
+Assilah,commerces_services,2020-01-01,78
+Assilah,commerces_services,2021-01-01,155
+Assilah,commerces_services,2022-01-01,165
+Assilah,commerces_services,2023-01-01,171
+Assilah,commerces_services,2024-01-01,189
+Assilah,commerces_services,2025-01-01,211
+Assilah,commerces_services,2026-01-01,237
+Assilah,commerces_services,2026-07-01,238
+Azemmour,commerces_services,2014-01-01,0
+Azemmour,commerces_services,2015-01-01,0
+Azemmour,commerces_services,2016-01-01,6
+Azemmour,commerces_services,2017-01-01,6
+Azemmour,commerces_services,2018-01-01,6
+Azemmour,commerces_services,2019-01-01,6
+Azemmour,commerces_services,2020-01-01,6
+Azemmour,commerces_services,2021-01-01,6
+Azemmour,commerces_services,2022-01-01,6
+Azemmour,commerces_services,2023-01-01,6
+Azemmour,commerces_services,2024-01-01,6
+Azemmour,commerces_services,2025-01-01,6
+Azemmour,commerces_services,2026-01-01,6
+Azemmour,commerces_services,2026-07-01,7
+Bouznika,commerces_services,2014-01-01,26
+Bouznika,commerces_services,2015-01-01,25
+Bouznika,commerces_services,2016-01-01,25
+Bouznika,commerces_services,2017-01-01,29
+Bouznika,commerces_services,2018-01-01,29
+Bouznika,commerces_services,2019-01-01,31
+Bouznika,commerces_services,2020-01-01,31
+Bouznika,commerces_services,2021-01-01,36
+Bouznika,commerces_services,2022-01-01,70
+Bouznika,commerces_services,2023-01-01,72
+Bouznika,commerces_services,2024-01-01,74
+Bouznika,commerces_services,2025-01-01,77
+Bouznika,commerces_services,2026-01-01,79
+Bouznika,commerces_services,2026-07-01,79
+Dar Bouazza,commerces_services,2014-01-01,19
+Dar Bouazza,commerces_services,2015-01-01,19
+Dar Bouazza,commerces_services,2016-01-01,26
+Dar Bouazza,commerces_services,2017-01-01,36
+Dar Bouazza,commerces_services,2018-01-01,46
+Dar Bouazza,commerces_services,2019-01-01,165
+Dar Bouazza,commerces_services,2020-01-01,184
+Dar Bouazza,commerces_services,2021-01-01,200
+Dar Bouazza,commerces_services,2022-01-01,205
+Dar Bouazza,commerces_services,2023-01-01,219
+Dar Bouazza,commerces_services,2024-01-01,224
+Dar Bouazza,commerces_services,2025-01-01,225
+Dar Bouazza,commerces_services,2026-01-01,251
+Dar Bouazza,commerces_services,2026-07-01,264
+El Jadida,commerces_services,2014-01-01,21
+El Jadida,commerces_services,2015-01-01,25
+El Jadida,commerces_services,2016-01-01,127
+El Jadida,commerces_services,2017-01-01,127
+El Jadida,commerces_services,2018-01-01,133
+El Jadida,commerces_services,2019-01-01,216
+El Jadida,commerces_services,2020-01-01,233
+El Jadida,commerces_services,2021-01-01,234
+El Jadida,commerces_services,2022-01-01,339
+El Jadida,commerces_services,2023-01-01,345
+El Jadida,commerces_services,2024-01-01,611
+El Jadida,commerces_services,2025-01-01,998
+El Jadida,commerces_services,2026-01-01,1012
+El Jadida,commerces_services,2026-07-01,1017
+El Mansouria,commerces_services,2014-01-01,3
+El Mansouria,commerces_services,2015-01-01,3
+El Mansouria,commerces_services,2016-01-01,5
+El Mansouria,commerces_services,2017-01-01,6
+El Mansouria,commerces_services,2018-01-01,8
+El Mansouria,commerces_services,2019-01-01,11
+El Mansouria,commerces_services,2020-01-01,11
+El Mansouria,commerces_services,2021-01-01,11
+El Mansouria,commerces_services,2022-01-01,12
+El Mansouria,commerces_services,2023-01-01,12
+El Mansouria,commerces_services,2024-01-01,14
+El Mansouria,commerces_services,2025-01-01,14
+El Mansouria,commerces_services,2026-01-01,15
+El Mansouria,commerces_services,2026-07-01,15
+El Ouatia,commerces_services,2014-01-01,3
+El Ouatia,commerces_services,2015-01-01,6
+El Ouatia,commerces_services,2016-01-01,6
+El Ouatia,commerces_services,2017-01-01,6
+El Ouatia,commerces_services,2018-01-01,8
+El Ouatia,commerces_services,2019-01-01,25
+El Ouatia,commerces_services,2020-01-01,26
+El Ouatia,commerces_services,2021-01-01,26
+El Ouatia,commerces_services,2022-01-01,28
+El Ouatia,commerces_services,2023-01-01,29
+El Ouatia,commerces_services,2024-01-01,44
+El Ouatia,commerces_services,2025-01-01,43
+El Ouatia,commerces_services,2026-01-01,43
+El Ouatia,commerces_services,2026-07-01,43
+Essaouira,commerces_services,2014-01-01,246
+Essaouira,commerces_services,2015-01-01,261
+Essaouira,commerces_services,2016-01-01,276
+Essaouira,commerces_services,2017-01-01,340
+Essaouira,commerces_services,2018-01-01,389
+Essaouira,commerces_services,2019-01-01,496
+Essaouira,commerces_services,2020-01-01,552
+Essaouira,commerces_services,2021-01-01,557
+Essaouira,commerces_services,2022-01-01,592
+Essaouira,commerces_services,2023-01-01,618
+Essaouira,commerces_services,2024-01-01,701
+Essaouira,commerces_services,2025-01-01,749
+Essaouira,commerces_services,2026-01-01,762
+Essaouira,commerces_services,2026-07-01,791
+Fnideq,commerces_services,2014-01-01,14
+Fnideq,commerces_services,2015-01-01,19
+Fnideq,commerces_services,2016-01-01,22
+Fnideq,commerces_services,2017-01-01,35
+Fnideq,commerces_services,2018-01-01,46
+Fnideq,commerces_services,2019-01-01,48
+Fnideq,commerces_services,2020-01-01,53
+Fnideq,commerces_services,2021-01-01,61
+Fnideq,commerces_services,2022-01-01,80
+Fnideq,commerces_services,2023-01-01,81
+Fnideq,commerces_services,2024-01-01,92
+Fnideq,commerces_services,2025-01-01,86
+Fnideq,commerces_services,2026-01-01,86
+Fnideq,commerces_services,2026-07-01,102
+Gueznaia,commerces_services,2014-01-01,27
+Gueznaia,commerces_services,2015-01-01,57
+Gueznaia,commerces_services,2016-01-01,58
+Gueznaia,commerces_services,2017-01-01,61
+Gueznaia,commerces_services,2018-01-01,74
+Gueznaia,commerces_services,2019-01-01,117
+Gueznaia,commerces_services,2020-01-01,120
+Gueznaia,commerces_services,2021-01-01,129
+Gueznaia,commerces_services,2022-01-01,153
+Gueznaia,commerces_services,2023-01-01,160
+Gueznaia,commerces_services,2024-01-01,172
+Gueznaia,commerces_services,2025-01-01,196
+Gueznaia,commerces_services,2026-01-01,207
+Gueznaia,commerces_services,2026-07-01,220
+Harhoura,commerces_services,2014-01-01,5
+Harhoura,commerces_services,2015-01-01,18
+Harhoura,commerces_services,2016-01-01,39
+Harhoura,commerces_services,2017-01-01,80
+Harhoura,commerces_services,2018-01-01,83
+Harhoura,commerces_services,2019-01-01,85
+Harhoura,commerces_services,2020-01-01,105
+Harhoura,commerces_services,2021-01-01,109
+Harhoura,commerces_services,2022-01-01,158
+Harhoura,commerces_services,2023-01-01,183
+Harhoura,commerces_services,2024-01-01,186
+Harhoura,commerces_services,2025-01-01,201
+Harhoura,commerces_services,2026-01-01,209
+Harhoura,commerces_services,2026-07-01,243
+Larache,commerces_services,2014-01-01,32
+Larache,commerces_services,2015-01-01,66
+Larache,commerces_services,2016-01-01,69
+Larache,commerces_services,2017-01-01,78
+Larache,commerces_services,2018-01-01,102
+Larache,commerces_services,2019-01-01,106
+Larache,commerces_services,2020-01-01,111
+Larache,commerces_services,2021-01-01,111
+Larache,commerces_services,2022-01-01,147
+Larache,commerces_services,2023-01-01,147
+Larache,commerces_services,2024-01-01,159
+Larache,commerces_services,2025-01-01,172
+Larache,commerces_services,2026-01-01,177
+Larache,commerces_services,2026-07-01,193
+Lqliaa,commerces_services,2014-01-01,0
+Lqliaa,commerces_services,2015-01-01,4
+Lqliaa,commerces_services,2016-01-01,12
+Lqliaa,commerces_services,2017-01-01,13
+Lqliaa,commerces_services,2018-01-01,14
+Lqliaa,commerces_services,2019-01-01,16
+Lqliaa,commerces_services,2020-01-01,41
+Lqliaa,commerces_services,2021-01-01,41
+Lqliaa,commerces_services,2022-01-01,77
+Lqliaa,commerces_services,2023-01-01,78
+Lqliaa,commerces_services,2024-01-01,78
+Lqliaa,commerces_services,2025-01-01,81
+Lqliaa,commerces_services,2026-01-01,81
+Lqliaa,commerces_services,2026-07-01,114
+M'diq,commerces_services,2014-01-01,14
+M'diq,commerces_services,2015-01-01,18
+M'diq,commerces_services,2016-01-01,18
+M'diq,commerces_services,2017-01-01,28
+M'diq,commerces_services,2018-01-01,39
+M'diq,commerces_services,2019-01-01,47
+M'diq,commerces_services,2020-01-01,48
+M'diq,commerces_services,2021-01-01,74
+M'diq,commerces_services,2022-01-01,92
+M'diq,commerces_services,2023-01-01,92
+M'diq,commerces_services,2024-01-01,94
+M'diq,commerces_services,2025-01-01,66
+M'diq,commerces_services,2026-01-01,66
+M'diq,commerces_services,2026-07-01,90
+Martil,commerces_services,2014-01-01,15
+Martil,commerces_services,2015-01-01,20
+Martil,commerces_services,2016-01-01,20
+Martil,commerces_services,2017-01-01,33
+Martil,commerces_services,2018-01-01,36
+Martil,commerces_services,2019-01-01,42
+Martil,commerces_services,2020-01-01,79
+Martil,commerces_services,2021-01-01,116
+Martil,commerces_services,2022-01-01,145
+Martil,commerces_services,2023-01-01,147
+Martil,commerces_services,2024-01-01,152
+Martil,commerces_services,2025-01-01,113
+Martil,commerces_services,2026-01-01,114
+Martil,commerces_services,2026-07-01,289
+Mehdia,commerces_services,2014-01-01,0
+Mehdia,commerces_services,2015-01-01,0
+Mehdia,commerces_services,2016-01-01,0
+Mehdia,commerces_services,2017-01-01,0
+Mehdia,commerces_services,2018-01-01,0
+Mehdia,commerces_services,2019-01-01,0
+Mehdia,commerces_services,2020-01-01,0
+Mehdia,commerces_services,2021-01-01,0
+Mehdia,commerces_services,2022-01-01,0
+Mehdia,commerces_services,2023-01-01,0
+Mehdia,commerces_services,2024-01-01,0
+Mehdia,commerces_services,2025-01-01,0
+Mehdia,commerces_services,2026-01-01,0
+Mehdia,commerces_services,2026-07-01,0
+Sidi Bouknadel,commerces_services,2014-01-01,0
+Sidi Bouknadel,commerces_services,2015-01-01,1
+Sidi Bouknadel,commerces_services,2016-01-01,2
+Sidi Bouknadel,commerces_services,2017-01-01,5
+Sidi Bouknadel,commerces_services,2018-01-01,6
+Sidi Bouknadel,commerces_services,2019-01-01,8
+Sidi Bouknadel,commerces_services,2020-01-01,12
+Sidi Bouknadel,commerces_services,2021-01-01,12
+Sidi Bouknadel,commerces_services,2022-01-01,15
+Sidi Bouknadel,commerces_services,2023-01-01,13
+Sidi Bouknadel,commerces_services,2024-01-01,19
+Sidi Bouknadel,commerces_services,2025-01-01,32
+Sidi Bouknadel,commerces_services,2026-01-01,32
+Sidi Bouknadel,commerces_services,2026-07-01,74
+Sidi Ifni,commerces_services,2014-01-01,14
+Sidi Ifni,commerces_services,2015-01-01,18
+Sidi Ifni,commerces_services,2016-01-01,18
+Sidi Ifni,commerces_services,2017-01-01,23
+Sidi Ifni,commerces_services,2018-01-01,47
+Sidi Ifni,commerces_services,2019-01-01,61
+Sidi Ifni,commerces_services,2020-01-01,62
+Sidi Ifni,commerces_services,2021-01-01,62
+Sidi Ifni,commerces_services,2022-01-01,69
+Sidi Ifni,commerces_services,2023-01-01,72
+Sidi Ifni,commerces_services,2024-01-01,77
+Sidi Ifni,commerces_services,2025-01-01,81
+Sidi Ifni,commerces_services,2026-01-01,89
+Sidi Ifni,commerces_services,2026-07-01,89
+Sidi Rahal Chatai,commerces_services,2014-01-01,0
+Sidi Rahal Chatai,commerces_services,2015-01-01,0
+Sidi Rahal Chatai,commerces_services,2016-01-01,0
+Sidi Rahal Chatai,commerces_services,2017-01-01,1
+Sidi Rahal Chatai,commerces_services,2018-01-01,2
+Sidi Rahal Chatai,commerces_services,2019-01-01,3
+Sidi Rahal Chatai,commerces_services,2020-01-01,3
+Sidi Rahal Chatai,commerces_services,2021-01-01,3
+Sidi Rahal Chatai,commerces_services,2022-01-01,13
+Sidi Rahal Chatai,commerces_services,2023-01-01,13
+Sidi Rahal Chatai,commerces_services,2024-01-01,14
+Sidi Rahal Chatai,commerces_services,2025-01-01,16
+Sidi Rahal Chatai,commerces_services,2026-01-01,16
+Sidi Rahal Chatai,commerces_services,2026-07-01,32
+Skhirate,commerces_services,2014-01-01,0
+Skhirate,commerces_services,2015-01-01,1
+Skhirate,commerces_services,2016-01-01,6
+Skhirate,commerces_services,2017-01-01,27
+Skhirate,commerces_services,2018-01-01,29
+Skhirate,commerces_services,2019-01-01,30
+Skhirate,commerces_services,2020-01-01,30
+Skhirate,commerces_services,2021-01-01,30
+Skhirate,commerces_services,2022-01-01,55
+Skhirate,commerces_services,2023-01-01,102
+Skhirate,commerces_services,2024-01-01,108
+Skhirate,commerces_services,2025-01-01,121
+Skhirate,commerces_services,2026-01-01,126
+Skhirate,commerces_services,2026-07-01,131

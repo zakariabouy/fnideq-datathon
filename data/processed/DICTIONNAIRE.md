@@ -1315,3 +1315,15 @@ Classeur Excel du HCP, téléchargé tel quel par `python -m src.collect.rgph202
 ## `reports/tables/chomage_2024_communes.csv` : chômage et emploi de 2024, Fnideq, M'diq, Martil et les 20 donneuses de D15 (D64)
 
 Produit par `python -m src.causal.chomage_2024`. Une ligne par commune : `commune`, `code` (géographique 2024), `nom` (libellé du HCP), `pop_legale`, `pop_15` (15 ans et plus), `taux_activite`, `chomage` (%), `occupes` (actifs occupés de 15 ans et plus), `taux_emploi` (occupés ÷ 15 ans et plus, %), `statut`, puis `rang_chomage`, `p_chomage`, `rang_taux_emploi`, `p_taux_emploi` (rang face aux 20 donneuses dans le sens du choc ; p = rang ÷ 21).
+
+---
+
+## `data/raw/osm/osm_historique_communes.csv` : historique d'OpenStreetMap par commune (D52)
+
+Produit par `python -m src.collect.osm_historique` (requêtes Overpass datées, cache local non versionné dans `data/raw/osm/_cache/`). Une ligne par commune, mesure et date : `commune` (Fnideq, M'diq, Martil et les 20 donneuses de D15), `mesure` (`batiments` : objets `building=*` ; `commerces_services` : objets `shop=*` ou `amenity=*`), `date` (1er janvier de 2014 à 2026, et 1er juillet 2026), `nombre` (objets dont le centre est dans le contour GADM de la commune à cette date). © contributeurs d'OpenStreetMap, ODbL.
+
+---
+
+## `reports/tables/osm_historique.csv` : croissance de la carte, janvier 2019 → juillet 2026 (D52)
+
+Produit par `python -m src.viz.osm_historique`. Une ligne par mesure et commune : `mesure`, `commune`, `objets_2019` (au 1er janvier 2019), `objets_2026` (au 1er juillet 2026), `croissance_pct` (vide si moins de 10 objets en 2019), `statut` (`traitee` ou `donneuse_d15`), `rang_croissance` (1 = plus forte croissance), `n_classees` (communes classées pour cette mesure). Descriptif, sans test.

@@ -493,6 +493,15 @@ python -m src.causal.chomage_2024
 
 Sortie : `reports/tables/chomage_2024_communes.csv`.
 
+**43. L'historique d'OpenStreetMap** (voir `docs/DECISIONS.md`, D52). L'extraction interroge Overpass (644 requêtes datées, plusieurs heures si les serveurs sont chargés) et reprend là où elle s'est arrêtée :
+
+```powershell
+python -m src.collect.osm_historique
+python -m src.viz.osm_historique
+```
+
+Sorties : `reports/tables/osm_historique.csv` et la figure 25.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

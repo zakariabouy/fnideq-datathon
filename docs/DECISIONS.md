@@ -2122,6 +2122,12 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Contours :** une requête par commune sur son rectangle, puis le contour GADM exact appliqué en local au centre de chaque objet (un premier essai avec des contours simplifiés dans la requête dépassait le délai d'Overpass ; aucun compte n'en est sorti).
   - **Mesures inchangées** (bâtiments ; commerces et services), mêmes 23 communes. La présentation prend le 1er janvier 2019 comme base 100.
 
+- **Résultats** (extraction terminée le 01/12/2026 : 644 comptes, 23 communes, 2 mesures, 14 dates ; serveur `maps.mail.ru` en premier, `overpass-api.de` en secours, mêmes requêtes).
+  - **Bâtiments, janvier 2019 → juillet 2026 :** Fnideq de 435 à 2 680 (+516 %, 8ᵉ sur 18 communes à 10 objets ou plus en 2019) ; M'diq +433 % (9ᵉ) ; Martil de 25 à 2 120 (2ᵉ). Médiane des donneuses : +291 %. Les sauts viennent d'imports en bloc (El Jadida de 177 à 10 816 ; Fnideq et M'diq en 2023).
+  - **Commerces et services :** Fnideq de 48 à 102 (+113 %, 9ᵉ sur 19) ; M'diq +92 % (11ᵉ) ; Martil de 42 à 289 (+588 %, 2ᵉ, surtout au premier semestre 2026). Médiane des donneuses : +91 %.
+  - **Lecture :** la carte de Fnideq s'enrichit au rythme des autres villes ; rien dans l'historique d'OpenStreetMap ne montre de décrochage, ni n'en exclut un : les comptes suivent l'effort des contributeurs. OSM reste une source de contexte (D36), pas une mesure d'activité.
+  - **Fichiers :** `src/collect/osm_historique.py` → `data/raw/osm/osm_historique_communes.csv` ; `src/viz/osm_historique.py` → `reports/tables/osm_historique.csv` et `reports/figures/25_osm_historique.png`.
+
 ## D53 (30/11/2026, Zakariae, tâche 19 de Mouad, partie SEPE et Seguridad Social) : le marché du travail de Ceuta après la fin des porteurs, règle fixée avant le calcul
 
 - **Pourquoi :** D31 montre le choc côté Sebta par le port, D48 ne le voit pas dans les hôtels. Le chômage inscrit et les affiliés à la Sécurité sociale disent si l'emploi de Ceuta a décroché, lui aussi, dès la fin des porteurs.
