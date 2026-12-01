@@ -474,6 +474,16 @@ python -m src.causal.camions
 
 Sorties : `data/raw/camions/camions_par_image.csv`, `data/processed/routes_communes.geojson` et `reports/tables/camions_*.csv`.
 
+**41. Chômage, emploi et établissements : la réponse du HCP** (voir `docs/DECISIONS.md`, D62 et D63). Les quatre fichiers envoyés par le HCP le 01/12/2026 sont dans `data/raw/hcp/reponse_2026-12-01/` :
+
+```powershell
+python -m src.collect.hcp_reponse
+python -m src.causal.emploi_rgph
+python -m src.viz.cee_communes
+```
+
+Sorties : `reports/tables/emploi_rgph_*.csv` et `reports/tables/cee_communes.csv`.
+
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
 ```powershell

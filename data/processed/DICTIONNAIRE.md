@@ -1269,3 +1269,21 @@ Une ligne par pixel et par mois, de 2014-01 à 2026-09 : les 3 547 pixels éclai
 | `mois` | texte | `AAAA-MM` | Mois. |
 | `avg_rad` | réel | nW/cm²/sr | Radiance moyenne du mois, brute (valeurs négatives comprises ; mises à 0 dans la maquette). |
 | `cf_cvg` | réel | observations | Nombre d'observations sans nuage du pixel dans le mois. 0 = pas d'observation. |
+
+---
+
+## `data/raw/hcp/reponse_2026-12-01/` : fichiers envoyés par le HCP le 01/12/2026
+
+Quatre classeurs Excel du HCP, reçus par courriel (forumdata@hcp.ma) et renommés sans accents : `rgph2014_resultats_tta.xlsx` et `rgph2024_indicateurs_tta.xlsx` (résultats du RGPH par collectivité de la région Tanger-Tétouan-Al Hoceima), `cee2023_emploi_commune.xlsx` (cartographie des établissements économiques 2023/2024, toutes les communes du pays), `ipc_2014_2019.xlsx` (IPC de Tétouan par produit, janvier 2017 à décembre 2019). Leur mise en page est celle du HCP ; les colonnes lues sont indiquées dans `src/causal/emploi_rgph.py` et `src/viz/cee_communes.py`. `fichiers.csv` donne, pour chacun, `fichier`, `nom_envoye_par_le_hcp`, `recu_le`, `taille_octets` et `sha256` (`python -m src.collect.hcp_reponse`).
+
+---
+
+## `reports/tables/emploi_rgph_communes.csv` et `reports/tables/emploi_rgph_ecarts.csv` : chômage et emploi, RGPH 2014 et 2024 (D62)
+
+Produits par `python -m src.causal.emploi_rgph`. `emploi_rgph_communes.csv` : une ligne par municipalité (3 traitées, 11 de comparaison), avec `chomage_2014`, `chomage_2024` (%), `occupes_2014` (actifs × (1 − chômage)), `occupes_2024` (actifs occupés de 15 ans et plus), `var_chomage_points` et `log_emploi` (ln de 2024 ÷ 2014). `emploi_rgph_ecarts.csv` : par mesure (`chômage (points)`, `emploi (log)`) et par commune, `valeur`, `ecart` à la moyenne de comparaison, `ecart_pct` (emploi), et pour les traitées `rang_sens_du_choc`, `n_unites`, `p_unilateral`.
+
+---
+
+## `reports/tables/cee_communes.csv` : établissements économiques de 2023 par commune (D63)
+
+Produit par `python -m src.viz.cee_communes`. Une ligne par commune (Fnideq, M'diq, Martil, 20 donneuses de D15) : `nom_cee`, `population_2024`, `etablissements` (à but lucratif, hors agriculture), `emplois` (permanents), `commerce`, `crees_2020_et_plus`, `etab_dates_renseignees`, puis `m1_etab_pour_1000_hab`, `m2_emplois_pour_1000_hab`, `m3_part_creees_2020_pct`, `m4_part_commerce_pct` et leurs rangs `rang_m1` à `rang_m4` (1 = la plus forte valeur).

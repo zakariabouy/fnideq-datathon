@@ -2325,6 +2325,12 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Lecture fixée d'avance :** Fnideq au rang 1 sur 12 pour le chômage → le choc se voit dans le marché du travail de la ville (H4), avec la réserve d'un test exploratoire et d'un p minimum de 0,083 ; sinon, H4 reste non tranchée par le chômage.
 - **Fichiers prévus :** `src/collect/hcp_reponse.py` → `data/raw/hcp/reponse_2026-12-01/` ; `src/causal/emploi_rgph.py` → `reports/tables/emploi_rgph_communes.csv` et `emploi_rgph_ecarts.csv`.
 
+- **Résultats** (calcul du 01/12/2026).
+  - **Chômage :** Fnideq passe de 18,2 % en 2014 à **34,5 % en 2024**, soit +16,3 points, contre +2,2 points en moyenne chez les 11 municipalités de comparaison. **Écart : +14,1 points, 1ʳᵉ sur 12 (p = 0,083, le minimum possible).** Martil +9,2 points (écart +7,0, 1ʳᵉ ex aequo, p = 0,083) ; M'diq +6,2 points (écart +4,0, 2ᵉ, p = 0,17).
+  - **Emploi :** les actifs occupés de Fnideq passent d'environ 23 500 à 16 061, soit **−33 % face à la comparaison, 1ʳᵉ sur 12 (p = 0,083).** M'diq −6 % (10ᵉ) ; Martil +21 % (11ᵉ), portée par sa croissance démographique (+49 % d'habitants).
+  - **Lecture fixée d'avance :** Fnideq est au rang 1 pour le chômage : **le choc se voit dans le marché du travail de la ville (H4)**, ce que la pauvreté multidimensionnelle ne montrait pas (D23). Réserves : test exploratoire (règle écrite après avoir vu des niveaux) ; 12 communes seulement, toutes de la région ; définitions de 2014 et 2024 différentes, mais communes à toutes les communes d'une même année. En 2024, le chômage de Fnideq est le plus élevé des municipalités de la région de plus de 15 000 habitants.
+  - **Fichiers :** `src/collect/hcp_reponse.py` → `data/raw/hcp/reponse_2026-12-01/fichiers.csv` ; `src/causal/emploi_rgph.py` → `reports/tables/emploi_rgph_communes.csv` et `emploi_rgph_ecarts.csv`.
+
 ## D63 (01/12/2026, Zakariae, H3) : les établissements économiques de 2023 (CEE), une photo après le choc, règle fixée avant de voir les communes de comparaison
 
 - **Données :** « CEE2023_emploi permanent_LUP_Lucratif_par_commune.xlsx », cartographie des établissements économiques 2023/2024 du HCP, toutes les communes du pays, envoyée le 01/12/2026. Établissements géoréférencés, établissements à but lucratif (hors agriculture), leurs emplois permanents, leur répartition par secteur et par date de création. Seule la ligne de Fnideq et celle de Martil ont été vues avant cette règle.
@@ -2338,6 +2344,19 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Statistique :** rang de Fnideq parmi les 23 communes pour chaque mesure, sans p-valeur (une seule date). La population légale 2024 des donneuses hors de la région TTA vient du fichier RGPH 2024 national déjà utilisé en D23 (`data/processed/hcp_communes_elargi.csv`).
 - **Lecture fixée d'avance :** M3 de Fnideq au-dessus de la médiane des donneuses → des créations récentes, signe d'une reconversion en cours (H3) ; au-dessous → pas de rebond des créations. M1 et M2 décrivent le tissu économique d'après le choc, sans conclusion causale.
 - **Fichiers prévus :** `src/viz/cee_communes.py` → `reports/tables/cee_communes.csv`.
+
+- **Résultats** (calcul du 01/12/2026), 23 communes, toutes trouvées au CEE comme municipalités.
+
+  | Mesure | Fnideq | Rang sur 23 | Médiane des donneuses |
+  |---|---|---|---|
+  | M1 : établissements à but lucratif pour 1 000 habitants | 46,7 | 4ᵉ | 30,8 |
+  | M2 : emplois permanents pour 1 000 habitants | 78,4 | 16ᵉ | 129,4 |
+  | M3 : part des établissements créés en 2020 ou après | 41,4 % | 12ᵉ | 41,4 % |
+  | M4 : part du commerce | 64,5 % | 1ʳᵉ | 49,1 % |
+
+  - **Lecture fixée d'avance :** M3 de Fnideq est exactement à la médiane des donneuses : **pas de rebond des créations d'établissements depuis 2020**, ni de retard. Fnideq garde un tissu de petits établissements, d'abord commerciaux (la plus forte part des 23 communes), qui emploient peu (78 emplois permanents pour 1 000 habitants, contre 129 pour la donneuse médiane).
+  - M'diq : M1 31,2 (13ᵉ), M3 40,1 % (13ᵉ) ; Martil : M3 55,4 % (4ᵉ).
+  - **Fichier :** `src/viz/cee_communes.py` → `reports/tables/cee_communes.csv`.
 
 ## Points ouverts
 
