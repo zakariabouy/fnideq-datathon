@@ -68,3 +68,6 @@ data/raw/pitch/_pixels_maquette/
 presentation/blender/*.blend
 presentation/blender/*.blend1
 .playwright-mcp/
+# Conditions d'utilisation : pas de redistribution de la base brute (D65, D66)
+data/raw/acled/
+data/raw/tourisme/

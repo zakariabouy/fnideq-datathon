@@ -2385,6 +2385,33 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Lecture fixée d'avance :** en 2024, le chômage de Fnideq est le plus élevé des villes côtières comparables, et de loin. Avec D62 (+16 points depuis 2014, 1ʳᵉ sur 12 dans la région), le choc sur l'emploi est établi. Un niveau seul ne date pas le choc : c'est D62 qui montre que l'écart s'est creusé depuis 2014.
   - **Fichiers :** `src/collect/rgph2024_national.py` → `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` ; `src/causal/chomage_2024.py` → `reports/tables/chomage_2024_communes.csv`.
 
+## D65 (01/12/2026, Zakariae, tâche 24 de Mouad, H4) : manifestations et émeutes (ACLED) dans la préfecture de M'diq-Fnideq, règle fixée avant de voir les données
+
+- **Pourquoi :** H4 cherche l'impact social du choc. Le chômage (D62, D64) le montre dans le marché du travail ; ACLED dit si la contestation sociale a augmenté de façon inhabituelle dans la préfecture après la fin des porteurs.
+- **Données :** ACLED (Armed Conflict Location & Event Data), export du Maroc, tous types d'événements, du 1er janvier 2016 au dernier jour disponible, téléchargé par Zakariae avec son compte gratuit. Aucune donnée d'ACLED n'a été vue avant cette règle. **Les conditions d'ACLED interdisent de redistribuer la base brute :** le fichier reste dans `data/raw/acled/` (ignoré par Git) ; seuls les comptes agrégés sont publiés, avec la citation demandée par ACLED.
+- **Événements comptés :** types « Protests » et « Riots ».
+- **Unités :** les préfectures et provinces du Maroc (niveau `admin2` d'ACLED). Traitée : M'diq-Fnideq. Toutes les autres unités du pays servent de comparaison, sans sélection.
+- **Périodes :** avant = janvier 2016 – septembre 2019 ; frontière fermée = octobre 2019 – mai 2022 (phases 2 et 3) ; après = juin 2022 – dernier mois (phase 4).
+- **Statistique :** pour chaque unité et chaque période après le choc, g = ln(événements par mois + 0,5) − ln(événements par mois avant + 0,5). Rang de M'diq-Fnideq dans le sens d'une hausse ; p = rang ÷ (nombre d'unités + 1). Principale : phases 2 et 3 ; secondaire : phase 4.
+- **Lecture fixée d'avance :**
+  - **M'diq-Fnideq avec p ≤ 0,05 :** la contestation y augmente plus qu'ailleurs après la fin des porteurs ; l'impact social du choc se voit aussi dans la rue ;
+  - **sinon :** pas de hausse inhabituelle détectable ; on le dira.
+- **Limites, dites d'avance :** ACLED code d'après la presse (une manifestation non couverte n'existe pas) ; le Covid réduit les rassemblements en 2020-2021 partout ; peu d'événements par préfecture, d'où le + 0,5. La liste des événements de Fnideq, avec leur date et leur source de presse, sera donnée en description.
+- **Fichiers prévus :** `src/causal/acled.py` → `reports/tables/acled_prefectures.csv`.
+
+## D66 (01/12/2026, Zakariae, tâche 23 de Mouad, H2) : nuitées touristiques de la destination de Tétouan-M'diq, règle fixée avant de voir les données
+
+- **Pourquoi :** H2 dit que M'diq et Martil, plus touristiques, sont moins touchées que Fnideq. Les nuitées des hôtels classés disent si le tourisme de la côte de Tétouan a tenu après la fin de la contrebande.
+- **Données :** Observatoire du tourisme (tableau de bord, compte gratuit de Zakariae) : nuitées et arrivées mensuelles dans les établissements d'hébergement touristique classés (EHTC), par destination. Aucune donnée de l'Observatoire n'a été vue avant cette règle. **Le site réserve ses données à un usage d'analyse interne :** le fichier brut reste dans `data/raw/tourisme/` (ignoré par Git) ; seuls les écarts agrégés sont publiés, avec la source.
+- **Unités :** traitée = la destination la plus fine qui contient la préfecture de M'diq-Fnideq (M'diq si elle est publiée seule, sinon Tétouan). Comparaison : toutes les autres destinations publiées, sans sélection.
+- **Mesure :** nuitées mensuelles. Pour chaque destination, écart = moyenne de ln(nuitées du mois) − ln(moyenne des nuitées du même mois de 2016 à 2018), sur la phase 4 (juin 2022 au dernier mois). Les mois de 2020 à mai 2022 (Covid, frontière fermée) sont exclus.
+- **Statistique :** rang de la destination traitée dans le sens d'une baisse ; p = rang ÷ (nombre de destinations + 1).
+- **Lecture fixée d'avance :**
+  - **p ≤ 0,05 :** le tourisme de la côte de Tétouan décroche lui aussi ; H2 (M'diq et Martil protégées par le tourisme) est affaiblie ;
+  - **sinon :** le tourisme y tient comme ailleurs ; cela concorde avec H2. Si les données commencent après 2018, on prendra comme base les mois disponibles avant octobre 2019, et on le dira.
+- **Limites, dites d'avance :** seuls les hôtels classés sont couverts (pas les locations de vacances, nombreuses à M'diq et Martil) ; la destination mêle probablement Tétouan et la côte.
+- **Fichiers prévus :** `src/causal/tourisme.py` → `reports/tables/tourisme_destinations.csv`.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
