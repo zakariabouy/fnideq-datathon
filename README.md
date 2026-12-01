@@ -22,7 +22,7 @@ Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'
 |---|---|
 | Rapport (8 pages) | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
 | Dataset final et dictionnaire | `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois), `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
-| Tableau de bord | `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
+| Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app) ; en local : `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
 | Code et étapes | `src/`, et les étapes 1 à 40 ci-dessous, chacune avec ses commandes et ses sorties |
 | Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D57, chaque règle de test publiée avant le calcul |
 | Figures | `reports/figures/`, produites par les scripts de `src/` |
@@ -499,6 +499,8 @@ Il s'ouvre sur http://localhost:8501. Sept pages :
 - **Méthode et limites** : toutes les variantes, les limites et le téléchargement du dataset final.
 
 Pour le mettre à jour, relancer les étapes concernées : le tableau de bord lit les nouveaux fichiers au prochain chargement.
+
+**En ligne :** [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app), déployé le 01/12/2026 depuis la branche `main` ; chaque fusion le met à jour.
 
 **Mettre en ligne (Streamlit Community Cloud, gratuit).** Le tableau de bord n'a besoin que de `app/requirements.txt` (Streamlit, Altair, pandas, NumPy) : ni Earth Engine, ni geopandas, ni secret. Testé le 01/12/2026 dans un clone neuf du dépôt, avec ces seules dépendances : les sept pages s'affichent sans erreur.
 
