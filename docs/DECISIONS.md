@@ -2399,6 +2399,8 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limites, dites d'avance :** ACLED code d'après la presse (une manifestation non couverte n'existe pas) ; le Covid réduit les rassemblements en 2020-2021 partout ; peu d'événements par préfecture, d'où le + 0,5. La liste des événements de Fnideq, avec leur date et leur source de presse, sera donnée en description.
 - **Fichiers prévus :** `src/causal/acled.py` → `reports/tables/acled_prefectures.csv`.
 
+- **Amendement du 01/12/2026, avant tout téléchargement : non fait.** Avec le compte gratuit de Zakariae, l'outil d'export d'ACLED ne donne que des **données agrégées par semaine et par région** (`admin1`) ; les événements un par un, et donc les préfectures (`admin2`), demandent une licence payante (« Request access to event-level data »), et les options avancées du mode agrégé ne proposent pas de filtre par préfecture. À l'échelle de la région, le test ne mesure plus Fnideq : la région TTA mêle Tanger, Tétouan et Al Hoceima (et le Hirak du Rif de 2016-2017 gonfle sa période « avant ») ; avec 12 régions, p ne descend pas sous 1 ÷ 13 = 0,077. Aucune donnée n'est téléchargée ; aucun chiffre n'a été vu.
+
 ## D66 (01/12/2026, Zakariae, tâche 23 de Mouad, H2) : nuitées touristiques de la destination de Tétouan-M'diq, règle fixée avant de voir les données
 
 - **Pourquoi :** H2 dit que M'diq et Martil, plus touristiques, sont moins touchées que Fnideq. Les nuitées des hôtels classés disent si le tourisme de la côte de Tétouan a tenu après la fin de la contrebande.
@@ -2411,6 +2413,8 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **sinon :** le tourisme y tient comme ailleurs ; cela concorde avec H2. Si les données commencent après 2018, on prendra comme base les mois disponibles avant octobre 2019, et on le dira.
 - **Limites, dites d'avance :** seuls les hôtels classés sont couverts (pas les locations de vacances, nombreuses à M'diq et Martil) ; la destination mêle probablement Tétouan et la côte.
 - **Fichiers prévus :** `src/causal/tourisme.py` → `reports/tables/tourisme_destinations.csv`.
+
+- **Amendement du 01/12/2026, après ouverture du tableau de bord, sans relever de chiffre : non fait.** Le tableau de bord de l'Observatoire (Power BI, onglet « Fréquentation EHTC ») ne filtre les nuitées que **par région** et par mois, pas par destination ni par préfecture ; seules les années 2019 et 2023 à 2026 y figurent, sans 2016-2018. La destination de Tétouan-M'diq n'est pas isolable et la base de la règle n'existe pas : le test ne peut pas être fait. Seuls les totaux nationaux affichés par défaut ont été vus ; aucune valeur régionale n'a été lue. Le site interdit en outre tout usage autre qu'interne.
 
 ## Points ouverts
 

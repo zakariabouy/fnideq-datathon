@@ -95,7 +95,7 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
 | **HCP, comptes régionaux** | PIB par région, en volume | Annuel, 2015 → 2024 | Région | C (calibrage) | ✅ D40 : ne mesurent pas le choc (critère 3), mais donnent notre élasticité du PIB à la lumière (0,32, comme la Banque mondiale). |
 | HCP, monographie de M'diq-Fnideq | Portrait de la préfecture | 2018 seulement | Préfecture | C | ❌ Une édition, avant le choc. Contexte. |
 | ONP, pêche commercialisée par port | Tonnage, valeur | 2001 → 2025, annuel | Port ; M'diq et Fnideq séparés | C (placebo sectoriel) | ✅ D49 : le placebo passe ; M'diq −31 % en valeur face à 49 ports, 8ᵉ sur 50 (p = 0,16). |
-| Observatoire du tourisme, tableau de bord | Arrivées, nuitées | ❓ | ❓ (délégation ?) | A ou C (H2) | ❓ Inscription gratuite à faire par l'équipe. Le jeu de data.gov.ma s'arrête en 2020 et n'a pas Tétouan. |
+| Observatoire du tourisme, tableau de bord | Arrivées, nuitées | ❓ | ❓ (délégation ?) | A ou C (H2) | ❌ D66 non fait : compte créé le 01/12, mais le tableau de bord ne donne les nuitées que par région (2019, 2023-2026), pas par destination. Le jeu de data.gov.ma s'arrête en 2020 et n'a pas Tétouan. |
 | Indice des prix immobiliers (BAM et ANCFCC) | Prix immobiliers | Trimestriel | 10 villes | — | ❌ Ni Tétouan, ni M'diq, ni Martil. |
 | OMPIC, créations d'entreprises | Nouvelles entreprises | Mensuel | Registre du commerce | — | ❌ M'diq et Fnideq sont rattachées au registre de Tétouan (critère 3). |
 | CNSS, affiliés | Entreprises, salariés déclarés | 2018, 2023 | Agence (Tétouan) | — | ❌ Agence de Tétouan ; rupture de série avec l'extension de l'assurance maladie (critères 1 et 3). |
@@ -135,7 +135,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 | Google Trends | Intérêt de recherche | 2004 → | — | ❌ Niveau régional au mieux (critère 3). Peut illustrer l'attention portée à « Bab Sebta ». |
 | Consultations Wikipédia (API Wikimedia) | Attention portée aux pages « Fnideq », « M'diq » | 2015 → , quotidien | D | ✅ D46 : la fin de la contrebande n'attire pas l'attention ; Fnideq est regardée lors des crises (mai 2021, été 2026). |
 | GDELT 2.0 | Articles de presse géolocalisés, tonalité | 2015-02 → | C | ❌ pour l'effet : mesure l'attention médiatique. Peut dater les événements dans le récit. |
-| ACLED | Manifestations et émeutes géolocalisées | ❓ | C (H4) | ❓ Compte gratuit à créer par Zakariae. Les manifestations de Fnideq après 2019 entrent dans l'angle social (H4). |
+| ACLED | Manifestations et émeutes géolocalisées | ❓ | C (H4) | ❌ D65 non fait : avec le compte gratuit (créé le 01/12), seules les données agrégées par région et par semaine sont téléchargeables ; les préfectures demandent une licence payante. |
 
 ---
 
