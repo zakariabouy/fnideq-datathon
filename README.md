@@ -14,7 +14,7 @@ Six ans après la fin de la contrebande avec Sebta (octobre 2019), l'économie d
 
 ## Le résultat en une phrase
 
-Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'elle aurait suivie sans le choc, et aucune des 20 villes côtières comparables ne fait pire (1ʳᵉ sur 21, p = 0,048). La rupture date du 26 octobre 2019 ; en activité, l'écart vaut de 16 % à 35 % depuis la réouverture de 2022. Les habitants sont restés : c'est l'activité qui a baissé, et la zone d'activités n'a pas refermé l'écart.
+Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'elle aurait suivie sans le choc, et aucune des 20 villes côtières comparables ne fait pire (1ʳᵉ sur 21, p = 0,048). La rupture date du 26 octobre 2019 ; en activité, l'écart vaut de 16 % à 35 % depuis la réouverture de 2022. Les habitants sont restés, mais leur chômage est passé de 18 % à 35 % entre 2014 et 2024 ; la zone d'activités n'a pas refermé l'écart.
 
 ## Livrables
 
@@ -24,7 +24,7 @@ Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'
 | Dataset final et dictionnaire | `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois), `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
 | Tableau de bord | `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
 | Code et étapes | `src/`, et les étapes 1 à 40 ci-dessous, chacune avec ses commandes et ses sorties |
-| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D57, chaque règle de test publiée avant le calcul |
+| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D63, chaque règle de test publiée avant le calcul |
 | Figures | `reports/figures/`, produites par les scripts de `src/` |
 
 **Nouveau sur le projet ?** Commence par [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) : le problème, la méthode, les données, les outils et les limites, expliqués simplement.
