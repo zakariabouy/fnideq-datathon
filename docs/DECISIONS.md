@@ -1635,6 +1635,582 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - D21 écrivait que le bâti de la ZAEF apparaît fin 2021, « avant la création officielle d'avril 2022 » : il apparaît en fait juste avant l'accueil des commerçants de février 2022, ce qui est cohérent avec un chantier achevé à ce moment-là.
   - Le tableau de bord, le rapport et les slides prennent ces dates et ces sources.
 
+## D40 (30/11/2026, Zakariae, tâche 31, partie 2) : notre propre élasticité du PIB à la lumière, sur les régions du Maroc, règle fixée avant le calcul
+
+- **Pourquoi :** D29 traduit l'écart de lumière de Fnideq en « équivalent PIB » avec l'élasticité de Roberts (2021), estimée sur les fluctuations trimestrielles du PIB **national**. Il manque une élasticité estimée sur des écarts **entre territoires** marocains, plus proche de notre usage (l'écart d'une commune à sa jumelle). Les comptes régionaux du HCP la permettent.
+- **Régions :** les régions de geoBoundaries (Earth Engine, `WM/geoLab/geoBoundaries/600/ADM1`) dont le contour correspond à la région du HCP. Elles sont **10** :
+  - Dakhla-Oued Ed-Dahab est absente de geoBoundaries ;
+  - **Laâyoune-Sakia El Hamra est écartée :** son contour ne couvre que 7 771 km², sans la ville de Laâyoune (vérifié le 30/11/2026), alors que son PIB couvre toute la région ;
+  - le contour de Guelmim-Oued Noun (40 811 km²) est un peu plus petit que la région ; ses villes y sont. On la garde, avec une variante sans elle.
+- **Lumière :** pour chaque région et chaque année de 2014 à 2024, la moyenne des 12 mois de `sol_masque` (NOAA VCMSLCFG, radiance positive sur les pixels éclairés de D2), comme l'indicateur du projet. Un mois où plus de 50 % des pixels éclairés n'ont aucune observation est écarté (règle de D2).
+- **PIB :** taux de croissance annuel du PIB régional **en volume** publié par le HCP. Pour 2015 à 2018, le tableau « Croissance du produit intérieur brut par région » de la base 2007 (`applications-web.hcp.ma/DCN`). Pour 2019 à 2024, les publications annuelles des comptes régionaux en base 2014 : chacune donne la croissance de son année. S'il n'y a que des valeurs aux prix courants pour une année, on les prend : avec les effets fixes année, un déflateur commun à toutes les régions s'annule.
+- **Modèle principal :** Δln(PIB) = β · Δln(lumière) + effet fixe année + erreur, pour 10 régions et 10 années (2015 à 2024), soit 100 observations, par MCO sans pondération. **β est l'élasticité du PIB à la lumière**, comme chez Roberts. Les effets fixes année retirent le Covid et tout choc national : β vient des écarts **entre régions** une même année.
+- **Inférence :** avec 10 régions, les écarts-types groupés classiques sont peu fiables.
+  - **p-valeur :** wild cluster bootstrap par région avec l'hypothèse nulle imposée, poids de Rademacher. Les 2¹⁰ = 1 024 combinaisons de signes sont toutes énumérées : il n'y a aucun tirage aléatoire, donc pas de graine.
+  - **Intervalle à 95 %** par le bootstrap-t non contraint, sur la même énumération. L'écart-type groupé classique (CR1) est donné à titre indicatif.
+- **Variantes, toutes publiées :**
+  - (a) avec des effets fixes région en plus (une tendance propre à chaque région) ;
+  - (b) sans 2020 et 2021 ;
+  - (c) années en base 2014 seulement (2019 à 2024) ;
+  - (d) sans Tanger-Tétouan-Al Hoceima, qui contient Fnideq ;
+  - (e) sans Guelmim-Oued Noun ;
+  - (f) lumière des composites annuels « masqués » de la NOAA (VNL V2.1 et V2.2, `average_masked`) à la place de la moyenne des mois ;
+  - (g) différence longue de 2014 à 2024, une observation par région (10 points) : ln(PIB 2024 / PIB 2014) en chaînant les taux de croissance, contre ln(lumière 2024 / lumière 2014).
+- **Lecture fixée d'avance :**
+  - **Si l'intervalle à 95 % du modèle principal exclut 0 et si β est entre 0 et 1 :** notre élasticité devient une référence de plus pour l'équivalent PIB. On convertit avec elle, et avec les bornes de son intervalle, les écarts de lumière de Fnideq de D29 (−42 % depuis 2019T4, −49 % en phase 4), à côté de ceux de Roberts.
+  - **Sinon :** les données régionales ne donnent pas d'élasticité assez précise. Les élasticités de Roberts restent la seule référence de D29, et on le dit.
+  - Les variantes disent si β tient. Aucune ne remplace le modèle principal.
+- **Limites, dites d'avance :**
+  - le bruit de mesure de la lumière biaise β vers 0. L'équivalent PIB qui en sort est donc plutôt prudent ;
+  - une région n'est pas une commune : l'élasticité régionale mêle des villes et des campagnes ;
+  - 2015 à 2018 et 2019 à 2024 viennent de deux bases des comptes (2007 et 2014), d'où la variante (c).
+- **Téléchargements nécessaires :** les deux tableaux Excel de la base 2007 (33 Ko) et les six publications de 2019 à 2024, à faire accepter par Zakariae avant le téléchargement.
+- **Fichiers prévus :** `src/collect/viirs_regions_gee.py` → `data/raw/viirs/viirs_annuel_regions.csv` ; `data/raw/hcp/comptes_regionaux/` (fichiers sources) ; `src/collect/comptes_regionaux.py` → `data/processed/pib_regions.csv` ; `src/causal/elasticite_regionale.py` → `reports/tables/elasticite_regionale*.csv`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `6fb7e5f`, poussé sur GitHub avant le calcul).
+
+- **Téléchargement accepté par Zakariae le 30/11/2026 :** 8 fichiers, 21 Mo (adresses, tailles et empreintes dans `data/raw/hcp/comptes_regionaux/sources.csv`).
+  - Les rapports 2020 et 2021 sont des fichiers Word 97-2003 (.doc). Leur texte est lu par `src/clean/texte_doc.py`, sans Word et sans exécuter aucune partie du fichier.
+  - Celui de 2022 est servi comme « .doc », mais c'est un .docx.
+- **Données :** 10 régions et 10 années, soit 100 observations. Aucun mois de lumière n'est écarté par la règle des 50 %.
+  - **Contrôle de jonction :** pour 2019, le tableau de la base 2007 et la publication 2019 concordent à 0,05 point près pour les 12 régions.
+- **Révisions, constatées en lisant les fichiers :** chaque publication révise l'année précédente, parfois beaucoup. Pour Tanger-Tétouan-Al Hoceima en 2020, la première estimation est −9,6 % et la révisée −11,1 %. La règle prend la première estimation ; la croissance révisée sert de contrôle, non prévu par la règle.
+
+| Variante | Obs. | β | Écart-type CR1 | p (bootstrap) | Intervalle à 95 % |
+|---|---|---|---|---|---|
+| **Principal : effets fixes année** | 100 | **0,32** | 0,09 | **0,015** | **0,10 à 0,55** |
+| (a) + effets fixes région | 100 | 0,34 | 0,10 | 0,021 | 0,13 à 0,55 |
+| (b) sans 2020 et 2021 | 80 | 0,24 | 0,11 | 0,078 | −0,04 à 0,52 |
+| (c) base 2014 seulement (2019-2024) | 60 | 0,39 | 0,11 | 0,006 | 0,15 à 0,64 |
+| (d) sans Tanger-Tétouan-Al Hoceima | 90 | 0,27 | 0,11 | 0,033 | 0,05 à 0,49 |
+| (e) sans Guelmim-Oued Noun | 90 | 0,29 | 0,09 | 0,027 | 0,06 à 0,52 |
+| (f) composites annuels NOAA (VNL) | 100 | 0,26 | 0,08 | 0,023 | 0,08 à 0,44 |
+| (g) différence longue 2014-2024 | 10 | 0,08 | 0,31 | 0,80 | −0,76 à 0,92 |
+| Contrôle non prévu : croissance révisée (2018-2023) | 60 | 0,38 | 0,14 | 0,031 | 0,10 à 0,66 |
+
+- **Selon la lecture fixée d'avance, notre élasticité est retenue :** l'intervalle exclut 0 et β = 0,32 est entre 0 et 1.
+- **Elle tombe au milieu de celle de la Banque mondiale** (0,262 à 0,36, Roberts 2021). Deux estimations indépendantes concordent : l'une sur le PIB trimestriel national, l'autre sur les écarts entre régions d'une même année.
+- **Les variantes :**
+  - sept des huit variantes donnent β de 0,24 à 0,39 ;
+  - sans 2020 et 2021, β = 0,24 reste dans la fourchette, mais l'intervalle touche 0 (p = 0,078). Les années Covid, très dispersées, apportent une bonne part de la précision ;
+  - **la différence longue ne trouve rien** (β = 0,08 sur 10 points, intervalle de −0,76 à 0,92). Sur dix ans, la lumière d'une région ne dit presque rien de la croissance cumulée de son PIB : le lien porte sur les écarts d'une année à l'autre. Cela rejoint D30 : la lumière donne la direction plus que l'ampleur.
+- **Équivalent PIB pour Fnideq** (écarts de lumière de D15, `reports/tables/elasticite_regionale_equivalent_pib.csv`) :
+
+| Période | Écart de lumière | Roberts, 0,262 à 0,36 | **D40, β = 0,32** | D40, bornes de l'intervalle |
+|---|---|---|---|---|
+| Depuis 2019T4 | −42 % | −13 % à −18 % | **−16 %** | −5 % à −26 % |
+| Phase 4 (depuis mai 2022) | −49 % | −16 % à −22 % | **−20 %** | −6 % à −31 % |
+
+- **Phrase à reprendre dans le rapport :** avec notre propre élasticité, estimée sur les comptes régionaux du HCP (0,32, proche de celle de la Banque mondiale), l'écart de lumière de Fnideq correspond à une activité environ **16 % plus basse** que sa trajectoire depuis fin 2019. La fourchette de D29 (−13 % à −20 %) est confirmée ; c'est un ordre de grandeur, pas une mesure.
+- **Limites, en plus de celles dites d'avance :**
+  - l'intervalle de notre β est large (0,10 à 0,55) ;
+  - la différence longue montre que l'élasticité vaut pour des écarts d'une année à l'autre. Appliquer β à un écart qui dure six ans, comme à Fnideq, reste une extrapolation, déjà signalée en D29.
+- **Fichiers :**
+  - `src/collect/viirs_regions_gee.py` → `data/raw/viirs/viirs_mensuel_regions.csv` et `viirs_annuel_regions.csv` ;
+  - `src/collect/comptes_regionaux.py` → `data/raw/hcp/comptes_regionaux/` ;
+  - `src/clean/comptes_regionaux.py` et `src/clean/texte_doc.py` → `data/processed/pib_regions.csv` ;
+  - `src/causal/elasticite_regionale.py` → `reports/tables/elasticite_regionale*.csv` et `reports/figures/20_elasticite_regionale.png`.
+
+## D41 (30/11/2026, Zakariae) : le gel des analyses du 1er décembre est levé
+
+- **Ce que disait la fiche de mi-parcours :** « Gel des analyses, 01/12, Équipe ». CLAUDE.md le reprenait.
+- **Décision de Zakariae, le 30/11/2026 :** pas de contrainte de temps. On continue toutes les analyses faisables du plan (CLAUDE.md, §9), une après l'autre. Seul le dépôt du 4 décembre est une échéance ; il ordonne le travail, il ne retire aucune tâche.
+- **Ce qui ne change pas :** chaque test garde sa règle écrite et poussée avant le calcul. Un résultat déjà présenté qui change le dit dans le titre de la PR (`!`) et ici.
+
+## D42 (30/11/2026, Zakariae, tâche 15) : le dioxyde d'azote (NO₂) vu par Sentinel-5P, règle fixée avant le calcul
+
+- **Pourquoi :** le NO₂ vient surtout de la combustion (circulation, camions, chaudières, industrie). C'est une mesure d'activité prise dans l'atmosphère, sans rapport avec l'éclairage (pas de piste LED) ni avec les banques. Les files de voitures et de camions à Bab Sebta en faisaient partie avant 2019.
+- **Données :** Sentinel-5P TROPOMI, NO₂ troposphérique, produit hors ligne de niveau 3 dans Earth Engine (`COPERNICUS/S5P/OFFL/L3_NO2`, bande `tropospheric_NO2_column_number_density`, en mol/m²).
+  - Ce produit est disponible du 28/06/2018 au 19/11/2026 (vérifié le 30/11/2026).
+  - Une image par passage du satellite. Les pixels de mauvaise qualité sont déjà retirés.
+- **Unités :** Fnideq, M'diq et Martil, face aux 20 donneuses de D15 (référence) et aux donneuses de D4 (variante).
+- **Mesure :** pour chaque commune et chaque mois, la moyenne des images du mois sur le contour GADM de la commune (grille de 1,1 km), avec le nombre moyen de jours observés.
+  - Un mois avec moins de 3 jours observés en moyenne est écarté pour cette commune.
+  - Une commune avec une moyenne mensuelle négative ou nulle sort du panel (log impossible), et le script le dit.
+- **Statistique, sur le modèle de D37 :**
+  - **Année de référence :** octobre 2018 à septembre 2019, les 12 mois avant le choc. Chaque mois de l'année y figure une fois.
+  - Pour chaque mois t à partir de novembre 2019 : y = ln(NO₂ du mois) − ln(NO₂ du même mois de l'année de référence). La saison et le niveau propre à chaque commune s'annulent ainsi.
+  - **Écart de phase** d'une commune = moyenne de y sur la phase, moins la moyenne des donneuses.
+  - Phases :
+    - phase 2 (frontière ouverte, sans contrebande) : novembre 2019 à février 2020 ;
+    - phase 3 (frontière fermée) : mars 2020 à mai 2022 ;
+    - **phase 4 (réouverture et zones) : juin 2022 à octobre 2026, la statistique principale.**
+  - **Test par permutation :** chaque donneuse est traitée à tort face aux autres. Test unilatéral (moins de NO₂) et test bilatéral (écart en valeur absolue) ; p = rang ÷ (nombre de donneuses + 1).
+- **Variantes :**
+  - (a) une zone de 5 km autour de chaque commune, sans Ceuta ni Melilla, à cause du pixel natif de TROPOMI (environ 5,5 × 3,5 km) plus grand que plusieurs communes ;
+  - (b) les donneuses de D4.
+- **Lecture fixée d'avance :**
+  - **Écart de phase 4 de Fnideq négatif, avec p ≤ 0,05 au test unilatéral :** depuis la réouverture, le NO₂ de Fnideq a moins progressé qu'ailleurs par rapport à 2018-2019. C'est une quatrième mesure du décrochage, après la lumière, les dépôts et l'activité fusionnée, sans rapport avec elles.
+  - **Sinon :** pas de différence de NO₂ détectable, et on le dira.
+  - M'diq et Martil sont présentées de la même façon.
+- **Limites, dites d'avance :**
+  - le pixel natif est grand. Le NO₂ d'une ville de 77 000 habitants se mêle à celui des environs (Tétouan, Ceuta, la mer) ;
+  - **une seule année avant le choc**, et c'était déjà l'année des quotas de la contrebande (D31) ;
+  - les versions du traitement TROPOMI ont changé en 2021, avec des colonnes plus élevées ensuite. La comparaison aux donneuses retire ce changement s'il touche toutes les communes dans la même proportion ;
+  - le Covid (phase 3) a fait baisser le NO₂ partout ; la phase 3 est donnée à titre descriptif.
+- **Fichiers prévus :** `src/collect/no2_gee.py` → `data/raw/no2/no2_mensuel_communes.csv` ; `src/causal/no2.py` → `reports/tables/no2_*.csv` et `reports/figures/21_no2_tropomi.png`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `52e8dbd`, poussé sur GitHub avant le calcul).
+
+- **Données :** 28 communes (les 4 traitées, les 15 donneuses de D4 et les 20 de D15, dont certaines communes en commun), 2 géométries, 100 mois de 2018-07 à 2026-10.
+  - 27 jours observés par mois en moyenne (minimum 5,4) : aucun mois n'est écarté.
+  - Aucune moyenne mensuelle n'est négative : aucune commune ne sort du panel.
+- **Écart de NO₂ de chaque traitée face aux donneuses, par rapport à octobre 2018 - septembre 2019** (contour de la commune, donneuses de D15, 21 unités) :
+
+| Commune | Phase 2 (frontière ouverte, sans contrebande) | Phase 3 (frontière fermée) | **Phase 4 (réouverture et zones)** | Rang unilatéral en phase 4 (p) |
+|---|---|---|---|---|
+| **Fnideq** | −6 % | −4 % (4ᵉ, p = 0,19) | **−1 %** | 11 sur 21 (0,52) |
+| M'diq | +2 % | −1 % | −0 % | 12 sur 21 (0,57) |
+| Martil | +2 % | −3 % | −3 % | 8 sur 21 (0,38) |
+
+- **Variantes :** rien non plus. En phase 4, Fnideq est à +0,5 % avec les donneuses de D4 (11ᵉ sur 16) et à +0,2 % dans la zone de 5 km (13ᵉ sur 21). Aucune traitée n'a p ≤ 0,05, quelle que soit la phase, la géométrie ou le groupe de donneuses.
+- **Selon la lecture fixée d'avance : pas de différence de NO₂ détectable.** Depuis la réouverture, le NO₂ au-dessus de Fnideq a évolué comme au-dessus des donneuses, par rapport à 2018-2019.
+- **Ce que ce résultat dit, et ne dit pas :**
+  - le NO₂ ne confirme pas le décrochage, mais il ne le contredit pas fortement. Le pixel natif de TROPOMI (environ 5,5 × 3,5 km) mêle le NO₂ de Fnideq à celui de Ceuta, de Tétouan et des routes. Les combustions d'une ville de 77 000 habitants y pèsent peu ;
+  - le décrochage mesuré par la lumière et les dépôts est celui de l'activité marchande (commerce, revenus). Les sources de NO₂ (circulation de tous les jours, chauffage, centrales) en dépendent moins ;
+  - la seule baisse visible de Fnideq va dans le sens attendu pendant la fermeture (−4 %, 4ᵉ sur 21, au plus bas en 2020-2021), sans être significative.
+- **Fichiers :** `src/collect/no2_gee.py` → `data/raw/no2/no2_mensuel_communes.csv` ; `src/causal/no2.py` → `reports/tables/no2_ecarts.csv`, `no2_series.csv` et `reports/figures/21_no2_tropomi.png`.
+
+## D43 (30/11/2026, Zakariae, tâche 32 d'Adam) : choisir le masque des lumières par les données, règle fixée avant le calcul
+
+- **Pourquoi :** D2 ne somme la radiance que sur les pixels « éclairés » au moins une année (composites annuels de la NOAA). Roberts (2021) compare plusieurs masques et garde celui qui suit le mieux l'activité. Un masque de bâti retire aussi l'éclairage des routes, là où Martil et Fnideq sont passés aux LED (D20).
+- **Trois masques**, sur la grille native VIIRS (environ 460 m) :
+  - **D2 (référence) :** pixel éclairé au moins une année de 2014 à 2024 ;
+  - **bâti :** pixel dont au moins 10 % de la surface est classée « bâti » par Dynamic World au moins une année de 2016 à 2024. Le classement d'une année est le classement le plus fréquent de ses images (mode). L'union des années garde les zones bâties après 2019, comme les zones d'activités ;
+  - **population :** pixel qui compte au moins 50 habitants selon GHS-POP (JRC, GHSL P2023A) en 2015 ou en 2020.
+  - Les deux nouveaux masques sont calculés une seule fois et enregistrés dans le projet Earth Engine, sur une zone qui couvre toutes les communes utilisées.
+- **Lumière :** pour chaque masque, la somme mensuelle des radiances positives sur les pixels gardés (comme `sol_masque`, D2), de 2014-01 à 2026-09. Communes : celles de `communes.geojson`, les donneuses de D15 et les donneuses bancaires de D27.
+- **Deux critères, calculés sur les donneuses seulement** (aucune traitée, aucun écart de Fnideq) :
+  - **C1 :** corrélation de Spearman entre Δln(lumière) et Δln(ménages) de 2014 à 2024 (RGPH). Lumière : moyenne annuelle de 2014 et de 2024, comme D10. Donneuses de D4 et de D15 avec des données du HCP ;
+  - **C2 :** corrélation de Spearman entre Δln(lumière) et Δln(dépôts bancaires) de 2014 à 2024 (moyennes annuelles). Donneuses bancaires de D16 et de D27.
+  - **Note** d'un masque = moyenne de ses deux corrélations.
+- **Choix fixé d'avance :** le masque à la meilleure note. S'il ne dépasse celle de D2 que de moins de 0,05, on garde D2, déjà utilisé partout.
+- **Conséquence :**
+  - **D2 gardé :** les données confirment le masque du projet. Rien d'autre ne change.
+  - **Un autre masque gagne :** on construit l'indice avec lui (même chaîne que D7) et on refait le contrôle synthétique de D15 (20 donneuses) en variante. On donne l'écart de Fnideq depuis 2019T4 et en phase 4, et son rang aux deux tests. **D15 reste le résultat de référence** ; la variante dit si le masque change la conclusion.
+- **Limites, dites d'avance :** Dynamic World commence en 2015 et classe mal les petites taches de bâti ; GHS-POP est une population modélisée, pas observée ; les seuils (10 %, 50 habitants) sont fixés sans les avoir essayés.
+- **Fichiers prévus :** `src/collect/viirs_masques_gee.py` → `data/raw/viirs/viirs_masques_communes.csv` ; `src/indicator/choix_masque.py` → `reports/tables/masque_*.csv`.
+
+- **Amendement du 30/11/2026, avant tout résultat :** le calcul du masque de bâti par Dynamic World a échoué trois fois dans Earth Engine. D'abord « Reprojection output too large » (passage direct de 10 m à la grille VIIRS), puis « User memory limit exceeded » après 115 heures-processeur, sur une grille intermédiaire de 100 m (mode annuel de toutes les images de neuf années). Ce chemin est donc infaisable.
+  - **Le masque de bâti utilise la carte annuelle d'Esri** (10 m, classe 7 « bâti », déjà utilisée en D44) : pixel VIIRS dont au moins 10 % de la surface est bâtie au moins une année de 2017 à 2024.
+  - Le passage de 10 m à la grille VIIRS se fait en deux exports (grille intermédiaire de 100 m), avec une seule image par année.
+  - Le reste de la règle ne change pas (masque de population, critères, seuil de 0,05, conséquences). Aucune lumière masquée n'avait été extraite, aucun critère calculé.
+
+- **Résultats** (calcul du 30/11/2026).
+  - **Export :** les deux exports Earth Engine ont abouti (grille de bâti Esri à 100 m, puis les deux masques sur la grille VIIRS). Lumières extraites pour 62 communes, de 2014-01 à 2026-09 (9 486 lignes). **Contrôle :** sous le masque de D2, la lumière recalculée est identique à `sol_masque` du projet (écart relatif maximal de 10⁻¹⁵).
+  - **Critères** (Spearman, donneuses seulement) :
+
+    | Masque | C1 ménages (RGPH), n = 24 | C2 dépôts (BAM) | Note |
+    |---|---|---|---|
+    | D2, pixels éclairés | 0,664 (p < 0,001) | 0,195 (p = 0,20, n = 44) | 0,430 |
+    | Bâti (Esri) | 0,645 (p < 0,001) | 0,187 (p = 0,24, n = 42) | 0,416 |
+    | **Population (GHS-POP)** | **0,671 (p < 0,001)** | **0,291 (p = 0,068, n = 40)** | **0,481** |
+
+  - **Choix selon la règle :** le masque de population dépasse D2 de 0,051, juste au-dessus du seuil de 0,05. Il est donc retenu pour la variante. L'écart vient surtout des dépôts (C2) ; avec les ménages (C1), les trois masques se valent.
+  - **Variante du contrôle synthétique** (D15, 20 donneuses, masque de population) : **Fnideq −42,4 % depuis 2019T4** (−42,2 % avec D2) et −50,2 % en phase 4 (−49,2 %) ; **1ʳᵉ sur 21 aux deux tests (p = 0,048)**, comme avec D2. M'diq −36,0 % (2ᵉ au test bilatéral, 1ʳᵉ à l'unilatéral), Martil −31,8 % (1ʳᵉ aux deux tests).
+  - **Lecture :** le masque le mieux validé par les données ne change ni le rang ni l'ampleur de Fnideq. Le résultat de référence (D15, masque D2) ne dépend pas du choix du masque.
+  - **Fichiers :** `src/collect/viirs_masques_gee.py` → `data/raw/viirs/viirs_masques_communes.csv` ; `src/indicator/choix_masque.py` → `reports/tables/masque_criteres.csv` et `masque_unites.csv` ; `python -m src.indicator.indice --jeu pop` et `--jeu pop_elargi` → `data/processed/indice_pop.csv` et `indice_pop_elargi.csv` ; `python -m src.causal.controle_synthetique --indicateur pop_elargi` → `reports/tables/sc_*_pop_elargi.csv` et `reports/figures/02_controle_synthetique_fnideq_pop_elargi.png`.
+
+## D44 (30/11/2026, Zakariae, tâche 10 d'Adam) : le bâti annuel d'Esri, contrôle de Dynamic World, règle fixée avant le calcul
+
+- **Pourquoi :** D21 (Dynamic World) et D35 (radar) ne trouvent pas de décrochage du bâti de Fnideq après 2019. Esri publie une autre carte d'occupation du sol, annuelle, faite avec un autre modèle à partir des mêmes images Sentinel-2. Si elle dit la même chose, le constat « la ville ne se vide pas, c'est l'activité qui baisse » ne dépend pas d'un seul produit.
+- **Données :** Esri, Impact Observatory et Microsoft, « 10m Annual Land Use Land Cover » (9 classes), de 2017 à 2025, dans le catalogue communautaire d'Earth Engine (`projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS`, vérifié le 30/11/2026). Classe 7 = bâti.
+- **Mesure :** pour chaque commune et chaque année, la part de la surface classée « bâti » (`part_bati`), à 10 m, sur le contour GADM. Même calcul pour la ZAEF, Haidara et leurs anneaux (`anneaux_zones.geojson`, D21), à titre descriptif.
+- **Unités :** Fnideq, M'diq et Martil, face aux 20 donneuses de D15 (référence) et aux donneuses de D4 (variante).
+- **Statistique :** y = ln(`part_bati`).
+  - Écart de différence-de-différences d'une commune = [moyenne de y de 2020 à 2025 − moyenne de 2017 à 2019], moins la même différence en moyenne chez les donneuses.
+  - La carte de 2019 est faite avec les images de toute l'année, avant pour l'essentiel le choc d'octobre : elle compte « avant ».
+  - **Test par permutation**, unilatéral (le choc prédit une construction plus lente, donc un écart négatif) : chaque donneuse traitée à tort face aux autres ; p = rang ÷ (donneuses + 1).
+  - Une commune avec une part bâtie nulle une année (log impossible) sort du panel, et le script le dit.
+- **Variantes :** (a) les donneuses de D4 ; (b) « après » limité à 2022-2025 (réouverture et zones).
+- **Lecture fixée d'avance :**
+  - **Écart de Fnideq négatif avec p ≤ 0,05 :** Esri voit un bâti qui progresse moins vite qu'ailleurs depuis 2019, contrairement à Dynamic World et au radar. On le dira, et D21 et D35 seront à relire.
+  - **Sinon :** Esri confirme D21 et D35 : pas de décrochage du bâti détectable.
+- **Limites, dites d'avance :** les cartes annuelles d'Esri changent d'une version du modèle à l'autre ; une part bâtie à 10 m varie avec la saison des images ; trois années seulement avant le choc.
+- **Fichiers prévus :** `src/collect/esri_lulc_gee.py` → `data/raw/esri/esri_bati_annuel.csv` ; `src/causal/bati_esri.py` → `reports/tables/esri_*.csv`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `1d6ff21`, poussé sur GitHub avant le calcul).
+
+- **Données :** 32 communes et 7 polygones de zones, de 2017 à 2025. Les nuages couvrent au plus 0,02 % d'un polygone ; aucune commune n'a une part bâtie nulle, aucune ne sort du panel.
+- **Écart de Fnideq, face aux 20 donneuses de D15 : −10 %, 2ᵉ sur 21 (p = 0,095).** M'diq −6 % (6ᵉ), Martil −5 % (9ᵉ).
+  - Variante (a), donneuses de D4 : Fnideq −7 %, 4ᵉ sur 16 (p = 0,25).
+  - Variante (b), « après » limité à 2022-2025 : Fnideq −11 %, 2ᵉ sur 21 (p = 0,095).
+  - Seule El Ouatia, une donneuse, fait plus bas (−31 %).
+- **Selon la lecture fixée d'avance : Esri confirme D21 et D35, pas de décrochage du bâti détectable.**
+  - Le chiffre est presque celui de Dynamic World (−11 %, 2ᵉ sur 20, p = 0,10, D21) ; le radar donne −4 % (D35). Les trois mesures du bâti disent la même chose : Fnideq construit un peu moins vite que ses donneuses, sans rupture nette.
+- **Zones (descriptif), part bâtie en % :**
+
+| Polygone | 2017 | 2019 | 2020 | 2021 | 2022 | 2025 |
+|---|---|---|---|---|---|---|
+| ZAEF | 8 | 10 | 20 | 71 | 100 | 100 |
+| Anneau 0-1 km de la ZAEF | 40 | 44 | 43 | 45 | 43 | 45 |
+| Haidara (contour non validé) | 6 | 10 | 41 | 52 | 75 | 91 |
+| Anneau 0-1 km de Haidara | 25 | 31 | 32 | 28 | 29 | 28 |
+| Reste de Fnideq | 40 | 41 | 39 | 39 | 36 | 40 |
+
+  - La ZAEF est bâtie de 2020 à 2022, comme le disent Dynamic World et le radar.
+  - **Haidara commence plus tôt chez Esri (2020) que chez Dynamic World et au radar (2022).** Le décapage d'un terrain peut être classé « bâti » par Esri avant que les bâtiments n'existent ; les indices Sentinel-2 de D45 diront quand le sol a été mis à nu.
+  - Les anneaux ne bougent pas : rien ne se construit autour des zones, comme en D21 et D35.
+- **Fichiers :** `src/collect/esri_lulc_gee.py` → `data/raw/esri/esri_bati_annuel.csv` ; `src/causal/bati_esri.py` → `reports/tables/esri_ecarts.csv` et `esri_zones.csv`.
+
+## D45 (30/11/2026, Zakariae, tâche 13 d'Adam) : les chantiers des zones d'activités vus par les indices Sentinel-2 (descriptif)
+
+- **Pourquoi :** Dynamic World (D21) et le radar (D35) datent la construction de la ZAEF (2021-2022) et de Haidara (2022-2024). Deux indices spectraux de Sentinel-2 suivent un chantier de plus près :
+  - l'**indice de sol nu (BSI)** monte quand on décape le terrain ;
+  - l'**indice de bâti (NDBI)** monte quand les toits et les surfaces dures remplacent le sol.
+- **Nature :** une analyse descriptive, sans test. Elle date les étapes du chantier ; elle ne mesure pas un effet.
+- **Données :** Sentinel-2 niveau 2A harmonisé (`COPERNICUS/S2_SR_HARMONIZED`), de 2017-04 à 2026-10. Nuages, ombres et neige retirés avec la classification de scène (SCL : on garde les classes 4, 5, 6, 7 et 11). Résolution 20 m.
+  - NDBI = (B11 − B8) / (B11 + B8).
+  - BSI = [(B11 + B4) − (B8 + B2)] / [(B11 + B4) + (B8 + B2)].
+- **Polygones :** la ZAEF, Haidara, leurs anneaux de 0-1 km et de 1-2 km et le reste de Fnideq (`anneaux_zones.geojson`, D21). Le contour de Haidara n'est pas validé (`validee = false`) : ses résultats restent provisoires.
+- **Calcul :** pour chaque polygone et chaque trimestre, la médiane des pixels valides de toutes les images du trimestre, puis la moyenne sur le polygone. Un trimestre est vide si moins de 30 % du polygone a un pixel valide.
+- **Lecture :** pour chaque zone, le trimestre où le BSI dépasse son niveau de 2017-2018 de plus de deux écarts-types de cette période (début du décapage), puis celui où le NDBI le fait (bâtiments). On compare ces dates à celles de D21 et de D35, et aux anneaux : un anneau qui bouge en même temps qu'une zone signalerait des chantiers aux abords.
+- **Fichiers prévus :** `src/collect/s2_indices_gee.py` → `data/raw/sentinel2/s2_indices_zones.csv` ; `src/causal/chantiers_zones.py` → `reports/tables/s2_chantiers.csv` et une figure.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la décision `1bc6028`).
+
+- **Données :** 7 polygones, 38 trimestres (2017T2 à 2026T3), de 31 à 55 images par trimestre.
+- **La lecture prévue ne date rien :** aucun polygone ne dépasse son niveau de 2017-2018 de plus de deux écarts-types, ni au BSI ni au NDBI.
+  - **Pourquoi, constaté sur la figure :** les deux indices suivent d'abord la saison. La végétation verdit en hiver et sèche en été, si bien que l'écart-type de 2017-2018 est très grand et le seuil hors d'atteinte. La règle était mal choisie pour ce terrain.
+- **Constat après coup, non prévu par la règle :** le **cycle saisonnier** disparaît quand un terrain est recouvert (dalle, bitume, toits), puisqu'il n'y a plus de végétation. On mesure donc, chaque année, l'écart entre le trimestre le plus haut et le plus bas du BSI (`reports/tables/s2_amplitude_saisonniere.csv`).
+
+| Polygone | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| **ZAEF** | 0,21 | 0,24 | **0,04** | 0,02 | 0,03 | 0,02 | 0,03 | 0,03 |
+| **Haidara** (contour non validé) | 0,23 | 0,13 | 0,14 | 0,12 | 0,12 | 0,09 | **0,04** | 0,04 |
+| Anneaux 0-1 km (ZAEF ; Haidara) | 0,18 ; 0,22 | 0,17 ; 0,20 | 0,19 ; 0,21 | 0,15 ; 0,20 | 0,19 ; 0,23 | 0,19 ; 0,23 | 0,19 ; 0,19 | 0,19 ; 0,19 |
+| Reste de Fnideq | 0,18 | 0,14 | 0,16 | 0,16 | 0,16 | 0,18 | 0,16 | 0,18 |
+
+- **Lecture :**
+  - **ZAEF :** décapée en 2020 (pic du sol nu au 3ᵉ trimestre 2020, le plus haut de la série), recouverte dès 2021. Cela concorde avec Esri (bâtie de 2020 à 2022, D44), Dynamic World et le radar (2021-2022, D21, D35), et avec l'accueil des commerçants en février 2022 (D39).
+  - **Haidara :** le terrain change dès 2020 (le cycle est divisé par deux), puis il est recouvert peu à peu jusqu'en 2025. Cela réconcilie Esri (« bâti » dès 2020, sans doute le terrain décapé) et le radar (bâtiments de 2022 à 2024).
+  - **Les anneaux et le reste de Fnideq gardent leur cycle :** aucun chantier autour des zones, comme en D21, D35 et D44.
+- **Limites :** ce constat n'a pas été fixé d'avance ; il décrit, il ne teste rien. Le contour de Haidara n'est toujours pas validé.
+- **Fichiers :** `src/collect/s2_indices_gee.py` → `data/raw/sentinel2/s2_indices_zones.csv` ; `src/causal/chantiers_zones.py` → `reports/tables/s2_chantiers.csv`, `s2_amplitude_saisonniere.csv` et `reports/figures/22_chantiers_zones_s2.png`.
+
+## D46 (30/11/2026, Zakariae, tâche 25 de Mouad) : l'attention portée à Fnideq, mesurée par les consultations de Wikipédia (descriptif)
+
+- **Pourquoi :** la tâche 25 demande des traces d'attention pour le tableau de bord. Les consultations mensuelles des articles de Wikipédia sont publiques et remontent à juillet 2015, donc avant le choc.
+- **Nature :** une description, sans test. L'attention n'est pas l'activité : une crise fait lire l'article d'une ville sans y créer d'emploi (par exemple l'arrivée de milliers de personnes à Ceuta depuis Fnideq en mai 2021).
+- **Données :** API publique de Wikimedia (`wikimedia.org/api/rest_v1/metrics/pageviews`), vues mensuelles des utilisateurs (sans les robots), tous accès, de 2015-07 à 2026-10. Interrogée le 30/11/2026, sans téléchargement de fichier.
+  - Articles, en français, arabe, anglais et espagnol, d'après les liens entre langues de l'article français (vérifiés le 30/11/2026) : Fnideq, M'diq, Martil, Tétouan, et cinq villes de comparaison du littoral, toutes donneuses de D4 ou de D15 : Larache, Assilah, Al Hoceima, Essaouira, El Jadida.
+  - Les vues d'une ville = la somme de ses quatre articles. Les redirections ne sont pas comptées (l'API compte un titre exact).
+- **Présentation :** indice base 100 = moyenne de 2016 à 2018, moyenne glissante sur 3 mois, pour Fnideq, M'diq, Martil, Tétouan et la moyenne des cinq villes de comparaison. On marque la fin des porteurs (octobre 2019), la fermeture (mars 2020), mai 2021 et la réouverture (mai 2022).
+- **Fichiers prévus :** `src/collect/wikipedia.py` → `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` ; `src/viz/attention_wikipedia.py` → `reports/figures/23_attention_wikipedia.png`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la décision `ff1698f`).
+
+- **Données :** 9 villes, 4 langues, 2015-07 à 2026-10. Tous les articles existent depuis 2015, sauf deux de M'diq : l'article arabe depuis 2016-05 et l'article espagnol (« Rincón del Medik ») depuis 2021-07. **Une partie de la hausse de M'diq après 2021 vient donc de ce nouvel article**, pas d'un regain d'attention.
+- **Moyenne annuelle de l'indice (base 100 = 2016-2018) :**
+
+| Année | Fnideq | M'diq | Martil | Tétouan | 5 villes de comparaison |
+|---|---|---|---|---|---|
+| 2019 | 105 | 128 | 105 | 93 | 98 |
+| 2020 | 100 | 99 | 83 | 85 | 86 |
+| 2021 | 211 | 129 | 93 | 95 | 91 |
+| 2022 | 168 | 188 | 123 | 102 | 103 |
+| 2023 | 178 | 268 | 184 | 134 | 131 |
+| 2024 | 182 | 181 | 128 | 112 | 122 |
+| 2025 | 125 | 147 | 101 | 96 | 113 |
+| 2026 (jusqu'en octobre) | 417 | 135 | 82 | 93 | 109 |
+
+- **Lecture :**
+  - **la fin de la contrebande n'a pas attiré l'attention :** rien ne bouge en 2019-2020 ;
+  - l'attention portée à Fnideq monte par **crises** : mai 2021 (environ cinq fois le niveau habituel), puis un pic sans précédent en août 2026 (indice mensuel de 2 084). Leur cause n'est pas vérifiée dans ce travail ; la crise migratoire de l'été 2026 à Ceuta, évoquée dans le plan (tâche 6), reste « à vérifier » ;
+  - **M'diq et Martil** ont des pics d'été, ceux du tourisme, plus marqués après la réouverture.
+- **Conclusion :** cette mesure dit quand le monde regarde Fnideq, pas comment va son économie. Elle sert au tableau de bord comme contexte, pas comme preuve.
+- **Fichiers :** `src/collect/wikipedia.py` → `data/raw/wikipedia/wikipedia_vues_mensuelles.csv` ; `src/viz/attention_wikipedia.py` → `reports/tables/wikipedia_indice.csv` et `reports/figures/23_attention_wikipedia.png`.
+
+## D47 (30/11/2026, Zakariae, tâche 7) : les dépôts des résidents, sans ceux des MRE, règle fixée avant le calcul
+
+- **Pourquoi :** les dépôts de D16 comptent aussi ceux des Marocains résidant à l'étranger (MRE), qui suivent leur propre calendrier et ne disent rien de l'activité locale. Bank Al-Maghrib publie, pour chaque localité et chaque fin d'année, les comptes de dépôt séparés entre **résidents**, **MRE** et **autres non-résidents**. On peut donc refaire le test des dépôts avec les résidents seuls.
+- **Données :** « Ventilation par localités des comptes de dépôt de l'ensemble des banques », fin décembre 2014 à 2024 (11 PDF, 3,5 Mo, téléchargés le 30/11/2026 avec l'accord de Zakariae ; adresses et empreintes dans `data/raw/bam/bam_comptes_fichiers.csv`).
+  - Section « Total des comptes » : pour chaque localité, nombre et montant (milliers de DH) des comptes en dirhams et en devises, pour les résidents, les MRE et les autres non-résidents, et le total.
+  - **Contrôle :** le total doit égaler la somme des six montants, et des six nombres. Une ligne qui ne passe pas le contrôle est écartée et signalée.
+  - **Vu avant la règle, en lisant la structure des fichiers :** les lignes de Fnideq, M'diq et Martil pour 2014, 2019 et 2024. Aucun calcul face aux donneuses n'a été fait.
+- **Unités :** Fnideq, M'diq et Martil, face aux 15 donneuses bancaires de D16 (référence) et aux 37 de D27 (variante), par leur code de localité Bank Al-Maghrib.
+- **Statistique :** y = ln(dépôts des résidents en fin d'année), dirhams et devises.
+  - « Avant » = fin 2014 à fin 2018 ; « après » = fin 2019 à fin 2024. Fin 2019 vient deux mois après la fermeture du passage : elle compte « après ».
+  - Écart d'une commune = [moyenne de y après − moyenne avant], moins la même différence en moyenne chez les donneuses.
+  - **Test par permutation**, unilatéral (moins de dépôts) : chaque donneuse traitée à tort face aux autres ; p = rang ÷ (donneuses + 1).
+- **Variantes :** (a) donneuses de D27 ; (b) « après » limité à fin 2022 - fin 2024 ; (c) dépôts totaux (même test, pour comparer avec D16) ; (d) dépôts des MRE seuls.
+- **Description :** la part des MRE dans les dépôts de chaque traitée et des donneuses, chaque année.
+- **Lecture fixée d'avance :**
+  - **Écart des dépôts des résidents de Fnideq négatif, avec p ≤ 0,05 :** la baisse des dépôts ne vient pas des MRE ; c'est l'épargne des habitants qui a moins progressé.
+  - **Sinon :** pas de différence détectable sur les dépôts des résidents, en fin d'année ; on le dira. Avec 11 points par commune au lieu de 140 mois, ce test est moins puissant que celui de D16.
+  - M'diq et Martil sont présentées de la même façon.
+- **Fichiers prévus :** `src/collect/bam_comptes.py` → `data/raw/bam/comptes/` et `bam_comptes_fichiers.csv` ; `src/clean/bam_comptes.py` → `data/processed/bam_comptes_localites.csv` ; `src/causal/depots_residents.py` → `reports/tables/depots_residents_*.csv`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `81d607f`, poussé sur GitHub avant le calcul).
+
+- **Lecture des PDF :** de 228 à 406 localités par an (2017 compte aussi des localités plus petites) ; **toutes les lignes passent le contrôle des sommes**. Les trois traitées et toutes les donneuses ont leurs 11 années.
+  - Deux défauts de lecture corrigés avant tout calcul : en 2016 et 2017, le code, le nom et les nombres d'une même ligne ne sont pas à la même hauteur (un point d'écart). On regroupe donc autour de chaque nom, à ±1,6 point.
+- **Dépôts des résidents, « après » = fin 2019 à fin 2024 :**
+
+| Commune | Donneuses de D16 (15) | Donneuses de D27 (37) | Phase 4 seule, D16 (variante b) |
+|---|---|---|---|
+| **Fnideq** | **−23 %, 1ʳᵉ sur 16 (p = 0,0625)** | −18 %, 2ᵉ sur 38 (p = 0,053) | −31 %, 1ʳᵉ sur 16 (p = 0,0625) |
+| M'diq | −8 %, 7ᵉ sur 16 | −1 %, 19ᵉ sur 38 | −9 %, 8ᵉ |
+| Martil | +13 %, 13ᵉ sur 16 | +21 %, 36ᵉ sur 38 | +13 %, 13ᵉ |
+
+- **Selon la lecture fixée d'avance, le seuil de 0,05 n'est pas atteint, de justesse :** avec 15 donneuses, p ne peut pas descendre sous 1/16 = 0,0625, et Fnideq est 1ʳᵉ ; avec 37, elle est 2ᵉ (p = 0,053). On ne peut donc pas parler d'un écart significatif. On peut dire que **les dépôts des résidents de Fnideq ont moins progressé que ceux de toutes les villes côtières comparables**, et de presque toutes celles du pays.
+- **Variantes :**
+  - (c) dépôts totaux : Fnideq −22 %, 2ᵉ sur 16 (p = 0,125), le chiffre de D16 (−23 %, 2ᵉ sur 16) retrouvé avec une autre source et en fin d'année ;
+  - (d) dépôts des MRE : Fnideq −16 %, 4ᵉ sur 16 (p = 0,25). Les MRE de Fnideq déposent un peu moins qu'ailleurs, mais moins nettement que les résidents.
+- **Part des MRE dans les dépôts (%)** :
+
+| Année | Fnideq | M'diq | Martil | Médiane des donneuses de D16 | Médiane de D27 |
+|---|---|---|---|---|---|
+| 2014 | 28,3 | 24,3 | 34,9 | 19,1 | 21,1 |
+| 2019 | 27,1 | 26,3 | 33,8 | 19,0 | 22,0 |
+| 2024 | 26,6 | 25,1 | 30,9 | 15,0 | 16,6 |
+
+- **Ce que cela change :**
+  - **la baisse des dépôts de Fnideq ne vient pas des MRE.** Leur part y reste stable (26 à 28 %) quand elle baisse chez les donneuses ; sans eux, l'écart est le même, voire un peu plus grand (−23 % contre −22 %). C'est l'épargne des habitants qui a moins progressé ;
+  - **Martil :** ses dépôts de résidents progressent plus vite que ceux des donneuses (+13 %). L'écart de Martil en D16 (−28 %) venait du boom bancaire des banlieues de Casablanca dans sa jumelle (D38), pas d'un recul de l'épargne locale ;
+  - **M'diq :** rien de net, comme en D16.
+- **Fichiers :** `src/collect/bam_comptes.py` → `data/raw/bam/comptes/` (PDF, gitignorés) et `data/raw/bam/bam_comptes_fichiers.csv` ; `src/clean/bam_comptes.py` → `data/processed/bam_comptes_localites.csv` ; `src/causal/depots_residents.py` → `reports/tables/depots_residents_ecarts.csv` et `depots_residents_part_mre.csv`.
+
+## D48 (30/11/2026, Zakariae, tâche 19 de Mouad, partie INE) : l'hôtellerie de Ceuta après la fin des porteurs, règle fixée avant le calcul
+
+- **Pourquoi :** D31 montre le choc côté Sebta par le trafic de camions du port. L'hôtellerie de Ceuta est une deuxième mesure, de l'autre côté de la frontière : si la fin des porteurs a coupé une partie des échanges, Ceuta a pu perdre des clients avant même le Covid.
+- **Données :** INE, Encuesta de Ocupación Hotelera, table 2074 « Viajeros y pernoctaciones por comunidades autónomas y provincias », mensuelle, par l'API JSON de l'INE (`servicios.ine.es/wstempus`), sans téléchargement de fichier. De 2014-01 au dernier mois publié.
+  - Mesure principale : **nuitées** (pernoctaciones), total. Variantes : nuitées des résidents à l'étranger ; voyageurs (viajeros), total.
+- **Comparaison :** les 50 provinces espagnoles. Melilla est mise à part : son propre choc date d'août 2018 (D26) ; on la montre sans la classer.
+- **Statistique principale, phase 2 (après la fin des porteurs, avant le Covid) :** pour chaque unité, g = moyenne, de novembre 2019 à février 2020, de ln(nuitées du mois) − ln(nuitées du même mois un an plus tôt).
+  - Écart de Ceuta = g de Ceuta − moyenne des g des provinces.
+  - **Test par permutation**, unilatéral (moins de nuitées) : rang de Ceuta parmi les 51 unités (Ceuta et les 50 provinces) ; p = rang ÷ 51.
+- **Description, phase 4 (juin 2022 au dernier mois) :** y = ln(nuitées du mois) − ln(nuitées du même mois d'octobre 2018 - septembre 2019), en moyenne, face aux provinces, avec le rang. Le Covid et la reprise ont touché les régions de façon différente : ce n'est pas un test du choc.
+- **Lecture fixée d'avance :**
+  - **Écart de phase 2 de Ceuta négatif, avec p ≤ 0,05 :** l'hôtellerie de Ceuta décroche dès la fin des porteurs, avant le Covid, comme son port (D31). Le choc se voit des deux côtés de la frontière, par deux mesures.
+  - **Sinon :** pas de décrochage détectable de l'hôtellerie de Ceuta en phase 2 ; on le dira.
+- **Limites, dites d'avance :** quatre mois seulement en phase 2 ; les hôtels de Ceuta accueillent surtout des voyageurs venus d'Espagne, que la fin des porteurs touche peu.
+- **Fichiers prévus :** `src/collect/ine_hotels.py` → `data/raw/ine/ine_hotels_mensuel.csv` ; `src/causal/sebta_hotels.py` → `reports/tables/sebta_hotels_*.csv` et une figure.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `228eb99`, poussé sur GitHub avant le calcul).
+
+- **Données :** 50 provinces, Ceuta et Melilla, 2014-01 à 2026-10 (les derniers mois sont provisoires). Aucune valeur nulle dans les mesures utilisées.
+- **Phase 2 (test) : nuitées de Ceuta −7 % face aux provinces, 4ᵉ sur 51 (p = 0,078).** Voyageurs : −6 %, 4ᵉ (p = 0,078). Nuitées des résidents à l'étranger : −2 %, 23ᵉ (p = 0,45).
+- **Selon la lecture fixée d'avance : pas de décrochage détectable de l'hôtellerie de Ceuta en phase 2.**
+  - Ses nuitées varient de ±20 % d'une année sur l'autre dès 2017 (figure 24) ; le creux de décembre 2019 et janvier 2020 (−13 % et −12 %) reste dans ce bruit.
+  - Le choc de 2019 se voit donc dans le port de Ceuta (D31), pas dans ses hôtels. C'est cohérent avec la limite dite d'avance : les clients des hôtels viennent surtout d'Espagne.
+- **Phase 4 (description, pas un test) :** depuis juin 2022, les nuitées de Ceuta sont 22 % sous leur niveau de 2018-2019, par rapport aux provinces (2ᵉ sur 51) ; celles des résidents à l'étranger 33 % (1ʳᵉ sur 51). Melilla recule aussi (−12 % et −44 %). Les deux enclaves ont moins de visiteurs étrangers depuis la réouverture, mais cette comparaison mêle le Covid et la reprise ; elle ne mesure pas le choc de la contrebande.
+- **Fichiers :** `src/collect/ine_hotels.py` → `data/raw/ine/ine_hotels_mensuel.csv` ; `src/causal/sebta_hotels.py` → `reports/tables/sebta_hotels_ecarts.csv` et `reports/figures/24_sebta_hotels.png`.
+
+## D49 (30/11/2026, Zakariae, tâche 22 de Mouad) : la pêche débarquée, placebo sectoriel, règle fixée avant le calcul
+
+- **Pourquoi :** la pêche ne dépend pas de la contrebande. Si les débarquements de M'diq (et de Fnideq et Martil, s'ils ont leur ligne) suivent ceux des autres ports, la baisse d'activité mesurée par la lumière et les dépôts ne vient pas de la pêche. C'est un **placebo sectoriel**.
+- **Données :** les 12 rapports statistiques annuels de l'ONP, 2014 à 2025 (téléchargés le 30/11/2026 avec l'accord de Zakariae ; adresses et empreintes dans `data/raw/onp/onp_fichiers.csv`). Tableau « Produits commercialisés de la pêche côtière et artisanale par port » : poids (tonnes) et valeur (milliers de DH) de l'année N et de l'année N−1.
+  - On prend l'année N dans le rapport N, comme en D40. Le rapport d'octobre 2026, partiel, n'est pas utilisé.
+  - Les noms des ports sont harmonisés d'un rapport à l'autre (par exemple « M'DIQ » et « MDIQ »). Les lignes de sous-total (Méditerranée, Atlantique…) sont écartées.
+  - **Vu avant la règle, en lisant la structure des fichiers :** les lignes de M'diq des rapports 2019 et 2024. Aucune comparaison n'a été calculée.
+- **Unités :**
+  - **traitées :** M'diq, et Fnideq et Martil s'ils ont une valeur positive dans les 12 rapports ;
+  - **comparaison :** les ports et points de débarquement qui ont une valeur positive dans les 12 rapports, hors de la préfecture de M'diq-Fnideq et de la province de Tétouan (touchées par le choc, D10), et hors de Nador (choc de Melilla, D26).
+- **Statistique :** y = ln(valeur débarquée de l'année).
+  - Écart d'une unité = [moyenne de y de 2020 à 2025 − moyenne de 2014 à 2018], moins la même différence en moyenne chez les unités de comparaison. 2019 est écartée : la fermeture du passage tombe en octobre.
+  - **Test par permutation**, unilatéral (moins de pêche) et bilatéral : p = rang ÷ (unités de comparaison + 1).
+- **Variantes :** (a) le poids (tonnes) au lieu de la valeur ; (b) « après » limité à 2022-2025.
+- **Lecture fixée d'avance :**
+  - **Pas d'écart significatif à M'diq (p > 0,05) :** le placebo passe. La pêche, sans rapport avec la contrebande, n'a pas décroché ; elle n'explique pas la baisse de lumière.
+  - **Écart négatif avec p ≤ 0,05 :** la pêche de M'diq a aussi décroché. Soit le choc a touché la demande locale de poisson, soit un facteur propre à la pêche pèse aussi sur la lumière de M'diq ; on le discutera.
+- **Fichiers prévus :** `src/collect/onp.py` → `data/raw/onp/` ; `src/clean/onp.py` → `data/processed/onp_ports_annuel.csv` ; `src/causal/peche.py` → `reports/tables/peche_*.csv`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `c3657ad`, poussé sur GitHub avant le calcul).
+
+- **Lecture des rapports :** toutes les lignes du tableau par port sont lues, sans rejet.
+  - Trois défauts corrigés avant tout calcul : les rapports 2014 à 2016 écrivent les nombres sans séparateur de milliers ; pour les petits ports, l'arrondi des tonnages décale le pourcentage affiché de plus d'un point (la tolérance suit donc l'arrondi de chaque nombre) ; quelques noms changent d'orthographe (ASILAH et ASSILAH, NTIRIFT et NTIREFT…).
+  - 66 ports et points de débarquement, dont 56 présents les 12 années ; M'diq, Fnideq et Martil y sont. **49 ports de comparaison** une fois retirés Belyounech, Oued Laou, Kaa Asras et Nador.
+- **Écart de la valeur débarquée, 2020-2025 face à 2014-2018 :**
+
+| Unité | Valeur | Rang unilatéral (p) | Poids (variante a) | Valeur, 2022-2025 (variante b) |
+|---|---|---|---|---|
+| **M'diq** | **−31 %** | 8ᵉ sur 50 (p = 0,16) | −47 %, 7ᵉ (p = 0,14) | −36 %, 9ᵉ (p = 0,18) |
+| Fnideq | −13 % | 20ᵉ (p = 0,40) | −18 %, 16ᵉ | −22 %, 16ᵉ |
+| Martil | +21 % | 36ᵉ (p = 0,72) | +28 %, 36ᵉ | +9 %, 29ᵉ |
+
+- **Selon la lecture fixée d'avance : le placebo passe.** Aucun écart n'est significatif, au test unilatéral comme au test bilatéral.
+  - À M'diq, la valeur débarquée reste stable en dirhams courants (entre 65 et 95 millions de DH par an), quand celle des autres ports augmente : d'où l'écart de −31 %. Mais 7 ports font pire, et les débarquements varient beaucoup d'un port à l'autre : ce n'est pas un écart inhabituel.
+  - Fnideq et Martil sont de petits points de débarquement (3 à 14 millions de DH par an), sans écart.
+- **Ce que cela dit :** la pêche, sans rapport avec la contrebande, n'a pas décroché de façon inhabituelle. La baisse d'activité mesurée par la lumière et les dépôts ne s'explique pas par elle.
+- **Fichiers :** `src/collect/onp.py` → `data/raw/onp/` (PDF, gitignorés) et `onp_fichiers.csv` ; `src/clean/onp.py` → `data/processed/onp_ports_annuel.csv` ; `src/causal/peche.py` → `reports/tables/peche_ecarts.csv`.
+
+## D50 (30/11/2026, Zakariae, tâche 17 d'Adam) : valider le contour de Haidara, règle fixée avant la mesure
+
+- **Pourquoi :** le contour de la zone industrielle de Haidara (D13) vient d'une détection Dynamic World (bâti et sol nu de 2020-2021 à 2025, enveloppe convexe), sans source officielle. Il porte `validee = false`, et tous les résultats qui l'utilisent restent provisoires (D21, D35, D44, D45). Adam devait le confirmer (fiche de mi-parcours, 27/11) ; Zakariae le fait à sa place.
+- **Ce que disent les sources publiques**, lues le 30/11/2026 :
+  - « S'étendant sur une superfine [sic] de 15 hectares », travaux annoncés par les autorités locales de Fnideq ([Bladi.net, 25/12/2021](https://www.bladi.net/contrebande-ceuta-fnideq,89140.html)) ;
+  - travaux « initiés à la fin de l'année 2021 », zone « située dans la commune de Fnideq », deuxième tranche de 27 unités ([Le360, revue de presse de Challenge, 03/04/2025](https://fr.le360.ma/economie/fnideq-une-deuxieme-tranche-pour-la-zone-dactivites-industrielles_5VSAIAIOIND7PPZRGA6NCMIAUU/)).
+  - Aucune source lue ne donne de plan ni de coordonnées. SNRTnews et Le Desk, qui traitent aussi de la zone, ont refusé la lecture automatique.
+- **Trois critères, tous nécessaires pour valider :**
+  1. **Surface :** celle du contour (13,2 ha) est à ±25 % des 15 ha annoncés, soit entre 11,25 et 18,75 ha.
+  2. **Emplacement :** le contour est dans la commune de Fnideq et à moins de 2 km du village de Haïdra (OpenStreetMap, nœud 9118269280).
+  3. **Le contour couvre le chantier :** sur la carte annuelle d'Esri (10 m, D44), on prend les pixels devenus « bâti » entre 2019 et 2025, dans un rayon de 1 km autour du contour. Au moins **70 %** de leur surface doit tomber dans le contour élargi de 50 m. Sinon, une partie du chantier est hors du contour.
+- **Conséquence :**
+  - **les trois critères passent :** `validee = true` dans `data/processed/zones_activites.geojson`. Le contour ne change pas : les résultats de D21, D35, D44 et D45 restent les mêmes ; seule la mention « provisoire » tombe ;
+  - **un critère échoue :** le contour reste non validé, et on dit lequel. Si c'est le critère 3, on propose un contour corrigé, sans l'utiliser dans les résultats déjà publiés.
+- **Fichiers prévus :** `src/collect/haidara_validation.py` → `reports/tables/haidara_validation.csv`.
+
+**Résultats** (mesure du 30/11/2026, après le commit de la règle `7827ccd`, poussé sur GitHub avant la mesure).
+
+| Critère | Mesure | Seuil | Verdict |
+|---|---|---|---|
+| 1. Surface | 13,2 ha | 11,25 à 18,75 ha | passe |
+| 2. Emplacement | à 963 m du village de Haïdra, dans la commune de Fnideq | moins de 2 km | passe |
+| 3. Le contour couvre le chantier | 55 % des 25,2 ha devenus « bâti » dans un rayon de 1 km sont dans le contour élargi de 50 m | au moins 70 % | **échoue** |
+
+- **Selon la règle fixée d'avance, le contour de Haidara reste non validé** (`validee = false`), à cause du critère 3.
+- **Ce que montre le nouveau bâti autour du contour** (Esri, non bâti en 2019 et bâti en 2025, taches d'au moins 0,3 ha) :
+  - **une tache de 15,3 ha touche le contour**, au même endroit. C'est presque exactement la surface annoncée par la presse (15 ha). Le contour de D13 en couvre 10,7 ha, soit 70 % : il est **trop petit**, pas mal placé ;
+  - une tache de 3,9 ha à 110 m au sud-ouest, dont aucune source ne dit si elle fait partie de la zone (deuxième tranche annoncée en 2025 ?) ;
+  - le reste (environ 6 ha) est fait de petites taches dispersées jusqu'à 900 m, sans doute la croissance du village et des routes. Le critère 3 les compte avec la zone : il était plus strict que nécessaire, mais il est appliqué tel quel.
+- **Contour proposé** (`data/processed/haidara_contour_propose.geojson`) : la tache de 15,3 ha. Comme prévu par la règle, **il n'est pas utilisé dans les résultats déjà publiés** (D21, D35, D44, D45), qui gardent le contour de D13. Ces résultats restent provisoires pour Haidara ; ils décrivent environ 70 % de la zone.
+- **Pour aller plus loin :** une vérification sur le terrain, ou un plan de la zone demandé à la commune ou à la préfecture, trancherait. Les conclusions de D21 et D45 (rien ne se construit autour des zones) ne dépendent pas de ce détail : les anneaux restent stables avec les deux contours, à quelques hectares près.
+- **Fichiers :** `src/collect/haidara_validation.py` → `reports/tables/haidara_validation.csv` et `data/processed/haidara_contour_propose.geojson`.
+
+## D51 (30/11/2026, Zakariae, tâche 14 d'Adam) : les camions en mouvement vus par Sentinel-2, règle fixée avant le calcul
+
+- **Pourquoi :** la lumière, les dépôts et le bâti sont des stocks ou des niveaux. Un camion en mouvement est un **flux** : la marchandise qui circule. Les biens de la contrebande quittaient Fnideq par la route vers Tétouan et le reste du pays. Si ce trafic a baissé, on doit voir moins de camions sur les routes de Fnideq après 2019, sans rapport avec l'éclairage (piste LED).
+- **Méthode publiée :** Fisser, Khorsandi, Wegmann et Baier (2022), « Detecting Moving Trucks on Roads Using Sentinel-2 Data », *Remote Sensing* 14(7), 1595 ([doi:10.3390/rs14071595](https://doi.org/10.3390/rs14071595)).
+  - Les bandes bleue, verte et rouge de Sentinel-2 sont prises à quelques fractions de seconde d'écart : un camion qui roule apparaît comme une suite bleu, vert, rouge le long de la route.
+  - Une forêt aléatoire classe chaque pixel de route en fond, bleu, vert ou rouge, à partir de sept variables : les quatre bandes (bleu, vert, rouge, proche infrarouge) centrées sur leur moyenne, deux rapports normalisés (rouge/bleu, vert/bleu) et la variance des trois bandes visibles.
+  - Validation des auteurs : 84 % de pixels bien classés ; en Allemagne, corrélation de 0,82 avec les comptages routiers. Un camion sous 54 à 72 km/h n'est pas détecté ; la qualité varie selon le pays (F1 de 0,88 en Pologne, 0,36 au Kenya).
+- **Ce que nous reprenons :**
+  - **les données d'entraînement des auteurs** (10 000 pixels étiquetés, téléchargés le 30/11/2026 avec l'accord de Zakariae), **sans exécuter leur code** ;
+  - leurs hyperparamètres (`hyper_parameter_tuning.csv` : 800 arbres, profondeur maximale 90, 5 échantillons au moins par division) ;
+  - le masque routier : OpenStreetMap, routes `motorway`, `trunk` et `primary`, élargies de 20, 15 et 10 m ;
+  - les moyennes de centrage calculées sur les pixels du masque routier de chaque zone et de chaque image.
+- **Contrôle avant tout comptage :** notre forêt, appliquée aux 3 500 pixels de validation des auteurs, doit bien classer **au moins 75 %** d'entre eux (84 % dans le papier). Sinon, la méthode n'est pas reproduite et on s'arrête là.
+- **Ce que nous approchons, faute de détails publiés exploitables :**
+  - un **objet** = un groupe de pixels voisins classés bleu, vert ou rouge, qui contient **les trois couleurs**, compte **de 3 à 25 pixels**, et dont le score S = moyenne + maximum de la probabilité de la classe retenue atteint **1,2** (notre lecture de l'équation 6 du papier) ;
+  - l'ordre bleu, vert, rouge le long de la route et la vitesse ne sont pas vérifiés.
+- **Images :** Sentinel-2 niveau 2A (`COPERNICUS/S2_SR_HARMONIZED`), d'avril 2017 à octobre 2026. Une image compte pour une commune si au moins 80 % des pixels de son masque routier sont sans nuage ni ombre (classification de scène).
+- **Unités :** Fnideq, M'diq et Martil, face aux 20 donneuses de D15 ; chaque commune avec ses routes `motorway`, `trunk` et `primary` à l'intérieur de son contour GADM. Une commune sans de telles routes sort, et le script le dit.
+- **Mesure :** pour chaque commune, le nombre moyen de camions par image claire et par 10 km de route.
+- **Statistique :**
+  - « avant » = avril 2017 à septembre 2019 ; « après » = juin 2022 à octobre 2026 (réouverture et zones, comme D37 et D42) ;
+  - écart d'une commune = ln(après ÷ avant), moins la moyenne de ce logarithme chez les donneuses. Une commune sans aucun camion « avant » sort (logarithme impossible) ;
+  - **test par permutation**, unilatéral (moins de camions) : p = rang ÷ (donneuses + 1).
+- **Variante :** « après » = novembre 2019 à février 2020 (fin des porteurs, avant le Covid), avec peu d'images.
+- **Lecture fixée d'avance :**
+  - **Fnideq négatif, avec p ≤ 0,05 :** moins de camions sur les routes de Fnideq qu'ailleurs depuis la réouverture. C'est un flux de marchandises en baisse, mesuré sans la lumière ni les banques ;
+  - **sinon :** pas de baisse détectable du trafic de camions ; on le dira, avec les limites de la méthode au Maroc.
+- **Fichiers prévus :** `src/collect/camions_entrainement.py` → `data/raw/camions/` ; `src/collect/routes_osm.py` → `data/processed/routes_communes.geojson` ; `src/collect/camions_gee.py` → `data/raw/camions/camions_par_image.csv` ; `src/causal/camions.py` → `reports/tables/camions_*.csv`.
+
+- **Résultats** (calcul du 30/11/2026).
+  - **Contrôle de la forêt :** 84,6 % des pixels de validation des auteurs bien classés (84 % publiés), au-dessus du seuil de 75 %. Le fichier de validation compte 1 400 pixels, et non 3 500 comme écrit plus haut.
+  - **Routes :** 21 communes sur 23 ont des routes `motorway`, `trunk` ou `primary` dans leur contour. Azemmour et Mehdia n'en ont pas et sortent, comme prévu.
+  - **Calcul, sans changer la règle :** une année d'images dans une seule requête dépasse la mémoire d'Earth Engine. Le script calcule d'abord la part claire de toutes les images, puis n'applique la forêt qu'aux images retenues par la règle (au moins 80 % de route claire, la plus claire de chaque jour), par lots de 10. 11 038 images retenues de 2017 à 2026 (entre 85 et 244 « avant » par commune).
+  - **Mesure :** camions par image claire et par 10 km de route. Avant le choc, Fnideq en compte 0,90 ; M'diq 0,67 ; Martil 1,29. El Ouatia (0,01) et Sidi Ifni (0,04) n'en voient presque aucun.
+  - **Référence, juin 2022 - octobre 2026 :** Fnideq 0,91 camion, pratiquement comme avant, quand la donneuse médiane progresse de 22 %. **Écart de Fnideq : −14 %, 7ᵉ sur 19 au test unilatéral (p = 0,37).** M'diq −13 % (7ᵉ, p = 0,37), Martil −20 % (6ᵉ, p = 0,32).
+  - **Variante, novembre 2019 - février 2020** (une quinzaine d'images par commune) : Fnideq +33 %, 14ᵉ sur 17 ; El Ouatia et Sidi Ifni sortent (aucun camion « après »).
+  - **Lecture fixée d'avance :** **pas de baisse détectable du trafic de camions.** Les routes de Fnideq ne gagnent pas de camions quand celles des donneuses en gagnent, mais l'écart reste dans la dispersion des placebos. Limites : une quinzaine de camions au plus par image, la méthode n'a été validée qu'en Europe (et au Kenya, F1 de 0,36), l'ordre bleu, vert, rouge n'est pas vérifié, et les routes nationales voient d'abord le transit, pas le commerce de la ville.
+  - **Fichiers :** `src/collect/camions_entrainement.py` → `data/raw/camions/camions_fichiers.csv` (les fichiers des auteurs, dont la licence n'est pas précisée, ne sont pas versionnés ; leurs empreintes sont gardées) ; `src/collect/routes_osm.py` → `data/processed/routes_communes.geojson` ; `src/collect/camions_gee.py` → `data/raw/camions/camions_par_image.csv` ; `src/causal/camions.py` → `reports/tables/camions_communes.csv` et `camions_ecarts.csv`.
+
+## D52 (30/11/2026, Zakariae, tâche 25 de Mouad) : l'historique d'OpenStreetMap par commune (descriptif)
+
+- **Pourquoi :** D36 a écarté OpenStreetMap comme mesure de la situation actuelle (22 commerces cartographiés à Fnideq). La tâche 25 demande aussi son **historique** : la carte s'est-elle enrichie à Fnideq comme ailleurs depuis 2014 ?
+- **Nature :** une description, sans test. Le nombre d'objets cartographiés dépend d'abord des contributeurs (campagnes de cartographie, imports), pas de l'économie.
+- **Données :** API ohsome (HeiGIT, historique complet d'OpenStreetMap, © contributeurs d'OpenStreetMap, ODbL), sans téléchargement de fichier ; nombre d'objets au 1er de chaque mois, de janvier 2014 à octobre 2026, dans le contour GADM de chaque commune.
+  - **Bâtiments :** `building=*` (polygones).
+  - **Commerces et services :** `shop=*` ou `amenity=*` (points et polygones).
+- **Unités :** Fnideq, M'diq, Martil et les 20 donneuses de D15.
+- **Présentation :** pour chaque commune, le nombre d'objets en janvier 2019 et en octobre 2026, et sa croissance ; la courbe des trois traitées face à la médiane des donneuses, en indice (base 100 = janvier 2019).
+- **Fichiers prévus :** `src/collect/osm_historique.py` → `data/raw/osm/osm_historique_communes.csv` ; `src/viz/osm_historique.py` → `reports/tables/osm_historique.csv` et une figure.
+- **Amendement du 30/11/2026, avant tout calcul :** l'API ohsome répond « 503 » à toute requête de calcul les 29 et 30/11/2026 (ses métadonnées répondent, et ses données s'arrêtent au 27/07/2026). On passe par l'**historique d'Overpass** (requêtes datées, dites « attic », sur `overpass-api.de`), sans téléchargement de fichier.
+  - **Dates :** le 1er janvier de chaque année de 2014 à 2026, et le 1er juillet 2026, au lieu de chaque mois : une requête Overpass datée prend près d'une minute, et la tendance pluriannuelle suffit à une description.
+  - **Contours :** une requête par commune sur son rectangle, puis le contour GADM exact appliqué en local au centre de chaque objet (un premier essai avec des contours simplifiés dans la requête dépassait le délai d'Overpass ; aucun compte n'en est sorti).
+  - **Mesures inchangées** (bâtiments ; commerces et services), mêmes 23 communes. La présentation prend le 1er janvier 2019 comme base 100.
+
+## D53 (30/11/2026, Zakariae, tâche 19 de Mouad, partie SEPE et Seguridad Social) : le marché du travail de Ceuta après la fin des porteurs, règle fixée avant le calcul
+
+- **Pourquoi :** D31 montre le choc côté Sebta par le port, D48 ne le voit pas dans les hôtels. Le chômage inscrit et les affiliés à la Sécurité sociale disent si l'emploi de Ceuta a décroché, lui aussi, dès la fin des porteurs.
+- **Données** (téléchargement accepté par Zakariae le 30/11/2026) :
+  - **SEPE**, « Paro registrado por municipio », un CSV par année de 2014 à 2026 (`sede.sepe.gob.es`, catalogue datos.gob.es) : chômeurs inscrits par commune et par mois. On additionne les communes de chaque province. Les fichiers bruts sont effacés après extraction ; adresses, tailles et empreintes sont gardées ;
+  - **Seguridad Social**, « Afiliados medios por sexo, provincia y régimen » (`w6.seg-social.es`, requête PXWeb publiée par datos.gob.es) : affiliés moyens par province et par mois, tous régimes, hommes et femmes.
+- **Comparaison :** les 50 provinces espagnoles. Melilla est montrée sans être classée (son propre choc, D26).
+- **Statistique principale, phase 2 (novembre 2019 à février 2020) :** pour chaque unité, g = moyenne sur ces mois de ln(valeur du mois) − ln(valeur du même mois un an plus tôt) ; écart de Ceuta = g de Ceuta − moyenne des provinces.
+  - **Test par permutation**, unilatéral dans le sens du choc : plus de chômeurs, moins d'affiliés ; p = rang ÷ 51.
+- **Description, phase 4 (juin 2022 au dernier mois) :** ln(valeur du mois) − ln(valeur du même mois d'octobre 2018 - septembre 2019), en moyenne, face aux provinces, avec le rang.
+- **Lecture fixée d'avance :**
+  - **chômage de Ceuta en hausse, ou affiliés en baisse, avec p ≤ 0,05 en phase 2 :** l'emploi de Ceuta décroche dès la fin des porteurs, comme son port (D31) ;
+  - **sinon :** pas de décrochage détectable de l'emploi de Ceuta en phase 2 ; on le dira.
+- **Limites, dites d'avance :** quatre mois en phase 2 ; les travailleurs frontaliers marocains qui perdent leur emploi à Ceuta ne s'inscrivent pas au chômage espagnol ; la phase 4 mêle le Covid et la reprise.
+- **Fichiers prévus :** `src/collect/espagne_emploi.py` → `data/raw/espagne/` ; `src/causal/sebta_emploi.py` → `reports/tables/sebta_emploi_ecarts.csv`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `6e22804`, poussé sur GitHub avant le calcul).
+
+- **Téléchargement :** 13 fichiers du SEPE (127 Mo, effacés après lecture ; adresses, tailles et empreintes dans `data/raw/espagne/espagne_fichiers.csv`) et le fichier de la Seguridad Social (2,2 Mo, gardé sur le disque mais non versionné : il est publié avec des fins de ligne Windows). 52 provinces, de 2012-01 (affiliés) ou 2014-01 (chômage) à 2026-10. Le fichier 2020 du SEPE n'a que 11 mois.
+- **Phase 2 (test), Ceuta face aux 50 provinces :**
+  - chômage inscrit : **+2,5 %**, 7ᵉ sur 51 dans le sens du choc (p = 0,14) ;
+  - affiliés : **−0,9 %**, 9ᵉ sur 51 (p = 0,18).
+- **Selon la lecture fixée d'avance : pas de décrochage détectable de l'emploi de Ceuta en phase 2.**
+  - Octobre 2019, le mois de la fermeture du passage, marque un à-coup : chômage +6,4 % sur un an, affiliés −1,5 %. Il se résorbe dès décembre.
+  - Comme pour les hôtels (D48), le choc ne se voit pas dans l'emploi de Ceuta : les porteurs étaient marocains et ne figuraient ni parmi les affiliés ni parmi les chômeurs inscrits de Ceuta. Il se voit dans les flux de marchandises (port, D31).
+- **Phase 4 (description) :** depuis juin 2022, par rapport à 2018-2019, les affiliés de Ceuta progressent 4 % de moins que la moyenne des provinces (6ᵉ sur 51) ; le chômage baisse 4 % de moins (19ᵉ). Melilla est dans le même cas (−5 % et +10 %).
+- **Fichiers :** `src/collect/espagne_emploi.py` → `data/raw/espagne/emploi_provinces_mensuel.csv`, `espagne_fichiers.csv` (et `ss_afiliados_brut.csv`, non versionné) ; `src/causal/sebta_emploi.py` → `reports/tables/sebta_emploi_ecarts.csv`.
+
+## D54 (30/11/2026, Zakariae, tâche 19 de Mouad, partie Comext) : les exportations de l'Espagne vers Ceuta, règle fixée avant le calcul
+
+- **Pourquoi :** une grande part des marchandises de la contrebande arrivait d'abord à Ceuta, depuis l'Espagne et l'Europe, avant de passer à pied au Maroc. Si la fin des porteurs a coupé ce débouché, l'Espagne a dû exporter moins vers Ceuta dès la fin de 2019. C'est le **premier étage** du choc, comme le port (D31), mesuré en euros.
+- **Données :** Eurostat, Comext, « EU trade since 1988 by HS2-4-6 and CN8 » (DS-045409), par l'API publique, sans téléchargement de fichier. Déclarant : Espagne ; flux : exportations ; produits : total ; valeur en euros ; mensuel, de janvier 2014 au dernier mois publié. Ceuta et Melilla sont hors de l'union douanière : Comext les traite comme des partenaires à part (codes XC et XL).
+- **Unités :**
+  - **traitée :** Ceuta (XC) ;
+  - **montrés sans être classés :** Melilla (XL, son propre choc, D26) et le Maroc (MA, où la contrebande a pu devenir du commerce déclaré) ;
+  - **comparaison :** les pays partenaires de l'Espagne hors de l'Union européenne (et hors Royaume-Uni, qui la quitte pendant la période), avec au moins 100 millions d'euros d'exportations espagnoles en 2018 et une valeur positive chaque mois de novembre 2017 à février 2020. Les codes qui ne sont pas des pays (agrégats, avitaillement, pays non déterminés) sont écartés.
+- **Statistique principale, phase 2 (novembre 2019 à février 2020) :** g = moyenne sur ces mois de ln(exportations du mois) − ln(exportations du même mois un an plus tôt) ; écart de Ceuta = g de Ceuta − moyenne des pays de comparaison.
+  - **Test par permutation**, unilatéral (baisse) : p = rang ÷ (pays de comparaison + 1).
+- **Description, phase 4 (juin 2022 au dernier mois) :** ln(exportations du mois) − ln(même mois d'octobre 2018 - septembre 2019), en moyenne, face aux pays de comparaison, avec le rang.
+- **Lecture fixée d'avance :**
+  - **écart de Ceuta négatif, avec p ≤ 0,05 en phase 2 :** les exportations espagnoles vers Ceuta décrochent dès la fin des porteurs. Le premier étage du choc se voit dans le commerce, comme dans le port (D31) ;
+  - **sinon :** pas de décrochage détectable des exportations vers Ceuta en phase 2 ; on le dira.
+- **Limites, dites d'avance :** quatre mois en phase 2 ; les exportations vers Ceuta comprennent aussi la consommation de ses habitants ; les biens venus d'autres pays de l'Union via l'Espagne peuvent être déclarés par leur pays d'origine.
+- **Fichiers prévus :** `src/collect/comext.py` → `data/raw/comext/comext_espagne_partenaires.csv` ; `src/causal/sebta_commerce.py` → `reports/tables/sebta_commerce_ecarts.csv`.
+
+**Résultats** (calcul du 30/11/2026, après le commit de la règle `decd004`, poussé sur GitHub avant le calcul).
+
+- **Données :** 252 partenaires, de 2014-01 à 2026-09. **69 pays de comparaison** passent la règle.
+- **Exportations de l'Espagne vers Ceuta, glissement sur un an :** −12 % en octobre 2019, puis **−30 %, −26 %, −35 % et −40 %** de novembre 2019 à février 2020, avant le Covid.
+- **Phase 2 (test) : −33 % face aux 69 pays, 5ᵉ sur 70 (p = 0,071).**
+- **Selon la lecture fixée d'avance, le seuil de 0,05 n'est pas atteint.** La chute est forte, et du même ordre que celle du trafic de camions du port de Ceuta (−24 % à −33 %, D31). Mais quatre pays font pire, chacun pour une raison qui lui est propre : le Liban (−49 %, crise financière de l'automne 2019), le Panama (−49 %), l'Algérie (−37 %) et les Bahamas (−34 %). On ne peut donc pas dire que la baisse de Ceuta est inhabituelle au seuil de 5 %.
+- **Montrés sans être classés :** Melilla −4 % en phase 2 ; le Maroc +10 %.
+- **Phase 4 (description) :** depuis juin 2022, par rapport à 2018-2019, les exportations vers Ceuta restent 30 % sous l'évolution des pays de comparaison (9ᵉ sur 70), et celles vers Melilla 32 %. Celles vers le Maroc progressent de 35 % de plus. C'est compatible avec un commerce déclaré qui remplace en partie la contrebande, mais cette comparaison n'est pas un test : elle mêle le Covid, la reprise et la croissance propre du Maroc.
+- **Fichiers :** `src/collect/comext.py` → `data/raw/comext/comext_espagne_partenaires.csv` ; `src/causal/sebta_commerce.py` → `reports/tables/sebta_commerce_ecarts.csv`.
+
+## D55 (30/11/2026, Zakariae, tâche 25 de Mouad) : la richesse relative de Meta, une photo après le choc (descriptif)
+
+- **Pourquoi :** la tâche 25 cite le Relative Wealth Index de Meta. C'est une estimation de la richesse relative des ménages, maille par maille, faite à partir d'images satellite et de données de connectivité, validée sur les enquêtes démographiques et de santé.
+- **Nature :** une description, sans test. Il n'existe qu'une date (vers 2021), après le choc : on ne peut pas mesurer d'évolution.
+- **Données :** Meta (Data for Good), « Relative Wealth Index », fichier du Maroc (`morocco_relative_wealth_index.csv`, 2,1 Mo, data.humdata.org, licence CC BY 4.0), téléchargé le 30/11/2026 avec l'accord de Zakariae. Une ligne par maille d'environ 2,4 km : latitude, longitude, indice (`rwi`, centré sur le pays) et son erreur.
+- **Calcul :** pour chaque commune, la moyenne de l'indice des mailles dont le centre est dans son contour GADM, et le nombre de mailles. Fnideq, M'diq et Martil face aux 20 donneuses de D15, avec leur rang.
+- **Contrôle :** corrélation de Spearman, sur ces 23 communes, entre l'indice moyen et le taux de pauvreté multidimensionnelle de 2024 du HCP (D23). Une corrélation nettement négative dirait que l'indice classe les communes comme le HCP.
+- **Fichiers prévus :** `src/collect/meta_rwi.py` → `data/raw/meta/morocco_relative_wealth_index.csv` ; `src/viz/richesse_rwi.py` → `reports/tables/rwi_communes.csv`.
+
+**Résultats** (calcul du 30/11/2026).
+
+- **Données :** 42 047 mailles au Maroc ; de 1 à 40 mailles par commune. Mehdia n'a aucune maille dont le centre soit dans son contour : elle sort.
+- **Indice moyen vers 2021 :** Martil 1,03 (1ʳᵉ sur 22), **Fnideq 0,71 (7ᵉ)**, M'diq 0,43 (13ᵉ) ; médiane des donneuses 0,55.
+- **Contrôle : l'indice ne classe pas les communes comme le HCP.** La corrélation de Spearman avec la pauvreté multidimensionnelle de 2024 n'est que de −0,15 (p = 0,52, 22 communes). L'erreur moyenne de l'indice (environ 0,55) dépasse la plupart des écarts entre communes.
+- **Lecture :** à l'échelle de nos communes, cet indice n'est pas assez précis pour décrire leur richesse relative. On ne s'en sert ni dans le rapport ni dans le tableau de bord. Une photo d'après le choc n'aurait de toute façon rien dit de son effet.
+- **Fichiers :** `src/collect/meta_rwi.py` → `data/raw/meta/morocco_relative_wealth_index.csv` (fins de ligne converties en LF ; SHA-256 du fichier d'origine : `1e1f0c00f00c03f9e28cc84d4604f14c6dd605fdcd9c220029e0dcd21a4a1b63`) ; `src/viz/richesse_rwi.py` → `reports/tables/rwi_communes.csv`.
+
+## D56 (30/11/2026, Zakariae, tâche 21 de Mouad) : les archives d'annonces (Wayback Machine) ne sont pas exploitées
+
+- **L'idée :** retrouver, dans les pages d'Avito archivées par la Wayback Machine, un nombre d'annonces par ville avant 2019, pour avoir un historique que le scraping actuel ne donne pas (D36).
+- **Ce qui existe** (index CDX de la Wayback Machine, interrogé le 30/11/2026 ; aucune page d'annonces téléchargée) : la page `www.avito.ma/fr/fnideq/` a 15 captures valides de mars 2015 à juillet 2017, à peu près tous les deux mois. Après, l'adresse ne renvoie qu'une redirection (code 301) jusqu'en 2019. Il n'y a donc pas de série avant et après le choc à cette adresse.
+- **Pourquoi on ne va pas plus loin :** les pages archivées restent le contenu d'Avito. Ses conditions interdisent de reproduire ou de copier les éléments du site, base de données comprise, sans autorisation (D36). Archivées ou non, en extraire des comptes d'annonces revient à extraire sa base.
+- **Ce qui resterait possible :** demander l'accord d'Avito, ou ses statistiques agrégées par ville. C'est une démarche de l'équipe auprès de l'entreprise ; rien n'est envoyé sans l'accord de Zakariae.
+- **Conséquence :** aucun résultat ne dépend des annonces. Le rapport le dit avec D36.
+
+## D57 (30/11/2026, Zakariae, livrable) : le dataset final, un panel commune × mois et une table par commune
+
+- **Pourquoi :** le concours demande « un dataset propre avec son dictionnaire des variables ». Les séries propres existent déjà, mais dans une quinzaine de fichiers, une par mesure et par groupe de donneuses. Le dataset final les réunit en deux fichiers, sans rien recalculer.
+- **`data/processed/dataset_final_mensuel.csv` :** une ligne par commune et par mois, de 2014-01 à 2026-10 (9 808 lignes, 64 communes). Colonnes : lumière NOAA VIIRS (somme masquée et indice, D2, D7), Black Marble masqué (indice, D33), Bank Al-Maghrib (guichets, dépôts, crédits et leurs indices, D16, D27), activité fusionnée par le filtre de Kalman face aux villes du pays (D34), radar Sentinel-1 (VV, D35), bâti Dynamic World (part bâtie, D12), NO₂ Sentinel-5P (D42). Une case vide veut dire que la mesure n'existe pas pour cette commune ce mois-là (période non couverte, commune hors du groupe de la mesure, mois retiré par un filtre de qualité).
+- **`data/processed/dataset_final_communes.csv` :** une ligne par commune (64 communes) : son rôle (traitée, voisine, autre frontalière, comparaison), son appartenance aux groupes de donneuses de D4, D15, D16, D27 et D34, et les chiffres du HCP quand nous les avons (RGPH 2014 et 2024, pauvreté et vulnérabilité multidimensionnelles, D9, D23).
+- **Contrôle :** quand une commune figure dans plusieurs fichiers d'une même mesure (par exemple la lumière de Bouznika dans les fichiers de D4, D15 et D27), le script vérifie que les valeurs sont identiques avant d'en garder une. C'est le cas pour toutes les mesures.
+- **Ce qui n'y est pas :** les mesures annuelles ou trimestrielles (Esri, Ookla, pêche, Ceuta), les résultats des tests (dans `reports/tables/`) et les séries des zones d'activités. Chacune garde son propre fichier, décrit dans le dictionnaire.
+- **Fichiers :** `src/clean/dataset_final.py` → les deux fichiers ci-dessus.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -1,0 +1,15 @@
+source,periode,url,taille_octets,sha256,garde
+SEPE,2014,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2014_csv.csv,9947843,10d010573f77f27e8ab27799ccc4081732178c2132e6b53f7547658c3cbbf37c,False
+SEPE,2015,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2015_csv.csv,9917016,3259475231c40035b3de957ab675ef4d01220b70788c5693a8cded7602da83db,False
+SEPE,2016,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2016_csv.csv,9896055,5dfbe971100bac0fc61d8a18f09ff88b6f412f287b7a95fb84f3f67cb69d9a77,False
+SEPE,2017,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2017_csv.csv,9860517,89f1d1cc19a56a895e0f3b1eb0f4d9637d92069672f814ed028b6c49b86830c3,False
+SEPE,2018,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2018_csv.csv,9836037,aed8a53d4f27116b0e8026ef1a23a1238015f0d1c46003b54ebacea7727bc187,False
+SEPE,2019,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2019_csv.csv,9841618,3db5fba9a837fb21a940c44366cb9ff4b0cdfe4d145656a9ba115ca45bc561ab,False
+SEPE,2020,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2020_csv.csv,9044162,a0023ec5cb0525b089c14a3a50d8a3cd0aaba339174466ddac362e734d323b9b,False
+SEPE,2021,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2021_csv.csv,9878955,e63583e074f18ffad85b5bdd54b3a58acf32c4b839aee15ffa9152dd78b9eb8e,False
+SEPE,2022,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2022_csv.csv,10147956,970b32dd34a0b23a3498b6c3bdd4a8ca3d21600e712dd05672c0eb950401a425,False
+SEPE,2023,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2023_csv.csv,10129214,4fbb40e0936924aab33e7b891096d127215804db09b656913501683c2c8850d6,False
+SEPE,2024,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2024_csv.csv,10117465,54fbef7bfa328dafba97f737e7655bf019101196318925792116225b116d3b08,False
+SEPE,2025,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2025_csv.csv,10105446,d8554b01bd2b0b55ebc4db1f161478b4f49494073f7a04e9a608c24e920e17b8,False
+SEPE,2026,https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv,8374873,15d5c542927b212fb4feab712de60c3cf0c8a17279956a55c7e6a99fb7f5ce02,False
+Seguridad Social,2012-,https://w6.seg-social.es/PXWeb/sq/a3c32b16-4574-47bd-9b86-67cbe6278766,2170740,5dd91d4efd65c55e5d0d642e038d3c330ca76d1eb3b82632b82648242fa9065d,True

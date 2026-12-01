@@ -1,0 +1,65 @@
+gid_4,commune,role,donneuse_d4,donneuse_d15,donneuse_d16,donneuse_d27,donneuse_d34,menages_2014,population_2014,menages_2024,population_2024,var_population_pct,var_menages_pct,mpi_2014,mpi_2024,taux_pauvrete_2014,taux_pauvrete_2024,taux_vulnerabilite_2014,taux_vulnerabilite_2024
+MAR.14.5.1.2_1,Alliyene,traitee,False,False,False,False,False,1518,6583,2131,8111,23.2113,40.3821,0.0825,0.0364,20.4162,9.3846,33.1916,17.1661
+MAR.14.5.2.1_1,Fnideq,traitee,False,False,False,False,False,18491,77436,20061,77250,-0.2402,8.4906,0.024,0.0162,6.5705,4.5736,4.6148,3.0597
+MAR.14.5.3.1_1,M'diq,traitee,False,False,False,False,False,13435,56227,17498,67599,20.2252,30.2419,0.0239,0.0163,6.6186,4.6106,4.4789,1.6909
+MAR.14.5.4.1_1,Martil,traitee,False,False,False,False,False,16578,64355,26886,95896,49.011,62.1788,0.0157,0.0112,4.4588,3.2373,3.2139,1.4327
+,Tétouan,voisine,False,False,False,False,False,,,,,,,,,,,,
+MAR.14.5.6.1_1,Tétouan Al Azhar,voisine,False,False,False,False,False,92606,380787,113837,422757,11.0219,22.9262,0.0192,0.0117,5.3588,3.3491,3.7577,1.8202
+MAR.14.5.7.1_1,Tétouan Sidi Al Mandri,voisine,False,False,False,False,False,92606,380787,113837,422757,11.0219,22.9262,0.0192,0.0117,5.3588,3.3491,3.7577,1.8202
+MAR.10.4.5.1_1,Beni Ansar,autre_frontaliere,False,False,False,False,False,12897,56582,13404,50508,-10.7349,3.9311,0.0276,0.02,7.5383,5.7194,8.4635,4.3302
+MAR.10.4.6.1_1,Nador,autre_frontaliere,False,False,False,False,False,37565,161726,43049,158202,-2.179,14.5987,0.0225,0.0166,6.1307,4.7049,7.132,3.809
+MAR.11.4.6.1_1,Ain Attig,comparaison,False,True,False,False,False,5396,25078,21033,73985,195.019,289.789,0.0161,0.0063,4.3346,1.7455,7.2688,1.7094
+MAR.5.1.5.1_1,Ain Harrouda,comparaison,False,True,True,True,True,15143,62420,15533,60804,-2.5889,2.5754,0.0124,0.0085,3.4601,2.3779,5.3854,3.0971
+MAR.9.1.5.1_1,Ain Taoujdate,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.15.1.3.1_1,Al Hoceima,comparaison,True,True,True,False,False,13881,56716,14351,50225,-11.4447,3.3859,0.0166,0.0129,4.7213,3.5531,3.0977,1.5266
+MAR.14.4.3.1_1,Asilah,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.14.4.3.1_1,Assilah,comparaison,True,True,True,False,False,7947,31147,9745,36039,15.7062,22.6249,0.0198,0.0122,5.2234,3.3514,9.9407,4.8421
+MAR.2.1.3.1_1,Azemmour,comparaison,True,True,True,True,True,9865,40920,11546,42098,2.8788,17.04,0.0202,0.0127,5.4252,3.5471,5.8627,2.9583
+MAR.9.3.2.1_1,Azrou,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.1.2.3.1_1,Bejaad,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.1.3.5.1_1,Ben Ahmed,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.8.3.3.1_1,Ben Guerir,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.1.1.3.1_1,Ben Slimane,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.12.2.5.1_1,Biougra,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.15.1.4.1_1,Bni Bouayach,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.1.1.4.1_1,Bouznika,comparaison,True,True,True,True,True,8488,37238,15160,55722,49.6375,78.6051,0.0145,0.0085,3.9507,2.4584,4.9248,2.5603
+MAR.5.1.1.2_1,Dar Bouazza,comparaison,False,True,True,False,False,35998,151373,82747,302970,100.148,129.865,0.0148,0.0086,4.1512,2.4573,4.5739,1.8521
+MAR.12.3.3.1_1,Dcheira El Jihadia,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.1.3.7.1_1,El Borouj,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.9.1.6.1_1,El Hajeb,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.2.1.4.1_1,El Jadida,comparaison,True,True,True,False,False,49160,194934,67491,237464,21.8176,37.2884,0.0087,0.0069,2.3567,1.9393,4.0793,1.5194
+MAR.1.1.2.3_1,El Mansouria,comparaison,False,True,False,False,False,4842,19853,8360,29139,46.7738,72.6559,0.0182,0.0096,4.8909,2.7908,9.0415,2.3799
+MAR.6.3.2.1_1,El Ouatia,comparaison,False,True,False,False,False,2372,9295,3717,14258,53.3943,56.7032,0.0126,0.0076,3.4957,2.0816,3.8694,2.5364
+MAR.9.2.10.1_1,Errachidia,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.8.4.4.1_1,Essaouira,comparaison,True,True,True,True,True,20290,77966,24719,82962,6.4079,21.8285,0.0121,0.0087,3.3235,2.4919,4.0561,1.6976
+MAR.6.2.4.1_1,Guelmim,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.14.4.2.1_1,Gueznaia,comparaison,False,True,False,False,False,6100,23601,25039,88676,275.73,310.475,0.0212,0.0092,5.6954,2.5747,7.8253,2.1616
+MAR.11.4.3.1_1,Harhoura,comparaison,True,True,True,True,True,4398,15361,7021,20950,36.3843,59.6407,0.0058,0.0026,1.5429,0.7611,5.3056,0.6213
+MAR.9.3.3.1_1,Ifrane,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.15.1.5.1_1,Imzouren,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.13.2.9.1_1,Kasba Tadla,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.9.4.4.1_1,Khenifra,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.14.3.4.1_1,Larache,comparaison,True,True,True,False,False,30400,125008,35818,133731,6.978,17.8224,0.0215,0.0149,5.811,4.1287,6.3527,3.0717
+MAR.12.3.1.1_1,Lqliaa,comparaison,False,True,True,False,False,18127,83235,25615,107133,28.7115,41.3085,0.0258,0.0129,7.1531,3.6544,6.6808,1.6657
+MAR.5.1.18.1_1,Mediouna,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.4.1.4.1_1,Mehdia,comparaison,True,True,False,False,False,6653,28636,16071,58558,104.491,141.56,0.0117,0.0087,3.2407,2.5122,4.5153,1.4839
+MAR.9.4.6.1_1,Midelt,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.12.6.2.4_1,Mirleft,comparaison,True,False,False,False,False,2004,8162,2767,9828,20.4117,38.0739,0.034,0.0104,9.3141,2.9605,8.2408,7.7308
+MAR.4.1.10.4_1,Moulay Bousselham,comparaison,True,False,False,False,False,5026,26608,7358,32643,22.6811,46.3987,0.0691,0.0435,18.3026,11.5434,14.4373,15.182
+MAR.5.1.22.1_1,Nouaceur,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.2.1.10.3_1,Oualidia,comparaison,True,False,False,False,False,3715,18616,5048,21742,16.792,35.8816,0.0686,0.0489,17.4796,13.1206,12.4678,10.1343
+MAR.14.5.5.1_1,Oued Laou,comparaison,True,False,False,False,False,2441,9665,3153,11690,20.9519,29.1684,0.0551,0.0189,13.4478,5.1392,6.4307,7.6073
+MAR.12.5.6.1_1,Oulad Teima,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.3.3.7.1_1,Sefrou,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.2.1.6.1_1,Sidi Bennour,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.11.3.6.2_1,Sidi Bouknadel,comparaison,False,True,True,False,False,4955,25255,10439,43598,72.6312,110.676,0.0255,0.0152,6.8395,4.0954,8.6188,5.6137
+MAR.12.6.5.1_1,Sidi Ifni,comparaison,True,True,True,False,False,5463,21618,6387,22696,4.9866,16.9138,0.0144,0.011,4.0949,3.091,2.4041,1.9516
+MAR.4.2.8.1_1,Sidi Kacem,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.1.3.2.9_1,Sidi Rahal Chatai,comparaison,False,True,True,False,False,4919,20628,9604,34431,66.9139,95.2429,0.024,0.0131,6.2924,3.6154,13.1472,8.8318
+MAR.11.4.4.1_1,Skhirate,comparaison,True,True,True,True,True,13623,59775,32031,122705,105.278,135.124,0.0181,0.0119,4.8493,3.4069,9.2003,1.82
+MAR.6.3.3.1_1,Tan Tan,comparaison,False,False,False,True,False,,,,,,,,,,,,
+MAR.15.1.6.1_1,Targuist,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.11.1.4.1_1,Tiflet,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.5.1.30.1_1,Tit Mellil,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.2.2.11.1_1,Youssoufia,comparaison,False,False,False,True,True,,,,,,,,,,,,
+MAR.12.7.2.1_1,Zagora,comparaison,False,False,False,True,True,,,,,,,,,,,,

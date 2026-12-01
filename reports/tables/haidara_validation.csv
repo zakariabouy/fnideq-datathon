@@ -1,0 +1,11 @@
+mesure,valeur
+distance_village_m,963.381
+nouveau_bati_1km_ha,25.15
+nouveau_bati_contour_50m_ha,13.726
+nouveau_bati_contour_ha,10.666
+surface_ha,13.184
+part_dans_contour_50m,0.546
+"1. surface entre 11,25 et 18,75 ha",True
+2. à moins de 2 km du village de Haïdra,True
+3. au moins 70 % du nouveau bâti (1 km) dans le contour + 50 m,False
+"village de Haïdra (OSM), lon / lat",-5.3768338 / 35.809682

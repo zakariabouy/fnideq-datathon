@@ -48,6 +48,7 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
   Ce sont nos deux indicateurs d'effet (D7, D8, D15, D16).
 - **Les satellites de bâti (Dynamic World, Esri, Sentinel-1) passent aussi les critères.** Mais ils mesurent un stock : la fin de la contrebande ne détruit pas de bâtiments. Ils servent surtout pour H3 (construction autour des zones d'activités) et comme contrôle.
 - **Les données « en temps réel » à la mode commencent trop tard.** Mobilité Google et Meta, Ookla, réseaux sociaux : elles naissent en 2019-2020, après le choc ou presque. Ce n'est pas un défaut de notre projet, c'est une limite de ces données pour mesurer un choc de 2019. Ce constat est un résultat à présenter au jury.
+- **Côté Sebta, le choc se voit dans les flux de marchandises, pas dans l'emploi :** le port (D31) et les exportations espagnoles vers Ceuta (D54) chutent dès la fin de 2019 ; les hôtels (D48) et l'emploi (D53) de Ceuta ne décrochent pas.
 - **Les statistiques marocaines fondent souvent M'diq-Fnideq dans Tétouan ou dans la région** : OMPIC, CNSS, comptes régionaux, finances locales. Bank Al-Maghrib est l'exception, et c'est pour cela qu'elle est précieuse.
 
 ---
@@ -58,13 +59,13 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
 |---|---|---|---|---|---|
 | **VIIRS mensuel NOAA** (`NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG`) | Lumière nocturne | 2014-01 → 2026-09 | Pixel ≈ 460 m, somme par commune | A | ✅ Indicateur principal (D1, D2, D7). Limite : passage possible aux LED, que le capteur voit mal. |
 | **Black Marble mensuel NASA** (VNP46A3) | Lumière nocturne, traitement NASA indépendant | 2014-01 → 2026-07 | ≈ 460 m | A (robustesse) | ✅ D14. **Même capteur que NOAA : ne lève pas le doute sur les LED.** |
-| **Black Marble quotidien** (`NASA/VIIRS/002/VNP46A2`) | Lumière nuit par nuit | 2012 → | ≈ 500 m | B | 🔜 Dater la rupture au jour près : le 9 octobre 2019, ou dès fin août ? |
-| **Dynamic World** (`GOOGLE/DYNAMICWORLD/V1`) | Probabilité « bâti », à chaque passage de Sentinel-2 | 2015-07 → 2026-10 | 10 m | A, C (H3) | ✅ Collecté (D12). 🔜 **Analyse jamais faite** : tendance du bâti avant et après, et autour de la zone d'activités. |
-| **Esri / Impact Observatory LULC v3** (`projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS`) | Classe « bâti », annuelle | 2017 → 2025 | 10 m | C (robustesse du bâti) | 🔜 Même capteur que Dynamic World, autre classifieur. Deux années seulement avant le choc : plutôt une DiD annuelle qu'un contrôle synthétique. |
-| **Sentinel-1 GRD** (`COPERNICUS/S1_GRD`) | Rétrodiffusion radar des surfaces bâties | 2014-10 → | 10 m, tous les 6 jours | A, C | 🔜 **La source la plus indépendante de l'éclairage et des nuages.** Garder une seule direction d'orbite ; le relief du Rif crée des distorsions. |
-| **Sentinel-2 L1C** (`COPERNICUS/S2_HARMONIZED`) | Indices maison : bâti (NDBI), sol nu (BSI), chantiers | 2015-06 → | 10 m | C (H3) | 🔜 Pour suivre les chantiers des zones d'activités. Prendre L1C : la version L2A ne commence qu'en 2017. |
-| **Camions détectés sur Sentinel-2** (Fisser et al., 2022, code S2TD) | Camions en mouvement sur les routes | 2015 → | Axe routier | A, B | 🔜 Piste originale : un **flux**, donc un vrai discriminant face aux LED. Valide en relatif seulement (r = 0,82 en Allemagne, F1 de 0,36 au Kenya). |
-| **TROPOMI NO₂** (`COPERNICUS/S5P/OFFL/L3_NO2`) | Pollution liée au trafic et à l'industrie | 2018-06 → | Pixel natif de plusieurs km | C | 🔜 Comparaison descriptive 2018-2019 contre 2022-2025, à l'échelle de la préfecture. Ne passe pas le critère 1 : 15 mois avant le choc, et la taille du pixel change le 6 août 2019. |
+| **Black Marble quotidien** (`NASA/VIIRS/002/VNP46A2`) | Lumière nuit par nuit | 2012 → | ≈ 500 m | B | ✅ D24 : la lumière de Fnideq décroche le 26 octobre 2019 (intervalle à 90 % : 25 septembre - 12 décembre), pas fin août. |
+| **Dynamic World** (`GOOGLE/DYNAMICWORLD/V1`) | Probabilité « bâti », à chaque passage de Sentinel-2 | 2015-07 → 2026-10 | 10 m | A, C (H3) | ✅ D12, D21 : pas de rupture du bâti de Fnideq en 2019 (−11 %, 2ᵉ sur 20, p = 0,10) ; zones construites, rien autour. Le mode annuel de Dynamic World dépasse la mémoire d'Earth Engine pour un masque national (D43). |
+| **Esri / Impact Observatory LULC v3** (`projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS`) | Classe « bâti », annuelle | 2017 → 2025 | 10 m | C (robustesse du bâti) | ✅ D44 : −10 %, 2ᵉ sur 21 (p = 0,095), comme Dynamic World. Sert aussi à valider le contour de Haidara (D50) et au masque de bâti (D43). |
+| **Sentinel-1 GRD** (`COPERNICUS/S1_GRD`) | Rétrodiffusion radar des surfaces bâties | 2014-10 → | 10 m, tous les 6 jours | A, C | ✅ D35 : pas de décrochage du bâti de Fnideq (−4 %, 8ᵉ sur 20) ; ZAEF construite en 2021-2022, Haidara de 2022 à 2024. |
+| **Sentinel-2 L2A** (`COPERNICUS/S2_SR_HARMONIZED`) | Indices maison : bâti (NDBI), sol nu (BSI), chantiers | 2017-04 → | 10-20 m | C (H3) | ✅ D45 : la ZAEF perd son cycle saisonnier en 2021 (terrain recouvert), Haidara en 2025 ; rien autour. |
+| **Camions détectés sur Sentinel-2** (Fisser et al., 2022, code S2TD) | Camions en mouvement sur les routes | 2015 → | Axe routier | A, B | ✅ D51 : forêt réentraînée sur les données des auteurs (84,6 % de pixels de validation bien classés) ; Fnideq −14 % de camions depuis la réouverture, 7ᵉ sur 19 (p = 0,37) : pas de baisse détectable. Valide en relatif seulement (r = 0,82 en Allemagne, F1 de 0,36 au Kenya). |
+| **TROPOMI NO₂** (`COPERNICUS/S5P/OFFL/L3_NO2`) | Pollution liée au trafic et à l'industrie | 2018-06 → | Pixel natif de plusieurs km | C | ✅ D42, par commune : pas de différence à Fnideq (−1 % depuis la réouverture, 11ᵉ sur 21). Une seule année avant le choc ; pixel de 5,5 × 3,5 km. |
 | OMI NO₂ | Pollution | 2004 → | 0,25° (≈ 25 km) | — | ❌ Une seule cellule pour Fnideq, M'diq, Martil, Tétouan et Sebta (critère 3). |
 | GHSL Built-S | Surface bâtie | Pas de 5 ans | 100 m | C | ❌ Pas annuel ; 2020 et 2025 sont modélisés. Contexte seulement. |
 | WSF Evolution ; GAIA | Extension du bâti | jusqu'en 2015 ; jusqu'en 2018 | 30 m | — | ❌ S'arrêtent avant le choc (critère 1). Pré-tendance seulement. |
@@ -75,7 +76,7 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
 | Planet NICFI | Images à 5 m | 2015 → | — | — | ❌ Programme réservé aux tropiques. |
 | Images très haute résolution (Maxar, Pléiades) | Véhicules, parkings, chantiers | — | < 1 m | B | ❌ Payantes. |
 | WorldPop ; LandScan | Population modélisée | 2015 → ; 2000 → 2023 | 100 m ; 1 km | C | ❌ Construits en partie à partir du bâti et des recensements : les utiliser comme résultat serait circulaire. Dénominateur seulement. |
-| Meta Relative Wealth Index | Richesse relative | Une date (vers 2021) | 2,4 km | C | 🔜 Une seule date : carte de la pauvreté à l'intérieur de Fnideq, à croiser avec la pauvreté du HCP. |
+| Meta Relative Wealth Index | Richesse relative | Une date (vers 2021) | 2,4 km | C | ✅ D55 : trop imprécis à l'échelle de nos communes (Spearman −0,15 avec la pauvreté du HCP, erreur d'environ 0,55). |
 
 ---
 
@@ -84,22 +85,22 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
 | Source | Mesure | Période | Niveau | Rôle | Statut et raison |
 |---|---|---|---|---|---|
 | **Bank Al-Maghrib, guichets, dépôts et crédits par localité** | Dépôts et crédits bancaires, en DH | 2014-01 → 2026-06, sans 2015 | Localité ; Fnideq, M'diq, Martil séparées | A | ✅ **Deuxième indicateur, sans lumière** (D16). Limites : dépôts comptés à l'agence, dépôts des MRE, crédits comptés au lieu de décaissement. |
-| Bank Al-Maghrib, comptes de dépôt par localité | Nombre de comptes, dont MRE et non-résidents | 2005 → 2024, annuel | Localité | C | 🔜 Mesurer la part des MRE, pour corriger le biais des dépôts. |
+| **Bank Al-Maghrib, comptes de dépôt par localité** | Nombre et montant des comptes, résidents, MRE et autres non-résidents | 2005 → 2024, annuel | Localité | A, C | ✅ D47 : dépôts des résidents de Fnideq −23 %, 1ʳᵉ sur 16 (p = 0,0625) ; la part des MRE y reste stable : la baisse ne vient pas d'eux. |
 | **HCP, RGPH 2014 et 2024** | Population, ménages | 2 dates | Commune | C | ✅ Validation des lumières (D9, D10), H4. |
-| **HCP, pauvreté multidimensionnelle 2014 et 2024** | Pauvreté, vulnérabilité | 2 dates | Commune | C | ✅ Collectée (D9). 🔜 H4 à faire : écart de Fnideq aux donneuses. |
-| HCP, RGPH 2024, emploi et chômage par commune | Activité, chômage | 2014, 2024 | Commune | C | ❓ Demandé au HCP, pas reçu. La base régionale (bds-tanger.hcp.ma) est injoignable. |
-| HCP, IPC par ville (Tétouan) | Prix à la consommation, par produit | Base 2017 publiée depuis 2020 ; base 2006 depuis 2007 | Ville (Tétouan) | A (test de prix), C | 🔜 Idée : les biens de contrebande sont-ils devenus plus chers à Tétouan qu'ailleurs ? Les notes par ville d'avant 2020 ne sont pas en ligne. Le groupe témoin serait celui des 17 autres villes de l'IPC, pas nos donneuses. |
+| **HCP, pauvreté multidimensionnelle 2014 et 2024** | Pauvreté, vulnérabilité | 2 dates | Commune | C | ✅ D9, D23 : la pauvreté de Fnideq baisse presque comme ailleurs (8ᵉ sur 21) ; H4 non confirmée par cet indicateur. |
+| HCP, RGPH 2024, emploi et chômage par commune | Activité, chômage | 2014, 2024 | Commune | C | ❓ Demandé au HCP (fiche du 25/11, puis e-mail du 30/11 à forumdata@hcp.ma), pas reçu. La base régionale (bds-tanger.hcp.ma) est injoignable. |
+| HCP, IPC par ville (Tétouan) | Prix à la consommation, par produit | Base 2017 publiée depuis 2020 ; base 2006 depuis 2007 | Ville (Tétouan) | A (test de prix), C | ❓ Idée : les biens de contrebande sont-ils devenus plus chers à Tétouan qu'ailleurs ? Les notes par ville d'avant 2020 ne sont pas en ligne : demandées au HCP par e-mail le 30/11. Le groupe témoin serait celui des 17 autres villes de l'IPC. |
 | HCP, annuaires statistiques régionaux | Eau, électricité, transports… | Éditions 2014 → 2020 | Province ; eau et électricité pour toute la zone d'Amendis Tétouan seulement | C | ❌ Rien après 2019, et Fnideq n'est pas séparée de Tétouan (lu le 28/11/2026). |
-| HCP, comptes régionaux | PIB, consommation | Annuel | Région | — | ❌ Critère 3. |
+| **HCP, comptes régionaux** | PIB par région, en volume | Annuel, 2015 → 2024 | Région | C (calibrage) | ✅ D40 : ne mesurent pas le choc (critère 3), mais donnent notre élasticité du PIB à la lumière (0,32, comme la Banque mondiale). |
 | HCP, monographie de M'diq-Fnideq | Portrait de la préfecture | 2018 seulement | Préfecture | C | ❌ Une édition, avant le choc. Contexte. |
-| ONP, pêche commercialisée par port | Tonnage, valeur | 2001 → 2025, annuel | Port ; M'diq et Fnideq séparés | C (placebo sectoriel) | 🔜 Piège : toute la côte méditerranéenne recule (−46 % de 2018 à 2024). Comparer M'diq aux ports méditerranéens, pas atlantiques. Fnideq débarque moins de 100 t par an : trop bruité. |
+| ONP, pêche commercialisée par port | Tonnage, valeur | 2001 → 2025, annuel | Port ; M'diq et Fnideq séparés | C (placebo sectoriel) | ✅ D49 : le placebo passe ; M'diq −31 % en valeur face à 49 ports, 8ᵉ sur 50 (p = 0,16). |
 | Observatoire du tourisme, tableau de bord | Arrivées, nuitées | ❓ | ❓ (délégation ?) | A ou C (H2) | ❓ Inscription gratuite à faire par l'équipe. Le jeu de data.gov.ma s'arrête en 2020 et n'a pas Tétouan. |
 | Indice des prix immobiliers (BAM et ANCFCC) | Prix immobiliers | Trimestriel | 10 villes | — | ❌ Ni Tétouan, ni M'diq, ni Martil. |
 | OMPIC, créations d'entreprises | Nouvelles entreprises | Mensuel | Registre du commerce | — | ❌ M'diq et Fnideq sont rattachées au registre de Tétouan (critère 3). |
 | CNSS, affiliés | Entreprises, salariés déclarés | 2018, 2023 | Agence (Tétouan) | — | ❌ Agence de Tétouan ; rupture de série avec l'extension de l'assurance maladie (critères 1 et 3). |
 | ANAPEC, DGI, TGR (finances locales), ciment | Emploi, impôts, recettes communales, construction | — | National ou régional | — | ❌ Rien d'ouvert par commune. |
 | ADII (douane), Office des changes | Saisies, commerce par bureau | Ponctuel | — | B (contexte) | ❌ Pas de série publique. Les chiffres de presse (recettes, zone d'activités) servent de contexte pour H3. |
-| Électricité et eau par commune (Amendis, ONEE) | Consommation | — | — | A (test LED) | ❌ Pas publiques par commune. L'électricité par catégorie, éclairage public à part, trancherait la question des LED : à demander au distributeur via la préfecture. |
+| Électricité et eau par commune (Amendis, ONEE) | Consommation | — | — | A (test LED) | ❓ Pas publiques par commune. Distributeur : la SRM Tanger-Tétouan-Al Hoceima depuis le 1er septembre 2025 (après Amendis). Demandé au HCP par e-mail le 30/11 pour orienter la demande. |
 | Permis de construire, immatriculations, comptages routiers, carburants | Construction, véhicules, trafic | — | — | — | ❌ Aucune série ouverte trouvée par commune. |
 
 ---
@@ -110,16 +111,16 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
-| **Puertos del Estado, statistique mensuelle** | Trafic du port de Ceuta : marchandise générale, camions roulants (Ro-Ro), passagers, voitures | 2006 → 2026, mensuel | B | 🔜 La marchandise de la contrebande arrivait par camion depuis Algésiras : on attend une cassure en octobre 2019. Pas encore observée. |
-| **INE, enquête hôtelière de Ceuta** (tableau 2074) | Voyageurs, nuitées | 1999 → 2026, mensuel | B, C | 🔜 Marqueur de la fermeture de 2020-2022. |
-| SEPE et Seguridad Social, Ceuta | Chômage, affiliés, dont étrangers et transfrontaliers | 2005 → 2026, mensuel | B, C | 🔜 ❓ Format à vérifier. Plus de 2 500 transfrontaliers en mars 2020, 141 en règle en mai 2022 (presse). |
-| Eurostat Comext, partenaire Ceuta (XC) | Commerce de l'UE vers Ceuta | Mensuel | B | ❓ Valeurs mensuelles à vérifier. |
+| **Puertos del Estado, statistique mensuelle** | Trafic du port de Ceuta : marchandise générale, camions roulants (Ro-Ro), passagers, voitures | 2006 → 2026, mensuel | B | ✅ D31 : le Ro-Ro de Ceuta chute dès octobre 2019 (−24 % à −33 % sur un an de novembre à février), sans reprise après 2022. |
+| **INE, enquête hôtelière de Ceuta** (tableau 2074) | Voyageurs, nuitées | 1999 → 2026, mensuel | B, C | ✅ D48 : pas de décrochage net des hôtels de Ceuta après la fin des porteurs (−7 %, 4ᵉ sur 51). |
+| SEPE et Seguridad Social, Ceuta | Chômage, affiliés, dont étrangers et transfrontaliers | 2005 → 2026, mensuel | B, C | ✅ D53 : pas de décrochage net de l'emploi de Ceuta après la fin des porteurs (chômage +2,5 %, 7ᵉ sur 51 ; affiliés −0,9 %, 9ᵉ). Les porteurs n'y figuraient pas. |
+| Eurostat Comext, partenaire Ceuta (XC) | Commerce de l'UE vers Ceuta | Mensuel | B | ✅ D54 : exportations de l'Espagne vers Ceuta −33 % de novembre 2019 à février 2020 face à 69 pays, 5ᵉ sur 70 (p = 0,071). |
 | DataComex, province de Ceuta | Commerce déclaré | Mensuel | B | ❓ La contrebande n'était pas déclarée : intérêt limité. |
 | IPSI de Ceuta (taxe à l'importation) | Proxy fiscal des marchandises entrées | Annuel (budgets) | B | ❌ Pas de série ouverte ; chiffres de presse seulement (−21,8 % en janvier-août 2018). |
 | Passages au Tarajal (personnes, porteuses, véhicules) | Le flux lui-même | — | B | ❌ Aucune série ouverte. Seulement des estimations de presse et d'ONG, très dispersées. |
 | Chronologie officielle | Dates : 9/10/2019, 13 ou 14/03/2020, 17/05/2022 | — | B | ✅ Sourcée (D5, D15) : Arnet Rodríguez (2024), BOE, La Moncloa. |
 | Opération Marhaba | Passagers des MRE, chaque été | Annuel | C | ❌ Totaux nationaux, sans détail pour Bab Sebta. |
-| Données équivalentes pour Melilla | Port, hôtels, emploi | Mensuel | A (réplication) | 🔜 Melilla a connu un choc comparable plus tôt (douane de Beni Ansar fermée en août 2018, à vérifier). Avec les lumières et Bank Al-Maghrib, Nador et Beni Ansar offrent une **réplication**. |
+| Données équivalentes pour Melilla | Port, hôtels, emploi | Mensuel | A (réplication) | ✅ D26 : la méthode ne détecte pas de décrochage comparable à Nador et à Beni Ansar ; la validité externe n'est pas démontrée. |
 
 ---
 
@@ -127,13 +128,13 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
-| **Annonces en ligne** (Avito : locaux commerciaux à louer ; Rekrute, Emploi.ma : offres d'emploi) | Vacance commerciale, offres d'emploi | Aujourd'hui seulement | D | 🔜 **Promis dans la candidature.** Une photo actuelle, Fnideq comparée aux donneuses, rapportée à la population. Vérifier d'abord les conditions d'utilisation et le `robots.txt` des sites ; ne garder que des comptes agrégés, aucune donnée personnelle. |
-| Archives des annonces (Wayback Machine) | Nombre d'annonces par ville dans le passé | Captures irrégulières | A ou B | 🔜 ❓ Test : les pages d'Avito archivées affichent-elles un nombre d'annonces par ville avant 2019 ? Lacunaire au mieux. |
+| **Annonces en ligne** (Avito : locaux commerciaux à louer ; Rekrute, Emploi.ma : offres d'emploi) | Vacance commerciale, offres d'emploi | Aujourd'hui seulement | D | ❌ D36 : promis dans la candidature, non fait. Les conditions d'Avito et de Mubawab interdisent l'extraction, Rekrute l'interdit dans son `robots.txt`, Emploi.ma bloque les robots. |
+| Archives des annonces (Wayback Machine) | Nombre d'annonces par ville dans le passé | Captures irrégulières | A ou B | ❌ D56 : 15 captures valides de la page d'Avito pour Fnideq, de mars 2015 à juillet 2017, puis des redirections ; les pages archivées restent celles d'Avito, dont les conditions interdisent l'extraction (D36). |
 | Facebook, Instagram, X, TikTok | Publications, commerces actifs | — | — | ❌ API fermées ou payantes, rien par commune. |
 | Google Trends | Intérêt de recherche | 2004 → | — | ❌ Niveau régional au mieux (critère 3). Peut illustrer l'attention portée à « Bab Sebta ». |
-| Consultations Wikipédia (API Wikimedia) | Attention portée aux pages « Fnideq », « M'diq » | 2015 → , quotidien | D | ❓ Mesure l'attention, pas l'activité. Illustration seulement. |
+| Consultations Wikipédia (API Wikimedia) | Attention portée aux pages « Fnideq », « M'diq » | 2015 → , quotidien | D | ✅ D46 : la fin de la contrebande n'attire pas l'attention ; Fnideq est regardée lors des crises (mai 2021, été 2026). |
 | GDELT 2.0 | Articles de presse géolocalisés, tonalité | 2015-02 → | C | ❌ pour l'effet : mesure l'attention médiatique. Peut dater les événements dans le récit. |
-| ACLED | Manifestations et émeutes géolocalisées | ❓ | C (H4) | 🔜 Compte gratuit à créer par l'équipe. Les manifestations de Fnideq après 2019 entrent dans l'angle social (H4). |
+| ACLED | Manifestations et émeutes géolocalisées | ❓ | C (H4) | ❓ Compte gratuit à créer par Zakariae. Les manifestations de Fnideq après 2019 entrent dans l'angle social (H4). |
 
 ---
 
@@ -141,7 +142,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
-| Ookla Open Data | Débits internet, nombre d'appareils | 2019T1 → , trimestriel | D | ❌ pour l'effet : trois trimestres seulement avant le choc. 🔜 Description après 2022, pour le tableau de bord (licence non commerciale). |
+| Ookla Open Data | Débits internet, nombre d'appareils | 2019T1 → , trimestriel | D | ✅ D37 : pas de baisse de présence à Fnideq depuis la réouverture (+1 %, 11ᵉ sur 18). Trois trimestres seulement avant le choc. |
 | Google Community Mobility Reports | Fréquentation des commerces, du travail… | 02/2020 → 10/2022 | — | ❌ Après le choc, et au niveau régional. |
 | Meta Movement Range ; Apple Mobility | Déplacements | 2020 → 2022 | — | ❌ Années Covid seulement. |
 | Données des opérateurs télécoms | Présence, appels | — | A | ❌ Confidentielles (accord de l'ANRT nécessaire). |
@@ -155,7 +156,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
 | **OpenStreetMap** | Contours, commerces, routes | — | C | ✅ Contour de la zone d'activités (D13). |
-| Historique d'OpenStreetMap (API ohsome) | Nombre de commerces cartographiés, date par date | 2007 → | D | ❌ pour l'effet : mesure surtout l'effort des cartographes bénévoles, pas l'activité. 🔜 Carte des commerces actuels pour le tableau de bord. |
+| Historique d'OpenStreetMap (API ohsome) | Nombre de commerces cartographiés, date par date | 2007 → | D | 🔜 D52 décidé : historique par commune, descriptif. Les calculs de l'API ohsome répondaient « 503 » les 29 et 30/11. Mesure surtout l'effort des cartographes bénévoles. |
 | Mapillary (photos de rue) | Devantures, commerces fermés | Irrégulier | D | ❓ Couverture de Fnideq à vérifier. |
 
 ---

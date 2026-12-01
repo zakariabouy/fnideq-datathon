@@ -20,6 +20,12 @@ data/processed/anneaux_zones.geojson
 
 # Bank Al-Maghrib : PDF mensuels (adresse et empreinte dans data/raw/bam/bam_fichiers.csv)
 data/raw/bam/pdf/
+# Bank Al-Maghrib : comptes de dépôt de fin d'année (adresse et empreinte dans data/raw/bam/bam_comptes_fichiers.csv)
+data/raw/bam/comptes/
+# ONP : rapports statistiques (adresse et empreinte dans data/raw/onp/onp_fichiers.csv)
+data/raw/onp/*.pdf
+# Seguridad Social : fichier brut publié en CRLF (adresse et empreinte dans data/raw/espagne/espagne_fichiers.csv)
+data/raw/espagne/ss_afiliados_brut.csv
 
 # Puertos del Estado : classeurs mensuels (adresse et empreinte dans data/raw/puertos/puertos_fichiers.csv)
 data/raw/puertos/xlsx/
@@ -46,5 +52,11 @@ data/raw/blackmarble/rasters/
 data/raw/blackmarble/_mois_gee/
 data/processed/communes_bam_elargi.geojson
 data/raw/sentinel1/_cache/
+data/raw/camions/_cache/
+data/raw/osm/_cache/
+# Données d'entraînement de Fisser et al. (2022) : licence non précisée, régénérées par src.collect.camions_entrainement (empreintes dans camions_fichiers.csv)
+data/raw/camions/hyper_parameter_tuning.csv
+data/raw/camions/spectra_ml_*.csv
+data/raw/camions/*.docx
 data/raw/ookla/_tuiles/
 data/raw/ookla/_parquet/

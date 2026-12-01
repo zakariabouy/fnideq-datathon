@@ -1,0 +1,41 @@
+periode_apres,commune,type,log_apres_avant,ecart_log,ecart_pct,rang_unilateral,rang_bilateral,n_unites,p_unilateral,p_bilateral
+reference : juin 2022 - octobre 2026,Fnideq,traitee,0.0073,-0.1545,-14.319,7.0,10.0,19.0,0.3684,0.5263
+reference : juin 2022 - octobre 2026,M'diq,traitee,0.0241,-0.1378,-12.8726,7.0,10.0,19.0,0.3684,0.5263
+reference : juin 2022 - octobre 2026,Martil,traitee,-0.0599,-0.2218,-19.89,6.0,8.0,19.0,0.3158,0.4211
+reference : juin 2022 - octobre 2026,Ain Attig,placebo,0.2315,0.0737,7.6506,,,,,
+reference : juin 2022 - octobre 2026,Ain Harrouda,placebo,0.1786,0.0177,1.783,,,,,
+reference : juin 2022 - octobre 2026,Al Hoceima,placebo,0.7201,0.5911,80.6006,,,,,
+reference : juin 2022 - octobre 2026,Assilah,placebo,0.3686,0.2189,24.4703,,,,,
+reference : juin 2022 - octobre 2026,Bouznika,placebo,0.2409,0.0837,8.7272,,,,,
+reference : juin 2022 - octobre 2026,Dar Bouazza,placebo,-0.6881,-0.9,-59.3416,,,,,
+reference : juin 2022 - octobre 2026,El Jadida,placebo,-0.1014,-0.2787,-24.3253,,,,,
+reference : juin 2022 - octobre 2026,El Mansouria,placebo,0.2186,0.0601,6.1914,,,,,
+reference : juin 2022 - octobre 2026,El Ouatia,placebo,1.6911,1.6192,404.9113,,,,,
+reference : juin 2022 - octobre 2026,Essaouira,placebo,0.0388,-0.1303,-12.2163,,,,,
+reference : juin 2022 - octobre 2026,Gueznaia,placebo,0.2904,0.1361,14.5743,,,,,
+reference : juin 2022 - octobre 2026,Harhoura,placebo,0.227,0.069,7.1424,,,,,
+reference : juin 2022 - octobre 2026,Larache,placebo,-0.277,-0.4647,-37.1667,,,,,
+reference : juin 2022 - octobre 2026,Lqliaa,placebo,0.0632,-0.1045,-9.9202,,,,,
+reference : juin 2022 - octobre 2026,Sidi Bouknadel,placebo,-0.0369,-0.2104,-18.9761,,,,,
+reference : juin 2022 - octobre 2026,Sidi Ifni,placebo,-0.3849,-0.579,-43.9525,,,,,
+reference : juin 2022 - octobre 2026,Sidi Rahal Chatai,placebo,-0.0802,-0.2563,-22.6089,,,,,
+reference : juin 2022 - octobre 2026,Skhirate,placebo,0.2133,0.0544,5.5939,,,,,
+variante : novembre 2019 - fevrier 2020,Fnideq,traitee,0.384,0.2869,33.23,14.0,6.0,17.0,0.8235,0.3529
+variante : novembre 2019 - fevrier 2020,M'diq,traitee,0.1784,0.0813,8.4737,13.0,13.0,17.0,0.7647,0.7647
+variante : novembre 2019 - fevrier 2020,Martil,traitee,0.0973,0.0002,0.0243,11.0,17.0,17.0,0.6471,1.0
+variante : novembre 2019 - fevrier 2020,Ain Attig,placebo,-0.0176,-0.1223,-11.5125,,,,,
+variante : novembre 2019 - fevrier 2020,Ain Harrouda,placebo,-0.0834,-0.1925,-17.513,,,,,
+variante : novembre 2019 - fevrier 2020,Al Hoceima,placebo,0.872,0.8265,128.5386,,,,,
+variante : novembre 2019 - fevrier 2020,Assilah,placebo,0.0989,0.0019,0.1881,,,,,
+variante : novembre 2019 - fevrier 2020,Bouznika,placebo,0.0354,-0.0658,-6.3717,,,,,
+variante : novembre 2019 - fevrier 2020,Dar Bouazza,placebo,0.6635,0.6042,82.974,,,,,
+variante : novembre 2019 - fevrier 2020,El Jadida,placebo,0.2678,0.182,19.9674,,,,,
+variante : novembre 2019 - fevrier 2020,El Mansouria,placebo,-0.0508,-0.1578,-14.5952,,,,,
+variante : novembre 2019 - fevrier 2020,Essaouira,placebo,-0.6983,-0.8484,-57.189,,,,,
+variante : novembre 2019 - fevrier 2020,Gueznaia,placebo,-0.0006,-0.1042,-9.8957,,,,,
+variante : novembre 2019 - fevrier 2020,Harhoura,placebo,-0.0339,-0.1397,-13.037,,,,,
+variante : novembre 2019 - fevrier 2020,Larache,placebo,0.0333,-0.068,-6.5743,,,,,
+variante : novembre 2019 - fevrier 2020,Lqliaa,placebo,0.1359,0.0414,4.224,,,,,
+variante : novembre 2019 - fevrier 2020,Sidi Bouknadel,placebo,-0.1892,-0.3054,-26.316,,,,,
+variante : novembre 2019 - fevrier 2020,Sidi Rahal Chatai,placebo,0.5274,0.4589,58.2411,,,,,
+variante : novembre 2019 - fevrier 2020,Skhirate,placebo,-0.0068,-0.1109,-10.4939,,,,,
