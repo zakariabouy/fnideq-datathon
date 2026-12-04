@@ -21,10 +21,11 @@ Depuis fin 2019, la lumière nocturne de Fnideq est 42 % sous la trajectoire qu'
 | Livrable | Où |
 |---|---|
 | Rapport (9 pages) | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
+| Slides (15 diapositives) | [reports/slides_fnideq.pdf](reports/slides_fnideq.pdf), générées par `python -m src.viz.slides --pdf` (étape 44) ; récit 3D du pitch dans `presentation/` (D61) |
 | Dataset final et dictionnaire | `data/processed/dataset_final_mensuel.csv` (une ligne par commune et par mois), `data/processed/dataset_final_communes.csv` (une ligne par commune), décrits dans [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
 | Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app) ; en local : `streamlit run app/tableau_de_bord.py` (voir « Tableau de bord » plus bas) |
-| Code et étapes | `src/`, et les étapes 1 à 43 ci-dessous, chacune avec ses commandes et ses sorties |
-| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D64, chaque règle de test publiée avant le calcul |
+| Code et étapes | `src/`, et les étapes 1 à 44 ci-dessous, chacune avec ses commandes et ses sorties |
+| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : D1 à D67, chaque règle de test publiée avant le calcul |
 | Figures | `reports/figures/`, produites par les scripts de `src/` |
 
 **Nouveau sur le projet ?** Commence par [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) : le problème, la méthode, les données, les outils et les limites, expliqués simplement.
@@ -501,6 +502,15 @@ python -m src.viz.osm_historique
 ```
 
 Sorties : `reports/tables/osm_historique.csv` et la figure 25.
+
+**44. Les slides** (voir `docs/DECISIONS.md`, D67). Elles relisent les tables des étapes précédentes et `presentation/donnees/recit/recit.json` ; aucun chiffre n'est écrit à la main. Le PDF demande Playwright (`pip install playwright`, puis `playwright install chromium`), ou l'option `--navigateur` vers Edge ou Chrome :
+
+```powershell
+python -m src.viz.slides --pdf
+python -m src.viz.slides --pdf --navigateur "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+```
+
+Sorties : `reports/slides/slides_fnideq.html` et `reports/slides_fnideq.pdf`. Sans Playwright, `python -m src.viz.slides` écrit le HTML seul : l'ouvrir dans Edge ou Chrome, Imprimer, « Enregistrer au format PDF », marges « Aucune », graphismes d'arrière-plan cochés.
 
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 
