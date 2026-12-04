@@ -25,6 +25,7 @@ HCP_DIR = DATA_RAW / "hcp"                             # fichiers Excel du HCP (
 CORRESPONDANCE_HCP_CSV = CONFIG_DIR / "correspondance_hcp.csv"
 HCP_CSV = DATA_PROCESSED / "hcp_communes.csv"          # src.collect.hcp
 HCP_REPONSE_DIR = DATA_RAW / "hcp" / "reponse_2026-12-01"  # fichiers envoyés par le HCP le 01/12/2026 (D62, D63)
+RGPH2024_ROYAUME_XLSX = DATA_RAW / "hcp" / "rgph2024_indicateurs_royaume.xlsx"  # src.collect.rgph2024_national (D64)
 
 # Donneuses élargies (docs/DECISIONS.md, D15) : jeu séparé, les fichiers de base ne changent pas.
 CORRESPONDANCE_LITTORAL_CSV = CONFIG_DIR / "correspondance_hcp_littoral.csv"

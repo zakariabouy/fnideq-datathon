@@ -1,0 +1,47 @@
+mesure,commune,objets_2019,objets_2026,croissance_pct,statut,rang_croissance,n_classees
+batiments,Ain Attig,37.0,3979.0,10654.1,donneuse_d15,1,18
+batiments,Martil,25.0,2120.0,8380.0,traitee,2,18
+batiments,El Ouatia,31.0,2191.0,6967.7,donneuse_d15,3,18
+batiments,El Jadida,177.0,10816.0,6010.7,donneuse_d15,4,18
+batiments,Skhirate,16.0,778.0,4762.5,donneuse_d15,5,18
+batiments,Harhoura,192.0,2883.0,1401.6,donneuse_d15,6,18
+batiments,Sidi Ifni,44.0,380.0,763.6,donneuse_d15,7,18
+batiments,Fnideq,435.0,2680.0,516.1,traitee,8,18
+batiments,M'diq,498.0,2653.0,432.7,traitee,9,18
+batiments,Lqliaa,119.0,603.0,406.7,donneuse_d15,10,18
+batiments,Larache,126.0,493.0,291.3,donneuse_d15,11,18
+batiments,Dar Bouazza,305.0,1146.0,275.7,donneuse_d15,12,18
+batiments,Ain Harrouda,206.0,477.0,131.6,donneuse_d15,13,18
+batiments,Gueznaia,923.0,1998.0,116.5,donneuse_d15,14,18
+batiments,Essaouira,325.0,648.0,99.4,donneuse_d15,15,18
+batiments,Sidi Bouknadel,56.0,105.0,87.5,donneuse_d15,16,18
+batiments,Al Hoceima,1096.0,1626.0,48.4,donneuse_d15,17,18
+batiments,Bouznika,253.0,300.0,18.6,donneuse_d15,18,18
+batiments,Assilah,8.0,574.0,,donneuse_d15,,18
+batiments,Azemmour,0.0,0.0,,donneuse_d15,,18
+batiments,El Mansouria,1.0,32.0,,donneuse_d15,,18
+batiments,Mehdia,1.0,3.0,,donneuse_d15,,18
+batiments,Sidi Rahal Chatai,7.0,42.0,,donneuse_d15,,18
+commerces_services,Lqliaa,16.0,114.0,612.5,donneuse_d15,1,19
+commerces_services,Martil,42.0,289.0,588.1,traitee,2,19
+commerces_services,Ain Attig,10.0,52.0,420.0,donneuse_d15,3,19
+commerces_services,El Jadida,216.0,1017.0,370.8,donneuse_d15,4,19
+commerces_services,Skhirate,30.0,131.0,336.7,donneuse_d15,5,19
+commerces_services,Assilah,70.0,238.0,240.0,donneuse_d15,6,19
+commerces_services,Harhoura,85.0,243.0,185.9,donneuse_d15,7,19
+commerces_services,Bouznika,31.0,79.0,154.8,donneuse_d15,8,19
+commerces_services,Fnideq,48.0,102.0,112.5,traitee,9,19
+commerces_services,Ain Harrouda,34.0,66.0,94.1,donneuse_d15,10,19
+commerces_services,M'diq,47.0,90.0,91.5,traitee,11,19
+commerces_services,Gueznaia,117.0,220.0,88.0,donneuse_d15,12,19
+commerces_services,Larache,106.0,193.0,82.1,donneuse_d15,13,19
+commerces_services,El Ouatia,25.0,43.0,72.0,donneuse_d15,14,19
+commerces_services,Dar Bouazza,165.0,264.0,60.0,donneuse_d15,15,19
+commerces_services,Essaouira,496.0,791.0,59.5,donneuse_d15,16,19
+commerces_services,Al Hoceima,51.0,79.0,54.9,donneuse_d15,17,19
+commerces_services,Sidi Ifni,61.0,89.0,45.9,donneuse_d15,18,19
+commerces_services,El Mansouria,11.0,15.0,36.4,donneuse_d15,19,19
+commerces_services,Azemmour,6.0,7.0,,donneuse_d15,,19
+commerces_services,Mehdia,0.0,0.0,,donneuse_d15,,19
+commerces_services,Sidi Bouknadel,8.0,74.0,,donneuse_d15,,19
+commerces_services,Sidi Rahal Chatai,3.0,32.0,,donneuse_d15,,19

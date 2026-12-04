@@ -2122,6 +2122,12 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Contours :** une requête par commune sur son rectangle, puis le contour GADM exact appliqué en local au centre de chaque objet (un premier essai avec des contours simplifiés dans la requête dépassait le délai d'Overpass ; aucun compte n'en est sorti).
   - **Mesures inchangées** (bâtiments ; commerces et services), mêmes 23 communes. La présentation prend le 1er janvier 2019 comme base 100.
 
+- **Résultats** (extraction terminée le 01/12/2026 : 644 comptes, 23 communes, 2 mesures, 14 dates ; serveur `maps.mail.ru` en premier, `overpass-api.de` en secours, mêmes requêtes).
+  - **Bâtiments, janvier 2019 → juillet 2026 :** Fnideq de 435 à 2 680 (+516 %, 8ᵉ sur 18 communes à 10 objets ou plus en 2019) ; M'diq +433 % (9ᵉ) ; Martil de 25 à 2 120 (2ᵉ). Médiane des donneuses : +291 %. Les sauts viennent d'imports en bloc (El Jadida de 177 à 10 816 ; Fnideq et M'diq en 2023).
+  - **Commerces et services :** Fnideq de 48 à 102 (+113 %, 9ᵉ sur 19) ; M'diq +92 % (11ᵉ) ; Martil de 42 à 289 (+588 %, 2ᵉ, surtout au premier semestre 2026). Médiane des donneuses : +91 %.
+  - **Lecture :** la carte de Fnideq s'enrichit au rythme des autres villes ; rien dans l'historique d'OpenStreetMap ne montre de décrochage, ni n'en exclut un : les comptes suivent l'effort des contributeurs. OSM reste une source de contexte (D36), pas une mesure d'activité.
+  - **Fichiers :** `src/collect/osm_historique.py` → `data/raw/osm/osm_historique_communes.csv` ; `src/viz/osm_historique.py` → `reports/tables/osm_historique.csv` et `reports/figures/25_osm_historique.png`.
+
 ## D53 (30/11/2026, Zakariae, tâche 19 de Mouad, partie SEPE et Seguridad Social) : le marché du travail de Ceuta après la fin des porteurs, règle fixée avant le calcul
 
 - **Pourquoi :** D31 montre le choc côté Sebta par le port, D48 ne le voit pas dans les hôtels. Le chômage inscrit et les affiliés à la Sécurité sociale disent si l'emploi de Ceuta a décroché, lui aussi, dès la fin des porteurs.
@@ -2357,6 +2363,73 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Lecture fixée d'avance :** M3 de Fnideq est exactement à la médiane des donneuses : **pas de rebond des créations d'établissements depuis 2020**, ni de retard. Fnideq garde un tissu de petits établissements, d'abord commerciaux (la plus forte part des 23 communes), qui emploient peu (78 emplois permanents pour 1 000 habitants, contre 129 pour la donneuse médiane).
   - M'diq : M1 31,2 (13ᵉ), M3 40,1 % (13ᵉ) ; Martil : M3 55,4 % (4ᵉ).
   - **Fichier :** `src/viz/cee_communes.py` → `reports/tables/cee_communes.csv`.
+
+## D64 (01/12/2026, Zakariae, H4) : le chômage de 2024 de Fnideq face aux 20 villes côtières, règle fixée avant de voir les données
+
+- **Pourquoi :** D62 compare Fnideq aux seules municipalités de sa région (12 communes, p minimum 0,083, exploratoire). Le HCP publie le RGPH 2024 de tout le pays par commune, mais pas celui de 2014 hors de la région TTA. On peut donc comparer Fnideq aux 20 villes côtières de D15 sur le **niveau** de 2024, pas sur l'évolution.
+- **Données :** « Indicateurs démographiques et socioéconomiques du Royaume du Maroc selon les résultats du RGPH 2024 » (HCP, fichier Excel national, [page du HCP](https://www.hcp.ma/Indicateurs-demographiques-et-socioeconomiques-du-Royaume-du-Maroc-selon-les-resultats-du-RGPH-2024_a4022.html), `https://www.hcp.ma/file/242671/`, 7,6 Mo), téléchargé le 01/12/2026 avec l'accord de Zakariae. Aucune valeur des villes de comparaison n'a été vue avant cette règle (le fichier n'était pas téléchargé).
+- **Unités :** Fnideq, M'diq et Martil face aux 20 villes de D15. Feuille de l'ensemble (milieu urbain et rural), ensemble des deux sexes, ligne « Commune de … » de chaque municipalité.
+- **Mesures, 15 ans et plus :**
+  - **principale :** taux de chômage (%) ;
+  - **secondaire :** taux d'emploi = actifs occupés ÷ population de 15 ans et plus (%).
+- **Statistique :** rang de chaque traitée parmi elle et les 20 donneuses, dans le sens du choc (chômage le plus haut, emploi le plus bas) ; p = rang ÷ 21. M'diq et Martil sont classées chacune face aux 20 donneuses seulement.
+- **Lecture fixée d'avance :**
+  - **Fnideq 1ʳᵉ sur 21 pour le chômage (p = 0,048) :** en 2024, son chômage est le plus élevé des villes côtières comparables. Avec D62, cela concorde avec un choc sur l'emploi ;
+  - **sinon :** le chômage de Fnideq en 2024 n'est pas exceptionnel parmi les villes côtières.
+  - **Limite, dite d'avance :** un niveau de 2024 peut tenir à des différences anciennes, antérieures au choc. Seule l'évolution (D62, région TTA) parle du choc ; D64 dit si le niveau atteint est hors norme.
+- **Fichiers prévus :** `src/collect/rgph2024_national.py` → `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` ; `src/causal/chomage_2024.py` → `reports/tables/chomage_2024_communes.csv`.
+
+- **Résultats** (calcul du 01/12/2026), 23 communes toutes trouvées par leur code géographique 2024.
+  - **Chômage : Fnideq 34,5 %, 1ʳᵉ sur 21 (p = 0,048).** La donneuse la plus touchée, Azemmour, est à 25,8 % ; la médiane des donneuses à 17,6 %. M'diq (25,6 %) et Martil (25,4 %) sont 2ᵉˢ sur 21 (p = 0,095).
+  - **Taux d'emploi : Fnideq 29,5 % des 15 ans et plus, le plus bas des 21 (p = 0,048)** ; médiane des donneuses 37,3 %. M'diq 2ᵉ (32,3 %), Martil 5ᵉ (35,1 %).
+  - **Lecture fixée d'avance :** en 2024, le chômage de Fnideq est le plus élevé des villes côtières comparables, et de loin. Avec D62 (+16 points depuis 2014, 1ʳᵉ sur 12 dans la région), le choc sur l'emploi est établi. Un niveau seul ne date pas le choc : c'est D62 qui montre que l'écart s'est creusé depuis 2014.
+  - **Fichiers :** `src/collect/rgph2024_national.py` → `data/raw/hcp/rgph2024_indicateurs_royaume.xlsx` ; `src/causal/chomage_2024.py` → `reports/tables/chomage_2024_communes.csv`.
+
+## D65 (01/12/2026, Zakariae, tâche 24 de Mouad, H4) : manifestations et émeutes (ACLED) dans la préfecture de M'diq-Fnideq, règle fixée avant de voir les données
+
+- **Pourquoi :** H4 cherche l'impact social du choc. Le chômage (D62, D64) le montre dans le marché du travail ; ACLED dit si la contestation sociale a augmenté de façon inhabituelle dans la préfecture après la fin des porteurs.
+- **Données :** ACLED (Armed Conflict Location & Event Data), export du Maroc, tous types d'événements, du 1er janvier 2016 au dernier jour disponible, téléchargé par Zakariae avec son compte gratuit. Aucune donnée d'ACLED n'a été vue avant cette règle. **Les conditions d'ACLED interdisent de redistribuer la base brute :** le fichier reste dans `data/raw/acled/` (ignoré par Git) ; seuls les comptes agrégés sont publiés, avec la citation demandée par ACLED.
+- **Événements comptés :** types « Protests » et « Riots ».
+- **Unités :** les préfectures et provinces du Maroc (niveau `admin2` d'ACLED). Traitée : M'diq-Fnideq. Toutes les autres unités du pays servent de comparaison, sans sélection.
+- **Périodes :** avant = janvier 2016 – septembre 2019 ; frontière fermée = octobre 2019 – mai 2022 (phases 2 et 3) ; après = juin 2022 – dernier mois (phase 4).
+- **Statistique :** pour chaque unité et chaque période après le choc, g = ln(événements par mois + 0,5) − ln(événements par mois avant + 0,5). Rang de M'diq-Fnideq dans le sens d'une hausse ; p = rang ÷ (nombre d'unités + 1). Principale : phases 2 et 3 ; secondaire : phase 4.
+- **Lecture fixée d'avance :**
+  - **M'diq-Fnideq avec p ≤ 0,05 :** la contestation y augmente plus qu'ailleurs après la fin des porteurs ; l'impact social du choc se voit aussi dans la rue ;
+  - **sinon :** pas de hausse inhabituelle détectable ; on le dira.
+- **Limites, dites d'avance :** ACLED code d'après la presse (une manifestation non couverte n'existe pas) ; le Covid réduit les rassemblements en 2020-2021 partout ; peu d'événements par préfecture, d'où le + 0,5. La liste des événements de Fnideq, avec leur date et leur source de presse, sera donnée en description.
+- **Fichiers prévus :** `src/causal/acled.py` → `reports/tables/acled_prefectures.csv`.
+
+- **Amendement du 01/12/2026, avant tout téléchargement : non fait.** Avec le compte gratuit de Zakariae, l'outil d'export d'ACLED ne donne que des **données agrégées par semaine et par région** (`admin1`) ; les événements un par un, et donc les préfectures (`admin2`), demandent une licence payante (« Request access to event-level data »), et les options avancées du mode agrégé ne proposent pas de filtre par préfecture. À l'échelle de la région, le test ne mesure plus Fnideq : la région TTA mêle Tanger, Tétouan et Al Hoceima (et le Hirak du Rif de 2016-2017 gonfle sa période « avant ») ; avec 12 régions, p ne descend pas sous 1 ÷ 13 = 0,077. Aucune donnée n'est téléchargée ; aucun chiffre n'a été vu.
+
+## D66 (01/12/2026, Zakariae, tâche 23 de Mouad, H2) : nuitées touristiques de la destination de Tétouan-M'diq, règle fixée avant de voir les données
+
+- **Pourquoi :** H2 dit que M'diq et Martil, plus touristiques, sont moins touchées que Fnideq. Les nuitées des hôtels classés disent si le tourisme de la côte de Tétouan a tenu après la fin de la contrebande.
+- **Données :** Observatoire du tourisme (tableau de bord, compte gratuit de Zakariae) : nuitées et arrivées mensuelles dans les établissements d'hébergement touristique classés (EHTC), par destination. Aucune donnée de l'Observatoire n'a été vue avant cette règle. **Le site réserve ses données à un usage d'analyse interne :** le fichier brut reste dans `data/raw/tourisme/` (ignoré par Git) ; seuls les écarts agrégés sont publiés, avec la source.
+- **Unités :** traitée = la destination la plus fine qui contient la préfecture de M'diq-Fnideq (M'diq si elle est publiée seule, sinon Tétouan). Comparaison : toutes les autres destinations publiées, sans sélection.
+- **Mesure :** nuitées mensuelles. Pour chaque destination, écart = moyenne de ln(nuitées du mois) − ln(moyenne des nuitées du même mois de 2016 à 2018), sur la phase 4 (juin 2022 au dernier mois). Les mois de 2020 à mai 2022 (Covid, frontière fermée) sont exclus.
+- **Statistique :** rang de la destination traitée dans le sens d'une baisse ; p = rang ÷ (nombre de destinations + 1).
+- **Lecture fixée d'avance :**
+  - **p ≤ 0,05 :** le tourisme de la côte de Tétouan décroche lui aussi ; H2 (M'diq et Martil protégées par le tourisme) est affaiblie ;
+  - **sinon :** le tourisme y tient comme ailleurs ; cela concorde avec H2. Si les données commencent après 2018, on prendra comme base les mois disponibles avant octobre 2019, et on le dira.
+- **Limites, dites d'avance :** seuls les hôtels classés sont couverts (pas les locations de vacances, nombreuses à M'diq et Martil) ; la destination mêle probablement Tétouan et la côte.
+- **Fichiers prévus :** `src/causal/tourisme.py` → `reports/tables/tourisme_destinations.csv`.
+
+- **Amendement du 01/12/2026, après ouverture du tableau de bord, sans relever de chiffre : non fait.** Le tableau de bord de l'Observatoire (Power BI, onglet « Fréquentation EHTC ») ne filtre les nuitées que **par région** et par mois, pas par destination ni par préfecture ; seules les années 2019 et 2023 à 2026 y figurent, sans 2016-2018. La destination de Tétouan-M'diq n'est pas isolable et la base de la règle n'existe pas : le test ne peut pas être fait. Seuls les totaux nationaux affichés par défaut ont été vus ; aucune valeur régionale n'a été lue. Le site interdit en outre tout usage autre qu'interne.
+
+## D67 (04/12/2026, Zakariae avec Claude Code, livrable) : une seule échelle pour l'ampleur, et des slides générées depuis les tables
+
+- **Pourquoi :** le résumé du rapport annonce « 13 % à 18 % » d'écart d'activité, alors que sa section 5 et le README annoncent « 16 % à 35 % ». Vérifié dans les tables le 04/12/2026 : **ce n'est ni une faute de frappe ni une erreur de calcul**, et rien n'est à relancer. Les deux fourchettes mesurent deux périodes différentes, et le résumé ne dit pas laquelle :
+  - **13 % à 18 %** = équivalent PIB de l'écart de lumière **depuis fin 2019** (−42,2 %), avec l'élasticité de Roberts (2021), 0,262 à 0,36 : −13,4 % à −17,9 % (`reports/tables/equivalent_pib.csv`, D29) ;
+  - **16 % à 35 %** = activité **depuis la réouverture de mai 2022** : du bas de l'équivalent PIB de la phase 4 (−16,3 %, même table) au haut de l'indice de Kalman face aux villes côtières (−34,8 %, `sc_phases_kalman.csv`, D19).
+  - La fourchette « −13 % à −20 % » de D29 couvre en plus les variantes de robustesse (jusqu'à −20,1 % sans la bande de 2 km, D22) ; elle reste juste.
+- **Règle d'écriture, pour le rapport, les slides, le pitch, le tableau de bord et le récit 3D :** l'ampleur se dit toujours avec sa période, sur cette échelle :
+  - **lumière :** −42 % depuis fin 2019 ; −49 % depuis la réouverture ;
+  - **activité :** −13 % à −18 % depuis fin 2019 (équivalent PIB) ; −16 % à −35 % depuis la réouverture (équivalent PIB et Kalman).
+  - **Résumé du rapport corrigé dans le PDF lui-même** (sa source n'est pas dans le dépôt) : la ligne devient « En activité, l'écart vaut 13 % à 18 % de moins que sa trajectoire depuis fin 2019, méthode Banque mondiale. » La ligne suivante donne déjà la période d'après la réouverture (Kalman, −22 % à −35 %). Le texte a été remplacé avec PyMuPDF, dans la police déjà incluse dans le PDF, sans toucher au reste de la page. Si le rapport est régénéré depuis sa source, il faudra y reporter cette phrase.
+- **Slides :** `python -m src.viz.slides --pdf` écrit `reports/slides/slides_fnideq.html` puis `reports/slides_fnideq.pdf` (15 diapositives, 16:9). Comme le récit 3D (D61), aucun chiffre n'est écrit à la main : chacun est relu dans `reports/tables/` ou dans `recit.json`. Les dates de la chronologie reprennent celles du rapport (D5, D39).
+  - **Écart d'arrondi signalé :** le rapport arrondit l'arrêt en juin 2026 à −42 % ; la table donne −41,47 %, donc −41 % dans les slides.
+  - **Robustesse :** les slides ajoutent la variante sans Aïn Harrouda (−41 % depuis fin 2019, 2ᵉ au test bilatéral et 1ʳᵉ au test unilatéral sur 20, exploratoire, D15), parce que le jury demandera pourquoi la jumelle pèse 60 % sur une banlieue de Casablanca.
+  - **Pourquoi un PDF en plus du récit 3D :** le récit demande un serveur local et une carte graphique (D61). Le PDF est le support déposé ; il s'ouvre partout et sert de secours le jour de la finale.
 
 ## Points ouverts
 

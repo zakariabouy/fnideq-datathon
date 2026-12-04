@@ -88,14 +88,14 @@ Une source qui échoue à un critère peut quand même servir à autre chose. On
 | **Bank Al-Maghrib, comptes de dépôt par localité** | Nombre et montant des comptes, résidents, MRE et autres non-résidents | 2005 → 2024, annuel | Localité | A, C | ✅ D47 : dépôts des résidents de Fnideq −23 %, 1ʳᵉ sur 16 (p = 0,0625) ; la part des MRE y reste stable : la baisse ne vient pas d'eux. |
 | **HCP, RGPH 2014 et 2024** | Population, ménages | 2 dates | Commune | C | ✅ Validation des lumières (D9, D10), H4. |
 | **HCP, pauvreté multidimensionnelle 2014 et 2024** | Pauvreté, vulnérabilité | 2 dates | Commune | C | ✅ D9, D23 : la pauvreté de Fnideq baisse presque comme ailleurs (8ᵉ sur 21) ; H4 non confirmée par cet indicateur. |
-| **HCP, RGPH 2014 et 2024, emploi et chômage par commune** | Activité, chômage | 2014, 2024 | Commune (région TTA) | C (H4) | ✅ Reçu du HCP le 01/12/2026. D62 : chômage de Fnideq +16 points (18,2 % → 34,5 %), emploi −33 % face aux municipalités de la région, 1ʳᵉ sur 12 pour les deux (p = 0,083, exploratoire). |
+| **HCP, RGPH 2014 et 2024, emploi et chômage par commune** | Activité, chômage | 2014, 2024 | Commune (région TTA) | C (H4) | ✅ Reçu du HCP le 01/12/2026. D62 : chômage de Fnideq +16 points (18,2 % → 34,5 %), emploi −33 % face aux municipalités de la région, 1ʳᵉ sur 12 pour les deux (p = 0,083, exploratoire). D64 : le RGPH 2024 national est en ligne (hcp.ma/file/242671) ; chômage de Fnideq 34,5 %, 1ʳᵉ sur 21 villes côtières (p = 0,048). Le RGPH 2014 par commune hors région TTA n'est pas publié sous forme exploitable. |
 | **HCP, cartographie des établissements économiques 2023/2024 (CEE)** | Établissements, emplois permanents, secteur, date de création | 2023 | Commune (tout le pays) | C (H3) | ✅ Reçu du HCP le 01/12/2026. D63 : à Fnideq, beaucoup de petits établissements, d'abord commerciaux (1ʳᵉ sur 23), peu d'emplois (16ᵉ) ; créations depuis 2020 à la médiane. |
 | HCP, IPC par ville (Tétouan) | Prix à la consommation, par produit | Base 2017 publiée depuis 2020 ; base 2006 depuis 2007 | Ville (Tétouan) | A (test de prix), C | 🔜 Reçu du HCP le 01/12/2026 : Tétouan seule, par produit, de janvier 2017 à décembre 2019. Deux mois seulement après le choc et aucune autre ville : le test de prix prévu n'est pas faisable tel quel. |
 | HCP, annuaires statistiques régionaux | Eau, électricité, transports… | Éditions 2014 → 2020 | Province ; eau et électricité pour toute la zone d'Amendis Tétouan seulement | C | ❌ Rien après 2019, et Fnideq n'est pas séparée de Tétouan (lu le 28/11/2026). |
 | **HCP, comptes régionaux** | PIB par région, en volume | Annuel, 2015 → 2024 | Région | C (calibrage) | ✅ D40 : ne mesurent pas le choc (critère 3), mais donnent notre élasticité du PIB à la lumière (0,32, comme la Banque mondiale). |
 | HCP, monographie de M'diq-Fnideq | Portrait de la préfecture | 2018 seulement | Préfecture | C | ❌ Une édition, avant le choc. Contexte. |
 | ONP, pêche commercialisée par port | Tonnage, valeur | 2001 → 2025, annuel | Port ; M'diq et Fnideq séparés | C (placebo sectoriel) | ✅ D49 : le placebo passe ; M'diq −31 % en valeur face à 49 ports, 8ᵉ sur 50 (p = 0,16). |
-| Observatoire du tourisme, tableau de bord | Arrivées, nuitées | ❓ | ❓ (délégation ?) | A ou C (H2) | ❓ Inscription gratuite à faire par l'équipe. Le jeu de data.gov.ma s'arrête en 2020 et n'a pas Tétouan. |
+| Observatoire du tourisme, tableau de bord | Arrivées, nuitées | ❓ | ❓ (délégation ?) | A ou C (H2) | ❌ D66 non fait : compte créé le 01/12, mais le tableau de bord ne donne les nuitées que par région (2019, 2023-2026), pas par destination. Le jeu de data.gov.ma s'arrête en 2020 et n'a pas Tétouan. |
 | Indice des prix immobiliers (BAM et ANCFCC) | Prix immobiliers | Trimestriel | 10 villes | — | ❌ Ni Tétouan, ni M'diq, ni Martil. |
 | OMPIC, créations d'entreprises | Nouvelles entreprises | Mensuel | Registre du commerce | — | ❌ M'diq et Fnideq sont rattachées au registre de Tétouan (critère 3). |
 | CNSS, affiliés | Entreprises, salariés déclarés | 2018, 2023 | Agence (Tétouan) | — | ❌ Agence de Tétouan ; rupture de série avec l'extension de l'assurance maladie (critères 1 et 3). |
@@ -135,7 +135,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 | Google Trends | Intérêt de recherche | 2004 → | — | ❌ Niveau régional au mieux (critère 3). Peut illustrer l'attention portée à « Bab Sebta ». |
 | Consultations Wikipédia (API Wikimedia) | Attention portée aux pages « Fnideq », « M'diq » | 2015 → , quotidien | D | ✅ D46 : la fin de la contrebande n'attire pas l'attention ; Fnideq est regardée lors des crises (mai 2021, été 2026). |
 | GDELT 2.0 | Articles de presse géolocalisés, tonalité | 2015-02 → | C | ❌ pour l'effet : mesure l'attention médiatique. Peut dater les événements dans le récit. |
-| ACLED | Manifestations et émeutes géolocalisées | ❓ | C (H4) | ❓ Compte gratuit à créer par Zakariae. Les manifestations de Fnideq après 2019 entrent dans l'angle social (H4). |
+| ACLED | Manifestations et émeutes géolocalisées | ❓ | C (H4) | ❌ D65 non fait : avec le compte gratuit (créé le 01/12), seules les données agrégées par région et par semaine sont téléchargeables ; les préfectures demandent une licence payante. |
 
 ---
 
@@ -157,7 +157,7 @@ Ces séries ne servent pas de témoin, puisqu'elles ne portent que sur le territ
 | Source | Mesure | Période | Rôle | Statut et raison |
 |---|---|---|---|---|
 | **OpenStreetMap** | Contours, commerces, routes | — | C | ✅ Contour de la zone d'activités (D13). |
-| Historique d'OpenStreetMap (API ohsome) | Nombre de commerces cartographiés, date par date | 2007 → | D | 🔜 D52 décidé : historique par commune, descriptif. Les calculs de l'API ohsome répondaient « 503 » les 29 et 30/11. Mesure surtout l'effort des cartographes bénévoles. |
+| Historique d'OpenStreetMap (API ohsome) | Nombre de commerces cartographiés, date par date | 2007 → | D | ✅ D52 fait par l'historique d'Overpass (ohsome indisponible les 29 et 30/11) : la carte de Fnideq s'enrichit comme celle des donneuses (bâtiments +516 %, 8ᵉ sur 18 ; commerces +113 %, 9ᵉ sur 19). Mesure surtout l'effort des cartographes bénévoles. |
 | Mapillary (photos de rue) | Devantures, commerces fermés | Irrégulier | D | ❓ Couverture de Fnideq à vérifier. |
 
 ---
