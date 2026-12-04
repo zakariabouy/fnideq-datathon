@@ -2416,6 +2416,21 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 
 - **Amendement du 01/12/2026, après ouverture du tableau de bord, sans relever de chiffre : non fait.** Le tableau de bord de l'Observatoire (Power BI, onglet « Fréquentation EHTC ») ne filtre les nuitées que **par région** et par mois, pas par destination ni par préfecture ; seules les années 2019 et 2023 à 2026 y figurent, sans 2016-2018. La destination de Tétouan-M'diq n'est pas isolable et la base de la règle n'existe pas : le test ne peut pas être fait. Seuls les totaux nationaux affichés par défaut ont été vus ; aucune valeur régionale n'a été lue. Le site interdit en outre tout usage autre qu'interne.
 
+## D67 (04/12/2026, Zakariae avec Claude Code, livrable) : une seule échelle pour l'ampleur, et des slides générées depuis les tables
+
+- **Pourquoi :** le résumé du rapport annonce « 13 % à 18 % » d'écart d'activité, alors que sa section 5 et le README annoncent « 16 % à 35 % ». Vérifié dans les tables le 04/12/2026 : **ce n'est ni une faute de frappe ni une erreur de calcul**, et rien n'est à relancer. Les deux fourchettes mesurent deux périodes différentes, et le résumé ne dit pas laquelle :
+  - **13 % à 18 %** = équivalent PIB de l'écart de lumière **depuis fin 2019** (−42,2 %), avec l'élasticité de Roberts (2021), 0,262 à 0,36 : −13,4 % à −17,9 % (`reports/tables/equivalent_pib.csv`, D29) ;
+  - **16 % à 35 %** = activité **depuis la réouverture de mai 2022** : du bas de l'équivalent PIB de la phase 4 (−16,3 %, même table) au haut de l'indice de Kalman face aux villes côtières (−34,8 %, `sc_phases_kalman.csv`, D19).
+  - La fourchette « −13 % à −20 % » de D29 couvre en plus les variantes de robustesse (jusqu'à −20,1 % sans la bande de 2 km, D22) ; elle reste juste.
+- **Règle d'écriture, pour le rapport, les slides, le pitch, le tableau de bord et le récit 3D :** l'ampleur se dit toujours avec sa période, sur cette échelle :
+  - **lumière :** −42 % depuis fin 2019 ; −49 % depuis la réouverture ;
+  - **activité :** −13 % à −18 % depuis fin 2019 (équivalent PIB) ; −16 % à −35 % depuis la réouverture (équivalent PIB et Kalman).
+  - **Phrase du résumé du rapport à corriger** (la source du PDF n'est pas dans le dépôt) : « En activité, l'écart vaut 13 % à 18 % de moins que la trajectoire attendue depuis fin 2019 (élasticité de la Banque mondiale), et 16 % à 35 % depuis la réouverture. »
+- **Slides :** `python -m src.viz.slides --pdf` écrit `reports/slides/slides_fnideq.html` puis `reports/slides_fnideq.pdf` (15 diapositives, 16:9). Comme le récit 3D (D61), aucun chiffre n'est écrit à la main : chacun est relu dans `reports/tables/` ou dans `recit.json`. Les dates de la chronologie reprennent celles du rapport (D5, D39).
+  - **Écart d'arrondi signalé :** le rapport arrondit l'arrêt en juin 2026 à −42 % ; la table donne −41,47 %, donc −41 % dans les slides.
+  - **Robustesse :** les slides ajoutent la variante sans Aïn Harrouda (−41 % depuis fin 2019, 2ᵉ au test bilatéral et 1ʳᵉ au test unilatéral sur 20, exploratoire, D15), parce que le jury demandera pourquoi la jumelle pèse 60 % sur une banlieue de Casablanca.
+  - **Pourquoi un PDF en plus du récit 3D :** le récit demande un serveur local et une carte graphique (D61). Le PDF est le support déposé ; il s'ouvre partout et sert de secours le jour de la finale.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
