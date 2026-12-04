@@ -28,7 +28,9 @@ from shapely.geometry import Point
 
 from src.config import COMMUNES_ELARGI_GEOJSON, COMMUNES_GEOJSON, OSM_HISTORIQUE_CSV
 
-OVERPASS = "https://overpass-api.de/api/interpreter"
+# Serveurs Overpass avec historique (« attic »). overpass-api.de était saturé (502) le 01/12/2026 ;
+# maps.mail.ru y redonne les mêmes comptes (Fnideq au 01/01/2019 : 435 bâtiments, 48 commerces et services).
+SERVEURS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter"]
 TRAITEES = ["Fnideq", "M'diq", "Martil"]
 DATES = [f"{a}-01-01" for a in range(2014, 2027)] + ["2026-07-01"]
 MESURES = {"batiments": 'way["building"]{b};relation["building"]{b};',
@@ -42,13 +44,13 @@ def compter(session: requests.Session, date: str, mesure: str, geom) -> int:
     q = f'[out:json][timeout:600][date:"{date}T00:00:00Z"];(' + MESURES[mesure].format(b=b) + ");out ids center qt;"
     for essai in range(1, 11):
         try:
-            r = session.post(OVERPASS, data={"data": q}, timeout=700)
+            r = session.post(SERVEURS[(essai - 1) % len(SERVEURS)], data={"data": q}, timeout=700)
             if r.status_code == 200:
                 break
             print(f"  HTTP {r.status_code}, reprise {essai}")
         except requests.RequestException as erreur:
             print(f"  {erreur}, reprise {essai}")
-        time.sleep(min(30 * essai, 300))
+        time.sleep(min(15 * essai, 300))
     else:
         raise SystemExit("Overpass indisponible : relancer plus tard (ce qui est fait est gardé).")
     pts = [Point(el["lon"], el["lat"]) if "lon" in el else Point(el["center"]["lon"], el["center"]["lat"])
