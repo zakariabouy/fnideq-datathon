@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq, de part et d'autre du rideau</title>
+<!--
+  Variante de la scène « jumelle fantôme » (D68, D69) : le rideau.
+  Une seule ville, coupée en deux par un rideau de lumière. À gauche, la lumière mesurée. À droite, celle de la jumelle.
+  On déplace le rideau à la souris (glisser) ou on le laisse balayer la ville.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/recit/recit.json. Socle commun : commun/maquette.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<style>
+  /* les deux étiquettes s'écartent du rideau, qui est en biais à l'écran */
+  .etiquette.fin { transform: translate(calc(-100% - 70px), -100%); } .etiquette.debut { transform: translate(70px, -100%); }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="date">lumière mesurée par satellite</div>
+<div id="compteur"></div>
+<div id="legende"></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="bas"><div id="titre">Le rideau</div><div id="recit" class="cache"></div></div>
+<div id="chiffre" class="cache"></div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · glisser : déplacer le rideau · R : rejouer · L : explorer · F : plein écran</div>
+<div id="chargement">Fnideq, deux fois la même ville…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { creerMaquette, fr, pfr, rangFr, interp, ease } from "./commun/maquette.js";
+const M = await creerMaquette();
+const { THREE, R, C, COMMUNE, NA, Q, NQ, S, I2, SYN_AN, KM, U, scene, camera, renderer } = M;
+
+// =====================================================================================
+// Une seule ville, deux lumières. À l'ouest du rideau : radiance mesurée de l'année (D59).
+// À l'est : lumière de base 2014-2018 du pixel × indice synthétique de l'année / 100 (convention de D68).
+// =====================================================================================
+M.batiments(`
+  uniform float uRideau;
+  void main() {
+    if (vCom > 0.5 && vW.x > uRideau) gl_FragColor = nuit(JUMELLE, vBase * uSyn);
+    else gl_FragColor = nuit(vZone > 0.5 ? SEBTA : ORANGE, mesure());
+  }`, { uRideau: { value: 9 } });
+
+// emprise de la commune sur l'axe est-ouest (km de scène) et le long du rideau
+const AX = R.communes[COMMUNE].anneau, XMIN = Math.min(...AX.map(p => p[0])) * KM, XMAX = Math.max(...AX.map(p => p[0])) * KM,
+      ZMIN = -Math.max(...AX.map(p => p[1])) * KM, ZMAX = -Math.min(...AX.map(p => p[1])) * KM, XMIL = (XMIN + XMAX) / 2 - 0.25;
+const HAUT = 1.25;
+const rideau = new THREE.Group(); scene.add(rideau);
+{
+  const voile = new THREE.Mesh(new THREE.PlaneGeometry(ZMAX - ZMIN, HAUT), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec2 vUv; void main() { float a = 0.03 + 0.2 * pow(1.0 - vUv.y, 3.0); gl_FragColor = vec4(vec3(0.75, 0.9, 1.15) * 1.2, a); }` }));
+  voile.rotation.y = Math.PI / 2; voile.position.set(0, HAUT / 2, (ZMIN + ZMAX) / 2); rideau.add(voile);
+  const tringle = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, ZMAX - ZMIN), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 1.1, 1.4), toneMapped: false }));
+  tringle.position.set(0, HAUT, (ZMIN + ZMAX) / 2); rideau.add(tringle);
+}
+const E = { x: XMAX + 0.3, etape: -1, manuel: false };
+const ZETQ = 1.9;       // les deux étiquettes suivent le rideau, de part et d'autre
+M.etiquette(`<div class="nom">${COMMUNE} observée</div><div class="sous">lumière mesurée de chaque pixel</div>`, () => new THREE.Vector3(E.x, HAUT + 0.3, ZETQ), () => E.x < XMAX ? 1 : 0, "fin");
+M.etiquette(`<div class="nom">${COMMUNE} sans le choc</div><div class="sous">même ville, lumière des villes comparables</div>`, () => new THREE.Vector3(E.x, HAUT + 0.3, ZETQ), () => E.x < XMAX ? 1 : 0, "debut bleue");
+
+// =====================================================================================
+// Récit : trois temps
+// =====================================================================================
+const F = C.communes[COMMUNE], AN = NA - 1, IQ = NQ - 1;          // dernière année et dernier trimestre mesurés
+U.uAn.value = AN; U.uSyn.value = SYN_AN[AN] / 100;
+const ETAPES = [
+  { x: XMAX + 0.3, recit: () => `Fnideq en ${Q[IQ].slice(0, 4)}, telle que le satellite la voit.` },
+  { x: XMIL, recit: "Derrière le rideau, la même ville, la même nuit : éclairée comme les villes côtières qui lui ressemblaient." },
+  { x: XMIL, balayage: true, chiffre: true, recit: "D'un côté ce qui est, de l'autre ce qui aurait dû être. La différence, c'est le prix de la fermeture." },
+];
+const VUE = [[XMIL + 1.5, 4.0, 8.8], [XMIL, 0.2, 0.6]], VUE0 = [[XMIL + 3.2, 5.4, 11], [XMIL, 0.1, 0.6]];
+const val = v => typeof v === "function" ? v() : v;
+const elRecit = document.getElementById("recit"), elChiffre = document.getElementById("chiffre");
+document.getElementById("compteur").innerHTML = `${Q[IQ].slice(0, 4)}`;
+document.getElementById("legende").innerHTML =
+    `<div><i style="background:#ffb347"></i><span>à gauche : lumière mesurée · indice <b style="color:#ffb347">${fr(S.observe[IQ], 0, false)}</b></span></div>`
+  + `<div><i style="background:#bfe0ff"></i><span>à droite : la jumelle, sans le choc · indice <b style="color:#bfe0ff">${fr(S.synthetique[IQ], 0, false)}</b></span></div>`;
+document.getElementById("source").textContent = `À gauche du rideau : radiance VIIRS de ${Q[IQ].slice(0, 4)} de chaque pixel (D59). À droite : lumière moyenne 2014-2018 du pixel × indice synthétique de ${Q[IQ].slice(0, 4)} (convention d'affichage, D68, D69). Indices du trimestre ${Q[IQ].replace("Q", " T")} et écart depuis ${Q[I2].replace("Q", " T")} : reports/tables/sc_trajectoires_elargi.csv, halo_effets.csv (D15).`;
+elChiffre.innerHTML = `${fr(C.depuis_2019)} %<small>de lumière face à sa jumelle depuis fin ${Q[I2].slice(0, 4)}<br>${rangFr(F.rang)} sur ${C.n_unites} au test placebo · p = ${pfr(F.p)} (D15)</small>`;
+
+let animX = null, balayage = null;
+function allerA(n, fige = M.fige) {
+  n = Math.max(0, Math.min(ETAPES.length - 1, n)); if (n === E.etape && !fige) return;
+  const s = ETAPES[n]; E.etape = n; E.manuel = false;
+  elRecit.classList.add("cache"); setTimeout(() => { elRecit.textContent = val(s.recit); elRecit.classList.remove("cache"); }, fige ? 0 : 650);
+  M.allerVue(VUE);
+  animX = { t0: performance.now() + (fige ? 0 : 1600), d: fige ? 1 : 5200, de: fige ? s.x : E.x, a: s.x, chiffre: s.chiffre, balayage: s.balayage && !fige };
+  balayage = null; elChiffre.classList.add("cache"); history.replaceState(null, "", "?etape=" + n);
+}
+M.touches({ avancer: () => allerA(E.etape + 1), reculer: () => allerA(E.etape - 1),
+            rejouer: () => { E.etape = -1; E.x = XMAX + 0.3; M.poserVue(VUE0); allerA(0, false); } });
+
+// glisser : le rideau suit la souris (hors exploration libre)
+const ray = new THREE.Raycaster(), souris = new THREE.Vector2(), plan = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.15), touche = new THREE.Vector3();
+let tire = false;
+const suivre = e => { souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, camera);
+  if (ray.ray.intersectPlane(plan, touche)) { E.x = Math.min(XMAX + 0.3, Math.max(XMIN - 0.3, touche.x)); E.manuel = true; animX = null; balayage = null; } };
+renderer.domElement.addEventListener("pointerdown", e => { if (!M.estLibre()) { tire = true; suivre(e); } });
+addEventListener("pointermove", e => { if (tire) suivre(e); });
+addEventListener("pointerup", () => { tire = false; });
+renderer.domElement.style.cursor = "ew-resize";
+
+M.poserVue(VUE0);
+allerA(+(M.params.get("etape") ?? 0));
+console.log(`rideau prêt : ${M.nCommune()} bâtiments de ${COMMUNE}`);
+
+M.boucle(now => {
+  if (animX && now >= animX.t0) {
+    const k = Math.min(1, (now - animX.t0) / animX.d); E.x = animX.de + (animX.a - animX.de) * ease(k);
+    if (k === 1) { if (animX.chiffre) elChiffre.classList.remove("cache"); if (animX.balayage) balayage = { t0: now }; animX = null; }
+  }
+  if (balayage && !E.manuel) E.x = XMIL + Math.sin((now - balayage.t0) / 2600) * (XMAX - XMIN) * 0.3;     // le rideau va et vient : un mouvement, pas une donnée
+  U.uRideau.value = E.x; rideau.position.x = E.x;
+});
+</script>
+</body>
+</html>

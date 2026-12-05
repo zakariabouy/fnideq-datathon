@@ -1,0 +1,42 @@
+/* Habillage commun des variantes de la scène « jumelle fantôme » (D69) : celui de index.html (D61) et de fantome.html (D68). */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(../vendor/polices/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(../vendor/polices/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(../vendor/polices/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 300; src: url(../vendor/polices/inter-latin-300-normal.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 400; src: url(../vendor/polices/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../vendor/polices/inter-latin-600-normal.woff2) format("woff2"); }
+:root {
+  --nuit: #05070d; --ambre: #ffb347; --bleu: #bfe0ff; --rouge: #ff5a48; --texte: #ece6da; --texte-2: #9a968c;
+  --serif: "Cormorant Garamond", Baskerville, Georgia, serif; --sans: Inter, "Avenir Next", Helvetica, sans-serif;
+}
+html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; color: var(--texte); font-family: var(--sans); }
+canvas { display: block; }
+#vignette { position: fixed; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 50% 45%, transparent 55%, #05070dcc 100%), linear-gradient(to top, #05070df0 0%, transparent 34%); }
+#date { position: fixed; top: 6vh; left: 6vw; font: 300 clamp(13px, 1.2vw, 20px)/1 var(--sans); letter-spacing: .38em; text-transform: uppercase; color: var(--ambre); }
+#compteur { position: fixed; top: 9.5vh; left: 6vw; font: 600 clamp(40px, 5vw, 88px)/1 var(--serif); font-variant-numeric: lining-nums; }
+#compteur small { font: 300 clamp(13px, 1.3vw, 22px)/1 var(--sans); color: var(--texte-2); letter-spacing: .2em; margin-left: .6em; }
+#legende { position: fixed; top: 21vh; left: 6vw; display: grid; gap: .9vh; font: 300 clamp(12px, 1vw, 17px)/1.3 var(--sans); color: var(--texte); pointer-events: none; }
+#legende div { display: flex; align-items: center; gap: .8em; }
+#legende i { width: 1.1em; height: 1.1em; border-radius: 2px; flex: none; }
+#legende b { font: 600 1.35em/1 var(--serif); font-variant-numeric: lining-nums; }
+#bas { position: fixed; left: 6vw; bottom: 8.5vh; max-width: 44vw; display: flex; flex-direction: column; gap: 1.6vh; pointer-events: none; }
+#titre { font: 600 clamp(30px, 4vw, 70px)/1.04 var(--serif); }
+#recit { max-width: 40vw; font: italic 500 clamp(16px, 1.45vw, 25px)/1.38 var(--serif); transition: opacity 1.1s ease .25s, transform 1.1s ease .25s; }
+.cache { opacity: 0 !important; transform: translateY(14px); }
+#chiffre { position: fixed; right: 6vw; bottom: 11vh; text-align: right; font: 600 clamp(64px, 9.5vw, 170px)/.95 var(--serif); pointer-events: none;
+           color: var(--rouge); text-shadow: 0 0 48px #ff5a4866; transition: opacity 1.4s ease, transform 1.4s ease; font-variant-numeric: lining-nums; }
+#chiffre small { display: block; margin-top: 2vh; font: 300 clamp(12px, 1vw, 18px)/1.45 var(--sans); color: var(--texte); letter-spacing: .03em; text-shadow: none; }
+#source { position: fixed; right: 2vw; bottom: 2vh; max-width: 56vw; text-align: right; font: 300 clamp(11px, .78vw, 15px)/1.45 var(--sans); color: var(--texte-2); pointer-events: none; }
+#aide { position: fixed; left: 6vw; bottom: 2vh; max-width: 36vw; font: 300 clamp(11px, .78vw, 15px) var(--sans); color: var(--texte-2); }
+#libre { position: fixed; right: 2vw; top: 3vh; font: 300 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); opacity: 0; transition: opacity .6s; }
+#chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
+              font: italic 500 22px var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
+.etiquette { position: fixed; left: 0; top: 0; pointer-events: none; transform: translate(-50%, -100%); text-align: center; white-space: nowrap; opacity: 0; text-shadow: 0 2px 10px #000c; }
+.etiquette .nom { font: 600 clamp(15px, 1.5vw, 26px)/1.1 var(--serif); color: var(--ambre); }
+.etiquette .sous { font: 300 clamp(10px, .8vw, 13px)/1.4 var(--sans); color: #c9d6dc; letter-spacing: .04em; }
+.etiquette.bleue .nom { color: var(--bleu); }
+.etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #d9d3c6; }
+.etiquette.petite.bleue .nom { color: #8cc4ff; }
+.etiquette.fin { transform: translate(calc(-100% - 14px), -100%); text-align: right; }
+.etiquette.debut { transform: translate(14px, -100%); text-align: left; }

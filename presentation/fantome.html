@@ -37,8 +37,8 @@
   #chiffre { position: fixed; right: 6vw; bottom: 11vh; text-align: right; font: 600 clamp(64px, 9.5vw, 170px)/.95 var(--serif);
              color: var(--rouge); text-shadow: 0 0 48px #ff5a4866; transition: opacity 1.4s ease, transform 1.4s ease; font-variant-numeric: lining-nums; }
   #chiffre small { display: block; margin-top: 2vh; font: 300 clamp(12px, 1vw, 18px)/1.45 var(--sans); color: var(--texte); letter-spacing: .03em; text-shadow: none; }
-  #source { position: fixed; right: 2vw; bottom: 2vh; max-width: 56vw; text-align: right; font: 300 11px/1.45 var(--sans); color: var(--texte-2); }
-  #aide { position: fixed; left: 6vw; bottom: 2vh; font: 300 11px var(--sans); color: var(--texte-2); }
+  #source { position: fixed; right: 2vw; bottom: 2vh; max-width: 56vw; text-align: right; font: 300 clamp(11px, .78vw, 15px)/1.45 var(--sans); color: var(--texte-2); }
+  #aide { position: fixed; left: 6vw; bottom: 2vh; max-width: 36vw; font: 300 clamp(11px, .78vw, 15px) var(--sans); color: var(--texte-2); }
   #libre { position: fixed; right: 2vw; top: 3vh; font: 300 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); opacity: 0; transition: opacity .6s; }
   #chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
                 font: italic 500 22px var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
@@ -136,7 +136,7 @@ scene.add(new THREE.HemisphereLight(0xdde8ff, 0x3a3026, 0.08));
 const lune = new THREE.DirectionalLight(0x8fa6d8, 0.55); lune.position.set(-20, 30, -10); scene.add(lune);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.65, 0.4, 0.72));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.42, 0.35, 0.8));
 composer.addPass(new OutputPass());
 
 // =====================================================================================
@@ -321,7 +321,7 @@ function etiquette(html, pos, visible, classe = "") {
   const e = { el, pos, visible }; etiquettes.push(e); return e;
 }
 const E = { tq: 0, dedouble: 0, etape: -1 };
-const [CX, CY] = R.communes[COMMUNE].centre, HAUT = v3(CX + 500, CY + 2300).add(new THREE.Vector3(0, 0.45, 0));
+const [CX, CY] = R.communes[COMMUNE].centre, HAUT = v3(CX + 500, CY + 1500).add(new THREE.Vector3(0, 0.35, 0));
 etiquette(`<div class="nom">${COMMUNE} observée</div><div class="sous">lumière mesurée de chaque pixel</div>`, () => HAUT, () => 1);
 etiquette(`<div class="nom">${COMMUNE} sans le choc</div><div class="sous">sa jumelle : même ville, lumière des villes comparables</div>`,
           () => HAUT.clone().add(new THREE.Vector3(fantome.position.x, 0, 0)), () => E.dedouble, "bleue");

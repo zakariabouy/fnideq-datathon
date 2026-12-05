@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq sous son plafond de verre</title>
+<!--
+  Variante de la scène « jumelle fantôme » (D68, D69) : le plafond de verre.
+  Une seule ville. Au-dessus de chaque pixel de lumière de Fnideq, une tour : pleine jusqu'à la lumière mesurée,
+  un plafond de verre à la hauteur de la jumelle, du rouge entre les deux.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/recit/recit.json. Socle commun : commun/maquette.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+</head>
+<body>
+<div id="vignette"></div>
+<div id="date">lumière mesurée par satellite</div>
+<div id="compteur"></div>
+<div id="legende"></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="bas"><div id="titre">Le plafond de verre</div><div id="recit" class="cache"></div></div>
+<div id="chiffre" class="cache"></div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · L : explorer · F : plein écran</div>
+<div id="chargement">Fnideq, pixel par pixel…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { creerMaquette, fr, pfr, rangFr, interp } from "./commun/maquette.js";
+const M = await creerMaquette();
+const { THREE, R, C, COMMUNE, NP, Q, NQ, S, I2, SYN_AN, KM, v3, radAn, basePix, anDe, U, scene } = M;
+
+// la ville : chaque bâtiment brille à la radiance mesurée de son pixel (D59), ici atténuée pour laisser lire les tours
+M.batiments(`void main() { gl_FragColor = nuit(vZone > 0.5 ? SEBTA : ORANGE, mesure() * 0.45); }`);
+
+// =====================================================================================
+// Les tours : une par pixel VIIRS éclairé de la commune
+//   plein orangé  = radiance mesurée de l'année (D59)
+//   plafond       = lumière de base 2014-2018 du pixel × indice synthétique de l'année / 100 (convention de D68)
+//   rouge         = le vide entre les deux, quand le plafond est plus haut
+// =====================================================================================
+const PIX = R.pixels.map((p, k) => [p, k]).filter(([p]) => p.z === COMMUNE);
+const KT = 0.008, PIED = 0.5;                       // km de tour par nW/cm²/sr ; part du pixel occupée par le pied de la tour
+const boite = new THREE.BoxGeometry(1, 1, 1); boite.translate(0, 0.5, 0);
+const inst = (mat) => { const m = new THREE.InstancedMesh(boite, mat, PIX.length); scene.add(m); return m; };
+const pleins = inst(new THREE.MeshBasicMaterial({ color: new THREE.Color(0.6, 0.28, 0.07), toneMapped: false }));
+const vides = inst(new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.12, 0.08), transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false }));
+const plafonds = inst(new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 0.68, 0.88), toneMapped: false }));
+const bases = PIX.map(([p]) => v3(p.x, p.y)), socle = PIX.map(([, k]) => basePix(k));
+const mtx = new THREE.Matrix4(), pos = new THREE.Vector3();
+function poserTours(an, montee) {                    // montee : 0 → 1, entrée en scène (pas une donnée)
+  const syn = interp(SYN_AN, an) / 100;
+  PIX.forEach(([p, k], n) => {
+    const l = p.l * KM * PIED, d = p.h * KM * PIED, h = radAn(k, an) * KT * montee, g = socle[n] * syn * KT * montee, b = bases[n];
+    mtx.makeScale(l, Math.max(h, 0.002), d).setPosition(b); pleins.setMatrixAt(n, mtx);
+    mtx.makeScale(l * 0.94, Math.max(g - h, 0.0001), d * 0.94).setPosition(pos.set(b.x, b.y + h, b.z)); vides.setMatrixAt(n, mtx);
+    mtx.makeScale(l * 1.12, 0.012 * montee + 0.0001, d * 1.12).setPosition(pos.set(b.x, b.y + g, b.z)); plafonds.setMatrixAt(n, mtx);
+  });
+  for (const m of [pleins, vides, plafonds]) m.instanceMatrix.needsUpdate = true;
+}
+
+// =====================================================================================
+// Récit : trois temps (les mêmes que fantome.html)
+// =====================================================================================
+const F = C.communes[COMMUNE], E = { tq: 0, montee: 0, etape: -1 };
+const ETAPES = [
+  { tq: 0, d: 0, recit: () => `Fnideq, pixel par pixel : ${PIX.length} tours de lumière. Au sommet de chacune, un plafond de verre : la lumière de sa jumelle.` },
+  { tq: I2 - 1, d: 7000, recit: () => `De ${Q[0].slice(0, 4)} à ${Q[I2 - 1].slice(0, 4)}, la ville touche son plafond.` },
+  { tq: NQ - 1, d: 13000, chiffre: true, recit: "Après la fermeture, le plafond monte avec les villes comparables. Fnideq descend. En rouge, la lumière qui manque." },
+];
+const VUE = [[5.6, 3.9, 9.4], [-1.5, 0.45, 1.5]], VUE0 = [[6.4, 5.2, 10.4], [-1.6, 0.2, 0.8]];
+const val = v => typeof v === "function" ? v() : v;
+const elRecit = document.getElementById("recit"), elChiffre = document.getElementById("chiffre"), elCompteur = document.getElementById("compteur"), elLegende = document.getElementById("legende");
+document.getElementById("source").textContent = `Tours : une par pixel VIIRS éclairé de ${COMMUNE} (${PIX.length}), hauteur proportionnelle à la radiance annuelle mesurée (D59). Plafond : lumière moyenne 2014-2018 du pixel × indice synthétique de l'année ; l'indice est estimé pour la commune entière, sa répartition par pixel est une convention d'affichage (D68, D69). Indices : reports/tables/sc_trajectoires_elargi.csv (D15).`;
+elChiffre.innerHTML = `${fr(C.depuis_2019)} %<small>de lumière face à sa jumelle depuis fin ${Q[I2].slice(0, 4)}<br>${rangFr(F.rang)} sur ${C.n_unites} au test placebo · p = ${pfr(F.p)} (D15)</small>`;
+
+let animT = null, animM = null;
+function allerA(n, fige = M.fige) {
+  n = Math.max(0, Math.min(ETAPES.length - 1, n)); if (n === E.etape && !fige) return;
+  const s = ETAPES[n], avant = n > E.etape; E.etape = n;
+  elRecit.classList.add("cache"); setTimeout(() => { elRecit.textContent = val(s.recit); elRecit.classList.remove("cache"); }, fige ? 0 : 650);
+  M.allerVue(VUE);
+  animM = { t0: performance.now() + (fige ? 0 : 1200), d: fige ? 1 : 3200, de: fige ? 1 : E.montee };
+  const depuis = avant && !fige && n > 0 ? ETAPES[n - 1].tq : s.tq;
+  E.tq = depuis; animT = { t0: performance.now() + (fige ? 0 : 1800), d: fige || depuis === s.tq ? 1 : s.d, de: depuis, a: s.tq, chiffre: s.chiffre };
+  elChiffre.classList.add("cache"); history.replaceState(null, "", "?etape=" + n);
+}
+M.touches({ avancer: () => allerA(E.etape + 1), reculer: () => allerA(E.etape - 1),
+            rejouer: () => { E.etape = -1; E.montee = 0; M.poserVue(VUE0); allerA(0, false); } });
+M.poserVue(VUE0); if (M.fige) E.montee = 1;
+allerA(+(M.params.get("etape") ?? 0));
+console.log(`tours prêtes : ${PIX.length} pixels de ${COMMUNE}`);
+
+M.boucle(now => {
+  if (animM && now >= animM.t0) { const k = Math.min(1, (now - animM.t0) / animM.d); E.montee = animM.de + (1 - animM.de) * k * k * (3 - 2 * k); if (k === 1) animM = null; }
+  if (animT && now >= animT.t0) {
+    const k = Math.min(1, (now - animT.t0) / animT.d); E.tq = animT.de + (animT.a - animT.de) * k;
+    if (k === 1) { if (animT.chiffre) elChiffre.classList.remove("cache"); animT = null; }
+  }
+  const an = anDe(E.tq); U.uAn.value = an; poserTours(an, E.montee);
+  const iq = Math.round(E.tq);
+  elCompteur.innerHTML = `${Q[iq].slice(0, 4)}<small>T${Q[iq].slice(5)}</small>`;
+  elLegende.innerHTML = `<div><i style="background:#ffb347"></i><span>lumière mesurée · indice <b style="color:#ffb347">${fr(S.observe[iq], 0, false)}</b></span></div>`
+    + `<div><i style="background:#bfe0ff"></i><span>plafond : la jumelle, sans le choc · indice <b style="color:#bfe0ff">${fr(S.synthetique[iq], 0, false)}</b></span></div>`
+    + `<div><i style="background:#ff5a48"></i><span>le vide : la lumière qui manque</span></div>`;
+});
+</script>
+</body>
+</html>
