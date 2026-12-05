@@ -584,7 +584,7 @@ def page_methode() -> None:
         "- Contours communaux GADM 4.1 (usage académique) ; contour de Haidara non validé.")
     st.subheader("Reproduire")
     st.markdown(f"Tout le code, les données et les décisions sont sur [{DEPOT.removeprefix('https://')}]({DEPOT}). "
-                "Le README décrit chaque étape ; `docs/DECISIONS.md` justifie chaque choix.")
+                "`docs/REPRODUIRE.md` décrit chaque étape ; `docs/DECISIONS.md` justifie chaque choix.")
     st.markdown("**Le dataset final** réunit les séries mensuelles de chaque commune (lumières, dépôts, activité "
                 "fusionnée, radar, bâti, NO₂) ; la table des communes donne leur rôle et les chiffres du HCP (D57). "
                 "Les variables sont définies dans `data/processed/DICTIONNAIRE.md`.")
