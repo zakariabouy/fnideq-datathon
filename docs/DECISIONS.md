@@ -2431,6 +2431,22 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **Robustesse :** les slides ajoutent la variante sans Aïn Harrouda (−41 % depuis fin 2019, 2ᵉ au test bilatéral et 1ʳᵉ au test unilatéral sur 20, exploratoire, D15), parce que le jury demandera pourquoi la jumelle pèse 60 % sur une banlieue de Casablanca.
   - **Pourquoi un PDF en plus du récit 3D :** le récit demande un serveur local et une carte graphique (D61). Le PDF est le support déposé ; il s'ouvre partout et sert de secours le jour de la finale.
 
+## D68 (05/12/2026, Zakariae avec Claude Code, pitch) : la jumelle fantôme, une convention d'affichage du contrôle synthétique
+
+- **Pourquoi :** dans le récit 3D (D61), le contrôle synthétique passe par des graphiques 2D posés sur une maquette voilée, et le verdict affiche −49 % (depuis la réouverture) quand le rapport et les slides disent −42 % depuis fin 2019 (D67). Le brief du 04/12 propose une image unique : à côté de la vraie Fnideq qui s'éteint, une jumelle translucide continue de s'allumer comme les villes comparables.
+- **Fichier :** `presentation/fantome.html`, une page à part. **`presentation/index.html` n'est pas modifié** : c'est un prototype, pour que l'équipe juge sur image ; l'intégration au récit reste le choix d'Adam.
+- **Aucun chiffre nouveau, aucun calcul nouveau.** La page lit `presentation/donnees/recit/recit.json`, inchangé : trajectoires observée et synthétique par trimestre (`reports/tables/sc_trajectoires_elargi.csv`, D15), écart depuis 2019T4 (`reports/tables/halo_effets.csv`, −42,2 %), rang et p de Fnideq (`sc_placebos_elargi.csv`, 1ʳᵉ sur 21, p = 0,048).
+- **Ce qui est montré :**
+  - **la vraie ville :** comme en D59 et D61, chaque bâtiment brille à la radiance VIIRS annuelle mesurée de son pixel ;
+  - **la jumelle :** les bâtiments de la commune de Fnideq (7 112), copiés et décalés de 4,6 km vers l'est, sur la mer. Chaque bâtiment y garde la lumière moyenne de son pixel de 2014 à 2018 (la base 100 de l'indice), multipliée par l'indice synthétique de l'année, divisé par 100. L'indice de l'année est la moyenne de ses trimestres ; d'une année à la suivante, la lumière suit une ligne droite, au même pas que la vraie ville (règle de D59) ;
+  - **les rubans :** indices observé et synthétique, trimestre par trimestre ; la surface rouge entre eux commence en 2019T4 ;
+  - **le chiffre :** −42 % depuis fin 2019, avec le rang et la p-valeur (D15, D67). Les valeurs au bout des rubans sont celles du trimestre affiché.
+- **La jumelle est une convention d'affichage, pas une mesure.** Le contrôle synthétique estime un indice pour la commune entière, pas la lumière de chaque bâtiment : répartir cet indice selon la lumière de 2014-2018 est un choix de dessin. C'est écrit à l'écran (« sa jumelle : même ville, lumière des villes comparables », et la ligne de source).
+- **Autres conventions d'affichage :** le décalage vers la mer, le sol de verre (relief mesuré de la commune, en transparence), la teinte blanc-bleu de la jumelle (réglée à la même luminance que l'orangé de la vraie ville), la lueur (bloom), qui accentue à l'œil l'écart entre une ville claire et une ville sombre. Les états intermédiaires des animations ne sont pas des données ; seules les valeurs au repos le sont (D61).
+- **Trois temps, au clavier :** la jumelle sort de la vraie ville (2014) ; les deux brillent pareil jusqu'en 2019T3 ; après, elles s'écartent jusqu'en 2026T3 et le chiffre apparaît.
+- **Lancement :** comme D61, `cd presentation`, `python -m http.server 8766`, puis `http://127.0.0.1:8766/fantome.html`. `?etape=2&fige=1` pose directement l'état final (captures).
+- **Limites :** vérifié dans Chromium sans carte graphique (captures en 1920 × 1080), pas encore sur un vidéoprojecteur. M'diq et Martil ne sont pas montrées, pour ne pas brouiller le message (H2 est à nuancer). Sebta garde son bleu de D59, proche du blanc-bleu de la jumelle : à départager si la scène est retenue.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

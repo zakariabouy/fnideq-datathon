@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq et sa jumelle fantôme</title>
+<!--
+  Prototype de la scène « La jumelle fantôme » du récit 3D (D68). Page à part : index.html (D61) n'est pas modifié.
+  Même maquette, mêmes données et même habillage que index.html ; tout tourne hors ligne (vendor/).
+  Aucun chiffre n'est écrit ici : tous viennent de donnees/recit/recit.json (src.viz.pitch.recit), lu dans les tables du dépôt.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer librement · F plein écran.
+  Adresse : ?etape=0, 1 ou 2 ouvre une étape ; &fige=1 la pose sans animation (captures).
+-->
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(vendor/polices/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(vendor/polices/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(vendor/polices/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 300; src: url(vendor/polices/inter-latin-300-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 400; src: url(vendor/polices/inter-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(vendor/polices/inter-latin-600-normal.woff2) format("woff2"); }
+  :root {
+    --nuit: #05070d; --ambre: #ffb347; --bleu: #bfe0ff; --rouge: #ff5a48; --texte: #ece6da; --texte-2: #9a968c;
+    --serif: "Cormorant Garamond", Baskerville, Georgia, serif; --sans: Inter, "Avenir Next", Helvetica, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; color: var(--texte); font-family: var(--sans); }
+  canvas { display: block; }
+  #vignette { position: fixed; inset: 0; pointer-events: none;
+              background: radial-gradient(ellipse at 50% 45%, transparent 55%, #05070dcc 100%), linear-gradient(to top, #05070df0 0%, transparent 34%); }
+  #date { position: fixed; top: 6vh; left: 6vw; font: 300 clamp(13px, 1.2vw, 20px)/1 var(--sans);
+          letter-spacing: .38em; text-transform: uppercase; color: var(--ambre); }
+  #compteur { position: fixed; top: 9.5vh; left: 6vw; font: 600 clamp(40px, 5vw, 88px)/1 var(--serif); font-variant-numeric: lining-nums; }
+  #compteur small { font: 300 clamp(13px, 1.3vw, 22px)/1 var(--sans); color: var(--texte-2); letter-spacing: .2em; margin-left: .6em; }
+  #bas { position: fixed; left: 6vw; bottom: 8.5vh; max-width: 44vw; display: flex; flex-direction: column; gap: 1.6vh; pointer-events: none; }
+  #titre { font: 600 clamp(30px, 4vw, 70px)/1.04 var(--serif); transition: opacity 1.1s ease, transform 1.1s ease; }
+  #recit { max-width: 40vw; font: italic 500 clamp(16px, 1.45vw, 25px)/1.38 var(--serif); transition: opacity 1.1s ease .25s, transform 1.1s ease .25s; }
+  .cache { opacity: 0 !important; transform: translateY(14px); }
+  #chiffre { position: fixed; right: 6vw; bottom: 11vh; text-align: right; font: 600 clamp(64px, 9.5vw, 170px)/.95 var(--serif);
+             color: var(--rouge); text-shadow: 0 0 48px #ff5a4866; transition: opacity 1.4s ease, transform 1.4s ease; font-variant-numeric: lining-nums; }
+  #chiffre small { display: block; margin-top: 2vh; font: 300 clamp(12px, 1vw, 18px)/1.45 var(--sans); color: var(--texte); letter-spacing: .03em; text-shadow: none; }
+  #source { position: fixed; right: 2vw; bottom: 2vh; max-width: 56vw; text-align: right; font: 300 11px/1.45 var(--sans); color: var(--texte-2); }
+  #aide { position: fixed; left: 6vw; bottom: 2vh; font: 300 11px var(--sans); color: var(--texte-2); }
+  #libre { position: fixed; right: 2vw; top: 3vh; font: 300 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); opacity: 0; transition: opacity .6s; }
+  #chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
+                font: italic 500 22px var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
+  .etiquette { position: fixed; left: 0; top: 0; pointer-events: none; transform: translate(-50%, -100%); text-align: center; white-space: nowrap;
+               opacity: 0; text-shadow: 0 2px 10px #000c; }
+  .etiquette .nom { font: 600 clamp(15px, 1.5vw, 26px)/1.1 var(--serif); color: var(--ambre); }
+  .etiquette .val { font: 600 clamp(18px, 2vw, 34px)/1.1 var(--serif); color: var(--ambre); font-variant-numeric: lining-nums; }
+  .etiquette .sous { font: 300 clamp(10px, .8vw, 13px)/1.4 var(--sans); color: #c9d6dc; letter-spacing: .04em; }
+  .etiquette.bleue .nom, .etiquette.bleue .val { color: var(--bleu); }
+  .etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #d9d3c6; }
+  .etiquette.petite.bleue .nom { color: #8cc4ff; }
+  .etiquette.gauche { transform: translate(8px, -50%); text-align: left; }
+  .etiquette.gauche.dessus { transform: translate(8px, -85%); } .etiquette.gauche.dessous { transform: translate(8px, -15%); }
+  .etiquette.fin { transform: translate(calc(-100% - 8px), -100%); text-align: right; }
+  .etiquette.debut { transform: translate(8px, -100%); text-align: left; }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="date">lumière mesurée par satellite</div>
+<div id="compteur"></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="bas"><div id="titre" class="cache"></div><div id="recit" class="cache"></div></div>
+<div id="chiffre" class="cache"></div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · L : explorer · F : plein écran</div>
+<div id="chargement">Fnideq et sa jumelle…</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+// =====================================================================================
+// Données (les mêmes que index.html : mesurées ou lues dans les tables du dépôt)
+// =====================================================================================
+const [R, B, ZB] = await Promise.all([
+  fetch("donnees/recit/recit.json").then(r => r.json()),
+  fetch("donnees/recit/batiments.json").then(r => r.json()),
+  fetch("donnees/recit/relief.bin").then(r => r.arrayBuffer()),
+]);
+const Z = new Int16Array(ZB), RL = R.relief, C = R.chiffres, ANNEES = R.annees, NA = ANNEES.length, NP = R.pixels.length;
+const EXAG = 1.3, KM = 1 / 1000;
+const X0 = RL.x_min, X1 = RL.x_min + RL.colonnes * RL.pas_m, Y1 = RL.y_max, Y0 = RL.y_max - RL.lignes * RL.pas_m;
+const COMMUNE = "Fnideq";
+
+const fr = (v, n = 0, signe = true) => (signe && v > 0 ? "+" : "") + v.toFixed(n).replace("-", "−").replace(".", ",");
+const pfr = p => p.toFixed(3).replace(".", ",");
+const rangFr = r => r + (r === 1 ? "ʳᵉ" : "ᵉ");
+const trimFr = q => q.replace("Q", " T");
+
+function altM(x, y) {                               // altitude mesurée (m), bilinéaire sur la grille de 40 m
+  const fj = Math.min(Math.max((x - RL.x_min) / RL.pas_m - 0.5, 0), RL.colonnes - 1.001);
+  const fi = Math.min(Math.max((RL.y_max - y) / RL.pas_m - 0.5, 0), RL.lignes - 1.001);
+  const i = Math.floor(fi), j = Math.floor(fj), di = fi - i, dj = fj - j, c = RL.colonnes;
+  return (Z[i * c + j] * (1 - di) * (1 - dj) + Z[i * c + j + 1] * (1 - di) * dj
+        + Z[(i + 1) * c + j] * di * (1 - dj) + Z[(i + 1) * c + j + 1] * di * dj) / 10;
+}
+const sY = m => m * EXAG * KM;
+const v3 = (x, y, z = altM(x, y)) => new THREE.Vector3(x * KM, sY(z), -y * KM);
+
+// --- trajectoires du contrôle synthétique (reports/tables/sc_trajectoires_elargi.csv, D15)
+const TR = R.trajectoires, Q = TR.trimestres, NQ = Q.length, S = TR.communes[COMMUNE];
+const I2 = Q.indexOf(TR.debut_phases[2]);            // premier trimestre après le choc (2019T4)
+// moyenne de l'indice synthétique sur les trimestres de chaque année : la jumelle suit le même pas annuel que les bâtiments (D59)
+const moyAn = serie => ANNEES.map(a => { const v = serie.filter((_, i) => Q[i].startsWith(a)); return v.reduce((s, x) => s + x, 0) / v.length; });
+const SYN_AN = moyAn(S.synthetique);
+const AN_BASE = ANNEES.map((a, i) => [a, i]).filter(([a]) => a >= 2014 && a <= 2018).map(([, i]) => i);   // base de l'indice : 2014-2018
+// position d'un trimestre sur l'axe des années (la valeur d'une année est posée en son milieu)
+const anDe = tq => Math.min(NA - 1, Math.max(0, (tq - 1.5) / 4));
+const interp = (tab, x) => { const a = Math.floor(x), b = Math.min(a + 1, tab.length - 1); return tab[a] * (1 - (x - a)) + tab[b] * (x - a); };
+
+// =====================================================================================
+// Rendu (réglages de nuit de index.html)
+// =====================================================================================
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070d); scene.fog = new THREE.FogExp2(0x05070d, 0.012);
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.02, 400);
+scene.add(new THREE.HemisphereLight(0xdde8ff, 0x3a3026, 0.08));
+const lune = new THREE.DirectionalLight(0x8fa6d8, 0.55); lune.position.set(-20, 30, -10); scene.add(lune);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.65, 0.4, 0.72));
+composer.addPass(new OutputPass());
+
+// =====================================================================================
+// Maquette : relief drapé de Sentinel-2, mer, socle (D58), comme index.html
+// =====================================================================================
+const FOND = -0.45;
+const texSol = await new THREE.TextureLoader().loadAsync("donnees/prefecture/sol.png");
+texSol.colorSpace = THREE.SRGBColorSpace; texSol.anisotropy = renderer.capabilities.getMaxAnisotropy();
+{
+  const nc = RL.colonnes, nl = RL.lignes, pos = new Float32Array(nc * nl * 3), uv = new Float32Array(nc * nl * 2), SL = R.sol;
+  for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) {
+    const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m, z = Z[k] / 10;
+    pos[3 * k] = x * KM; pos[3 * k + 1] = z <= 0.6 ? -0.03 : sY(z); pos[3 * k + 2] = -y * KM;
+    uv[2 * k] = (x - SL.x_min) / (SL.largeur * SL.pas_m); uv[2 * k + 1] = 1 - (SL.y_max - y) / (SL.hauteur * SL.pas_m);
+  }
+  const idx = new Uint32Array((nc - 1) * (nl - 1) * 6); let n = 0;
+  for (let i = 0; i < nl - 1; i++) for (let j = 0; j < nc - 1; j++) {
+    const a = i * nc + j, b = a + 1, c = a + nc, d = c + 1; idx.set([a, c, b, b, c, d], n); n += 6;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: texSol, color: 0x3b4763, roughness: 0.95, metalness: 0 })));
+  const ax = (X0 + RL.pas_m / 2) * KM, bx = (X1 - RL.pas_m / 2) * KM, az = -(Y1 - RL.pas_m / 2) * KM, bz = -(Y0 + RL.pas_m / 2) * KM;
+  const gm = new THREE.PlaneGeometry(bx - ax, bz - az); gm.rotateX(-Math.PI / 2); gm.translate((ax + bx) / 2, 0.0006, (az + bz) / 2);
+  scene.add(new THREE.Mesh(gm, new THREE.MeshStandardMaterial({ color: new THREE.Color(0.015, 0.02, 0.04), roughness: 0.32, metalness: 0.15 })));
+  const pl = new THREE.Mesh(new THREE.BoxGeometry(bx - ax + 0.5, FOND * -1, bz - az + 0.5), new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.6 }));
+  pl.position.set((ax + bx) / 2, FOND / 2 - 0.035, (az + bz) / 2); scene.add(pl);
+}
+
+// =====================================================================================
+// Bâtiments. La vraie ville : radiance VIIRS annuelle du pixel (D59). La jumelle : D68.
+// =====================================================================================
+const radTab = new Float32Array(NP * NA);
+R.pixels.forEach((p, k) => p.rad.forEach((v, a) => { radTab[a * NP + k] = v == null ? 0 : v; }));
+const texRad = new THREE.DataTexture(radTab, NP, NA, THREE.RedFormat, THREE.FloatType);
+texRad.minFilter = texRad.magFilter = THREE.NearestFilter; texRad.needsUpdate = true;
+// lumière de base d'un pixel : sa moyenne mesurée de 2014 à 2018 (la base 100 de l'indice)
+const basePix = k => AN_BASE.reduce((s, a) => s + radTab[a * NP + k], 0) / AN_BASE.length;
+const dansAnneau = (x, y, an) => { let d = false;
+  for (let i = 0, j = an.length - 1; i < an.length; j = i++) { const [xi, yi] = an[i], [xj, yj] = an[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; }
+  return d; };
+const ANNEAU = R.communes[COMMUNE].anneau;
+
+const U = { uRad: { value: texRad }, uNP: { value: NP }, uNA: { value: NA }, uAn: { value: 0 }, uK: { value: 0.0085 },
+            uSyn: { value: 1 }, uOp: { value: 0 }, uFog: { value: new THREE.Color(0x05070d) }, uFogD: { value: 0.012 } };
+const VERT = `
+  attribute float aPix; attribute float aZone; attribute float aBase;
+  varying vec3 vW; varying float vPix; varying float vZone; varying float vBase; varying float vProf;
+  void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vPix = aPix; vZone = aZone; vBase = aBase;
+    vec4 mv = viewMatrix * w; vProf = -mv.z; gl_Position = projectionMatrix * mv; }`;
+const fantome = new THREE.Group(); scene.add(fantome);        // la jumelle : même géométrie, décalée vers la mer
+let nJumelle = 0;
+{
+  const reel = { pos: [], aPix: [], aZone: [], aBase: [] }, jum = { pos: [], aPix: [], aZone: [], aBase: [] };
+  const construire = (T, pts, z0, z1, k, zone, base) => {
+    const n = pts.length, pousser = (x, y, z) => { T.pos.push(x * KM, z, -y * KM); T.aPix.push(k); T.aZone.push(zone); T.aBase.push(base); };
+    for (let i = 0; i < n; i++) {
+      const [xa, ya] = pts[i], [xb, yb] = pts[(i + 1) % n];
+      pousser(xa, ya, z0); pousser(xb, yb, z0); pousser(xb, yb, z1); pousser(xa, ya, z0); pousser(xb, yb, z1); pousser(xa, ya, z1);
+    }
+    for (const t of THREE.ShapeUtils.triangulateShape(pts.map(([x, y]) => new THREE.Vector2(x, y)), [])) for (const v of t) pousser(pts[v][0], pts[v][1], z1);
+  };
+  for (const [zone, hdm, k, a] of B.b) {
+    const n = a.length / 2, pts = []; let cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { const x = a[2 * i] / 10, y = a[2 * i + 1] / 10; pts.push([x, y]); cx += x; cy += y; }
+    cx /= n; cy /= n;
+    const z0 = sY(altM(cx, cy) - 1), z1 = z0 + sY(hdm / 10 + 1);
+    construire(reel, pts, z0, z1, k, zone, 0);
+    const dansCommune = k >= 0 ? R.pixels[k].z === COMMUNE : (zone === 0 && dansAnneau(cx, cy, ANNEAU));
+    if (dansCommune) { construire(jum, pts, z0, z1, k, zone, k >= 0 ? basePix(k) : 0); nJumelle++; }
+  }
+  const geo = T => { const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(T.pos, 3)); g.setAttribute("aPix", new THREE.Float32BufferAttribute(T.aPix, 1));
+    g.setAttribute("aZone", new THREE.Float32BufferAttribute(T.aZone, 1)); g.setAttribute("aBase", new THREE.Float32BufferAttribute(T.aBase, 1)); return g; };
+  // vraie ville : le shader de nuit de index.html, inchangé
+  scene.add(new THREE.Mesh(geo(reel), new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, vertexShader: VERT, fragmentShader: `
+    uniform sampler2D uRad; uniform float uNP, uNA, uAn, uK, uFogD; uniform vec3 uFog;
+    varying vec3 vW; varying float vPix; varying float vZone; varying float vProf;
+    float rad(float a) { return texture2D(uRad, vec2((vPix + 0.5) / uNP, (a + 0.5) / uNA)).r; }
+    void main() {
+      vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+      float l = 0.0;
+      if (vPix >= 0.0) { float a0 = floor(uAn); l = mix(rad(a0), rad(min(a0 + 1.0, uNA - 1.0)), uAn - a0); }
+      float toit = step(0.6, abs(n.y));
+      vec3 teinte = vZone > 0.5 ? vec3(0.55, 0.76, 1.0) : vec3(1.0, 0.6, 0.26);
+      vec3 c = vec3(0.018, 0.02, 0.028) + teinte * l * uK * (0.75 + 0.25 * toit);
+      float f = 1.0 - exp(-uFogD * uFogD * vProf * vProf);
+      gl_FragColor = vec4(mix(c, uFog, f), 1.0);
+    }` })));
+  // jumelle : lumière de base 2014-2018 du pixel × indice synthétique de l'année / 100 (D68).
+  // Teinte blanc-bleu de même luminance que l'orangé de la vraie ville, pour que l'œil compare à armes égales.
+  fantome.add(new THREE.Mesh(geo(jum), new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, transparent: true, vertexShader: VERT, fragmentShader: `
+    uniform float uSyn, uK, uOp, uFogD; uniform vec3 uFog;
+    varying vec3 vW; varying float vBase; varying float vProf;
+    void main() {
+      vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+      float toit = step(0.6, abs(n.y));
+      vec3 verre = vec3(0.016, 0.024, 0.04) * (0.6 + 0.4 * toit);
+      vec3 c = verre + vec3(0.57, 0.68, 0.79) * vBase * uSyn * uK * (0.75 + 0.25 * toit);
+      float f = 1.0 - exp(-uFogD * uFogD * vProf * vProf);
+      gl_FragColor = vec4(mix(c, uFog, f), uOp * 0.94);
+    }` })));
+}
+// sol de verre de la jumelle : le relief mesuré de la commune, en transparence au-dessus de la mer
+const matVerre = new THREE.MeshBasicMaterial({ color: 0x8cc4ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+{
+  const nc = RL.colonnes, pos = [], xs = ANNEAU.map(p => p[0]), ys = ANNEAU.map(p => p[1]);
+  const j0 = Math.max(0, Math.floor((Math.min(...xs) - RL.x_min) / RL.pas_m)), j1 = Math.min(nc - 2, Math.ceil((Math.max(...xs) - RL.x_min) / RL.pas_m));
+  const i0 = Math.max(0, Math.floor((RL.y_max - Math.max(...ys)) / RL.pas_m)), i1 = Math.min(RL.lignes - 2, Math.ceil((RL.y_max - Math.min(...ys)) / RL.pas_m));
+  const P = (i, j) => [(RL.x_min + (j + 0.5) * RL.pas_m) * KM, sY(Z[i * nc + j] / 10) - 0.004, -(RL.y_max - (i + 0.5) * RL.pas_m) * KM];
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+    const x = RL.x_min + (j + 1) * RL.pas_m, y = RL.y_max - (i + 1) * RL.pas_m;
+    if (Z[i * nc + j] <= 6 || !dansAnneau(x, y, ANNEAU)) continue;
+    const a = P(i, j), b = P(i, j + 1), c = P(i + 1, j), d = P(i + 1, j + 1); pos.push(...a, ...c, ...b, ...b, ...c, ...d);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  fantome.add(new THREE.Mesh(g, matVerre));
+}
+const DX = 4.6;                                       // décalage de la jumelle vers l'est, sur la mer (km) : convention d'affichage
+
+// frontière de Ceuta, pour le repère
+for (const ligne of R.frontiere) {
+  const pts = [];
+  for (let k = 0; k < ligne.length - 1; k++) {
+    const [xa, ya] = ligne[k], [xb, yb] = ligne[k + 1], n = Math.max(1, Math.ceil(Math.hypot(xb - xa, yb - ya) / 20));
+    for (let s = 0; s < n; s++) { const x = xa + (xb - xa) * s / n, y = ya + (yb - ya) * s / n; pts.push(v3(x, y, altM(x, y) + 12)); }
+  }
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.008, 6, false),
+                           new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.56, 0.72), toneMapped: false })));
+}
+
+// =====================================================================================
+// Rubans : indice observé et indice synthétique, trimestre par trimestre ; en rouge, le vide depuis 2019T4
+// =====================================================================================
+const RX0 = -3.6, RX1 = DX + 0.2, RZ = -2.3, RY0 = 0.6, KI = 0.015, PROF = 0.16, EP = 0.035;
+const XR = i => RX0 + i / (NQ - 1) * (RX1 - RX0), YR = v => RY0 + v * KI;
+const rubans = new THREE.Group(), jalons = []; scene.add(rubans);
+function ruban(serie, couleur) {
+  const pos = [];
+  for (let i = 0; i < NQ - 1; i++) {
+    const xa = XR(i), xb = XR(i + 1), ya = YR(serie[i]), yb = YR(serie[i + 1]), za = RZ - PROF, zb = RZ;
+    pos.push(xa, ya, za, xa, ya, zb, xb, yb, zb, xa, ya, za, xb, yb, zb, xb, yb, za);                       // dessus
+    pos.push(xa, ya - EP, zb, xb, yb - EP, zb, xb, yb, zb, xa, ya - EP, zb, xb, yb, zb, xa, ya, zb);        // tranche, face à la caméra
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: couleur, side: THREE.DoubleSide, toneMapped: false })); rubans.add(m); return m;
+}
+const rubSyn = ruban(S.synthetique, new THREE.Color(0.8, 1.0, 1.3)), rubObs = ruban(S.observe, new THREE.Color(1.25, 0.62, 0.16));
+const vide = (() => {
+  const pos = [];
+  for (let i = I2; i < NQ - 1; i++) {
+    const xa = XR(i), xb = XR(i + 1), z = RZ - PROF / 2;
+    pos.push(xa, YR(S.observe[i]), z, xb, YR(S.observe[i + 1]), z, xb, YR(S.synthetique[i + 1]), z,
+             xa, YR(S.observe[i]), z, xb, YR(S.synthetique[i + 1]), z, xa, YR(S.synthetique[i]), z);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.16, 0.1), transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  rubans.add(m); return m;
+})();
+{ // repères : niveau 100 et débuts de phase (reports/tables/sc_trajectoires_elargi.csv)
+  const trait = (a, b, op) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]),
+    new THREE.LineBasicMaterial({ color: 0xbfd4e6, transparent: true, opacity: op, toneMapped: false })); rubans.add(l); return l; };
+  trait(new THREE.Vector3(RX0, YR(100), RZ), new THREE.Vector3(RX1, YR(100), RZ), 0.28);
+  for (const k of [2, 3, 4]) { const i = Q.indexOf(TR.debut_phases[k]), x = XR(i); jalons.push([i, trait(new THREE.Vector3(x, YR(50), RZ), new THREE.Vector3(x, YR(Math.max(...S.synthetique)) + 0.12, RZ), 0.4)]); }
+}
+function poserRubans(tq) {
+  const seg = Math.max(0, Math.min(NQ - 1, Math.floor(tq + 1e-6)));
+  rubSyn.geometry.setDrawRange(0, seg * 12); rubObs.geometry.setDrawRange(0, seg * 12);
+  vide.geometry.setDrawRange(0, Math.max(0, seg - I2) * 6);
+  for (const [i, l] of jalons) l.visible = tq >= i - 0.5;
+}
+
+// =====================================================================================
+// Étiquettes 3D (texte HTML projeté)
+// =====================================================================================
+const etiquettes = [];
+function etiquette(html, pos, visible, classe = "") {
+  const el = document.createElement("div"); el.className = "etiquette " + classe; el.innerHTML = html;
+  document.getElementById("etiquettes").appendChild(el);
+  const e = { el, pos, visible }; etiquettes.push(e); return e;
+}
+const E = { tq: 0, dedouble: 0, etape: -1 };
+const [CX, CY] = R.communes[COMMUNE].centre, HAUT = v3(CX + 500, CY + 2300).add(new THREE.Vector3(0, 0.45, 0));
+etiquette(`<div class="nom">${COMMUNE} observée</div><div class="sous">lumière mesurée de chaque pixel</div>`, () => HAUT, () => 1);
+etiquette(`<div class="nom">${COMMUNE} sans le choc</div><div class="sous">sa jumelle : même ville, lumière des villes comparables</div>`,
+          () => HAUT.clone().add(new THREE.Vector3(fantome.position.x, 0, 0)), () => E.dedouble, "bleue");
+{ const ps = R.pixels.filter(p => p.z === "Ceuta"), x = ps.reduce((s, p) => s + p.x, 0) / ps.length, y = ps.reduce((s, p) => s + p.y, 0) / ps.length;
+  etiquette(`<div class="nom">Sebta</div>`, () => v3(x, y, altM(x, y) + 150), () => 0.8, "petite bleue"); }
+const libPhase = { 2: "fin de la contrebande", 3: "frontière fermée", 4: "réouverture" };
+for (const k of [2, 3, 4]) { const i = Q.indexOf(TR.debut_phases[k]);
+  etiquette(`<div class="nom">${libPhase[k]}</div><div class="sous">${trimFr(Q[i])}</div>`, () => new THREE.Vector3(XR(i), YR(Math.max(...S.synthetique)) + 0.14 + (k === 3 ? 0.3 : 0), RZ), () => E.tq >= i - 0.5 ? 1 : 0, "petite " + { 2: "fin", 3: "", 4: "debut" }[k]); }
+etiquette(`<div class="sous">indice 100 = moyenne 2014-2018</div>`, () => new THREE.Vector3(RX0, YR(100) + 0.1, RZ), () => 0.9, "fin");
+const etqObs = etiquette("", () => new THREE.Vector3(XR(E.tq), YR(interp(S.observe, E.tq)), RZ), () => E.tq > 0.5 ? 1 : 0, "gauche");
+const hautBas = () => { const h = interp(S.synthetique, E.tq) >= interp(S.observe, E.tq); etqSyn.el.classList.toggle("dessus", h); etqSyn.el.classList.toggle("dessous", !h); etqObs.el.classList.toggle("dessus", !h); etqObs.el.classList.toggle("dessous", h); };
+const etqSyn = etiquette("", () => new THREE.Vector3(XR(E.tq), YR(interp(S.synthetique, E.tq)), RZ), () => E.tq > 0.5 ? 1 : 0, "gauche bleue");
+const vp = new THREE.Vector3();
+function poserEtiquettes() {
+  for (const e of etiquettes) {
+    const o = e.visible(); if (o < 0.01) { e.el.style.opacity = 0; continue; }
+    vp.copy(e.pos()).project(camera);
+    e.el.style.opacity = vp.z < 1 && Math.abs(vp.x) < 1.1 && Math.abs(vp.y) < 1.1 ? o : 0;
+    e.el.style.left = ((vp.x + 1) / 2 * innerWidth) + "px"; e.el.style.top = ((1 - vp.y) / 2 * innerHeight) + "px";
+  }
+}
+
+// =====================================================================================
+// Récit : trois temps
+// =====================================================================================
+const F = C.communes[COMMUNE];
+const SOURCE = `Vraie ville : radiance VIIRS annuelle de chaque pixel (D59). Jumelle : même ville ; chaque bâtiment garde sa lumière moyenne de 2014-2018, multipliée par l'indice synthétique de l'année (convention d'affichage, D68). Rubans : indices observé et synthétique par trimestre, reports/tables/sc_trajectoires_elargi.csv ; ${Object.keys(TR.placebos).length} donneuses côtières (D15).`;
+const ETAPES = [
+  { tq: 0, d: 0, vue: "duo",
+    recit: "À côté de la vraie Fnideq, sa jumelle : la même ville, éclairée comme les villes côtières qui lui ressemblaient." },
+  { tq: I2 - 1, d: 7000, vue: "duo",
+    recit: () => `De ${Q[0].slice(0, 4)} à ${Q[I2 - 1].slice(0, 4)}, les deux villes brillent pareil. La jumelle suit Fnideq pas à pas.` },
+  { tq: NQ - 1, d: 13000, vue: "duo", chiffre: true,
+    recit: "Après la fermeture, la jumelle continue de s'allumer. La vraie s'éteint. Le vide entre les deux, c'est la perte." },
+];
+const VUES = { seule: [[0.6, 3.0, 8.6], [-1.6, 0.5, 0.2]], duo: [[0.75, 4.7, 10.4], [0.6, 0.95, -0.5]] };
+const val = v => typeof v === "function" ? v() : v;
+const elTitre = document.getElementById("titre"), elRecit = document.getElementById("recit"), elChiffre = document.getElementById("chiffre"),
+      elCompteur = document.getElementById("compteur"), elLibre = document.getElementById("libre");
+document.getElementById("source").textContent = SOURCE;
+elChiffre.innerHTML = `${fr(C.depuis_2019)} %<small>de lumière face à sa jumelle depuis fin ${Q[I2].slice(0, 4)}<br>${rangFr(F.rang)} sur ${C.n_unites} au test placebo · p = ${pfr(F.p)} (D15)</small>`;
+elTitre.textContent = "La jumelle fantôme";
+
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+let cam = null, animT = null, animD = null, libre = false;
+const cible = new THREE.Vector3(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
+const controles = new OrbitControls(camera, renderer.domElement);
+controles.enabled = false; controles.enableDamping = true; controles.maxPolarAngle = Math.PI * 0.49; controles.minDistance = 0.8; controles.maxDistance = 60;
+function poserLibre(on) { libre = on; controles.enabled = on; elLibre.style.opacity = on ? 1 : 0; if (on) { cam = null; controles.target.copy(cible); } }
+
+function allerA(n, fige = false) {
+  n = Math.max(0, Math.min(ETAPES.length - 1, n)); if (n === E.etape && !fige) return;
+  const s = ETAPES[n], avant = n > E.etape; E.etape = n; poserLibre(false);
+  elRecit.classList.add("cache"); elTitre.classList.remove("cache");
+  setTimeout(() => { elRecit.textContent = val(s.recit); elRecit.classList.remove("cache"); }, fige ? 0 : 650);
+  const [p1, c1] = VUES[s.vue];
+  cam = { t0: performance.now(), d: fige ? 1 : 5200, p0: camera.position.clone(), c0: cible.clone(), p1: new THREE.Vector3(...p1), c1: new THREE.Vector3(...c1) };
+  // dédoublement : la jumelle sort de la vraie ville et glisse sur la mer
+  animD = { t0: performance.now() + (fige ? 0 : 900), d: fige ? 1 : 4200, de: E.dedouble, a: 1 };
+  // le temps : en avant, il se déroule ; en arrière ou figé, il est posé directement
+  const depuis = avant && !fige && n > 0 ? ETAPES[n - 1].tq : s.tq;
+  E.tq = depuis; animT = { t0: performance.now() + (fige ? 0 : 1800), d: fige || depuis === s.tq ? 1 : s.d, de: depuis, a: s.tq, chiffre: s.chiffre };
+  elChiffre.classList.add("cache");
+  history.replaceState(null, "", "?etape=" + n);
+}
+addEventListener("keydown", e => {
+  if (["ArrowRight", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); allerA(E.etape + 1); }
+  if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); allerA(E.etape - 1); }
+  if (e.key === "r" || e.key === "R") { E.etape = -1; E.dedouble = 0; camera.position.set(...VUES.seule[0]); cible.set(...VUES.seule[1]); allerA(0); }
+  if (e.key === "l" || e.key === "L") poserLibre(!libre);
+  if (e.key === "f" || e.key === "F") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+});
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+
+const params = new URLSearchParams(location.search), fige = params.get("fige") === "1";
+camera.position.set(...VUES.seule[0]); cible.set(...VUES.seule[1]); camera.lookAt(cible);
+if (fige) E.dedouble = 1;
+allerA(+(params.get("etape") ?? 0), fige);
+const chargement = document.getElementById("chargement"); chargement.style.opacity = 0; setTimeout(() => chargement.remove(), 1300);
+console.log(`jumelle prête : ${B.b.length} bâtiments, dont ${nJumelle} dans la jumelle de ${COMMUNE}`);
+
+const horloge = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), t = horloge.getElapsedTime();
+  if (cam) {
+    const k = ease(Math.min(1, (now - cam.t0) / cam.d));
+    vA.lerpVectors(cam.p0, cam.p1, k); vB.lerpVectors(cam.c0, cam.c1, k);
+    if (!fige) { vA.x += Math.sin(t * 0.11) * 0.25 * k; vA.y += Math.sin(t * 0.15) * 0.12 * k; }
+    camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
+  } else if (libre) { controles.update(); cible.copy(controles.target); }
+  if (animD && now >= animD.t0) { const k = Math.min(1, (now - animD.t0) / animD.d); E.dedouble = animD.de + (animD.a - animD.de) * ease(k); if (k === 1) animD = null; }
+  if (animT && now >= animT.t0) {
+    const k = Math.min(1, (now - animT.t0) / animT.d); E.tq = animT.de + (animT.a - animT.de) * k;
+    if (k === 1) { if (animT.chiffre) elChiffre.classList.remove("cache"); animT = null; }
+  }
+  // la jumelle : position, opacité, lumière. La vraie ville et la jumelle avancent au même pas annuel (D59, D68).
+  fantome.position.x = DX * E.dedouble; U.uOp.value = Math.min(1, E.dedouble * 1.6); matVerre.opacity = 0.016 * E.dedouble;
+  const an = anDe(E.tq); U.uAn.value = an; U.uSyn.value = interp(SYN_AN, an) / 100;
+  poserRubans(E.tq);
+  const iq = Math.round(E.tq);
+  elCompteur.innerHTML = `${Q[iq].slice(0, 4)}<small>T${Q[iq].slice(5)}</small>`;
+  etqObs.el.innerHTML = `<div class="val">${fr(S.observe[iq], 0, false)}</div>`; etqSyn.el.innerHTML = `<div class="val">${fr(S.synthetique[iq], 0, false)}</div>`;
+  hautBas(); poserEtiquettes();
+  composer.render();
+});
+</script>
+</body>
+</html>
