@@ -2467,6 +2467,19 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Réglages après ce test, dans les trois pages :** lueur réduite (force 0,42 au lieu de 0,65, seuil 0,8), parce que le centre de la jumelle saturait au blanc ; ligne de source et aide clavier agrandies ; tours recadrées ; étiquettes du rideau écartées.
 - **Limites :** pas encore vu sur un vidéoprojecteur. Ce sont trois prototypes concurrents : un seul devrait entrer dans le récit.
 
+## D70 (05/12/2026, Adam Daoudi avec Claude Code, pitch) : la jumelle entre dans le récit 3D par des rubans, sans ville fantôme ; le grand chiffre devient −42 % depuis fin 2019
+
+- **Pourquoi :** l'équipe garde le récit d'Adam (`presentation/index.html`, D61) comme fil du pitch. Des trois prototypes de la jumelle (D68, D69), Adam retient les informations, pas la ville fantôme : la copie translucide de Fnideq sur la mer est écartée pour l'instant, comme le plafond de verre et le rideau. Le verdict affichait −49 % (depuis la réouverture), quand le rapport et les slides disent −42 % depuis fin 2019 (D67).
+- **Ce qui entre dans le récit, en deux scènes nouvelles avant le graphique de la jumelle (15 scènes → 17) :**
+  - **« Une jumelle, sans le choc » :** de 2014T1 à 2019T3, deux rubans 3D posés au-dessus de la mer, à l'est de Fnideq, tracent trimestre par trimestre l'indice de lumière observé (orangé) et celui de la jumelle (bleu), base 100 = moyenne 2014-2018. Les bâtiments de la vraie ville suivent le même calendrier : radiance annuelle mesurée de leur pixel, en ligne droite d'une année à l'autre (D59, inchangé) ;
+  - **« Le vide » :** de 2019T3 à 2026T3, la surface rouge entre les deux rubans commence en 2019T4 ; à la fin, le chiffre : −42 % de lumière face à la jumelle depuis fin 2019, 1ʳᵉ sur 21, p = 0,048 (D15, D67). Les valeurs du trimestre affiché sont au bout des rubans (en 2026T3 : 58 et 141, un écart plus grand que la moyenne, comme le note D69).
+  - Le graphique 2D interactif de la jumelle reste, renommé « Commune par commune » (boutons Fnideq, M'diq, Martil).
+- **Chiffre du verdict :** −42 % depuis fin 2019 en grand ; −49 % depuis la réouverture de 2022 en dessous, avec le rang et la p-valeur. Les barres par phase et leurs étiquettes ne changent pas. La carte H1 de la scène finale suit (−42 % depuis fin 2019, −49 % depuis la réouverture). C'est un chiffre déjà présenté dans le récit qui change de période de référence : le titre de la PR porte un `!`.
+- **Aucun chiffre nouveau, aucun calcul nouveau :** tout est lu dans `presentation/donnees/recit/recit.json`, inchangé (`trajectoires` : `reports/tables/sc_trajectoires_elargi.csv` ; `chiffres.depuis_2019` : `reports/tables/halo_effets.csv`). Aucun nombre n'est écrit à la main dans la page.
+- **Conventions d'affichage :** position, taille et couleur des rubans ; les rubans s'arrêtent au dernier trimestre atteint (pas de valeur entre deux trimestres) ; la lueur (bloom). Les états intermédiaires des animations ne sont pas des données (D61) : en entrant dans la scène, les lumières de la ville reviennent en 1,4 s à l'année de départ.
+- **Vérifié :** captures 1920 × 1080 dans Chrome sans écran (protocole DevTools), en avançant et en revenant d'une scène ; console sans erreur. Pas encore vu sur un vidéoprojecteur.
+- **Fichiers :** `presentation/index.html` seulement. `fantome.html`, `fantome_tours.html`, `fantome_rideau.html` et `versions.html` (D68, D69) ne sont pas modifiés.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
