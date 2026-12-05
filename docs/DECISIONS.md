@@ -2504,6 +2504,25 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Vérifié :** tableau de bord lancé en local (Streamlit 1.67), captures des quatre pages touchées dans Chromium sans écran, aucune exception ; slides régénérées (`python -m src.viz.slides`) et relues en image (6, 9, 12, 13, 15) ; les trois pages 3D et les quatre scènes ouvertes à chaque étape (`?etape=N&fige=1`), en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
 - **Limites :** le classement en trois niveaux est un jugement de l'équipe, à relire par le garant de la méthode. Le PDF des slides (`reports/slides_fnideq.pdf`) est régénéré avec `python -m src.viz.slides --pdf` (15 pages).
 
+## D72 (05/12/2026, Zakariae, pitch) : deux scènes sur la mesure, « L'instrument » et « De la lumière brute à l'indice », sans chiffre nouveau
+
+- **Pourquoi :** un jury demande d'abord « d'où vient cette lumière ? » puis « qu'en avez-vous fait ? ». Deux pages du pitch y répondent, dans le style des scènes de D71. Le procédé vient du même récit sur l'îlot de chaleur de Hong Kong (une page « l'instrument », une page de couches empilées).
+- **Aucun chiffre nouveau, aucun test nouveau.** Les deux pages lisent `presentation/donnees/scenes/scenes.json` (`python -m src.viz.pitch.scenes`, clés `instrument` et `filtres`). Aucun chiffre n'est écrit dans les pages.
+- **Scène H, `presentation/instrument.html`, en trois temps :**
+  - deux photographies de la NASA, dans le domaine public : le satellite NPP en salle blanche en 2011, et la Terre de nuit vue par son capteur VIIRS en 2012. Crédits et liens dans `presentation/commun/images/CREDITS.md` ; les images sont recadrées et réduites, sans autre retouche ;
+  - quatre repères : passage vers 1 h 30 du matin et lancement fin 2011 (`docs/GUIDE_PROJET.md`), pixel d'environ 375 × 463 m (D21, D59), 153 mois de 2014-01 à 2026-09 et 161 pixels pour Fnideq (`data/raw/viirs/viirs_mensuel_communes.csv`, colonne `n_pix_total` arrondie) ;
+  - les sources et les outils du projet, par leur nom : mesures (VIIRS mensuel D1, Black Marble D24, Sentinel-1 D35, Dynamic World D12 et Esri D44, Bank Al-Maghrib D16, RGPH D62, Ookla D37), calcul (Earth Engine, Python, pandas, geopandas, pysyncon, statsmodels), restitution (Streamlit, Altair, three.js, Blender).
+- **Scène I, `presentation/filtres.html`, en quatre couches empilées :**
+  - **Données :** les pixels mesurés du dernier mois (2026-09) sur le nord de l'emprise de la maquette (latitude ≥ 35,79 : Fnideq et Sebta), lus dans `data/raw/viirs/viirs_pixels_maquette.csv` (D59) ;
+  - couche 1 : radiance `avg_rad` du mois (D1) ; couche 2 : nombre de nuits sans nuage `cf_cvg` (D1), et rappel de la règle des mois écartés (D2) ; couche 3 : pixels gardés par le masque de D2, ceux de Fnideq en clair ; couche 4 : pixels de Fnideq seuls, avec l'indice du mois (D7, `data/processed/indice_mensuel.csv`) ;
+  - **Ce que l'on ne montre pas :** les pixels jamais éclairés. Le dépôt ne conserve que les pixels du masque : ils apparaissent comme des cases vides, dès la première couche. C'est écrit dans la ligne de source ;
+  - **Constat lu dans les données, affiché tel quel :** à Fnideq, `sol_brut` et `sol_masque` sont égaux tous les mois. Le masque n'y retire rien ; il compte pour d'autres communes ;
+  - le premier filtre (nuits sans nuage) est fait par la NOAA dans son composite mensuel, pas par l'équipe : la page le dit.
+- **Conventions d'affichage :** inclinaison des couches ; teinte orangée pour la radiance (puissance 0,6, pour voir aussi les pixels faibles), bleutée pour les nuits ; cases aux proportions d'un pixel (375 × 463). Le choix du dernier mois est une règle simple, fixée sans regarder les valeurs.
+- **Sommaire :** `presentation/versions.html`, section « Deux scènes sur la mesure ». **`presentation/index.html` n'est pas modifié.**
+- **Vérifié :** les deux pages ouvertes à chaque étape (`?etape=N&fige=1`) en 1600 × 900 dans Chromium sans écran, console sans erreur ; indice affiché (56) recalculé à la main : 2 526 / 4 487 × 100. Pas vu sur un vidéoprojecteur.
+- **Limites :** septembre 2026 est après le passage aux LED de Fnideq (D20) : l'indice du mois affiché n'est pas le résultat du projet, qui reste l'écart à la jumelle (D15). La liste des outils est une présentation, pas un inventaire complet (`requirements.txt` fait foi).
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

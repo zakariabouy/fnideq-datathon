@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq : de la lumière brute à l'indice</title>
+<!--
+  Scène « De la lumière brute à l'indice » (D72) : les filtres appliqués à la lumière du satellite, couche par couche,
+  sur le nord de l'emprise de la maquette (Fnideq et Sebta) et pour le dernier mois mesuré.
+  Les quatre couches sont des données mesurées : radiance du mois et nuits sans nuage (D1), pixels gardés par le masque (D2),
+  puis les pixels de Fnideq, leur somme et l'indice base 100 (D7). Aucune valeur n'est calculée dans la page.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
+  Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<link rel="stylesheet" href="commun/scenes.css">
+<style>
+  #voile { background: #05070dd9; }
+  #planche { left: 44vw; right: 4vw; top: 7vh; bottom: 9vh; }
+  .couche { position: absolute; left: 0; right: 0; height: 25%; display: flex; align-items: center; }
+  .couche .plan { flex: none; width: 31vw; display: flex; justify-content: center; perspective: 220vh; }
+  .couche canvas { height: 30vh; aspect-ratio: var(--forme); transform: rotateX(62deg) rotateZ(-32deg); border: 1px solid #ffffff3d; background: #070b14e6; box-shadow: 0 0 5vh #000; }
+  .couche .nom { flex: 1; min-width: 0; padding-left: 1vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: .6vh; }
+  .couche .nom small { font: 600 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ambre); }
+  .couche .nom b { font: 600 clamp(20px, 2vw, 36px)/1.05 var(--serif); font-variant-numeric: lining-nums; }
+  .couche .nom span { font: 300 clamp(11px, .92vw, 16px)/1.38 var(--sans); color: #d6d0c4; }
+  .couche .nom span b { font: 600 1em/1 var(--sans); color: var(--texte); }
+  .couche.nuits .nom small { color: var(--bleu); }
+  #bas { max-width: 36vw; bottom: 12vh; }
+  #titre em { font-style: italic; color: var(--ambre); }
+  #recit { max-width: 34vw; }
+  #note { transition: opacity 1.1s ease .6s; font: 300 clamp(11px, .88vw, 15px)/1.45 var(--sans); color: var(--texte-2); max-width: 32vw; }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="voile"></div>
+<div id="date">la méthode, couche par couche</div>
+<div id="planche"></div>
+<div id="bas"><div id="titre">De la lumière brute<br><em>à l'indice</em></div><div id="recit" class="cache"></div><div id="note" class="cache" data-etape="3"></div></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
+<div id="chargement">Fnideq, pixel par pixel…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { chargerScene, fr, MOIS } from "./commun/scenes.js";
+const { M, D, lancer } = await chargerScene();
+const F = D.filtres, I = D.instrument, COMMUNE = M.COMMUNE;
+const moisFr = iso => `${MOIS[+iso.slice(5) - 1]} ${iso.slice(0, 4)}`, nomMois = MOIS[+F.mois.slice(5) - 1];
+const [LARGEUR, HAUTEUR] = I.pixel_m, ECH = 0.05;              // un pixel VIIRS n'est pas carré (D21, D59)
+const maxRad = Math.max(...F.pixels.map(p => p[2])), [nMin, nMax] = F.nuits;
+const melange = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+const AMBRE = [[26, 20, 14], [255, 179, 71]], BLEU = [[16, 26, 44], [191, 224, 255]];
+const lumiere = r => melange(...AMBRE, Math.pow(r / maxRad, 0.6));   // même courbe pour les couches 1 et 4 : on voit aussi les pixels faibles
+// Chaque couche : la couleur d'un pixel [colonne, ligne, radiance, nuits, zone], ou rien si le pixel n'est pas dessiné.
+const COUCHES = [
+  { cle: "brut", etiquette: "ce que le satellite livre", nom: "La lumière du mois",
+    texte: `La radiance moyenne de ${moisFr(F.mois)}, pixel par pixel, déjà corrigée de la lumière parasite du capteur.`,
+    couleur: p => lumiere(p[2]) },
+  { cle: "nuits", etiquette: "premier filtre", nom: "Les nuits sans nuage",
+    texte: `Seules les nuits claires comptent : ${nMin} à ${nMax} par pixel ce mois-ci. Un mois où plus de la moitié des pixels n'ont aucune nuit claire serait écarté.`,
+    couleur: p => melange(...BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1) },
+  { cle: "masque", etiquette: "deuxième filtre", nom: "Les pixels allumés",
+    texte: `On ne garde que les pixels éclairés au moins une année : le bruit du capteur sur les zones noires disparaît. ${F.masque_sans_effet ? `À ${COMMUNE}, tous les pixels sont gardés.` : ""}`,
+    couleur: p => p[4] === 1 ? "rgb(236,230,218)" : "rgb(88,92,100)" },
+  { cle: "indice", etiquette: "troisième filtre", nom: `${COMMUNE} : indice ${fr(F.indice, 0, false)}`,
+    texte: `On additionne les pixels de la commune, puis on divise par la moyenne des mois de ${nomMois} ${F.annees_ref[0]}-${F.annees_ref[1]} : <b>base 100</b>, sans effet de saison.`,
+    couleur: p => p[4] === 1 ? lumiere(p[2]) : null },
+];
+const planche = document.getElementById("planche");
+planche.innerHTML = COUCHES.map((c, i) => `<div class="couche ${c.cle}${i ? " cache" : ""}" data-etape="${i}" style="top:${i * 25}%">
+  <div class="plan"><canvas style="--forme:${F.n_col * LARGEUR} / ${F.n_lig * HAUTEUR}"></canvas></div>
+  <div class="nom"><small>${c.etiquette}</small><b>${c.nom}</b><span>${c.texte}</span></div></div>`).join("");
+planche.querySelectorAll("canvas").forEach((cv, i) => {
+  const l = LARGEUR * ECH, h = HAUTEUR * ECH, g = cv.getContext("2d");
+  cv.width = Math.round(F.n_col * l); cv.height = Math.round(F.n_lig * h);
+  for (const p of F.pixels) {
+    const teinte = COUCHES[i].couleur(p); if (!teinte) continue;
+    g.fillStyle = teinte; g.fillRect(p[0] * l + .75, (F.n_lig - 1 - p[1]) * h + .75, l - 1.5, h - 1.5);   // ligne 0 au sud, donc en bas
+  }
+});
+document.getElementById("note").textContent = `Ensuite : un indice par trimestre, comparé à celui de la jumelle. C'est de là que vient le ${fr(D.chiffres.depuis_2019)} %.`;
+document.getElementById("source").textContent = `Pixels mesurés de ${moisFr(F.mois)}, nord de l'emprise (${COMMUNE} et Sebta) : NOAA VIIRS DNB mensuel, VCMSLCFG (D1), data/raw/viirs/viirs_pixels_maquette.csv. Masque : D2. Indice : D7, data/processed/indice_mensuel.csv. Les cases vides sont les pixels jamais éclairés, que le dépôt ne conserve pas.`;
+lancer([
+  { recit: "Le satellite ne livre pas un chiffre d'activité : il livre de la lumière, pixel par pixel." },
+  { recit: "Premier filtre, fait par la NOAA : les nuages. Une nuit couverte ne dit rien, seules les nuits claires entrent dans la moyenne." },
+  { recit: "Deuxième filtre : le noir. Un pixel jamais éclairé n'apporte que du bruit, on l'écarte." },
+  { recit: `Troisième filtre : la saison. Chaque mois est comparé aux mêmes mois d'avant le choc, et ${COMMUNE} tient en un seul nombre.` },
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq : l'instrument, et les outils du projet</title>
+<!--
+  Scène « L'instrument » (D72) : le satellite qui mesure la lumière, quatre repères, puis les sources et les outils du projet.
+  Les deux photographies sont de la NASA, dans le domaine public (commun/images/CREDITS.md).
+  Les repères du satellite sont ceux du dépôt (docs/GUIDE_PROJET.md, D21, D59) ; la période et le nombre de pixels sont lus dans les données.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
+  Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<link rel="stylesheet" href="commun/scenes.css">
+<style>
+  #planche { top: 13vh; bottom: 30vh; display: grid; grid-template-columns: 1.12fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 2.4vh 2.4vw; }
+  #photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; min-height: 0; }
+  #photos figure { margin: 0; display: flex; flex-direction: column; gap: 1vh; min-height: 0; }
+  #photos img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 8px; border: 1px solid #ffffff1c; }
+  #photos figcaption { font: 300 clamp(10px, .8vw, 14px)/1.35 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--texte-2); }
+  #photos figcaption b { font-weight: 600; color: var(--texte); }
+  #reperes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; min-height: 0; }
+  .repere { background: #0a101cd9; border: 1px solid #ffffff1c; border-radius: 10px; padding: 1.8vh 1.3vw; display: flex; flex-direction: column; justify-content: center; gap: .7vh; min-width: 0; }
+  .repere small { font: 600 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ambre); }
+  .repere b { font: 600 clamp(26px, 3.1vw, 56px)/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .repere b i { font: 300 .42em/1 var(--sans); font-style: normal; color: var(--texte-2); margin-left: .35em; }
+  .repere span { font: 300 clamp(11px, .92vw, 16px)/1.35 var(--sans); color: #d6d0c4; }
+  #outils { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.4vw; border-top: 1px solid #ffffff1c; padding-top: 1.6vh; }
+  #outils h4 { margin: 0 0 .9vh; font: 600 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); }
+  #outils p { margin: 0; display: flex; flex-wrap: wrap; gap: .5vh .45vw; }
+  #outils p span { padding: .25em .8em; border: 1px solid #ffffff38; border-radius: 2em; font: 400 clamp(11px, .88vw, 15px)/1.3 var(--sans); color: var(--texte); white-space: nowrap; background: #0a101cb0; }
+  #outils p span i { font-style: normal; color: var(--texte-2); }
+  #bas { max-width: 60vw; }
+  #titre em { font-style: italic; color: var(--ambre); }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="voile"></div>
+<div id="date">l'instrument</div>
+<div id="planche">
+  <div id="photos" data-etape="0">
+    <figure><img src="commun/images/suomi_npp_2011.jpg" alt="Le satellite NPP en salle blanche avant son lancement"><figcaption id="legende-satellite"></figcaption></figure>
+    <figure><img src="commun/images/terre_de_nuit_2012.jpg" alt="L'Europe et l'Afrique de nuit, vues par le capteur VIIRS"><figcaption id="legende-terre"></figcaption></figure>
+  </div>
+  <div id="reperes" class="cache" data-etape="1"></div>
+  <div id="outils" class="cache" data-etape="2"></div>
+</div>
+<div id="bas"><div id="titre"></div><div id="recit" class="cache"></div></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
+<div id="chargement">Fnideq, vue de l'espace…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { chargerScene, fr, MOIS } from "./commun/scenes.js";
+const { M, D, lancer } = await chargerScene();
+const I = D.instrument, COMMUNE = M.COMMUNE;
+const moisFr = iso => `${MOIS[+iso.slice(5) - 1]} ${iso.slice(0, 4)}`;
+document.getElementById("titre").innerHTML = `${I.nom}, <em>un œil ouvert la nuit</em>`;
+document.getElementById("legende-satellite").innerHTML = `<b>${I.nom}</b> · lancé ${I.lancement}`;
+document.getElementById("legende-terre").innerHTML = `<b>Ce que voit ${I.capteur}</b> · la Terre de nuit`;
+const repere = (nom, valeur, unite, texte) => `<div class="repere"><small>${nom}</small><b>${valeur}<i>${unite}</i></b><span>${texte}</span></div>`;
+document.getElementById("reperes").innerHTML =
+    repere("passage", I.passage, "du matin", "Le satellite survole le Maroc en pleine nuit, heure locale.")
+  + repere("pixel", `${I.pixel_m[0]} × ${I.pixel_m[1]}`, "m", "Un pixel couvre un quartier, pas un bâtiment.")
+  + repere("durée", fr(I.n_mois, 0, false), "mois", `Une image par mois, de ${moisFr(I.mois_debut)} à ${moisFr(I.mois_fin)}.`)
+  + repere(COMMUNE, fr(I.n_pixels, 0, false), "pixels", `C'est toute la commune de ${COMMUNE}, vue par le capteur.`);
+const groupe = (nom, liste) => `<div><h4>${nom}</h4><p>${liste.map(([n, r]) => `<span>${n}${r ? ` <i>· ${r}</i>` : ""}</span>`).join("")}</p></div>`;
+document.getElementById("outils").innerHTML =
+    groupe("Les mesures", [["NOAA VIIRS", "lumière, par mois"], ["NASA Black Marble", "lumière, par nuit"], ["Sentinel-1", "radar"], ["Dynamic World, Esri", "bâti"],
+                           ["Bank Al-Maghrib", "dépôts"], ["HCP, RGPH", "chômage"], ["Ookla", "connexions"]])
+  + groupe("Le calcul", [["Google Earth Engine"], ["Python"], ["pandas, geopandas"], ["pysyncon", "la jumelle"], ["statsmodels"]])
+  + groupe("La restitution", [["Streamlit"], ["Altair"], ["three.js"], ["Blender"]]);
+document.getElementById("source").textContent = `Photographies : NASA (domaine public), voir commun/images/CREDITS.md. Satellite : docs/GUIDE_PROJET.md, D1 ; pixel : D21, D59. Période et pixels de ${COMMUNE} : data/raw/viirs/viirs_mensuel_communes.csv. Sources et outils : docs/DECISIONS.md, requirements.txt.`;
+lancer([
+  { recit: `Toutes nos mesures de lumière viennent d'un seul satellite : ${I.nom}, de la NASA et de la NOAA.` },
+  { recit: `Il repasse au-dessus de ${COMMUNE} chaque nuit, à la même heure, avec le même capteur : on peut comparer les mois entre eux.` },
+  { recit: "Autour de la lumière, d'autres mesures la recoupent. Tout le calcul se rejoue par le code, du téléchargement à cette maquette." },
+]);
+</script>
+</body>
+</html>
