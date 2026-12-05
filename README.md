@@ -144,7 +144,7 @@ cd presentation
 python -m http.server 8766
 ```
 
-Puis ouvrir <http://127.0.0.1:8766/versions.html> : le sommaire donne accès au récit complet et aux trois mises en image de la jumelle (D61, D68, D69).
+Puis ouvrir <http://127.0.0.1:8766/versions.html> : le sommaire donne accès au récit complet, aux trois mises en image de la jumelle et à quatre scènes pour lire le résultat : grille mois par mois, villes de la jumelle, niveaux de confiance, limites (D61, D68 à D71).
 
 ## Structure du dépôt
 

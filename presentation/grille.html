@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq, chaque mois une case</title>
+<!--
+  Scène « Chaque mois, une case » (D71) : l'indice mensuel de lumière de Fnideq (D7), une case par mois de 2014 à 2026,
+  puis la médiane des 20 villes côtières de comparaison (D15). Plus la case brille, plus l'indice est haut.
+  Description de l'indice, pas un test : le chiffre affiché à la fin reste l'écart à la jumelle (D15).
+  Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
+  Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<link rel="stylesheet" href="commun/scenes.css">
+<style>
+  #planche { display: flex; gap: 5vw; top: 26vh; bottom: 35vh; }
+  #chiffre { font-size: clamp(54px, 7.6vw, 136px); }
+  .bloc { flex: 1; min-width: 0; display: grid; grid-template-columns: 3.2vw 1fr; grid-template-rows: auto 1fr auto; gap: .8vh .4vw; }
+  .bloc .tete { grid-column: 2; font: 600 clamp(18px, 1.9vw, 32px)/1.1 var(--serif); color: var(--ambre); }
+  .bloc .tete small { display: block; margin-top: .3vh; font: 300 clamp(10px, .82vw, 14px)/1.3 var(--sans); letter-spacing: .05em; color: #c9d6dc; }
+  .bloc.jumelle .tete { color: var(--bleu); }
+  .mois { display: grid; grid-template-rows: repeat(12, 1fr); font: 300 clamp(9px, .72vw, 12px)/1 var(--sans); color: var(--texte-2); text-align: right; align-items: center; }
+  .cases { display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(12, 1fr); grid-auto-flow: column; gap: 3px; }
+  .cases i { border-radius: 2px; background: var(--c); box-shadow: 0 0 var(--h, 0) var(--c); transition: opacity .9s ease, background .9s ease; }
+  .cases i.attente { opacity: .07; background: #ece6da; box-shadow: none; }
+  .cases i.vide { visibility: hidden; }
+  .cases i.repere { outline: 2px solid #fff; outline-offset: 1px; z-index: 1; }
+  .annees { grid-column: 2; display: grid; grid-template-columns: repeat(var(--n), 1fr); font: 300 clamp(9px, .72vw, 12px)/1 var(--sans); color: var(--texte-2); text-align: center; }
+  #echelle { position: fixed; left: 6vw; top: 20.5vh; display: flex; align-items: center; gap: .8vw; font: 300 clamp(10px, .82vw, 14px)/1 var(--sans); color: var(--texte-2); }
+  #echelle span.b { width: 9vw; height: 1.1vh; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="voile"></div>
+<div id="date">lumière mesurée par satellite, mois par mois</div>
+<div id="compteur"></div>
+<div id="echelle"></div>
+<div id="planche">
+  <div class="bloc" id="bloc-commune"></div>
+  <div class="bloc jumelle cache" id="bloc-mediane" data-etape="2"></div>
+</div>
+<div id="bas"><div id="titre">Chaque mois, une case</div><div id="recit" class="cache"></div></div>
+<div id="chiffre" class="cache"></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
+<div id="chargement">Fnideq, mois par mois…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { chargerScene, fr, pfr, rangFr, MOIS } from "./commun/scenes.js";
+const { M, D, C, lancer } = await chargerScene();
+const G = D.grille, COMMUNE = M.COMMUNE, FIN = M.R.trajectoires.debut_phases[2];          // premier trimestre après le choc (2019T4)
+const MOIS_FIN = FIN.slice(0, 4) + "-" + String((+FIN.slice(5) - 1) * 3 + 1).padStart(2, "0");   // son premier mois : 2019-10
+const IFIN = G.mois.indexOf(MOIS_FIN), ANS = [...new Set(G.mois.map(m => m.slice(0, 4)))];
+// Échelle d'affichage, la même pour les deux grilles : l'éclat de la case suit l'indice, borné à 40 et 160.
+const BAS = 40, HAUT = 160, NUIT = [13, 19, 32], AMBRE = [255, 179, 71], BLEU = [191, 224, 255];
+const eclat = v => Math.pow(Math.min(1, Math.max(0, (v - BAS) / (HAUT - BAS))), 0.9);
+const teinte = (v, c) => { const t = eclat(v); return `rgb(${NUIT.map((n, i) => Math.round(n + (c[i] - n) * t)).join(",")})`; };
+
+function bloc(el, nom, sous, valeurs, couleur) {
+  const cases = G.mois.map((m, i) => { const v = valeurs[i];
+    return `<i data-i="${i}" title="${MOIS[+m.slice(5) - 1]} ${m.slice(0, 4)} : indice ${fr(v, 0, false)}" style="--c:${teinte(v, couleur)};--h:${Math.round(10 * eclat(v))}px"></i>`; }).join("")
+    + "<i class='vide'></i>".repeat(ANS.length * 12 - G.mois.length);
+  el.style.setProperty("--n", ANS.length);
+  el.innerHTML = `<div class="tete">${nom}<small>${sous}</small></div>`
+    + `<div class="mois">${MOIS.map((m, i) => `<span>${i % 3 === 0 ? m.slice(0, 3) + "." : ""}</span>`).join("")}</div>`
+    + `<div class="cases">${cases}</div>`
+    + `<div class="annees">${ANS.map((a, i) => `<span>${i % 2 === 0 ? a : ""}</span>`).join("")}</div>`;
+}
+bloc(document.getElementById("bloc-commune"), `${COMMUNE}`, "indice de lumière de chaque mois", G.commune, AMBRE);
+bloc(document.getElementById("bloc-mediane"), `Les ${G.n_villes} villes comparables`, "médiane de leurs indices, mois par mois", G.mediane, BLEU);
+const casesCommune = [...document.querySelectorAll("#bloc-commune .cases i[data-i]")];
+casesCommune[IFIN].classList.add("repere");
+const grad = c => `linear-gradient(90deg, ${[BAS, 70, 100, 130, HAUT].map(v => teinte(v, c)).join(",")})`;
+document.getElementById("echelle").innerHTML = `indice ${BAS}<span class="b" style="background:${grad(AMBRE)}"></span>${HAUT} · 100 = niveau habituel du même mois en 2014-2018 · case entourée : ${MOIS[+MOIS_FIN.slice(5) - 1]} ${MOIS_FIN.slice(0, 4)}`;
+
+const R = M.C, anDe = a => M.ANNEES.indexOf(+a);
+document.getElementById("chiffre").innerHTML = `${fr(R.depuis_2019)} %<small>de lumière face à sa jumelle depuis fin ${FIN.slice(0, 4)}<br>${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites} au test placebo · p = ${pfr(R.communes[COMMUNE].p)} (D15)</small>`;
+document.getElementById("source").textContent = `Indice mensuel de lumière NOAA VIIRS, 100 = même mois en 2014-2018 (D7), de ${G.mois[0]} à ${G.mois.at(-1)} ; médiane des ${G.n_villes} villes côtières de comparaison (D15). L'éclat de la case suit l'indice, borné à ${BAS} et ${HAUT} : convention d'affichage (D71). La médiane n'est pas la jumelle : le chiffre est l'écart à la jumelle (reports/tables/halo_effets.csv, D15). En fond : radiance mesurée de l'année (D59).`;
+const compteur = document.getElementById("compteur");
+function montrer(jusqua, an) {
+  casesCommune.forEach((el, i) => { el.classList.toggle("attente", i >= jusqua); el.style.transitionDelay = M.fige || i < IFIN ? "0s" : (i - IFIN) * 0.018 + "s"; });
+  compteur.innerHTML = `${ANS[0]} <small>→ ${an}</small>`; M.U.uAn.value = anDe(an);
+}
+lancer([
+  { recit: `De ${ANS[0]} à l'été ${MOIS_FIN.slice(0, 4)}, chaque mois de ${COMMUNE} brille à peu près comme d'habitude.`, entree: () => montrer(IFIN, MOIS_FIN.slice(0, 4)) },
+  { recit: `${MOIS[+MOIS_FIN.slice(5) - 1][0].toUpperCase() + MOIS[+MOIS_FIN.slice(5) - 1].slice(1)} ${MOIS_FIN.slice(0, 4)} : le passage des porteurs ferme. Les mois suivants s'éteignent, et ne se rallument pas.`, entree: () => montrer(G.mois.length, ANS.at(-1)) },
+  { recit: "Les mêmes mois, dans les villes côtières qui lui ressemblaient : elles, continuent de s'allumer.", chiffre: true, entree: () => montrer(G.mois.length, ANS.at(-1)) },
+]);
+</script>
+</body>
+</html>

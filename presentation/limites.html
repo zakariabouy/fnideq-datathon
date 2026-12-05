@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq : les limites, en deux familles</title>
+<!--
+  Scène « Les limites, en deux familles » (D71) : ce que le satellite ne voit pas, ce que la méthode ne démontre pas,
+  et ce qui n'a pas été fait. Les limites sont celles du rapport (section 8) et de la slide 13.
+  Les dates du passage aux LED sont des faits sourcés dans D20 ; les chiffres viennent des tables.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
+  Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<link rel="stylesheet" href="commun/scenes.css">
+<style>
+  #planche { top: 15vh; bottom: 31vh; display: grid; grid-template-rows: 1fr auto; gap: 2vh; }
+  .colonnes { grid-template-columns: 1fr 1fr; height: auto; }
+  .colonne h3 small { display: block; margin-bottom: .8vh; font: 300 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ambre); }
+  .colonne.methode h3 small { color: var(--bleu); }
+  #reste { font: 300 clamp(13px, 1.1vw, 19px)/1.4 var(--sans); color: #d6d0c4; padding: 0 1.6vw; }
+  #reste b { font-weight: 600; color: var(--texte); }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="voile"></div>
+<div id="date">ce que ce travail ne dit pas</div>
+<div id="planche">
+  <div class="colonnes">
+    <div class="colonne" data-etape="0"><h3><small>le capteur</small>Ce que le satellite ne voit pas</h3><div id="capteur" style="display:grid;gap:1.5vh"></div></div>
+    <div class="colonne methode cache" data-etape="1"><h3><small>la méthode</small>Ce que la méthode ne démontre pas</h3><div id="methode" style="display:grid;gap:1.5vh"></div></div>
+  </div>
+  <div id="reste" class="cache" data-etape="2"></div>
+</div>
+<div id="bas"><div id="titre">Les limites, dites telles quelles</div><div id="recit" class="cache"></div></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
+<div id="chargement">Fnideq, ce que l'on ne sait pas…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { chargerScene, fr, rangFr, sansSigne } from "./commun/scenes.js";
+const { M, D, C, lancer } = await chargerScene();
+const COMMUNE = M.COMMUNE, ch = C.chomage, me = C.melilla, noms = Object.keys(me);
+const limite = html => `<div class="limite">${html}</div>`;
+document.getElementById("capteur").innerHTML =
+    limite(`<b>Le passage aux LED.</b> ${COMMUNE} change son éclairage public en novembre 2022, Martil en juin 2023, et le capteur voit mal la lumière blanche. Arrêtée avant, l'analyse donne déjà ${fr(C.avant_led.ecart)} %, ${rangFr(C.avant_led.rang)} sur ${C.avant_led.n}.`)
+  + limite(`<b>L'ampleur dépend de la mesure.</b> La lumière donne la direction mieux que l'ampleur : ${sansSigne(C.pib[0])} à ${sansSigne(C.pib[1])} % en équivalent PIB, ${fr(C.depots[0])} à ${fr(C.depots[1])} % pour les dépôts.`);
+document.getElementById("methode").innerHTML =
+    limite(`<b>La réplication à Melilla ne trouve rien.</b> ${noms.map(n => `${n} ${fr(me[n])} %`).join(", ")} : le résultat est propre à ${COMMUNE}, pas à toute ville frontière.`)
+  + limite(`<b>Le chômage 2014-2024 est exploratoire</b> (${ch.n_evolution} communes de la région). Le niveau de 2024 face aux ${ch.n_2024 - 1} villes côtières, lui, suit une règle fixée d'avance.`);
+document.getElementById("reste").innerHTML = `<b>Ce qui n'a pas été fait.</b> Le scraping d'annonces promis dans la candidature : les conditions des sites l'interdisent. Les données Ookla et Bank Al-Maghrib le remplacent.`;
+document.getElementById("source").textContent = `Limites du rapport (section 8) et de la slide 13 : D20 (LED), D32 (avant les LED), D29 et D16, D27 (ampleur), D26 (Melilla), D62 et D64 (chômage), D36 (scraping). Chiffres relus dans reports/tables/ (D67). En fond : radiance mesurée de ${M.ANNEES.at(-1)} (D59).`;
+lancer([
+  { recit: "Le satellite mesure de la lumière, pas de l'argent : il donne le sens du choc, moins sa taille." },
+  { recit: `La méthode établit ce qui est arrivé à ${COMMUNE}. Elle ne dit pas que toute ville frontière décrocherait.` },
+  { recit: "Le décrochage, sa date et sa significativité sont solides ; son ampleur exacte ne l'est pas." },
+]);
+</script>
+</body>
+</html>

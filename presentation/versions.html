@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Récit 3D : les versions</title>
 <!--
-  Sommaire des versions du récit 3D (D69). Il ne contient aucun chiffre : il renvoie aux pages.
+  Sommaire des versions du récit 3D (D69, D71). Il ne contient aucun chiffre : il renvoie aux pages.
   Le récit d'Adam (index.html, D61) est la version de référence ; les trois autres sont des prototypes
   d'une seule scène, la jumelle de Fnideq, à comparer avant d'en retenir une.
 -->
@@ -64,9 +64,34 @@
     </a>
   </div>
 
+  <h2>Quatre scènes pour lire le résultat</h2>
+  <div class="grille" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+    <a class="carte" href="grille.html">
+      <img src="commun/apercus/grille.jpg" alt="Deux grilles de cases, une par mois : Fnideq en orangé, les villes comparables en bleu">
+      <div><b>Chaque mois, une case</b><small>Scène D · D71</small>
+      <p>Une case par mois, de 2014 à 2026. Celles de Fnideq s'éteignent après octobre 2019 ; celles des villes comparables continuent de s'allumer.</p></div>
+    </a>
+    <a class="carte" href="donneuses.html">
+      <img src="commun/apercus/donneuses.jpg" alt="Les villes côtières de comparaison, placées le long du littoral, et leur poids dans la jumelle">
+      <div><b>Qui est la jumelle ?</b><small>Scène E · D71</small>
+      <p>Les villes de comparaison dessinent le littoral. Quelques-unes composent la jumelle ; toutes servent de témoin.</p></div>
+    </a>
+    <a class="carte" href="confiance.html">
+      <img src="commun/apercus/confiance.jpg" alt="Trois colonnes : solide, fourchette, exploratoire">
+      <div><b>Ce qui est sûr, ce qui l'est moins</b><small>Scène F · D71</small>
+      <p>Les chiffres du pitch, rangés en trois niveaux de confiance : solide, fourchette, exploratoire.</p></div>
+    </a>
+    <a class="carte" href="limites.html">
+      <img src="commun/apercus/limites.jpg" alt="Deux colonnes de limites : le capteur, la méthode">
+      <div><b>Les limites, dites telles quelles</b><small>Scène G · D71</small>
+      <p>Deux familles : ce que le satellite ne voit pas, ce que la méthode ne démontre pas. Puis ce qui n'a pas été fait.</p></div>
+    </a>
+  </div>
+
   <footer>
     Dans chaque page : <code>→</code> ou espace pour avancer, <code>←</code> pour revenir, <code>L</code> pour tourner librement, <code>F</code> pour le plein écran.
     Lancement : <code>cd presentation</code>, <code>python -m http.server 8766</code>, puis <code>http://127.0.0.1:8766/versions.html</code>.
+    Les quatre scènes D à G (D71) posent une planche sur la même maquette de nuit ; elles se rangent où l'on veut dans le récit.
     Les trois prototypes sont concurrents : un seul devrait entrer dans le récit. Dans les trois, la jumelle est une convention d'affichage, pas une mesure (D68, D69).
   </footer>
 </main>
