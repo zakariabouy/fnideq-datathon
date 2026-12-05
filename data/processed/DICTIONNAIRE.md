@@ -263,6 +263,18 @@ Une ligne par commune à moins de 1 km de la côte (145 lignes). Produit par `py
 
 ---
 
+## `data/processed/communes_centroides.csv` : un point par commune, pour la carte de la jumelle
+
+Une ligne par commune de `communes.geojson` et de `communes_elargi.geojson` (32 lignes). Produit par `python -m src.viz.centroides_communes` (docs/DECISIONS.md, D71). Sert seulement à placer les villes sur la carte « Qui est la jumelle ? » du tableau de bord. Les contours restent non versionnés (licence GADM).
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `gid_4`, `commune` | texte | | Identifiants (voir `config/communes.csv`). |
+| `statut` | texte | | Rôle de la commune dans son fichier de contours : `traitee`, `donneuse` (D4), `donneuse_elargie` (ajoutée par D15), `voisine`, `autre_frontaliere`. Les 20 donneuses de D15 sont celles de `reports/tables/sc_poids_elargi.csv`. |
+| `lon`, `lat` | réel | degrés (WGS 84) | Centre de gravité du contour, arrondi à 0,01 degré (environ 1 km). Un repère, pas une géométrie. |
+
+---
+
 ## `data/raw/viirs/viirs_mensuel_elargi.csv` et `data/processed/indice_mensuel_elargi.csv` : lumières des donneuses élargies
 
 Mêmes variables, mêmes calculs et même période que `viirs_mensuel_communes.csv` et `indice_mensuel.csv`, pour les communes retenues par D15. Produits par :

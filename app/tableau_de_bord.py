@@ -59,6 +59,20 @@ VARIANTES = {
     "Dépôts bancaires, villes de tout le pays": ("bam_depots_elargi", "D27", "37 villes du pays"),
 }
 
+# Niveau de confiance affiché à côté de chaque chiffre (D71) : libellé, fond, encre, définition.
+CONFIANCE = {
+    "solide": ("Solide", "#e7f3ea", "#1e6b34",
+               "Règle fixée avant le calcul, et constat qui ne dépend pas du choix de la mesure."),
+    "fourchette": ("Fourchette", "#fff3dd", "#8a5a00",
+                   "La direction tient ; l'ampleur dépend de la mesure ou des villes de comparaison."),
+    "exploratoire": ("Exploratoire", "#e8ecf3", "#3b4a66",
+                     "Variante ou test décidé après un premier résultat, et dit exploratoire dans sa décision."),
+}
+MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+# Échelle de la grille mois × année (D71) : deux teintes autour d'un gris neutre à 100.
+GRILLE_BAS, GRILLE_NEUTRE, GRILLE_HAUT = "#c2410c", "#e4e3df", "#2a78d6"
+MEDIANE_COTIERES = "Médiane des 20 villes côtières"
+
 st.set_page_config(page_title="Fnideq après la contrebande", page_icon=":material/insights:", layout="wide")
 
 
@@ -132,14 +146,49 @@ def courbes(df: pd.DataFrame, x: str, y: str, couleur: str, titre_y: str, format
     return graphique.properties(height=hauteur)
 
 
+def grille_mois(df: pd.DataFrame, titre: str) -> alt.Chart:
+    """Une case par mois : l'indice du mois, en deux teintes autour d'un gris neutre à 100 (D71)."""
+    g = df[["mois", "indice"]].copy()
+    g["annee"] = g["mois"].str[:4]
+    g["nom_mois"] = g["mois"].str[5:7].astype(int).map(lambda m: MOIS[m - 1])
+    cases = alt.Chart(g).mark_rect(stroke="#fcfcfb", strokeWidth=2, cornerRadius=2).encode(
+        x=alt.X("annee:O", title=None, axis=alt.Axis(labelAngle=0, ticks=False, domain=False)),
+        y=alt.Y("nom_mois:O", sort=MOIS, title=None, axis=alt.Axis(ticks=False, domain=False)),
+        color=alt.Color("indice:Q", scale=alt.Scale(domain=[40, 100, 160], clamp=True, interpolate="rgb",
+                                                    range=[GRILLE_BAS, GRILLE_NEUTRE, GRILLE_HAUT]),
+                        legend=alt.Legend(title="Indice (100 = 2014-2018)", orient="bottom", gradientLength=220)),
+        tooltip=[alt.Tooltip("nom_mois:N", title="Mois"), alt.Tooltip("annee:O", title="Année"),
+                 alt.Tooltip("indice:Q", title="Indice", format=".0f")])
+    # Le mois de la fin du passage des porteurs (D5), entouré.
+    fin = EVENEMENTS[0][0][:7]
+    repere = alt.Chart(g[g["mois"] == fin]).mark_rect(filled=False, stroke="#0b0b0b", strokeWidth=2,
+                                                      cornerRadius=2).encode(
+        x="annee:O", y=alt.Y("nom_mois:O", sort=MOIS))
+    return (cases + repere).properties(height=330, title=alt.TitleParams(titre, anchor="start", fontSize=14))
+
+
 def source(texte: str) -> None:
     st.caption(f"Source : {texte}")
 
 
-def carte(col, titre: str, valeur: str, detail: str, aide: str | None = None) -> None:
-    """Petite carte : titre, valeur, contexte (sans flèche de variation)."""
+def pastille(niveau: str) -> str:
+    """Pastille HTML du niveau de confiance (D71). Le libellé est écrit : la couleur ne porte pas seule le sens."""
+    libelle, fond, encre, definition = CONFIANCE[niveau]
+    return (f"<span title=\"{definition}\" style='display:inline-block;font-size:0.7rem;font-weight:600;"
+            f"padding:1px 9px;border-radius:30px;background:{fond};color:{encre}'>{libelle}</span>")
+
+
+def legende_confiance() -> None:
+    st.markdown(" &nbsp; ".join(f"{pastille(k)} <span style='font-size:0.8rem;color:#52514e'>{v[3]}</span>"
+                                for k, v in CONFIANCE.items()), unsafe_allow_html=True)
+
+
+def carte(col, titre: str, valeur: str, detail: str, aide: str | None = None,
+          confiance: str | None = None) -> None:
+    """Petite carte : niveau de confiance (D71), titre, valeur, contexte (sans flèche de variation)."""
     with col.container(border=True):
-        st.markdown(f"<div style='font-size:0.85rem;color:#52514e;min-height:2.4em'>{titre}</div>"
+        tete = f"<div style='margin-bottom:4px'>{pastille(confiance)}</div>" if confiance else ""
+        st.markdown(f"{tete}<div style='font-size:0.85rem;color:#52514e;min-height:2.4em'>{titre}</div>"
                     f"<div style='font-size:1.9rem;font-weight:600;line-height:1.3'>{valeur}</div>"
                     f"<div style='font-size:0.8rem;color:#52514e'>{detail}</div>", unsafe_allow_html=True,
                     help=aide)
@@ -161,16 +210,16 @@ def page_accueil() -> None:
     c1, c2, c3, c4 = st.columns(4)
     carte(c1, "Lumière nocturne depuis fin 2019, face à 20 villes côtières", f"{fr(ref['ecart_pct'])} %",
           f"rang {ref['rang']} sur {ref['n']} · p = {fr(ref['p'], 3, False)} (D15)",
-          "Écart à la jumelle, lumières NOAA, 20 villes côtières (D15).")
+          "Écart à la jumelle, lumières NOAA, 20 villes côtières (D15).", confiance="solide")
     carte(c2, "Même calcul, arrêté avant les LED (2022T3)", f"{fr(led['ecart_pct'])} %",
           f"rang {led['rang']} sur {led['n']} · p = {fr(led['p'], 3, False)} (D32)",
-          "Arrêté avant les LED de Fnideq (novembre 2022) et de Martil (juin 2023).")
+          "Arrêté avant les LED de Fnideq (novembre 2022) et de Martil (juin 2023).", confiance="solide")
     carte(c3, "Lumière NASA Black Marble, masquée", f"{fr(nasa['ecart_pct'])} %",
           f"rang {nasa['rang']} sur {nasa['n']} · p = {fr(nasa['p'], 3, False)} (D33)",
-          "Traitement NASA indépendant, masqué comme NOAA. Exploratoire.")
+          "Traitement NASA indépendant, masqué comme NOAA. Exploratoire.", confiance="exploratoire")
     carte(c4, "Lumière + dépôts depuis mai 2022, face à 36 villes du pays", f"{fr(kal['ecart_p4_pct'])} %",
           f"test unilatéral : rang {kal['rang_u']} sur {kal['n']} · p = {fr(kal['p_u'], 3, False)} (D34)",
-          "Activité fusionnée par le filtre de Kalman, villes de tout le pays.")
+          "Activité fusionnée par le filtre de Kalman, villes de tout le pays.", confiance="fourchette")
 
     pib = lire(str(TABLES_DIR / "equivalent_pib.csv"))
     p = pib[(pib["commune"] == "Fnideq") & (pib["periode"] == "depuis 2019Q4")].iloc[0]
@@ -188,22 +237,23 @@ def page_accueil() -> None:
     carte(d1, "Équivalent en activité (PIB) depuis fin 2019", f"{fr(eq40['equivalent_pib_pct'])} %",
           f"notre élasticité, {fr(el['beta'], 2, False)}, sur les régions du HCP (D40)",
           f"Banque mondiale (0,26 à 0,36) : {fr(p['equivalent_pib_eps_0262_pct'])} à "
-          f"{fr(p['equivalent_pib_eps_036_pct'])} % (D29).")
+          f"{fr(p['equivalent_pib_eps_036_pct'])} % (D29).", confiance="fourchette")
     carte(d2, "Dépôts bancaires depuis mai 2022", f"{fr(dep_n)} à {fr(dep_c)} %",
           "villes de tout le pays ou villes côtières (D27, D16, D38)",
-          "L'ampleur dépend des villes de comparaison ; la direction tient.")
+          "L'ampleur dépend des villes de comparaison ; la direction tient.", confiance="fourchette")
     carte(d3, "Présence (appareils Speedtest) depuis mai 2022", f"{fr(o['ecart_pct'])} %",
           f"rang {int(o['rang'])} sur {int(o['n_unites'])} · pas de baisse (D37)",
-          "Appareils par rapport à 2019, face aux villes côtières (Ookla).")
+          "Appareils par rapport à 2019, face aux villes côtières (Ookla).", confiance="solide")
     carte(d4, "Bâti vu au radar après 2019", f"{fr(r['effet_pct'])} %",
           f"rang {int(r['rang_permutation'])} sur {int(r['n_unites'])} · pas de baisse (D35)",
-          "Rétrodiffusion Sentinel-1, différence-de-différences.")
+          "Rétrodiffusion Sentinel-1, différence-de-différences.", confiance="solide")
     st.markdown(
         "- **La rupture date de fin octobre 2019**, juste après la fermeture du passage des porteuses (D24). "
         "Le trafic de camions du port de Ceuta chute au même moment (D31).\n"
         "- **Les habitants sont restés** : population, bâti et présence ne baissent pas. **C'est l'activité qui a baissé.**\n"
         "- **Les zones d'activités sont construites** (ZAEF en 2021-2022, Haidara de 2022 à 2024), "
         "mais rien n'a bougé autour d'elles (D21, D35).")
+    legende_confiance()
     st.info("Chaque chiffre renvoie à sa décision dans `docs/DECISIONS.md`. "
             "Chaque test a sa règle écrite et publiée sur GitHub avant le calcul.", icon=":material/verified:")
 
@@ -215,7 +265,7 @@ def page_lumiere() -> None:
     base = lire(str(INDICE_CSV))
     elargi = lire(str(INDICE_ELARGI_CSV))
     donneuses = elargi[elargi["statut"] == "donneuse_elargie"]
-    mediane = donneuses.groupby("mois", as_index=False)["indice"].median().assign(commune="Médiane des 20 villes côtières")
+    mediane = donneuses.groupby("mois", as_index=False)["indice"].median().assign(commune=MEDIANE_COTIERES)
     choix = st.multiselect("Communes", TRAITEES + ["Tétouan Al Azhar", "Tétouan Sidi Al Mandri", "Alliyene"],
                            default=TRAITEES)
     lisse = st.toggle("Moyenne mobile sur 12 mois", value=True)
@@ -229,6 +279,91 @@ def page_lumiere() -> None:
     dernier = base["mois"].max()
     st.caption(f"Dernier mois disponible : {dernier}. Cliquer sur une série de la légende pour la mettre en avant.")
     source("NOAA VIIRS DNB (VCMSLCFG), Google Earth Engine ; contours GADM 4.1 ; calculs de l'équipe.")
+
+    st.subheader("Chaque mois, une case")
+    st.markdown("Le même indice, sans lissage : une case par mois, de janvier (en haut) à décembre. "
+                "**Gris : le niveau habituel de 2014-2018. Orangé : en dessous. Bleu : au-dessus.** "
+                "La case entourée est octobre 2019, le mois où le passage des porteurs ferme (D5).")
+    commune_g = st.selectbox("Commune de la grille", TRAITEES)
+    gauche, droite = st.columns(2)
+    gauche.altair_chart(grille_mois(base[base["commune"] == commune_g], commune_g), width="stretch")
+    droite.altair_chart(grille_mois(mediane, MEDIANE_COTIERES), width="stretch")
+    st.caption("Même échelle de couleur des deux côtés, bornée à 40 et 160 : au-delà, la teinte ne change plus. "
+               "La médiane est celle des 20 villes côtières de comparaison, mois par mois (D15). "
+               "Description de l'indice, pas un test : le test est sur la page « Fnideq face à sa jumelle ».")
+    source("même indice que ci-dessus (data/processed/indice_mensuel.csv et indice_mensuel_elargi.csv, D7).")
+
+
+def qui_est_la_jumelle(commune: str, suffixe: str, groupe: str) -> None:
+    """Les villes qui composent la jumelle et leur poids : barres, et carte quand les villes sont situées (D71)."""
+    st.subheader("Qui est la jumelle ?")
+    poids = lire(str(TABLES_DIR / f"sc_poids_{suffixe}.csv"))
+    poids = poids[poids["traitee"] == commune].sort_values("poids", ascending=False)
+    retenues = poids[poids["poids"] >= 0.005].assign(pct=lambda d: 100 * d["poids"])
+    st.markdown(f"La jumelle de {commune} est un mélange de **{len(retenues)} villes sur les {len(poids)}** du groupe "
+                f"({groupe}). L'algorithme choisit les poids pour reproduire {commune} avant octobre 2019 ; "
+                "les autres villes ont un poids nul, mais servent toutes de placebo.")
+    gauche, droite = st.columns([2, 3])
+    with gauche:
+        barres = alt.Chart(retenues).mark_bar(color=COULEURS[commune], cornerRadiusEnd=4, height=18).encode(
+            x=alt.X("pct:Q", title="Poids dans la jumelle (%)", scale=alt.Scale(domain=[0, 100])),
+            y=alt.Y("donneuse:N", sort=None, title=None),
+            tooltip=[alt.Tooltip("donneuse:N", title="Ville"), alt.Tooltip("pct:Q", title="Poids (%)", format=".0f")])
+        valeurs = barres.mark_text(align="left", dx=5, color="#0b0b0b").encode(text=alt.Text("pct:Q", format=".0f"))
+        st.altair_chart((barres + valeurs).properties(height=max(120, 34 * len(retenues) + 50)), width="stretch")
+        st.caption("Poids d'au moins 0,5 %. Table : " f"`reports/tables/sc_poids_{suffixe}.csv`.")
+    with droite:
+        centres = lire(str(DATA_PROCESSED / "communes_centroides.csv"))
+        villes = poids.merge(centres, left_on="donneuse", right_on="commune", how="left")
+        if villes["lon"].isna().any():
+            st.info("La carte n'existe que pour les villes côtières des variantes de lumière : "
+                    "les villes de ce groupe ne sont pas situées dans le dépôt.", icon=":material/map:")
+            return
+        import pydeck as pdk  # livré avec Streamlit ; chargé ici seulement, la carte est la seule à s'en servir
+
+        teinte = [int(COULEURS[commune][i:i + 2], 16) for i in (1, 3, 5)]
+        villes["dans"] = villes["poids"] >= 0.005
+        villes["role"] = np.where(villes["dans"], "dans la jumelle, poids " +
+                                  (100 * villes["poids"]).round().astype(int).astype(str) + " %",
+                                  "ville de comparaison, poids nul (placebo)")
+        villes["rayon"] = np.where(villes["dans"], 9000 + 45000 * np.sqrt(villes["poids"]), 6000)
+        villes["couleur"] = [teinte + [220] if d else [138, 137, 132, 150] for d in villes["dans"]]
+        cible = centres[centres["commune"] == commune].assign(
+            role="commune étudiée", nom=commune, rayon=9000.0)
+        cible["couleur"] = [[11, 11, 11, 255]] * len(cible)
+        replication = centres[centres["statut"] == "autre_frontaliere"].assign(
+            role="frontière de Melilla : ville de réplication (D26), jamais dans la jumelle", rayon=6000.0)
+        replication["nom"] = replication["commune"]
+        points = pd.concat([villes.rename(columns={"donneuse": "nom"})[["nom", "lon", "lat", "role", "rayon", "couleur"]],
+                            cible[["nom", "lon", "lat", "role", "rayon", "couleur"]]])
+        # Étiquettes : les villes de la jumelle au-dessus de leur disque, la commune étudiée en dessous,
+        # et une seule étiquette pour les deux villes voisines de la frontière de Melilla.
+        etiquettes = pd.concat([
+            points[points["role"].str.startswith("dans")][["nom", "lon", "lat"]].assign(dy=-18),
+            cible[["nom", "lon", "lat"]].assign(dy=18),
+            replication.sort_values("commune").head(1)[["lon", "lat"]].assign(
+                nom=", ".join(sorted(replication["commune"], reverse=True)), dy=-18)])
+        etiquettes["decalage"] = [[0, int(d)] for d in etiquettes["dy"]]
+        couches = [
+            pdk.Layer("ScatterplotLayer", points, get_position="[lon, lat]", get_radius="rayon",
+                      get_fill_color="couleur", get_line_color=[252, 252, 251], stroked=True,
+                      line_width_min_pixels=2, radius_min_pixels=4, pickable=True),
+            pdk.Layer("ScatterplotLayer", replication, get_position="[lon, lat]", get_radius="rayon",
+                      filled=False, stroked=True, get_line_color=[11, 11, 11], line_width_min_pixels=2,
+                      radius_min_pixels=5, pickable=True),
+            pdk.Layer("TextLayer", etiquettes, get_position="[lon, lat]", get_text="nom", get_size=13,
+                      get_color=[11, 11, 11], get_pixel_offset="decalage",
+                      background=True, get_background_color=[252, 252, 251, 215],
+                      background_padding=[4, 2]),
+        ]
+        # Vue fixe (ni zoom ni déplacement), cadrée sur le littoral des 20 villes, d'El Ouatia à Fnideq.
+        vue = pdk.ViewState(latitude=32.45, longitude=-7.0, zoom=4.6)
+        st.pydeck_chart(pdk.Deck(layers=couches, initial_view_state=vue, map_style="light",
+                                 views=[pdk.View(type="MapView", controller=False)],
+                                 tooltip={"text": "{nom}\n{role}"}), height=350)
+        st.caption(f"Disque en couleur : ville de la jumelle, surface proportionnelle au poids. Gris : ville de "
+                   f"comparaison au poids nul. Noir plein : {commune}. Cercle vide : Nador et Beni Ansar, où la "
+                   "méthode a été rejouée (D26). Un point par commune : le centre de son contour, à 1 km près.")
 
 
 def page_jumelle() -> None:
@@ -287,6 +422,7 @@ def page_jumelle() -> None:
     st.caption(f"Décision {decision} ; villes de comparaison : {groupe}. Le test unilatéral ne compte que les baisses. "
                "Avec n villes, le plus petit p possible est 1/n.")
     source("calculs de l'équipe (pysyncon), tables reports/tables/sc_*.csv.")
+    qui_est_la_jumelle(commune, suffixe, groupe)
 
 
 def page_temps_reel() -> None:
@@ -574,14 +710,24 @@ def page_methode() -> None:
                        "Test unilatéral": f"{r['rang_u']} sur {r['n']} (p = {fr(r['p_u'], 3, False)})"})
     st.table(pd.DataFrame(lignes).set_index("Variante").rename_axis(None))
     st.subheader("Limites, dites telles quelles")
-    st.markdown(
-        "- **Les LED** (Fnideq novembre 2022, Martil juin 2023) peuvent gonfler l'écart de lumière après 2022 ; "
-        "avant elles, Fnideq est déjà 1ʳᵉ (D32).\n"
-        "- **L'ampleur dépend de la mesure** : la lumière exagère, les dépôts dépendent des villes de comparaison. "
-        "On donne des fourchettes.\n"
-        "- **La réplication à Melilla ne trouve rien** (D26) : le résultat est propre au choc de Fnideq.\n"
-        "- **Le scraping d'annonces promis n'a pas pu être fait** : les conditions des sites l'interdisent (D36).\n"
-        "- Contours communaux GADM 4.1 (usage académique) ; contour de Haidara non validé.")
+    gauche, droite = st.columns(2)
+    with gauche.container(border=True):
+        st.markdown(
+            "**Ce que le satellite ne voit pas**\n"
+            "- **Les LED** (Fnideq novembre 2022, Martil juin 2023) peuvent gonfler l'écart de lumière après 2022 ; "
+            "avant elles, Fnideq est déjà 1ʳᵉ (D32).\n"
+            "- **L'ampleur dépend de la mesure** : la lumière exagère, les dépôts dépendent des villes de "
+            "comparaison. On donne des fourchettes.")
+    with droite.container(border=True):
+        st.markdown(
+            "**Ce que la méthode ne démontre pas**\n"
+            "- **La réplication à Melilla ne trouve rien** (D26) : le résultat est propre au choc de Fnideq.\n"
+            "- **Le contour de Haidara n'est pas validé** sur le terrain (D50). Contours communaux GADM 4.1 "
+            "(usage académique).")
+    st.markdown("**Ce qui n'a pas été fait.** Le scraping d'annonces promis : les conditions des sites "
+                "l'interdisent (D36).")
+    st.markdown("**Comment lire les pastilles de la vue d'ensemble :**")
+    legende_confiance()
     st.subheader("Reproduire")
     st.markdown(f"Tout le code, les données et les décisions sont sur [{DEPOT.removeprefix('https://')}]({DEPOT}). "
                 "`docs/REPRODUIRE.md` décrit chaque étape ; `docs/DECISIONS.md` justifie chaque choix.")
