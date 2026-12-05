@@ -491,6 +491,12 @@ Le tableau de bord ne recalcule rien : il lit les fichiers produits par les éta
 streamlit run app/tableau_de_bord.py
 ```
 
+La carte « Qui est la jumelle ? » lit `data/processed/communes_centroides.csv`, un point par commune (D71). Le fichier est dans le dépôt ; pour le refaire, il faut les contours GADM (`communes.geojson` et `communes_elargi.geojson`, non versionnés) :
+
+```powershell
+python -m src.viz.centroides_communes
+```
+
 Il s'ouvre sur http://localhost:8501. Sept pages :
 
 - **Vue d'ensemble** : la réponse et les chiffres clés ;

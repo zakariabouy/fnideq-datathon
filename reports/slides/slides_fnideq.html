@@ -46,6 +46,13 @@ tr.ref td{font-weight:600;background:#f3efe6}
 .nuit .card p{color:#c6ccd9}
 .tag{display:inline-block;font-size:15px;font-weight:600;padding:5px 12px;border-radius:30px;margin-bottom:12px}
 .ok{background:#e7f3ea;color:#1e6b34}.mi{background:#fff3dd;color:#8a5a00}.no{background:#f9e3e1;color:#9b2c22}
+.ex{background:#e8ecf3;color:#3b4a66}
+ul.l li .tag{margin:0 10px 0 0;vertical-align:3px}
+.conf{font-size:17px;line-height:1.5;color:#6b7280;margin-top:18px}
+.nuit .conf{color:#c6ccd9}
+.conf .tag{margin:0 6px 0 14px;font-size:13px;padding:3px 10px}
+.conf .tag:first-child{margin-left:0}
+.card ul.l li{font-size:22px}
 .grid{display:grid;gap:24px;margin-top:36px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
@@ -113,7 +120,7 @@ tr.ref td{font-weight:600;background:#f3efe6}
 <div class="cols" style="margin-top:24px">
 <div class="col" style="flex:1.45"><img class="fig" style="max-height:610px" src="../../reports/figures/02_controle_synthetique_fnideq_elargi.png"></div>
 <div class="col">
-<div class="big">−42 %</div><div class="bigl">depuis fin 2019<br><b>1ʳᵉ sur 21</b> aux deux tests (p = 0,048)</div>
+<span class="tag ok">Solide</span><div class="big">−42 %</div><div class="bigl">depuis fin 2019<br><b>1ʳᵉ sur 21</b> aux deux tests (p = 0,048)</div>
 <ul class="l" style="margin-top:30px">
 <li>Fin de la contrebande, avant le Covid : <b>−17 %</b></li>
 <li>Frontière fermée : <b>−29 %</b></li>
@@ -139,7 +146,7 @@ tr.ref td{font-weight:600;background:#f3efe6}
 <table><tr><th>Contrôle</th><th class="r">Écart depuis fin 2019</th><th class="r">Rang (bilatéral et unilatéral)</th><th>Décision</th></tr><tr class="ref"><td>Référence : 20 villes côtières, règle fixée d'avance</td><td class="r">−42 %</td><td class="r">1 et 1 sur 21</td><td>D15</td></tr><tr class=""><td>Différence-de-différences</td><td class="r">−46 %</td><td class="r">1 sur 21</td><td>D17</td></tr><tr class=""><td>Sans la bande de 2 km le long de Sebta</td><td class="r">−46 %</td><td class="r">1 et 1 sur 21</td><td>D22</td></tr><tr class=""><td>Sans les mois de juin (solstice)</td><td class="r">−44 %</td><td class="r">1 et 1 sur 21</td><td>D28</td></tr><tr class=""><td>Sans l'été (tourisme, opération Marhaba)</td><td class="r">−45 %</td><td class="r">1 et 1 sur 21</td><td>D28</td></tr><tr class=""><td>Arrêt en juin 2026</td><td class="r">−41 %</td><td class="r">1 et 1 sur 21</td><td>D28</td></tr><tr class=""><td>Arrêt en septembre 2022, avant les LED</td><td class="r">−28 %</td><td class="r">1 et 1 sur 21</td><td>D32</td></tr><tr class=""><td>Lumière NASA Black Marble, masquée</td><td class="r">−34 %</td><td class="r">1 et 1 sur 21</td><td>D33 (exploratoire)</td></tr><tr class=""><td>Masque choisi par les données (population)</td><td class="r">−42 %</td><td class="r">1 et 1 sur 21</td><td>D43</td></tr><tr class=""><td>Sans Aïn Harrouda dans la jumelle</td><td class="r">−41 %</td><td class="r">2 et 1 sur 20</td><td>D15 (exploratoire)</td></tr></table>
 <div class="src">Écart moyen depuis 2019T4, en % de la jumelle. La différence-de-différences n'a qu'un test, par permutation. Le rang 1 sur 21 donne p = 0,048, le minimum possible.</div></section>
 <section class="s "><div class="num">9</div>
-<div class="kick">L'ampleur</div>
+<div class="kick">L'ampleur &nbsp;<span class="tag mi">Fourchette</span></div>
 <h2>La lumière donne la direction, moins l'ampleur : en activité, l'écart est de 13 à 18 % depuis fin 2019</h2>
 <table>
 <tr><th>Mesure</th><th class="r">Depuis fin 2019</th><th class="r">Depuis la réouverture (mai 2022)</th><th>Décision</th></tr>
@@ -180,9 +187,9 @@ tr.ref td{font-weight:600;background:#f3efe6}
 <div class="cols" style="margin-top:30px">
 <div class="col">
 <div class="big">18,2 → 34,5 %</div>
-<div class="bigl">chômage de Fnideq, RGPH 2014 → 2024 (+16 points, contre +2 en moyenne dans les autres municipalités de la région ; 1ʳᵉ sur 12, exploratoire)</div>
+<div class="bigl">chômage de Fnideq, RGPH 2014 → 2024 (+16 points, contre +2 en moyenne dans les autres municipalités de la région ; 1ʳᵉ sur 12) <span class="tag ex">Exploratoire</span></div>
 <ul class="l" style="margin-top:22px">
-<li>En 2024, chômage le plus haut des 21 villes côtières comparées : <b>1ʳᵉ sur 21</b> (médiane 17,6 %)</li>
+<li>En 2024, chômage le plus haut des 21 villes côtières comparées : <b>1ʳᵉ sur 21</b> (médiane 17,6 %) <span class="tag ok">Solide</span></li>
 <li>Taux d'emploi le plus bas : <b>29,5 %</b> des 15 ans et plus (médiane 37,3 %)</li>
 <li>Actifs occupés : <b>−33 %</b> face à la comparaison régionale</li>
 </ul></div>
@@ -193,13 +200,19 @@ tr.ref td{font-weight:600;background:#f3efe6}
 <section class="s "><div class="num">13</div>
 <div class="kick">Limites</div>
 <h2>Le décrochage, sa date et sa significativité sont solides ; son ampleur exacte ne l'est pas</h2>
-<ul class="l" style="margin-top:28px">
+<div class="grid g2" style="margin-top:26px">
+<div class="card"><span class="tag mi">Ce que le satellite ne voit pas</span>
+<ul class="l">
 <li><b>Le passage aux LED</b> (Fnideq en novembre 2022, Martil en juin 2023) peut gonfler l'écart après 2022 : arrêtée avant, l'analyse est déjà première sur 21.</li>
 <li><b>L'ampleur dépend de la mesure</b> : d'où une fourchette, et des écarts moyens sur plusieurs années plutôt qu'un trimestre isolé.</li>
+</ul></div>
+<div class="card"><span class="tag ex">Ce que la méthode ne démontre pas</span>
+<ul class="l">
 <li><b>Nador et Beni Ansar</b>, après Melilla, ne décrochent pas (−1 % et −4 %) : le résultat est propre à Fnideq, pas à toute ville frontière.</li>
 <li><b>Le chômage 2014-2024</b> est un test exploratoire (12 communes de la région) ; le niveau de 2024 face aux villes côtières, lui, suit une règle fixée d'avance.</li>
-<li><b>Le scraping d'annonces promis</b> n'a pas été fait : les conditions d'Avito et de Mubawab l'interdisent. Ookla et Bank Al-Maghrib le remplacent.</li>
-</ul>
+</ul></div>
+</div>
+<p class="lead" style="font-size:22px"><b>Ce qui n'a pas été fait.</b> Le scraping d'annonces promis : les conditions d'Avito et de Mubawab l'interdisent. Ookla et Bank Al-Maghrib le remplacent.</p>
 <div class="src">D20, D26, D30, D32, D36, D62, D64. Chaque limite est mesurée, pas seulement citée.</div></section>
 <section class="s "><div class="num">14</div>
 <div class="kick">Pour les décideurs</div>
@@ -218,9 +231,10 @@ tr.ref td{font-weight:600;background:#f3efe6}
 <div class="kick">En résumé</div>
 <h2 style="font-size:46px">Fnideq a décroché en octobre 2019, et la zone d'activités n'a pas refermé l'écart</h2>
 <ul class="l" style="margin-top:30px;max-width:1250px">
-<li>Lumière <b>−42 %</b> face à sa jumelle depuis fin 2019, <b>1ʳᵉ sur 21</b> (p = 0,048)</li>
-<li>Activité <b>−16 à −35 %</b> sous sa trajectoire depuis la réouverture</li>
-<li>Chômage <b>18,2 → 34,5 %</b> : les habitants sont restés, l'activité est partie</li>
+<li><span class="tag ok">Solide</span>Lumière <b>−42 %</b> face à sa jumelle depuis fin 2019, <b>1ʳᵉ sur 21</b> (p = 0,048)</li>
+<li><span class="tag mi">Fourchette</span>Activité <b>−16 à −35 %</b> sous sa trajectoire depuis la réouverture</li>
+<li><span class="tag ok">Solide</span>Chômage <b>18,2 → 34,5 %</b> : les habitants sont restés, l'activité est partie</li>
 </ul>
+<p class="conf"><span class="tag ok">Solide</span>règle fixée avant le calcul, constat qui ne dépend pas de la mesure<span class="tag mi">Fourchette</span>la direction tient, l'ampleur dépend de la mesure<span class="tag ex">Exploratoire</span>test décidé après un premier résultat</p>
 <p style="font-size:20px;margin-top:40px;color:#c6ccd9">Chaque chiffre de ces slides est relu dans les tables du dépôt : python -m src.viz.slides · github.com/zakariabouy/fnideq-datathon · Rapport : reports/rapport_fnideq.pdf · Tableau de bord : fnideq-datathon.streamlit.app</p>
 </div><div class="src">Maquette de Fnideq la nuit, 2025, même échelle de lumière qu'en ouverture (D59).</div></section></body></html>
