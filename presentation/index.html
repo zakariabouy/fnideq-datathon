@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fnideq, après la contrebande</title>
 <!--
-  Récit 3D du pitch (D59, D60, D61). Tout tourne hors ligne : three.js et les polices sont dans vendor/.
+  Récit 3D du pitch (D59, D60, D61, D70). Tout tourne hors ligne : three.js et les polices sont dans vendor/.
   Données : donnees/recit/ (src.viz.pitch.recit) et donnees/prefecture/sol.png (Sentinel-2 2025).
   Aucun chiffre n'est écrit ici : tous viennent de recit.json, lu dans les tables du dépôt.
   Touches : → / espace avancer · ← revenir · L explorer librement · F plein écran · ?scene=N pour ouvrir une scène.
@@ -71,7 +71,14 @@
   .etiquette .val { font: 600 clamp(18px, 2vw, 34px)/1.1 var(--serif); color: var(--ambre); }
   .etiquette .sous { font: 300 clamp(10px, .8vw, 13px)/1.4 var(--sans); color: #c9d6dc; letter-spacing: .04em; }
   .etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .25em; text-transform: uppercase; color: #d9d3c6; }
-  .etiquette.bleue .nom { color: var(--bleu); }
+  .etiquette.bleue .nom, .etiquette.bleue .val { color: var(--bleu); }
+  /* étiquettes des rubans de la jumelle (D70) */
+  .etiquette.gauche { transform: translate(10px, -50%); text-align: left; }
+  .etiquette.gauche.dessus { transform: translate(10px, calc(-100% + 6px)); }
+  .etiquette.gauche.dessous { transform: translate(10px, -6px); }
+  .etiquette.fin { transform: translate(calc(-100% - 8px), -100%); text-align: right; }
+  .etiquette.debut { transform: translate(8px, -100%); text-align: left; }
+  #compteur small { font: 300 clamp(13px, 1.3vw, 22px)/1 var(--sans); color: var(--texte-2); letter-spacing: .2em; margin-left: .5em; }
   /* panneau de commune */
   #panneau { position: fixed; left: 6vw; top: 16vh; z-index: 4; width: 330px; padding: 18px 20px; background: #070c16e8; border-left: 3px solid var(--ambre);
              border-radius: 0 10px 10px 0; transition: opacity .6s, transform .6s; pointer-events: auto; font: 300 13px/1.5 var(--sans); }
@@ -179,7 +186,7 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // état global animé
-const E = { nuit: 0, annee: 2014, couche: {} };
+const E = { nuit: 0, annee: 2014, couche: {}, tq: 0, seg: 0 };
 
 // =====================================================================================
 // Maquette : relief drapé de Sentinel-2, mer, socle plein (D58)
@@ -437,14 +444,61 @@ function poserKalman(t) {              // t : index de mois fractionnaire, ligne
   }
 }
 
+// --- 6. la jumelle en 3D (D68, D70) : indices de lumière observé et synthétique de Fnideq, trimestre par trimestre,
+//        en rubans au-dessus de la mer ; en rouge, le vide depuis 2019T4. Pas de ville fantôme (D70).
+const TR = R.trajectoires, Q = TR.trimestres, NQ = Q.length, SJ = TR.communes.Fnideq;
+const I2 = Q.indexOf(TR.debut_phases[2]);                              // premier trimestre après le choc (2019T4)
+const anDe = tq => Math.min(NA - 1, Math.max(0, (tq - 1.5) / 4));      // trimestre → année : la valeur d'une année est posée en son milieu (D59)
+const trimFr = q => q.replace("Q", " T");
+const RX0 = 0.2, RX1 = 6.0, RZ = 1.6, RY0 = 0.3, KI = 0.015, PROF = 0.16, EP = 0.035;   // position et taille : convention d'affichage (D70)
+const XR = i => RX0 + i / (NQ - 1) * (RX1 - RX0), YR = v => RY0 + v * KI;
+const RUB = {}, jalons = [];
+{
+  const g = couche("rubans");
+  const ruban = (serie, couleur) => {
+    const pos = [];
+    for (let i = 0; i < NQ - 1; i++) {
+      const xa = XR(i), xb = XR(i + 1), ya = YR(serie[i]), yb = YR(serie[i + 1]), za = RZ - PROF, zb = RZ;
+      pos.push(xa, ya, za, xa, ya, zb, xb, yb, zb, xa, ya, za, xb, yb, zb, xb, yb, za);                       // dessus
+      pos.push(xa, ya - EP, zb, xb, yb - EP, zb, xb, yb, zb, xa, ya - EP, zb, xb, yb, zb, xa, ya, zb);        // tranche, face à la caméra
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    const m = new THREE.Mesh(geo, fondre("rubans", new THREE.MeshBasicMaterial({ color: couleur, side: THREE.DoubleSide, toneMapped: false })));
+    g.add(m); return m;
+  };
+  RUB.syn = ruban(SJ.synthetique, new THREE.Color(0.5, 0.78, 1.25));
+  RUB.obs = ruban(SJ.observe, new THREE.Color(1.15, 0.56, 0.14));
+  const pos = [];
+  for (let i = I2; i < NQ - 1; i++) {
+    const xa = XR(i), xb = XR(i + 1), z = RZ - PROF / 2;
+    pos.push(xa, YR(SJ.observe[i]), z, xb, YR(SJ.observe[i + 1]), z, xb, YR(SJ.synthetique[i + 1]), z,
+             xa, YR(SJ.observe[i]), z, xb, YR(SJ.synthetique[i + 1]), z, xa, YR(SJ.synthetique[i]), z);
+  }
+  const gv = new THREE.BufferGeometry(); gv.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  RUB.vide = new THREE.Mesh(gv, fondre("rubans", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.16, 0.1), side: THREE.DoubleSide, depthWrite: false, toneMapped: false }), 0.32));
+  g.add(RUB.vide);
+  // repères : niveau 100 (moyenne 2014-2018) et débuts de phase (sc_trajectoires_elargi.csv)
+  const trait = (a, b, op) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]),
+    fondre("rubans", new THREE.LineBasicMaterial({ color: 0xbfd4e6, toneMapped: false }), op)); g.add(l); return l; };
+  trait(new THREE.Vector3(RX0, YR(100), RZ), new THREE.Vector3(RX1, YR(100), RZ), 0.28);
+  for (const k of [2, 3, 4]) { const i = Q.indexOf(TR.debut_phases[k]), x = XR(i);
+    jalons.push([i, trait(new THREE.Vector3(x, YR(50), RZ), new THREE.Vector3(x, YR(Math.max(...SJ.synthetique)) + 0.12, RZ), 0.4)]); }
+}
+function poserRubans(tq) {               // les rubans s'arrêtent au dernier trimestre mesuré atteint : pas de valeur entre deux trimestres
+  const seg = Math.max(0, Math.min(NQ - 1, Math.floor(tq + 1e-6)));
+  RUB.syn.geometry.setDrawRange(0, seg * 12); RUB.obs.geometry.setDrawRange(0, seg * 12);
+  RUB.vide.geometry.setDrawRange(0, Math.max(0, seg - I2) * 6);
+  for (const [i, l] of jalons) l.visible = tq >= i - 0.5;
+}
+
 // =====================================================================================
 // Étiquettes 3D (texte HTML projeté : net à toute taille)
 // =====================================================================================
 const etiquettes = [];
-function etiquette(html, pos, couches_, classe = "") {
+function etiquette(html, pos, couches_, classe = "", cond = null) {
   const el = document.createElement("div"); el.className = "etiquette " + classe; el.innerHTML = html;
   document.getElementById("etiquettes").appendChild(el);
-  const e = { el, pos, couches: couches_ }; etiquettes.push(e); return e;
+  const e = { el, pos, couches: couches_, cond }; etiquettes.push(e); return e;
 }
 const posCommune = (c, dy) => () => barres[c].base.clone().add(new THREE.Vector3(0, dy(), 0));
 for (const c of Object.keys(R.ecart)) {
@@ -471,11 +525,30 @@ etiquette(`<div class="val">${dateFr(BM.rupture)}</div><div class="sous">rupture
           () => new THREE.Vector3(BMX, E.bmMax * K_NUIT * 1.3 + 0.08, BMZ0 - iRupture * BMPAS), ["nuits"]);
 BM.jours.forEach((j, i) => { if (j.endsWith("-01")) etiquette(`<div class="sous">${MOIS[+j.slice(5, 7) - 1]}</div>`,
   () => new THREE.Vector3(BMX + 0.25, 0.02, BMZ0 - i * BMPAS), ["nuits"]); });
+{ // la jumelle en 3D (D70) : débuts de phase, niveau 100, valeurs au bout des rubans, la ville
+  const libPhase = { 2: "fin de la contrebande", 3: "frontière fermée", 4: "réouverture" }, hautJ = YR(Math.max(...SJ.synthetique)) + 0.14;
+  for (const k of [2, 3, 4]) { const i = Q.indexOf(TR.debut_phases[k]);
+    etiquette(`<div class="nom">${libPhase[k]}</div><div class="sous">${trimFr(Q[i])}</div>`, () => new THREE.Vector3(XR(i), hautJ + (k === 3 ? 0.3 : 0), RZ),
+              ["rubans"], "petite " + { 2: "fin", 3: "", 4: "debut" }[k], () => E.tq >= i - 0.5 ? 1 : 0); }
+  etiquette(`<div class="sous">indice 100 = moyenne 2014-2018</div>`, () => new THREE.Vector3(RX0, YR(100) + 0.1, RZ), ["rubans"], "fin");
+  E.etqObs = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.observe[E.seg]), RZ), ["rubans"], "gauche", () => E.seg > 0 ? 1 : 0);
+  E.etqSyn = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.synthetique[E.seg]), RZ), ["rubans"], "gauche bleue", () => E.seg > 0 ? 1 : 0);
+  const [fx, fy] = R.communes.Fnideq.centre;
+  etiquette(`<div class="nom">Fnideq</div><div class="sous">chaque bâtiment brille à la lumière mesurée de son pixel</div>`, () => v3(fx, fy, altM(fx, fy) + 260), ["rubans"]);
+}
+function poserValeursRubans() {          // valeurs du dernier trimestre atteint, la plus haute au-dessus
+  if (E.segAff === E.seg) return; E.segAff = E.seg;
+  const o = SJ.observe[E.seg], s = SJ.synthetique[E.seg], h = s >= o;
+  E.etqObs.el.innerHTML = `<div class="val">${fr(o, 0, false)}</div><div class="sous">Fnideq observée</div>`;
+  E.etqSyn.el.innerHTML = `<div class="val">${fr(s, 0, false)}</div><div class="sous">sa jumelle, sans le choc</div>`;
+  E.etqSyn.el.classList.toggle("dessus", h); E.etqSyn.el.classList.toggle("dessous", !h);
+  E.etqObs.el.classList.toggle("dessus", !h); E.etqObs.el.classList.toggle("dessous", h);
+}
 
 const vp = new THREE.Vector3();
 function poserEtiquettes() {
   for (const e of etiquettes) {
-    const o = Math.max(...e.couches.map(c => E.couche[c] ?? 0));
+    const o = Math.max(...e.couches.map(c => E.couche[c] ?? 0)) * (e.cond ? e.cond() : 1);
     if (o < 0.01) { e.el.style.opacity = 0; continue; }
     vp.copy(e.pos()).project(camera);
     const dedans = vp.z < 1 && Math.abs(vp.x) < 1.1 && Math.abs(vp.y) < 1.1;
@@ -498,7 +571,6 @@ function tracer(path, d = 2600, retard = 300) {
   path.getBoundingClientRect(); path.style.transition = `stroke-dashoffset ${d}ms cubic-bezier(.65,0,.35,1) ${retard}ms`; path.style.strokeDashoffset = 0;
 }
 function cadre() { svg.innerHTML = ""; elBtn.innerHTML = ""; const r = elG.getBoundingClientRect(); return { W: r.width, H: r.height, m: { l: 56, r: 24, t: 34, b: 34 } }; }
-const TR = R.trajectoires, Q = TR.trimestres;
 function axesTemps(W, H, m, X) {
   const g = el("g", { class: "axe" });
   Q.forEach((q, i) => { if (q.endsWith("Q1") && +q.slice(0, 4) % 2 === 0) el("text", { x: X(i), y: H - m.b + 20, "text-anchor": "middle" }, g).textContent = q.slice(0, 4); });
@@ -623,6 +695,7 @@ const VUES = {
   communes: [[26, 11, 17], [0.4, 0.8, 12.2]],
   verdict:  [[23, 7.5, 12.4], [0.2, 1.4, 12.2]],
   colonnes: [[14, 9, 24], [0.5, 0.2, 10]],
+  jumelle:  [[0.6, 3.4, 10.2], [2.0, 1.1, 0.8]],
 };
 const an = a => ANNEES.indexOf(a);
 const iFermeture = an(2019) + 9 / 12;      // repère d'affichage du compteur
@@ -663,15 +736,24 @@ const SCENES = [
     titre: "Tout le littoral, pixel par pixel",
     recit: "Chaque colonne est un pixel de lumière. En bleu, son niveau de 2018 : le vide, c'est ce qui s'est éteint.",
     source: () => `${NP} pixels VIIRS éclairés de la préfecture et de Sebta, hauteur proportionnelle à la radiance de l'année (D59).` },
-  { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1], graphe: "jumelle", voile: true,
+  { vue: "jumelle", nuit: 1, couches: ["rubans"], tq: [0, I2 - 1], duree: 8, compteur: true, date: "lumière par trimestre · indice 100 = 2014-2018",
     titre: "Une jumelle, sans le choc",
-    recit: "Nous comparons Fnideq à un mélange de villes côtières qui la suivaient pas à pas avant 2019.",
+    recit: "Nous comparons Fnideq à un mélange de villes côtières qui la suivaient pas à pas avant 2019. Jusqu'à la fermeture, les deux courbes avancent ensemble.",
+    source: () => `Contrôle synthétique : indice de lumière de Fnideq (orangé) et de sa jumelle (bleu), par trimestre. ${Object.keys(TR.placebos).length} donneuses côtières choisies par une règle fixée avant le calcul (D15). reports/tables/sc_trajectoires_elargi.csv. Les bâtiments suivent la radiance annuelle mesurée (D59).` },
+  { vue: "jumelle", nuit: 1, couches: ["rubans"], tq: [I2 - 1, NQ - 1], duree: 12, compteur: true, chiffre: "jumelle", chiffreFin: true,
+    date: "lumière par trimestre · indice 100 = 2014-2018",
+    titre: "Le vide",
+    recit: "Après la fermeture, la jumelle continue de monter ; la lumière de Fnideq baisse. Le rouge entre les deux, c'est ce que la ville a perdu.",
+    source: () => `Écart moyen depuis ${trimFr(Q[I2])} : reports/tables/halo_effets.csv (D15, D67). En ${trimFr(Q.at(-1))}, indices ${fr(SJ.observe.at(-1), 0, false)} et ${fr(SJ.synthetique.at(-1), 0, false)} : le dernier trimestre s'écarte plus que la moyenne (D69). Position des rubans : convention d'affichage (D70).` },
+  { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1], graphe: "jumelle", voile: true,
+    titre: "Commune par commune",
+    recit: "Fnideq, M'diq, Martil : chaque commune a sa jumelle. Survolez les courbes pour lire chaque trimestre.",
     source: "Contrôle synthétique, 20 donneuses côtières choisies par une règle fixée avant le calcul (D15). reports/tables/sc_trajectoires_elargi.csv." },
   { vue: "haut", nuit: 1, couches: [], graphe: "placebos", voile: true,
     titre: "Le hasard peut-il l'expliquer ?",
     recit: () => `Appliquée à chaque donneuse, la même méthode ne trouve rien de pareil. Fnideq est ${rangFr(C.communes.Fnideq.rang)} sur ${C.n_unites}.`,
     source: () => `Test placebo (rapport RMSPE après / avant) : p = ${pfr(C.communes.Fnideq.p)}, la plus petite valeur possible avec ${C.n_unites} communes (D15).` },
-  { vue: "verdict", nuit: 1, couches: ["ecart"], ecart: true, chiffre: true, libre: true,
+  { vue: "verdict", nuit: 1, couches: ["ecart"], ecart: true, chiffre: "verdict", libre: true,
     titre: "Le verdict",
     recit: "Le plein : la lumière observée. Le contour : sa jumelle. Le vide entre les deux : ce que la fin de la contrebande a coûté.",
     source: "Barres : moyenne de chaque phase, observé et synthétique (reports/tables/sc_phases_elargi.csv, D15). Cliquer une barre pour le détail." },
@@ -700,15 +782,23 @@ SCENES.forEach((s, i) => { const p = document.createElement("i"); p.title = s.ti
 {
   const F = C.communes.Fnideq;
   elCartes.innerHTML = [
-    ["oui", "H1 · Décrochage", `<em>confirmé</em> : ${fr(F.phase4)} % face à la jumelle, ${rangFr(F.rang)} sur ${C.n_unites} (D15)`],
+    ["oui", "H1 · Décrochage", `<em>confirmé</em> : ${fr(C.depuis_2019)} % face à la jumelle depuis fin ${Q[I2].slice(0, 4)} (${fr(F.phase4)} % depuis la réouverture), ${rangFr(F.rang)} sur ${C.n_unites} (D15, D67)`],
     ["non", "H2 · Fnideq la plus touchée", `<em>à nuancer</em> : M'diq ${fr(C.communes["M'diq"].phase4)} %, Martil ${fr(C.communes.Martil.phase4)} %`],
     ["non", "H3 · Reconversion partielle", `<em>faible</em> : zones construites, sans effet d'entraînement mesurable (D21, D35)`],
     ["non", "H4 · Impact social", `<em>non confirmé</em> : pauvreté ${fr(C.pauvrete.valeur)} %, ${rangFr(C.pauvrete.rang)} sur ${C.pauvrete.n} (D23) ; présence stable (Ookla ${fr(C.ookla.valeur)} %, D37)`],
   ].map(([c, t, d]) => `<div class="${c}"><b>${t}</b>${d}</div>`).join("");
 }
 
+// le grand chiffre : −42 % depuis fin 2019, comme le rapport et les slides (D67, D70)
+function texteChiffre(type) {
+  const F = C.communes.Fnideq, test = `${rangFr(F.rang)} sur ${C.n_unites} au test placebo · p = ${pfr(F.p)}`;
+  const tete = `${fr(C.depuis_2019)} %<small>de lumière face à sa jumelle depuis fin ${Q[I2].slice(0, 4)}<br>`;
+  return type === "verdict" ? tete + `${fr(F.phase4)} % depuis la réouverture de ${TR.debut_phases[4].slice(0, 4)}<br>${test} (D15, D67)</small>`
+                            : tete + `${test} (D15, D67)</small>`;
+}
+
 // ---------- moteur ----------
-let courant = -1, cam = null, animAn = null, animNuits = null, animEcart = null, animKalman = null, libre = false;
+let courant = -1, cam = null, animAn = null, animTq = null, animNuits = null, animEcart = null, animKalman = null, libre = false;
 const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const cible = new THREE.Vector3(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
 const controles = new OrbitControls(camera, renderer.domElement);
@@ -745,6 +835,14 @@ function allerA(n, instant = false) {
     animAn = { t0: performance.now() + (enAvant ? 1500 : 0), d: instant ? 1 : (enAvant ? (s.duree ?? 1.2) : 1.2) * 1000,
                de: enAvant ? s.an[0] : E.annee, a: s.an[1] };
   }
+  // temps au trimestre (jumelle en 3D, D70) : les bâtiments suivent l'année du trimestre affiché
+  if (s.tq) {
+    const enAvant = avant && !instant;
+    if (enAvant) E.tq = s.tq[0];
+    animTq = { t0: performance.now() + (enAvant ? 1500 : 0), d: instant ? 1 : (enAvant ? s.duree : 1.2) * 1000,
+               de: enAvant ? s.tq[0] : E.tq, a: s.tq[1], chiffre: s.chiffreFin };
+    animAn = { t0: performance.now(), d: instant ? 1 : 1400, de: E.annee, a: anDe(animTq.de) };   // les lumières reviennent à l'année de départ
+  } else animTq = null;
   elCompteur.style.opacity = s.compteur ? 1 : 0;
   if (s.flash && avant && !instant) { setTimeout(() => elFlash.style.opacity = 0.75, 2300); setTimeout(() => elFlash.style.opacity = 0, 2700); }
   animNuits = s.nuits ? { t0: performance.now() + (instant ? 0 : 2600), d: instant ? 1 : 9000 } : null;
@@ -754,9 +852,9 @@ function allerA(n, instant = false) {
   elG.classList.toggle("cache", !s.graphe); elVoile.style.opacity = s.voile ? 1 : 0;
   if (s.graphe) setTimeout(() => ({ jumelle: grapheJumelle, placebos: graphePlacebos, robustesse: grapheRobustesse })[s.graphe](), instant ? 0 : 900);
   cacherInfo();
-  elChiffre.style.transitionDelay = ""; elChiffre.classList.toggle("cache", !s.chiffre);
-  if (s.chiffre) { const F = C.communes.Fnideq;
-    elChiffre.innerHTML = `${fr(F.phase4)} %<small>de lumière face à sa jumelle depuis la réouverture de 2022<br>${rangFr(F.rang)} sur ${C.n_unites} au test placebo · p = ${pfr(F.p)} (D15)</small>`; }
+  elChiffre.style.transitionDelay = "";
+  elChiffre.classList.toggle("cache", !s.chiffre || (s.chiffreFin && avant && !instant));   // chiffreFin : à la fin du déroulé
+  if (s.chiffre) elChiffre.innerHTML = texteChiffre(s.chiffre);
   elPanneau.classList.add("cache");
   elCartes.classList.toggle("cache", !s.cartes);
   document.getElementById("aide").style.opacity = n ? 0 : 1;
@@ -823,10 +921,19 @@ renderer.setAnimationLoop(() => {
     const k = Math.min(1, (now - animAn.t0) / animAn.d); E.annee = animAn.de + (animAn.a - animAn.de) * k;
     if (k === 1) animAn = null;
   }
+  const sc = SCENES[courant];
+  if (animTq && now >= animTq.t0) {
+    const k = Math.min(1, (now - animTq.t0) / animTq.d); E.tq = animTq.de + (animTq.a - animTq.de) * k;
+    if (k === 1) { if (animTq.chiffre) elChiffre.classList.remove("cache"); animTq = null; }
+  }
+  if (sc.tq && !animAn) E.annee = anDe(E.tq);
+  E.seg = Math.max(0, Math.min(NQ - 1, Math.floor(E.tq + 1e-6)));
+  if (couches.rubans.visible) { poserRubans(E.tq); poserValeursRubans(); }
   U.uAn.value = E.annee;
   if (colonnes.visible || memoire.visible) poserColonnes(E.annee);
-  elDate.textContent = E.dateFixe ?? (SCENES[courant].nuits ? "nuit par nuit · 2019" : (SCENES[courant].compteur ? "lumière mesurée par satellite" : ""));
-  elCompteur.textContent = Math.round(ANNEES[0] + E.annee);
+  elDate.textContent = E.dateFixe ?? (sc.nuits ? "nuit par nuit · 2019" : (sc.date ?? (sc.compteur ? "lumière mesurée par satellite" : "")));
+  if (sc.tq) elCompteur.innerHTML = `${Q[E.seg].slice(0, 4)}<small>T${Q[E.seg].slice(5)}</small>`;
+  else elCompteur.textContent = Math.round(ANNEES[0] + E.annee);
   // couches
   for (const [k, g] of Object.entries(couches)) {
     E.couche[k] += ((g.userData.cible ?? 0) - E.couche[k]) * 0.05; g.visible = E.couche[k] > 0.01;
