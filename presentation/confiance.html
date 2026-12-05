@@ -15,20 +15,23 @@
 <link rel="stylesheet" href="commun/habillage.css">
 <link rel="stylesheet" href="commun/scenes.css">
 <style>
-  #planche { top: 15vh; bottom: 31vh; }
+  #planche { top: 17vh; bottom: 31vh; }
+  .colonnes { height: auto; }
+  .colonne { padding-bottom: 4vh; }
   .colonnes { grid-template-columns: 1.25fr 1fr 1fr; }
-  .faits { display: grid; gap: 1.6vh 1.4vw; align-content: start; }
+  .faits { display: grid; gap: 3vh 1.4vw; align-content: start; margin-top: 1.5vh; }
+  .fait b { font-size: clamp(26px, 3vw, 54px); }
   .colonne.solide .faits { grid-template-columns: 1fr 1fr; }
 </style>
 </head>
 <body>
 <div id="vignette"></div>
 <div id="voile"></div>
-<div id="date">ce que les données établissent, et avec quelle assurance</div>
+<div id="date">niveau de confiance</div>
 <div id="planche"><div class="colonnes">
-  <div class="colonne solide" data-etape="0"><div><span class="pastille solide">Solide</span></div><div class="def">Règle fixée avant le calcul, et constat qui ne dépend pas du choix de la mesure.</div><div class="faits" id="solide"></div></div>
-  <div class="colonne fourchette cache" data-etape="1"><div><span class="pastille fourchette">Fourchette</span></div><div class="def">La direction tient ; l'ampleur dépend de la mesure ou des villes de comparaison.</div><div class="faits" id="fourchette"></div></div>
-  <div class="colonne exploratoire cache" data-etape="2"><div><span class="pastille exploratoire">Exploratoire</span></div><div class="def">Variante ou test décidé après un premier résultat, et dit tel dans sa décision.</div><div class="faits" id="exploratoire"></div></div>
+  <div class="colonne solide" data-etape="0"><div><span class="pastille solide">Solide</span></div><div class="faits" id="solide"></div></div>
+  <div class="colonne fourchette cache" data-etape="1"><div><span class="pastille fourchette">Fourchette</span></div><div class="faits" id="fourchette"></div></div>
+  <div class="colonne exploratoire cache" data-etape="2"><div><span class="pastille exploratoire">Exploratoire</span></div><div class="faits" id="exploratoire"></div></div>
 </div></div>
 <div id="bas"><div id="titre">Ce qui est sûr, ce qui l'est moins</div><div id="recit" class="cache"></div></div>
 <div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
@@ -44,24 +47,24 @@
 import { chargerScene, fr, pfr, rangFr, dateFr, sansSigne } from "./commun/scenes.js";
 const { M, D, C, lancer } = await chargerScene();
 const COMMUNE = M.COMMUNE, ch = C.chomage, v1 = (x) => fr(x, 1, false);
-const fait = (gros, texte, dec) => `<div class="fait"><b>${gros}</b><span>${texte} <i>(${dec})</i></span></div>`;
+const fait = (gros, texte) => `<div class="fait"><b>${gros}</b><span>${texte}</span></div>`;
 document.getElementById("solide").innerHTML =
-    fait(`${fr(C.depuis_2019)} %`, `de lumière face à la jumelle depuis fin 2019 : ${rangFr(C.rang)} sur ${C.n}, p = ${pfr(C.p)}`, "D15")
-  + fait(`${fr(C.avant_led.ecart)} %`, `en s'arrêtant avant les LED : encore ${rangFr(C.avant_led.rang)} sur ${C.avant_led.n}`, "D32")
-  + fait(dateFr(C.rupture), "date de la rupture, mesurée nuit par nuit", "D24")
-  + fait(`${v1(ch.v2024)} %`, `de chômage en 2024 : ${rangFr(ch.rang_2024)} sur ${ch.n_2024} villes côtières`, "D64");
+    fait(`${fr(C.depuis_2019)} %`, `de lumière · ${rangFr(C.rang)} sur ${C.n}`)
+  + fait(`${fr(C.avant_led.ecart)} %`, "avant les LED")
+  + fait(dateFr(C.rupture), "la rupture")
+  + fait(`${v1(ch.v2024)} %`, "de chômage en 2024");
 document.getElementById("fourchette").innerHTML =
-    fait(`${sansSigne(C.pib[0])} à ${sansSigne(C.pib[1])} %`, "d'activité en moins depuis fin 2019, la lumière traduite en équivalent PIB", "D29")
-  + fait(`${fr(C.activite[0])} à ${fr(C.activite[1])} %`, "lumière et dépôts fusionnés, depuis la réouverture, selon les villes de comparaison", "D19, D34")
-  + fait(`${fr(C.depots[0])} à ${fr(C.depots[1])} %`, "de dépôts bancaires depuis la réouverture, selon les villes de comparaison", "D16, D27");
+    fait(`${sansSigne(C.pib[0])} à ${sansSigne(C.pib[1])} %`, "en équivalent PIB")
+  + fait(`${fr(C.activite[0])} à ${fr(C.activite[1])} %`, "lumière et dépôts")
+  + fait(`${fr(C.depots[0])} à ${fr(C.depots[1])} %`, "dépôts bancaires");
 document.getElementById("exploratoire").innerHTML =
-    fait(`${fr(C.nasa.ecart)} %`, `avec les lumières de la NASA, masquées : ${rangFr(C.nasa.rang)} sur ${C.nasa.n}`, "D33")
-  + fait(`${v1(ch.v2014)} → ${v1(ch.v2024)} %`, `chômage entre les deux recensements : la plus forte hausse de ${ch.n_evolution} communes de la région`, "D62");
-document.getElementById("source").textContent = `Chiffres relus dans reports/tables/ par src.viz.slides (D67) : les mêmes que ceux des slides et du rapport. Classement en trois niveaux : docs/DECISIONS.md, D71, d'après la règle de chaque décision. En fond : radiance mesurée de ${M.ANNEES.at(-1)} (D59).`;
+    fait(`${fr(C.nasa.ecart)} %`, "lumières de la NASA")
+  + fait(`${v1(ch.v2014)} → ${v1(ch.v2024)} %`, "chômage, 2014 à 2024");
+document.getElementById("source").textContent = `Chiffres des slides et du rapport (D67) · classement : D71 · D15, D32, D24, D64 ; D29, D34, D27 ; D33, D62`;
 lancer([
-  { recit: `Le décrochage de ${COMMUNE}, sa date et son rang : la règle était écrite avant le calcul, et le constat tient d'une mesure à l'autre.` },
-  { recit: "Son ampleur, elle, se lit en fourchette : elle change avec la mesure et avec les villes de comparaison." },
-  { recit: "Et deux résultats restent exploratoires : ils vont dans le même sens, mais ne portent pas la conclusion." },
+  { recit: "La baisse, sa date, son rang : solides." },
+  { recit: "Son ampleur : une fourchette." },
+  { recit: "Deux résultats restent exploratoires." },
 ]);
 </script>
 </body>

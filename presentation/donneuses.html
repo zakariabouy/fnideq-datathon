@@ -109,25 +109,24 @@ s += `<g data-etape="2">` + ordre.map(o => `<circle class="temoin" cx="${o.x}" c
 // frontière de Melilla : les deux villes où la méthode a été rejouée (D26)
 const rp = J.replication, rx = Math.max(...rp.map(px)), ry = rp.reduce((t, v) => t + py(v), 0) / rp.length;
 s += `<g class="replique" data-etape="2">` + rp.map(v => `<circle cx="${px(v)}" cy="${py(v)}" r="6"/>`).join("")
-   + `<text x="${rx + 4}" y="${ry + 30}" text-anchor="end">${rp.map(v => `${v.nom} ${fr(D.chiffres.melilla[v.nom])} %`).join(" · ")}</text>`
-   + `<text x="${rx + 4}" y="${ry + 48}" text-anchor="end">frontière de Melilla : rien de détecté</text></g>`;
+   + `<text x="${rx + 4}" y="${ry + 30}" text-anchor="end">Melilla : rien de détecté</text></g>`;
 s += `<g class="cible"><circle cx="${cx}" cy="${cy}" r="8"/><text x="${cx + 14}" y="${cy - 10}">${COMMUNE}</text></g></svg>`;
 el.innerHTML = s;
 
 const nZero = J.villes.length - dans.length;
 document.getElementById("compteur").innerHTML = `${J.villes.length} <small>villes côtières</small>`;
 document.getElementById("legende").innerHTML =
-    `<div><i style="background:#ffb347;border-radius:50%"></i><span>${COMMUNE}, la ville étudiée</span></div>`
+    `<div><i style="background:#ffb347;border-radius:50%"></i><span>${COMMUNE}</span></div>`
   + `<div><i style="background:#8f99a8;border-radius:50%"></i><span>ville de comparaison</span></div>`
-  + `<div data-etape="1" class="cache"><i style="background:#bfe0ff;border-radius:50%"></i><span>ville de la jumelle · surface du disque = son poids</span></div>`
-  + `<div data-etape="2" class="cache"><i style="border:1.5px solid #ece6da;border-radius:50%;box-sizing:border-box"></i><span>anneau : la ville sert de témoin (placebo)</span></div>`;
-document.getElementById("chiffre").innerHTML = `${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites}<small>${COMMUNE} et les ${J.villes.length} villes traitées à tort comme elle<br>aucune ne fait pire · p = ${pfr(R.communes[COMMUNE].p)} (D15)</small>`;
-document.getElementById("source").textContent = `Villes : les ${J.villes.length} communes urbaines du littoral retenues par la règle de D15. Poids : reports/tables/sc_poids_elargi.csv (poids d'au moins 0,5 % ; les ${nZero} autres sont nuls). Nador et Beni Ansar : écart à leur jumelle après la fermeture de Melilla (D26). Position : centre de chaque commune, à 1 km près (data/processed/communes_centroides.csv) ; pas de fond de carte, l'échelle et la taille des disques sont des conventions d'affichage (D71).`;
+  + `<div data-etape="1" class="cache"><i style="background:#bfe0ff;border-radius:50%"></i><span>ville de la jumelle, à son poids</span></div>`
+  + `<div data-etape="2" class="cache"><i style="border:1.5px solid #ece6da;border-radius:50%;box-sizing:border-box"></i><span>témoin</span></div>`;
+document.getElementById("chiffre").innerHTML = `${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites}<small>aucune ville ne fait pire · p = ${pfr(R.communes[COMMUNE].p)}</small>`;
+document.getElementById("source").textContent = `Villes et poids : D15, reports/tables/sc_poids_elargi.csv · Melilla : D26 · sans fond de carte, tailles et échelle sont des conventions (D71)`;
 const nomsSimples = document.getElementById("noms-simples");
 lancer([
-  { recit: `${J.villes.length} villes du littoral, de même taille, loin des frontières : choisies par une règle écrite avant tout calcul.`, entree: () => { nomsSimples.style.opacity = 1; } },
-  { recit: `La jumelle est le mélange de villes qui suivait ${COMMUNE} pas à pas avant octobre 2019. ${dans.length === 3 ? "Trois" : dans.length} villes suffisent.`, entree: () => { nomsSimples.style.opacity = 0; } },
-  { recit: `Les ${J.villes.length} servent toutes de témoin : traitée à tort comme ${COMMUNE}, aucune ne décroche autant.`, chiffre: true, entree: () => { nomsSimples.style.opacity = 0; } },
+  { recit: `${J.villes.length} villes du littoral, choisies par une règle.`, entree: () => { nomsSimples.style.opacity = 1; } },
+  { recit: `${dans.length === 3 ? "Trois" : dans.length} villes suffisent à faire la jumelle.`, entree: () => { nomsSimples.style.opacity = 0; } },
+  { recit: "Toutes servent de témoin.", chiffre: true, entree: () => { nomsSimples.style.opacity = 0; } },
 ]);
 </script>
 </body>

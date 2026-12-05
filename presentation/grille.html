@@ -35,7 +35,7 @@
 <body>
 <div id="vignette"></div>
 <div id="voile"></div>
-<div id="date">lumière mesurée par satellite, mois par mois</div>
+<div id="date">la lumière, mois par mois</div>
 <div id="compteur"></div>
 <div id="echelle"></div>
 <div id="planche">
@@ -64,35 +64,35 @@ const BAS = 40, HAUT = 160, NUIT = [13, 19, 32], AMBRE = [255, 179, 71], BLEU = 
 const eclat = v => Math.pow(Math.min(1, Math.max(0, (v - BAS) / (HAUT - BAS))), 0.9);
 const teinte = (v, c) => { const t = eclat(v); return `rgb(${NUIT.map((n, i) => Math.round(n + (c[i] - n) * t)).join(",")})`; };
 
-function bloc(el, nom, sous, valeurs, couleur) {
+function bloc(el, nom, valeurs, couleur) {
   const cases = G.mois.map((m, i) => { const v = valeurs[i];
     return `<i data-i="${i}" title="${MOIS[+m.slice(5) - 1]} ${m.slice(0, 4)} : indice ${fr(v, 0, false)}" style="--c:${teinte(v, couleur)};--h:${Math.round(10 * eclat(v))}px"></i>`; }).join("")
     + "<i class='vide'></i>".repeat(ANS.length * 12 - G.mois.length);
   el.style.setProperty("--n", ANS.length);
-  el.innerHTML = `<div class="tete">${nom}<small>${sous}</small></div>`
+  el.innerHTML = `<div class="tete">${nom}</div>`
     + `<div class="mois">${MOIS.map((m, i) => `<span>${i % 3 === 0 ? m.slice(0, 3) + "." : ""}</span>`).join("")}</div>`
     + `<div class="cases">${cases}</div>`
     + `<div class="annees">${ANS.map((a, i) => `<span>${i % 2 === 0 ? a : ""}</span>`).join("")}</div>`;
 }
-bloc(document.getElementById("bloc-commune"), `${COMMUNE}`, "indice de lumière de chaque mois", G.commune, AMBRE);
-bloc(document.getElementById("bloc-mediane"), `Les ${G.n_villes} villes comparables`, "médiane de leurs indices, mois par mois", G.mediane, BLEU);
+bloc(document.getElementById("bloc-commune"), `${COMMUNE}`, G.commune, AMBRE);
+bloc(document.getElementById("bloc-mediane"), `Les ${G.n_villes} villes comparables`, G.mediane, BLEU);
 const casesCommune = [...document.querySelectorAll("#bloc-commune .cases i[data-i]")];
 casesCommune[IFIN].classList.add("repere");
 const grad = c => `linear-gradient(90deg, ${[BAS, 70, 100, 130, HAUT].map(v => teinte(v, c)).join(",")})`;
-document.getElementById("echelle").innerHTML = `indice ${BAS}<span class="b" style="background:${grad(AMBRE)}"></span>${HAUT} · 100 = niveau habituel du même mois en 2014-2018 · case entourée : ${MOIS[+MOIS_FIN.slice(5) - 1]} ${MOIS_FIN.slice(0, 4)}`;
+document.getElementById("echelle").innerHTML = `indice ${BAS}<span class="b" style="background:${grad(AMBRE)}"></span>${HAUT} · case entourée : ${MOIS[+MOIS_FIN.slice(5) - 1]} ${MOIS_FIN.slice(0, 4)}`;
 
 const R = M.C, anDe = a => M.ANNEES.indexOf(+a);
-document.getElementById("chiffre").innerHTML = `${fr(R.depuis_2019)} %<small>de lumière face à sa jumelle depuis fin ${FIN.slice(0, 4)}<br>${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites} au test placebo · p = ${pfr(R.communes[COMMUNE].p)} (D15)</small>`;
-document.getElementById("source").textContent = `Indice mensuel de lumière NOAA VIIRS, 100 = même mois en 2014-2018 (D7), de ${G.mois[0]} à ${G.mois.at(-1)} ; médiane des ${G.n_villes} villes côtières de comparaison (D15). L'éclat de la case suit l'indice, borné à ${BAS} et ${HAUT} : convention d'affichage (D71). La médiane n'est pas la jumelle : le chiffre est l'écart à la jumelle (reports/tables/halo_effets.csv, D15). En fond : radiance mesurée de l'année (D59).`;
+document.getElementById("chiffre").innerHTML = `${fr(R.depuis_2019)} %<small>face à sa jumelle · ${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites}</small>`;
+document.getElementById("source").textContent = `NOAA VIIRS, indice mensuel base 100 (D7) · médiane des ${G.n_villes} villes de comparaison, qui n'est pas la jumelle (D15) · éclat borné à ${BAS} et ${HAUT} (D71)`;
 const compteur = document.getElementById("compteur");
 function montrer(jusqua, an) {
   casesCommune.forEach((el, i) => { el.classList.toggle("attente", i >= jusqua); el.style.transitionDelay = M.fige || i < IFIN ? "0s" : (i - IFIN) * 0.018 + "s"; });
   compteur.innerHTML = `${ANS[0]} <small>→ ${an}</small>`; M.U.uAn.value = anDe(an);
 }
 lancer([
-  { recit: `De ${ANS[0]} à l'été ${MOIS_FIN.slice(0, 4)}, chaque mois de ${COMMUNE} brille à peu près comme d'habitude.`, entree: () => montrer(IFIN, MOIS_FIN.slice(0, 4)) },
-  { recit: `${MOIS[+MOIS_FIN.slice(5) - 1][0].toUpperCase() + MOIS[+MOIS_FIN.slice(5) - 1].slice(1)} ${MOIS_FIN.slice(0, 4)} : le passage des porteurs ferme. Les mois suivants s'éteignent, et ne se rallument pas.`, entree: () => montrer(G.mois.length, ANS.at(-1)) },
-  { recit: "Les mêmes mois, dans les villes côtières qui lui ressemblaient : elles, continuent de s'allumer.", chiffre: true, entree: () => montrer(G.mois.length, ANS.at(-1)) },
+  { recit: `Jusqu'en ${MOIS_FIN.slice(0, 4)}, chaque mois brille comme d'habitude.`, entree: () => montrer(IFIN, MOIS_FIN.slice(0, 4)) },
+  { recit: `${MOIS[+MOIS_FIN.slice(5) - 1][0].toUpperCase() + MOIS[+MOIS_FIN.slice(5) - 1].slice(1)} ${MOIS_FIN.slice(0, 4)} : les mois s'éteignent.`, entree: () => montrer(G.mois.length, ANS.at(-1)) },
+  { recit: "Ailleurs, ils restent allumés.", chiffre: true, entree: () => montrer(G.mois.length, ANS.at(-1)) },
 ]);
 </script>
 </body>
