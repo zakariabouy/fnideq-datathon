@@ -2447,6 +2447,26 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Lancement :** comme D61, `cd presentation`, `python -m http.server 8766`, puis `http://127.0.0.1:8766/fantome.html`. `?etape=2&fige=1` pose directement l'état final (captures).
 - **Limites :** vérifié dans Chromium sans carte graphique (captures en 1920 × 1080), pas encore sur un vidéoprojecteur. M'diq et Martil ne sont pas montrées, pour ne pas brouiller le message (H2 est à nuancer). Sebta garde son bleu de D59, proche du blanc-bleu de la jumelle : à départager si la scène est retenue.
 
+## D69 (05/12/2026, Zakariae avec Claude Code, pitch) : deux autres mises en image de la jumelle, le plafond de verre et le rideau
+
+- **Pourquoi :** la jumelle fantôme (D68) plaît ; l'équipe veut comparer plusieurs images avant de choisir celle du pitch. Deux prototypes de plus, très différents, sur la même convention et les mêmes chiffres.
+- **Fichiers :** `presentation/fantome_tours.html` et `presentation/fantome_rideau.html`, deux pages à part ; leur socle commun est dans `presentation/commun/` (`maquette.js` : données, maquette de nuit, bâtiments, étiquettes, caméra ; `habillage.css`). **`presentation/index.html` et `presentation/fantome.html` ne sont pas modifiés.**
+- **Aucun chiffre nouveau, aucun calcul nouveau** : les deux pages lisent `presentation/donnees/recit/recit.json`, inchangé, comme D68. Chiffre affiché : −42 % depuis fin 2019, 1ʳᵉ sur 21, p = 0,048 (D15, D67).
+- **Le plafond de verre (`fantome_tours.html`) :** une seule ville. Au-dessus de chacun des 155 pixels VIIRS éclairés de Fnideq, une tour :
+  - le plein orangé monte jusqu'à la radiance mesurée de l'année (D59) ;
+  - un plafond blanc-bleu est posé à la hauteur de la jumelle : lumière moyenne 2014-2018 du pixel × indice synthétique de l'année / 100 (convention de D68) ;
+  - le rouge remplit le vide entre les deux, quand le plafond est plus haut.
+  - Trois temps, comme D68 : 2014, puis 2019T3, puis 2026T3 avec le chiffre. La légende donne les indices observé et synthétique du trimestre affiché.
+- **Le rideau (`fantome_rideau.html`) :** une seule ville, coupée par un rideau de lumière nord-sud. À l'ouest, chaque bâtiment brille à la radiance mesurée de 2026 ; à l'est, à la lumière de la jumelle de 2026 (même convention). Le rideau se déplace à la souris (glisser) ou balaie la ville tout seul au troisième temps.
+- **À dire à l'oral, pour les deux :** le contrôle synthétique estime un indice pour la commune entière. La répartition par pixel ou par bâtiment est un choix de dessin (D68) : la hauteur d'un plafond ou l'éclat d'un quartier de la jumelle n'est pas une estimation locale. C'est écrit dans la ligne de source des deux pages.
+- **L'image de 2026 n'est pas le −42 % :** en 2026T3, les indices sont 58 (observé) et 141 (jumelle), soit un écart plus grand que la moyenne depuis 2019T4. Les deux indices sont affichés à côté du chiffre pour que la différence se lise.
+- **Autres conventions d'affichage :** tours de 8 m de haut par nW/cm²/sr, pied de tour égal à la moitié du pixel, bâtiments atténués sous les tours pour laisser lire les tours, hauteur et va-et-vient du rideau, lueur (bloom). Les états intermédiaires des animations ne sont pas des données (D61).
+- **Les versions côte à côte :** `presentation/versions.html` est un sommaire qui ouvre le récit d'Adam (`index.html`, version de référence, inchangée) et les trois prototypes de la scène de la jumelle (A : `fantome.html`, B : `fantome_tours.html`, C : `fantome_rideau.html`). Ses vignettes sont dans `presentation/commun/apercus/` : trois captures des prototypes et le rendu `presentation/blender/rendu_2018.png` d'Adam, réduits. Le sommaire ne contient aucun chiffre.
+- **Lancement :** comme D61, puis `http://127.0.0.1:8766/versions.html`. `?etape=2&fige=1` pose l'état final (captures).
+- **Fluidité mesurée (05/12/2026, PC de Zakariae, Chrome 158, 1920 × 1080) :** les trois scènes tournent sans erreur de console, à environ 90 à 110 images par seconde sur la puce intégrée Intel Arc (pire seconde : 75) et à environ 240 sur la NVIDIA RTX 4070 (plafond de l'écran). Par défaut, Chrome rend sur la puce Intel ; pour la carte NVIDIA, le lancer avec `--force_high_performance_gpu`. Trois passes sur la NVIDIA ont eu des à-coups non reproduits (cause non établie) ; la passe Intel n'en a eu aucun.
+- **Réglages après ce test, dans les trois pages :** lueur réduite (force 0,42 au lieu de 0,65, seuil 0,8), parce que le centre de la jumelle saturait au blanc ; ligne de source et aide clavier agrandies ; tours recadrées ; étiquettes du rideau écartées.
+- **Limites :** pas encore vu sur un vidéoprojecteur. Ce sont trois prototypes concurrents : un seul devrait entrer dans le récit.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
