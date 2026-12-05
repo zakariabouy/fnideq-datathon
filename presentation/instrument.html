@@ -22,16 +22,14 @@
   #photos figcaption { font: 300 clamp(10px, .8vw, 14px)/1.35 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--texte-2); }
   #photos figcaption b { font-weight: 600; color: var(--texte); }
   #reperes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; min-height: 0; }
-  .repere { background: #0a101cd9; border: 1px solid #ffffff1c; border-radius: 10px; padding: 1.8vh 1.3vw; display: flex; flex-direction: column; justify-content: center; gap: .7vh; min-width: 0; }
+  .repere { background: #0a101cd9; border: 1px solid #ffffff1c; border-radius: 10px; padding: 1.8vh 1.5vw; display: flex; flex-direction: column; justify-content: center; gap: 1.6vh; min-width: 0; }
   .repere small { font: 600 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ambre); }
-  .repere b { font: 600 clamp(26px, 3.1vw, 56px)/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .repere b { font: 600 clamp(30px, 3.7vw, 68px)/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
   .repere b i { font: 300 .42em/1 var(--sans); font-style: normal; color: var(--texte-2); margin-left: .35em; }
-  .repere span { font: 300 clamp(11px, .92vw, 16px)/1.35 var(--sans); color: #d6d0c4; }
-  #outils { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.4vw; border-top: 1px solid #ffffff1c; padding-top: 1.6vh; }
+  #outils { grid-column: 1 / -1; display: grid; grid-template-columns: 2.1fr 1fr 1fr; gap: 2.4vw; border-top: 1px solid #ffffff1c; padding-top: 1.6vh; }
   #outils h4 { margin: 0 0 .9vh; font: 600 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); }
   #outils p { margin: 0; display: flex; flex-wrap: wrap; gap: .5vh .45vw; }
   #outils p span { padding: .25em .8em; border: 1px solid #ffffff38; border-radius: 2em; font: 400 clamp(11px, .88vw, 15px)/1.3 var(--sans); color: var(--texte); white-space: nowrap; background: #0a101cb0; }
-  #outils p span i { font-style: normal; color: var(--texte-2); }
   #bas { max-width: 60vw; }
   #titre em { font-style: italic; color: var(--ambre); }
 </style>
@@ -59,30 +57,28 @@
 { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
 </script>
 <script type="module">
-import { chargerScene, fr, MOIS } from "./commun/scenes.js";
+import { chargerScene, fr } from "./commun/scenes.js";
 const { M, D, lancer } = await chargerScene();
 const I = D.instrument, COMMUNE = M.COMMUNE;
-const moisFr = iso => `${MOIS[+iso.slice(5) - 1]} ${iso.slice(0, 4)}`;
-document.getElementById("titre").innerHTML = `${I.nom}, <em>un œil ouvert la nuit</em>`;
-document.getElementById("legende-satellite").innerHTML = `<b>${I.nom}</b> · lancé ${I.lancement}`;
-document.getElementById("legende-terre").innerHTML = `<b>Ce que voit ${I.capteur}</b> · la Terre de nuit`;
-const repere = (nom, valeur, unite, texte) => `<div class="repere"><small>${nom}</small><b>${valeur}<i>${unite}</i></b><span>${texte}</span></div>`;
+document.getElementById("titre").innerHTML = `${I.nom}, <em>l'œil de nuit</em>`;
+document.getElementById("legende-satellite").innerHTML = `<b>${I.nom}</b> · ${I.lancement}`;
+document.getElementById("legende-terre").innerHTML = `<b>${I.capteur}</b> · la Terre de nuit`;
+const repere = (nom, valeur, unite) => `<div class="repere"><small>${nom}</small><b>${valeur}<i>${unite}</i></b></div>`;
 document.getElementById("reperes").innerHTML =
-    repere("passage", I.passage, "du matin", "Le satellite survole le Maroc en pleine nuit, heure locale.")
-  + repere("pixel", `${I.pixel_m[0]} × ${I.pixel_m[1]}`, "m", "Un pixel couvre un quartier, pas un bâtiment.")
-  + repere("durée", fr(I.n_mois, 0, false), "mois", `Une image par mois, de ${moisFr(I.mois_debut)} à ${moisFr(I.mois_fin)}.`)
-  + repere(COMMUNE, fr(I.n_pixels, 0, false), "pixels", `C'est toute la commune de ${COMMUNE}, vue par le capteur.`);
-const groupe = (nom, liste) => `<div><h4>${nom}</h4><p>${liste.map(([n, r]) => `<span>${n}${r ? ` <i>· ${r}</i>` : ""}</span>`).join("")}</p></div>`;
+    repere("passage", I.passage, "du matin")
+  + repere("pixel", `${I.pixel_m[0]} × ${I.pixel_m[1]}`, "m")
+  + repere(`depuis ${I.mois_debut.slice(0, 4)}`, fr(I.n_mois, 0, false), "mois")
+  + repere(COMMUNE, fr(I.n_pixels, 0, false), "pixels");
+const groupe = (nom, liste) => `<div><h4>${nom}</h4><p>${liste.map(n => `<span>${n}</span>`).join("")}</p></div>`;
 document.getElementById("outils").innerHTML =
-    groupe("Les mesures", [["NOAA VIIRS", "lumière, par mois"], ["NASA Black Marble", "lumière, par nuit"], ["Sentinel-1", "radar"], ["Dynamic World, Esri", "bâti"],
-                           ["Bank Al-Maghrib", "dépôts"], ["HCP, RGPH", "chômage"], ["Ookla", "connexions"]])
-  + groupe("Le calcul", [["Google Earth Engine"], ["Python"], ["pandas, geopandas"], ["pysyncon", "la jumelle"], ["statsmodels"]])
-  + groupe("La restitution", [["Streamlit"], ["Altair"], ["three.js"], ["Blender"]]);
-document.getElementById("source").textContent = `Photographies : NASA (domaine public), voir commun/images/CREDITS.md. Satellite : docs/GUIDE_PROJET.md, D1 ; pixel : D21, D59. Période et pixels de ${COMMUNE} : data/raw/viirs/viirs_mensuel_communes.csv. Sources et outils : docs/DECISIONS.md, requirements.txt.`;
+    groupe("Mesurer", ["NOAA VIIRS", "NASA Black Marble", "Sentinel-1", "Dynamic World", "Bank Al-Maghrib", "HCP", "Ookla"])
+  + groupe("Calculer", ["Earth Engine", "Python", "pysyncon"])
+  + groupe("Montrer", ["Streamlit", "three.js", "Blender"]);
+document.getElementById("source").textContent = `Photos : NASA, domaine public · repères : D1, D21, D59, données VIIRS de ${COMMUNE}`;
 lancer([
-  { recit: `Toutes nos mesures de lumière viennent d'un seul satellite : ${I.nom}, de la NASA et de la NOAA.` },
-  { recit: `Il repasse au-dessus de ${COMMUNE} chaque nuit, à la même heure, avec le même capteur : on peut comparer les mois entre eux.` },
-  { recit: "Autour de la lumière, d'autres mesures la recoupent. Tout le calcul se rejoue par le code, du téléchargement à cette maquette." },
+  { recit: "Un seul satellite pour toute la lumière." },
+  { recit: "Même heure, même capteur, chaque nuit." },
+  { recit: "D'autres mesures recoupent la lumière." },
 ]);
 </script>
 </body>
