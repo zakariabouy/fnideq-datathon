@@ -2524,6 +2524,20 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Vérifié :** les deux pages ouvertes à chaque étape (`?etape=N&fige=1`) en 1600 × 900 dans Chromium sans écran, console sans erreur ; indice affiché (56) recalculé à la main : 2 526 / 4 487 × 100. Pas vu sur un vidéoprojecteur.
 - **Limites :** septembre 2026 est après le passage aux LED de Fnideq (D20) : l'indice du mois affiché n'est pas le résultat du projet, qui reste l'écart à la jumelle (D15). La liste des outils est une présentation, pas un inventaire complet (`requirements.txt` fait foi).
 
+## D73 (05/12/2026, Zakariae, pitch) : « Qui est la jumelle ? » et « Ce qui est sûr » refaites, sans cartes ni pastilles
+
+- **Pourquoi :** relecture de l'équipe. La scène de la jumelle (villes placées sur le littoral, liens, anneaux) ne disait pas clairement ce qu'est la jumelle. La scène de confiance, en trois cartes à pastille, avait l'allure d'un tableau de bord générique.
+- **Aucun chiffre nouveau.** Mêmes fichiers : `presentation/donnees/scenes/scenes.json` et `presentation/donnees/recit/recit.json`.
+- **`presentation/donneuses.html`, la jumelle comme une recette, en trois temps :**
+  - les 20 villes candidates de D15, écrites en toutes lettres ;
+  - les villes du mélange et leur poids (`reports/tables/sc_poids_elargi.csv`), avec une barre partagée selon ces poids ; à côté, la courbe de Fnideq et celle de sa jumelle jusqu'au choc (indice trimestriel, `reports/tables/sc_trajectoires_elargi.csv`) : elles se suivent ;
+  - les deux courbes jusqu'au dernier trimestre, l'écart en aplat, et le chiffre de D15.
+  - **Retirés de cette scène :** la position des villes, les anneaux « témoin » et Melilla. Melilla reste dans la scène des limites ; le rang (1ʳᵉ sur 21) reste sous le chiffre.
+- **`presentation/confiance.html`, le niveau de confiance porté par le dessin du chiffre :** chiffre plein pour « solide », segment sur un axe commun pour « en fourchette », chiffre en contour pour « exploratoire ». Le classement est celui de D71, inchangé.
+  - **Convention d'affichage :** les trois fourchettes partagent un axe de baisse en %, pour montrer leur largeur. Elles ne portent pas sur la même période (équivalent PIB depuis fin 2019 ; dépôts, lumière et dépôts depuis la réouverture) : l'axe ne sert pas à les comparer entre elles. L'équivalent PIB, écrit « 13 à 18 % d'activité en moins » ailleurs, est placé en négatif.
+- **Direction retenue pour l'habillage des scènes :** pas de cartes à coins ronds, pas de pastilles ; des filets fins, une composition asymétrique, et la donnée elle-même comme image. La palette et les caractères restent ceux du récit (D61). Les quatre autres scènes n'ont pas encore été reprises dans cette direction.
+- **Vérifié :** les deux pages ouvertes à chaque étape (`?etape=N&fige=1`) en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

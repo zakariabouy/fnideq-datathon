@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fnideq : qui est la jumelle ?</title>
 <!--
-  Scène « Qui est la jumelle ? » (D71) : les 20 villes côtières de comparaison (D15), placées par leur longitude et leur latitude,
-  puis leur poids dans la jumelle de Fnideq (reports/tables/sc_poids_elargi.csv), puis leur rôle de placebo.
-  Pas de fond de carte : ce sont les villes elles-mêmes qui dessinent le littoral.
+  Scène « Qui est la jumelle ? » (D71, refaite en D73) : la jumelle comme une recette.
+  20 villes candidates (D15), trois d'entre elles pèsent dans le mélange (reports/tables/sc_poids_elargi.csv),
+  et la courbe de ce mélange suit celle de Fnideq jusqu'au choc, puis s'en sépare (reports/tables/sc_trajectoires_elargi.csv).
   Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
   Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
   Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
@@ -15,118 +15,89 @@
 <link rel="stylesheet" href="commun/habillage.css">
 <link rel="stylesheet" href="commun/scenes.css">
 <style>
-  #planche { left: 44vw; right: 4vw; top: 7vh; bottom: 9vh; }
-  #planche svg { width: 100%; height: 100%; overflow: visible; }
-  svg text { font-family: Inter, sans-serif; font-weight: 300; fill: #c9d6dc; }
-  svg .mer { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; fill: #6f7f93; }
-  svg .ville circle { fill: #8f99a8; }
-  svg .ville text { font-size: 12.5px; }
-  svg .trait { stroke: #ffffff30; stroke-width: 1; }
-  svg .poids circle { fill: #bfe0ff; fill-opacity: .82; stroke: #fff; stroke-width: 1.2; filter: drop-shadow(0 0 10px #bfe0ffaa); }
-  svg .poids text { font: 600 21px "Cormorant Garamond", serif; fill: #bfe0ff; }
-  svg .poids text.pc { font: 600 30px "Cormorant Garamond", serif; }
-  svg .lien { stroke: #bfe0ff; stroke-opacity: .55; stroke-linecap: round; fill: none; }
-  svg .cible circle { fill: #ffb347; filter: drop-shadow(0 0 12px #ffb347); }
-  svg .cible text { font: 600 27px "Cormorant Garamond", serif; fill: #ffb347; }
-  svg .replique circle { fill: none; stroke: #ece6da; stroke-width: 1.6; }
-  svg .replique text { font-size: 13.5px; fill: #ece6da; }
-  svg .temoin { fill: none; stroke: #ece6da; stroke-opacity: .7; stroke-width: 1.2; }
-  svg g[data-etape] { transition: opacity 1.1s ease; }
+  #voile { background: #05070de0; }
+  #planche { top: 15vh; bottom: 30vh; display: grid; grid-template-columns: 30vw 1fr; gap: 6vw; }
+  #recette { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+  #melange { transition: opacity 1.1s ease; }
+  #barre { display: flex; gap: 3px; height: .9vh; margin-bottom: 2.4vh; }
+  #barre i { background: var(--bleu); }
+  .part { display: flex; align-items: baseline; gap: 1vw; font-family: var(--serif); font-variant-numeric: lining-nums; line-height: 1.12; }
+  .part b { font-weight: 600; flex: none; width: 8.2vw; text-align: right; color: var(--bleu); }
+  .part span { font-weight: 500; }
+  #candidates { font: 400 clamp(13px, 1.12vw, 20px)/1.55 var(--serif); color: #7d8490; border-top: 1px solid #ffffff2e; padding-top: 1.6vh; }
+  #candidates em { font-style: normal; transition: color 1.1s ease; }
+  #candidates.choix em.dans { color: var(--bleu); }
+  #courbes { min-width: 0; min-height: 0; }
+  #courbes svg { width: 100%; height: 100%; overflow: visible; }
+  svg text { font-family: Inter, sans-serif; font-weight: 300; font-size: 13px; fill: #8a909b; }
+  svg .regle { stroke: #ffffff2e; stroke-width: 1; }
+  svg .courbe { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  svg .nom { font: 600 22px "Cormorant Garamond", serif; }
+  svg g[data-etape], svg g.avant { transition: opacity 1.1s ease; }
   svg g.cache { transform: none; }
-  #chiffre { font-size: clamp(48px, 6.2vw, 112px); right: 5vw; bottom: 12vh; }
-  #voile { background: #05070dd4; }
+  #chiffre { font-size: clamp(54px, 7.4vw, 132px); }
 </style>
 </head>
 <body>
 <div id="vignette"></div>
 <div id="voile"></div>
-<div id="date">les villes de comparaison</div>
-<div id="compteur"></div>
-<div id="legende"></div>
-<div id="planche"></div>
+<div id="date">la jumelle de Fnideq</div>
+<div id="planche">
+  <div id="recette"><div id="melange" class="cache" data-etape="1"><div id="barre"></div><div id="parts"></div></div><div id="candidates"></div></div>
+  <div id="courbes"></div>
+</div>
 <div id="bas"><div id="titre">Qui est la jumelle ?</div><div id="recit" class="cache"></div></div>
 <div id="chiffre" class="cache"></div>
 <div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
 <div id="etiquettes"></div>
 <div id="source"></div>
 <div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
-<div id="chargement">Fnideq et ses villes de comparaison…</div>
+<div id="chargement">Fnideq et sa jumelle…</div>
 
 <script type="importmap">
 { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
 </script>
 <script type="module">
-import { chargerScene, fr, pfr, rangFr } from "./commun/scenes.js";
-const { M, D, C, lancer } = await chargerScene();
+import { chargerScene, fr, rangFr } from "./commun/scenes.js";
+const { M, D, lancer } = await chargerScene();
 const J = D.jumelle, R = M.C, COMMUNE = M.COMMUNE, SEUIL = 0.005;       // poids affichés : au moins 0,5 %
-const dans = J.villes.filter(v => v.poids >= SEUIL).sort((a, b) => b.poids - a.poids);
-const tous = [...J.villes, J.commune, ...J.replication];
+const dans = J.villes.filter(v => v.poids >= SEUIL).sort((a, b) => b.poids - a.poids), noms = new Set(dans.map(v => v.nom));
 
-// --- projection : longitude et latitude, à l'échelle de la planche (convention d'affichage)
-const el = document.getElementById("planche"), L = el.clientWidth, H = el.clientHeight, MARGE = 26;
-const lonMin = Math.min(...tous.map(v => v.lon)), lonMax = Math.max(...tous.map(v => v.lon)),
-      latMin = Math.min(...tous.map(v => v.lat)), latMax = Math.max(...tous.map(v => v.lat));
-const kx = Math.cos((latMin + latMax) / 2 * Math.PI / 180);
-const k = Math.min((L - 2 * MARGE) / ((lonMax - lonMin) * kx), (H - 2 * MARGE) / (latMax - latMin));
-const X0 = L - MARGE - (lonMax - lonMin) * kx * k;                      // calé à droite
-const px = v => X0 + (v.lon - lonMin) * kx * k, py = v => MARGE + (latMax - v.lat) * k;
+// --- la recette : une barre partagée selon les poids, puis les villes du mélange, de la plus lourde à la plus légère
+document.getElementById("barre").innerHTML = dans.map((v, i) => `<i style="flex:${v.poids};opacity:${1 - .28 * i}"></i>`).join("");
+document.getElementById("parts").innerHTML = dans.map(v =>
+  `<div class="part" style="font-size:${(1.5 + 3.4 * v.poids).toFixed(2)}vw"><b>${fr(100 * v.poids, 0, false)} %</b><span>${v.nom}</span></div>`).join("");
+const candidates = document.getElementById("candidates");
+candidates.innerHTML = [...J.villes].sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(v => `<em class="${noms.has(v.nom) ? "dans" : ""}">${v.nom}</em>`).join(", ") + ".";
 
-// --- étiquettes des villes : à gauche du point, écartées les unes des autres (un trait fin relie l'étiquette déplacée)
-const ordre = [...J.villes].sort((a, b) => b.lat - a.lat).map(v => ({ v, x: px(v), y: py(v), ye: py(v) }));
-const rayon = p => 7 + 46 * Math.sqrt(p);                               // surface du disque proportionnelle au poids
-const PAS = 16, simples = ordre.filter(o => o.v.poids < SEUIL), disques = ordre.filter(o => o.v.poids >= SEUIL);
-for (let tour = 0; tour < 200; tour++) for (let i = 1; i < simples.length; i++) {
-  const a = simples[i - 1], b = simples[i], trop = PAS - (b.ye - a.ye);
-  if (trop > 0 && Math.abs(a.x - b.x) < 260) { a.ye -= trop / 2; b.ye += trop / 2; }
-}
-// une étiquette qui tomberait sur un disque de la jumelle se range à sa gauche
-for (const o of ordre) { o.xe = o.x - 17;
-  for (const d of disques) { const r = rayon(d.v.poids); if (d !== o && Math.abs(o.ye - d.y) < r + 10 && o.xe > d.x - r - 12 && o.x < d.x + r + 40) o.xe = d.x - r - 14; } }
-// autour du plus gros disque, les étiquettes s'alignent en colonne, à gauche de la grappe de villes
-{ const g = disques.reduce((m, d) => d.v.poids > m.v.poids ? d : m), grappe = simples.filter(o => Math.hypot(o.x - g.x, o.y - g.y) < 150);
-  const col = Math.min(...grappe.map(o => o.x), g.x - rayon(g.v.poids)) - 17; for (const o of grappe) o.xe = Math.min(o.xe, col); }
-const c = J.commune, cx = px(c), cy = py(c);
+// --- les deux courbes : indice trimestriel de lumière, observé et jumelle (D15)
+const T = M.R.trajectoires, Q = T.trimestres, S = T.communes[COMMUNE], CHOC = Q.indexOf(T.debut_phases[2]);
+const el = document.getElementById("courbes"), L = el.clientWidth, H = el.clientHeight, G = 34, DR = 120, HT = 12, B = 26;
+const tout = [...S.observe, ...S.synthetique], bas = Math.floor(Math.min(...tout) / 20) * 20, haut = Math.ceil(Math.max(...tout) / 20) * 20;
+const x = i => G + i * (L - G - DR) / (Q.length - 1), y = v => HT + (haut - v) * (H - HT - B) / (haut - bas);
+const trace = (serie, a, b) => serie.slice(a, b + 1).map((v, i) => `${i ? "L" : "M"}${x(a + i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+const AMBRE = "#ffb347", BLEU = "#bfe0ff", fin = Q.length - 1, av = CHOC - 1;
+const noms2 = (i, visible) => `<text class="nom" style="fill:${AMBRE}" x="${x(i) + 10}" y="${y(S.observe[i]) + 7}">${COMMUNE}</text>`
+  + (visible ? `<text class="nom" style="fill:${BLEU}" x="${x(i) + 10}" y="${y(S.synthetique[i]) + 7}">sa jumelle</text>` : "");
 let s = `<svg viewBox="0 0 ${L} ${H}">`;
-s += `<text class="mer" x="${px({ lon: -9.6 })}" y="${py({ lat: 34.7 })}">océan Atlantique</text>`;
-s += `<text class="mer" x="${px({ lon: -4.6 })}" y="${py({ lat: 35.62 })}">Méditerranée</text>`;
-// liens de la jumelle vers la commune, épaisseur proportionnelle au poids
-s += `<g data-etape="1">` + dans.map(v => `<path class="lien" stroke-width="${1 + 9 * v.poids}" d="M${px(v)},${py(v)} Q${(px(v) + cx) / 2 - 30},${(py(v) + cy) / 2 - 10} ${cx},${cy}"/>`).join("") + `</g>`;
-// les villes de comparaison
-s += `<g class="ville">` + ordre.map(o => {
-  const gras = o.v.poids >= SEUIL;
-  return (Math.abs(o.ye - o.y) > 3 || o.xe < o.x - 18 ? `<line class="trait" x1="${o.x - 6}" y1="${o.y}" x2="${o.xe + 3}" y2="${o.ye}"/>` : "")
-    + `<circle cx="${o.x}" cy="${o.y}" r="3.6"/>` + (gras ? "" : `<text x="${o.xe}" y="${o.ye + 4}" text-anchor="end">${o.v.nom}</text>`); }).join("") + `</g>`;
-// à l'étape 0, les villes de la jumelle portent une étiquette ordinaire ; ensuite leur disque et leur poids
-s += `<g class="ville" id="noms-simples">` + disques.map(o => `<text x="${o.x - 17}" y="${o.y + 4}" text-anchor="end">${o.v.nom}</text>`).join("") + `</g>`;
-s += `<g class="poids" data-etape="1">` + ordre.filter(o => o.v.poids >= SEUIL).map(o => { const r = rayon(o.v.poids);
-  // nom et poids à droite du disque (côté terre) ; au-dessus, à gauche, si la commune étudiée est juste à droite
-  const pres = cx > o.x && cx - o.x < r + 110 && Math.abs(cy - o.y) < r + 40;
-  const [tx, ty, anc] = pres ? [o.x + 4, o.y - r - 38, "end"] : [o.x + r + 12, o.y - 4, "start"];
-  return `<circle cx="${o.x}" cy="${o.y}" r="${r}"/><text x="${tx}" y="${ty}" text-anchor="${anc}">${o.v.nom}</text>`
-       + `<text class="pc" x="${tx}" y="${ty + 28}" text-anchor="${anc}">${fr(100 * o.v.poids, 0, false)} %</text>`; }).join("") + `</g>`;
-// témoins : chaque ville de comparaison est aussi traitée à tort (placebo)
-s += `<g data-etape="2">` + ordre.map(o => `<circle class="temoin" cx="${o.x}" cy="${o.y}" r="${o.v.poids >= SEUIL ? rayon(o.v.poids) + 5 : 9}"/>`).join("") + `</g>`;
-// frontière de Melilla : les deux villes où la méthode a été rejouée (D26)
-const rp = J.replication, rx = Math.max(...rp.map(px)), ry = rp.reduce((t, v) => t + py(v), 0) / rp.length;
-s += `<g class="replique" data-etape="2">` + rp.map(v => `<circle cx="${px(v)}" cy="${py(v)}" r="6"/>`).join("")
-   + `<text x="${rx + 4}" y="${ry + 30}" text-anchor="end">Melilla : rien de détecté</text></g>`;
-s += `<g class="cible"><circle cx="${cx}" cy="${cy}" r="8"/><text x="${cx + 14}" y="${cy - 10}">${COMMUNE}</text></g></svg>`;
+for (let v = bas; v <= haut; v += 20) s += `<line class="regle" x1="${G}" x2="${L - DR}" y1="${y(v)}" y2="${y(v)}" ${v === 100 ? "" : 'stroke-opacity=".4"'}/><text x="${G - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+Q.forEach((q, i) => { if (q.endsWith("Q1") && (+q.slice(0, 4)) % 2 === 0) s += `<text x="${x(i)}" y="${H - 4}" text-anchor="middle">${q.slice(0, 4)}</text>`; });
+s += `<line class="regle" x1="${x(CHOC)}" x2="${x(CHOC)}" y1="${HT}" y2="${H - B}" stroke-dasharray="3 4"/><text x="${x(CHOC) + 8}" y="${HT + 10}">fin ${Q[CHOC].slice(0, 4)}</text>`;
+s += `<g data-etape="2" class="cache"><path fill="#ff5a48" fill-opacity=".16" d="${trace(S.synthetique, av, fin)}${S.observe.slice(av, fin + 1).map((v, i) => `L${x(fin - i).toFixed(1)},${y(S.observe[fin - i]).toFixed(1)}`).join("")}Z"/>`
+   + `<path class="courbe" stroke="${BLEU}" d="${trace(S.synthetique, av, fin)}"/><path class="courbe" stroke="${AMBRE}" d="${trace(S.observe, av, fin)}"/>${noms2(fin, true)}</g>`;
+s += `<g data-etape="1" class="cache"><path class="courbe" stroke="${BLEU}" d="${trace(S.synthetique, 0, av)}"/></g>`;
+s += `<path class="courbe" stroke="${AMBRE}" d="${trace(S.observe, 0, av)}"/>`;
+s += `<g class="avant" id="noms-avant">${noms2(av, false)}</g></svg>`;
 el.innerHTML = s;
 
-const nZero = J.villes.length - dans.length;
-document.getElementById("compteur").innerHTML = `${J.villes.length} <small>villes côtières</small>`;
-document.getElementById("legende").innerHTML =
-    `<div><i style="background:#ffb347;border-radius:50%"></i><span>${COMMUNE}</span></div>`
-  + `<div><i style="background:#8f99a8;border-radius:50%"></i><span>ville de comparaison</span></div>`
-  + `<div data-etape="1" class="cache"><i style="background:#bfe0ff;border-radius:50%"></i><span>ville de la jumelle, à son poids</span></div>`
-  + `<div data-etape="2" class="cache"><i style="border:1.5px solid #ece6da;border-radius:50%;box-sizing:border-box"></i><span>témoin</span></div>`;
-document.getElementById("chiffre").innerHTML = `${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites}<small>aucune ville ne fait pire · p = ${pfr(R.communes[COMMUNE].p)}</small>`;
-document.getElementById("source").textContent = `Villes et poids : D15, reports/tables/sc_poids_elargi.csv · Melilla : D26 · sans fond de carte, tailles et échelle sont des conventions (D71)`;
-const nomsSimples = document.getElementById("noms-simples");
+document.getElementById("chiffre").innerHTML = `${fr(R.depuis_2019)} %<small>face à sa jumelle · ${rangFr(R.communes[COMMUNE].rang)} sur ${R.n_unites}</small>`;
+document.getElementById("source").textContent = `Indice trimestriel de lumière, base 100 (D7) · villes et poids : D15, reports/tables/sc_poids_elargi.csv · courbes : sc_trajectoires_elargi.csv`;
+const nomsAvant = document.getElementById("noms-avant");
+const etat = n => { candidates.classList.toggle("choix", n >= 1); nomsAvant.style.opacity = n >= 2 ? 0 : 1; };
 lancer([
-  { recit: `${J.villes.length} villes du littoral, choisies par une règle.`, entree: () => { nomsSimples.style.opacity = 1; } },
-  { recit: `${dans.length === 3 ? "Trois" : dans.length} villes suffisent à faire la jumelle.`, entree: () => { nomsSimples.style.opacity = 0; } },
-  { recit: "Toutes servent de témoin.", chiffre: true, entree: () => { nomsSimples.style.opacity = 0; } },
+  { recit: `${J.villes.length} villes candidates, choisies par une règle.`, entree: etat },
+  { recit: `${dans.length === 3 ? "Trois" : dans.length} d'entre elles, mélangées, suivent ${COMMUNE} trimestre après trimestre.`, entree: etat },
+  { recit: `Après le choc, ${COMMUNE} quitte sa jumelle.`, chiffre: true, entree: etat },
 ]);
 </script>
 </body>
