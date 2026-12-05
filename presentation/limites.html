@@ -15,16 +15,11 @@
 <link rel="stylesheet" href="commun/habillage.css">
 <link rel="stylesheet" href="commun/scenes.css">
 <style>
-  #planche { top: 17vh; bottom: 31vh; display: grid; grid-template-rows: auto auto; align-content: start; gap: 3vh; }
-  .colonne { padding-bottom: 4vh; }
-  .colonnes { grid-template-columns: 1fr 1fr; height: auto; }
-  .colonne h3 small { display: block; margin-bottom: .8vh; font: 300 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ambre); }
-  .colonne.methode h3 small { color: var(--bleu); }
-  #reste { font: 300 clamp(13px, 1.1vw, 19px)/1.4 var(--sans); color: #d6d0c4; padding: 0 1.6vw; }
-  #reste b { font-weight: 600; color: var(--texte); }
-  .fait b { font-size: clamp(26px, 3vw, 54px); }
-  .fait strong { font-weight: 600; color: var(--texte); }
-  .colonne { gap: 3vh; }
+  #planche { top: 15vh; bottom: 30vh; display: grid; grid-template-rows: 1.15fr 1.15fr .7fr; }
+  .rang { grid-template-columns: 19vw 1fr; }
+  .rang > h3 { font-size: clamp(18px, 2vw, 36px); }
+  .rang .ligne { gap: 5vw; }
+  .petit b { font-size: clamp(20px, 2.1vw, 38px); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -32,11 +27,9 @@
 <div id="voile"></div>
 <div id="date">ce que ce travail ne dit pas</div>
 <div id="planche">
-  <div class="colonnes">
-    <div class="colonne" data-etape="0"><h3><small>le capteur</small>Ce qu'il ne voit pas</h3><div id="capteur" style="display:grid;gap:1.5vh"></div></div>
-    <div class="colonne methode cache" data-etape="1"><h3><small>la méthode</small>Ce qu'elle ne démontre pas</h3><div id="methode" style="display:grid;gap:1.5vh"></div></div>
-  </div>
-  <div id="reste" class="cache" data-etape="2"></div>
+  <div class="rang" data-etape="0"><h3>Le satellite<br>ne voit pas</h3><div class="ligne" id="capteur"></div></div>
+  <div class="rang cache" data-etape="1"><h3>La méthode<br>ne démontre pas</h3><div class="ligne" id="methode"></div></div>
+  <div class="rang cache" data-etape="2" style="border-bottom: 1px solid #ffffff2e"><h3>Pas fait</h3><div class="ligne petit" id="reste"></div></div>
 </div>
 <div id="bas"><div id="titre">Les limites</div><div id="recit" class="cache"></div></div>
 <div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
@@ -52,14 +45,14 @@
 import { chargerScene, fr, rangFr, sansSigne } from "./commun/scenes.js";
 const { M, D, C, lancer } = await chargerScene();
 const COMMUNE = M.COMMUNE, ch = C.chomage, me = C.melilla, noms = Object.keys(me);
-const limite = (nom, gros, texte) => `<div class="fait"><b>${gros}</b><span><strong>${nom}</strong> · ${texte}</span></div>`;
+const limite = (gros, texte) => `<div class="ch"><b>${gros}</b><span>${texte}</span></div>`;
 document.getElementById("capteur").innerHTML =
-    limite("Les LED", `${fr(C.avant_led.ecart)} %`, `avant leur arrivée, encore ${rangFr(C.avant_led.rang)} sur ${C.avant_led.n}`)
-  + limite("L'ampleur", `${sansSigne(C.pib[0])} à ${sansSigne(C.pib[1])} %`, "en équivalent PIB");
+    limite(`${fr(C.avant_led.ecart)} %`, `avant les LED, encore ${rangFr(C.avant_led.rang)} sur ${C.avant_led.n}`)
+  + limite(`${sansSigne(C.pib[0])} à ${sansSigne(C.pib[1])} %`, "l'ampleur, en équivalent PIB");
 document.getElementById("methode").innerHTML =
-    limite("Melilla", noms.map(n => `${fr(me[n])} %`).join(" · "), "rien de détecté")
-  + limite("Chômage 2014-2024", `${ch.n_evolution} communes`, "exploratoire");
-document.getElementById("reste").innerHTML = `<b>Pas fait :</b> le scraping d'annonces.`;
+    limite(noms.map(n => `${fr(me[n])} %`).join(" · "), "Melilla : rien de détecté")
+  + limite(`${ch.n_evolution} communes`, "chômage 2014-2024, exploratoire");
+document.getElementById("reste").innerHTML = limite("le scraping d'annonces", "interdit par les sites");
 document.getElementById("source").textContent = `Rapport, section 8 · D20, D32 (LED), D29 (ampleur), D26 (Melilla), D62 (chômage), D36 (scraping)`;
 lancer([
   { recit: "Le satellite voit de la lumière, pas de l'argent." },

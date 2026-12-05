@@ -16,15 +16,13 @@
 <link rel="stylesheet" href="commun/habillage.css">
 <link rel="stylesheet" href="commun/scenes.css">
 <style>
-  #voile { background: #05070dd9; }
   #planche { left: 44vw; right: 4vw; top: 7vh; bottom: 9vh; }
   .couche { position: absolute; left: 0; right: 0; height: 25%; display: flex; align-items: center; }
   .couche .plan { flex: none; width: 31vw; display: flex; justify-content: center; perspective: 220vh; }
-  .couche canvas { height: 30vh; aspect-ratio: var(--forme); transform: rotateX(62deg) rotateZ(-32deg); border: 1px solid #ffffff3d; background: #070b14e6; box-shadow: 0 0 5vh #000; }
+  .couche canvas { height: 30vh; aspect-ratio: var(--forme); transform: rotateX(62deg) rotateZ(-32deg); border: 1px solid #ffffff3d; background: #070b14e6; }
   .couche .nom { flex: 1; min-width: 0; padding-left: 1.4vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: 1.2vh; }
-  .couche .nom small { font: 600 clamp(10px, .8vw, 13px)/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ambre); }
+  .couche .nom small { font: italic 500 clamp(14px, 1.3vw, 23px)/1 var(--serif); color: var(--texte-2); }
   .couche .nom b { font: 600 clamp(24px, 2.6vw, 46px)/1.05 var(--serif); font-variant-numeric: lining-nums; }
-  .couche.nuits .nom small { color: var(--bleu); }
   .couche .nom b em { font: 600 2.2em/.9 var(--serif); font-style: normal; font-variant-numeric: lining-nums; color: var(--ambre); }
   #bas { max-width: 36vw; bottom: 12vh; }
   #titre em { font-style: italic; color: var(--ambre); }

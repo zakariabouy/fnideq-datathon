@@ -1,23 +1,18 @@
-/* Habillage des scènes d'aide à la lecture (D71) : une planche 2D posée sur la maquette de nuit voilée, comme les graphiques de index.html (D61). */
-#voile { position: fixed; inset: 0; pointer-events: none; background: #05070db8; }
+/* Habillage des scènes d'aide à la lecture (D71 à D74) : une planche 2D posée sur la maquette de nuit voilée.
+   Règles de style : presentation/STYLE.md. Ni cartes à coins ronds, ni pastilles, ni petites majuscules espacées, ni halo sur les chiffres. */
+#voile { position: fixed; inset: 0; pointer-events: none; background: #05070de0; }
 #etiquettes { display: none; }   /* les étiquettes 3D de la maquette n'ont pas leur place sous la planche */
 #planche { position: fixed; left: 6vw; right: 6vw; top: 17vh; bottom: 33vh; }
 #planche [data-etape], #legende [data-etape] { transition: opacity 1.1s ease, transform 1.1s ease; }
 #bas { max-width: 52vw; }
 #titre { font-size: clamp(28px, 3.6vw, 62px); }
-.pastille { display: inline-block; padding: .2em .85em; border-radius: 2em; font: 600 clamp(11px, .85vw, 15px)/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-.pastille.solide { background: var(--ambre); color: var(--nuit); }
-.pastille.fourchette { border: 1px solid var(--ambre); color: var(--ambre); }
-.pastille.exploratoire { border: 1px solid var(--bleu); color: var(--bleu); }
-.colonnes { display: grid; gap: 2.2vw; height: 100%; }
-.colonne { background: #0a101cd9; border: 1px solid #ffffff1c; border-radius: 10px; padding: 2.2vh 1.6vw; display: flex; flex-direction: column; gap: 1.5vh; min-width: 0; }
-.colonne .def { font: 300 clamp(11px, .88vw, 15px)/1.4 var(--sans); color: var(--texte-2); min-height: 2.8em; }
-.fait b { display: block; font: 600 clamp(22px, 2.5vw, 44px)/1.05 var(--serif); font-variant-numeric: lining-nums; color: var(--texte); }
-.fait span { display: block; margin-top: .3vh; font: 300 clamp(12px, 1vw, 17px)/1.35 var(--sans); color: #d6d0c4; }
-.fait i { font-style: normal; color: var(--texte-2); }
-.colonne.solide .fait b { color: var(--ambre); }
-.colonne.exploratoire .fait b { color: var(--bleu); }
-.limite { font: 300 clamp(14px, 1.22vw, 21px)/1.42 var(--sans); color: #d6d0c4; }
-.limite b { font-weight: 600; color: var(--texte); }
-.limite + .limite { border-top: 1px solid #ffffff1c; padding-top: 1.5vh; }
-.colonne h3 { margin: 0; font: 600 clamp(20px, 2vw, 34px)/1.1 var(--serif); }
+#date { font: italic 500 clamp(16px, 1.5vw, 26px)/1 var(--serif); letter-spacing: 0; text-transform: none; }
+#chiffre { text-shadow: none; }
+/* Un rang : un mot en italique à gauche, les chiffres à droite, un filet au-dessus. */
+.rang { display: grid; grid-template-columns: 15vw 1fr; align-items: center; border-top: 1px solid #ffffff2e; min-height: 0; transition: opacity 1.1s ease, transform 1.1s ease; }
+.rang > h3 { margin: 0; font: italic 500 clamp(20px, 2.3vw, 40px)/1.05 var(--serif); color: var(--texte); }
+.rang .ligne { display: flex; align-items: flex-end; gap: 4.2vw; }
+.ch b { display: block; font: 600 clamp(26px, 3.1vw, 56px)/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+.ch span { display: block; margin-top: .8vh; font: 300 clamp(11px, .95vw, 17px)/1.3 var(--sans); color: var(--texte-2); white-space: nowrap; }
+/* Bas de page nu : ni ligne de source ni rappel des touches à l'écran. Les sources restent dans l'en-tête de chaque page et dans docs/DECISIONS.md. */
+#source, #aide { display: none; }

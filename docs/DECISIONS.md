@@ -2538,6 +2538,19 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Direction retenue pour l'habillage des scènes :** pas de cartes à coins ronds, pas de pastilles ; des filets fins, une composition asymétrique, et la donnée elle-même comme image. La palette et les caractères restent ceux du récit (D61). Les quatre autres scènes n'ont pas encore été reprises dans cette direction.
 - **Vérifié :** les deux pages ouvertes à chaque étape (`?etape=N&fige=1`) en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
 
+## D74 (05/12/2026, Zakariae, pitch) : une règle de style pour les six scènes, et un bas de page nu
+
+- **Pourquoi :** l'équipe a retenu la direction de D73 pour toutes les scènes, et demandé de retirer le texte du bas de l'écran.
+- **Règle, écrite dans `presentation/STYLE.md` :** pas de cartes à coins ronds, pas de pastilles, pas de petites majuscules espacées, pas de symétrie par défaut, pas de halo sur les chiffres ; des filets fins, une mise en page asymétrique, la donnée comme image. Elle vaut pour les scènes D à I ; le récit `presentation/index.html` garde son habillage (D61) et n'est pas modifié.
+- **Ce qui change, sans chiffre nouveau :**
+  - `grille.html` : cases sans arrondi ni lueur ; la grille de Fnideq domine, celle des villes comparables est plus petite ;
+  - `limites.html` : trois rangs séparés par des filets (le satellite, la méthode, ce qui n'a pas été fait), au lieu de deux cartes ;
+  - `instrument.html` : une grande photographie et une petite ; quatre repères en liste, séparés par des filets ; les sources et les outils en texte courant, sans pastilles ;
+  - `filtres.html` : étiquettes des couches en italique ;
+  - les six pages : titre courant en italique, chiffre rouge sans halo (`presentation/commun/scenes.css`).
+- **Bas de page nu :** la ligne de source et le rappel des touches ne s'affichent plus dans les six scènes. Les sources restent dans l'en-tête de chaque page et dans les décisions D71 à D73 ; les touches restent au sommaire `versions.html`. **Conséquence à connaître :** à l'écran, une scène ne cite plus sa source ; c'est à l'orateur de la dire si on la demande.
+- **Vérifié :** les six pages ouvertes à leur dernière étape en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

@@ -15,21 +15,23 @@
 <link rel="stylesheet" href="commun/habillage.css">
 <link rel="stylesheet" href="commun/scenes.css">
 <style>
-  #planche { display: flex; gap: 5vw; top: 26vh; bottom: 35vh; }
+  #planche { display: flex; gap: 6vw; top: 24vh; bottom: 33vh; align-items: flex-end; }
+  .bloc { height: 100%; }
+  .bloc.jumelle { flex: .62; height: 62%; }
   #chiffre { font-size: clamp(54px, 7.6vw, 136px); }
   .bloc { flex: 1; min-width: 0; display: grid; grid-template-columns: 3.2vw 1fr; grid-template-rows: auto 1fr auto; gap: .8vh .4vw; }
-  .bloc .tete { grid-column: 2; font: 600 clamp(18px, 1.9vw, 32px)/1.1 var(--serif); color: var(--ambre); }
+  .bloc .tete { grid-column: 2; font: italic 500 clamp(18px, 1.9vw, 32px)/1.1 var(--serif); color: var(--ambre); }
   .bloc .tete small { display: block; margin-top: .3vh; font: 300 clamp(10px, .82vw, 14px)/1.3 var(--sans); letter-spacing: .05em; color: #c9d6dc; }
   .bloc.jumelle .tete { color: var(--bleu); }
   .mois { display: grid; grid-template-rows: repeat(12, 1fr); font: 300 clamp(9px, .72vw, 12px)/1 var(--sans); color: var(--texte-2); text-align: right; align-items: center; }
   .cases { display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(12, 1fr); grid-auto-flow: column; gap: 3px; }
-  .cases i { border-radius: 2px; background: var(--c); box-shadow: 0 0 var(--h, 0) var(--c); transition: opacity .9s ease, background .9s ease; }
+  .cases i { background: var(--c); transition: opacity .9s ease, background .9s ease; }
   .cases i.attente { opacity: .07; background: #ece6da; box-shadow: none; }
   .cases i.vide { visibility: hidden; }
   .cases i.repere { outline: 2px solid #fff; outline-offset: 1px; z-index: 1; }
   .annees { grid-column: 2; display: grid; grid-template-columns: repeat(var(--n), 1fr); font: 300 clamp(9px, .72vw, 12px)/1 var(--sans); color: var(--texte-2); text-align: center; }
   #echelle { position: fixed; left: 6vw; top: 20.5vh; display: flex; align-items: center; gap: .8vw; font: 300 clamp(10px, .82vw, 14px)/1 var(--sans); color: var(--texte-2); }
-  #echelle span.b { width: 9vw; height: 1.1vh; border-radius: 2px; }
+  #echelle span.b { width: 9vw; height: 1.1vh; }
 </style>
 </head>
 <body>
