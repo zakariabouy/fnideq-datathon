@@ -2614,6 +2614,18 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - une épingle qui passerait sur le titre, le récit, le grand chiffre, un graphique, les cartes ou le voile s'efface, de même qu'une épingle qui ne tient pas entière à l'écran.
 - **Convention d'affichage, pas une donnée :** l'épingle repère une ville ; elle ne mesure rien.
 
+## D78 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : la présentation principale reçoit la maquette corrigée (D76) et les ancres des épingles (D77)
+
+- **Pourquoi :** `presentation/principal.html` (D75) a sa propre copie du code 3D, reprise avant D76. Elle gardait donc la fausse mer (plaine de Smir, quartiers bas de Martil, plages), le scintillement, le zoom de toute la page au pincement dans Safari, et des épingles posées au centre géométrique des communes (M'diq à environ 5 km de la ville).
+- **Ce qui est repris d'`index.html`, à l'identique :**
+  - la règle de la mer de D76 (maille basse au DEM, eau sur Sentinel-2, reliée à la pleine mer) ; la console affiche le même compte que le récit : 153 137 mailles de mer ;
+  - le rendu : MSAA ×4 dans l'EffectComposer et plan proche à 100 m ;
+  - le pincement, qui zoome la maquette et non la page, avec un zoom lissé et un pivot posé sur la maquette ;
+  - la frontière violette bordée de clair. Dans la scène du Covid, seul le trait violet passe au rouge, comme avant ;
+  - les ancres de D77 (cœur du bâti) pour les épingles de Fnideq, M'diq, Martil et Sebta, et pour l'étiquette « Fnideq » des rubans.
+- **Ce qui ne change pas :** les scènes, les textes et les chiffres ; l'allure des épingles de Zakariae (nom, tige, point, sans pastille, `presentation/STYLE.md`, D74). Seule la tige de l'épingle « Frontière » devient violette, comme le trait.
+- **Vérifié :** captures avant / après (scènes du territoire et du Covid), console sans erreur, vérificateur.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.

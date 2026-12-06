@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Fnideq, après la contrebande · présentation principale</title>
 <!--
   Présentation principale du pitch (D75). Nouvelle version du récit 3D : index.html (D59 à D70) n'est pas modifié.
@@ -28,7 +28,7 @@
     --encre: #f6f2ea; --halo: #000000e0; --accent: var(--ambre); --accent-2: var(--bleu); --point: #ffffff38;
   }
   body.jour { --encre: #0c1422; --halo: #ffffffee; --accent: #8a3d00; --accent-2: #0b3f7a; --point: #0c142255; }
-  html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; color: var(--texte); font-family: var(--sans); }
+  html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; overscroll-behavior: none; touch-action: none; color: var(--texte); font-family: var(--sans); }
   canvas { display: block; }
   .calque { position: fixed; inset: 0; pointer-events: none; transition: opacity 1.5s; }
   #vignette { background: radial-gradient(ellipse at 62% 42%, transparent 48%, #05070dcc 100%), linear-gradient(to top, #05070df5 0%, #05070db0 22%, transparent 42%); }
@@ -83,6 +83,7 @@
   .etiquette.epingle .tige { display: block; width: 2px; height: clamp(26px, 5vh, 60px); margin: 6px auto 0; background: currentColor; color: var(--encre); box-shadow: 0 0 6px var(--halo); position: relative; }
   .etiquette.epingle .tige::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px var(--halo); }
   body.jour .etiquette.epingle .nom, body.jour .etiquette.epingle .sous { color: var(--encre); }
+  .etiquette.epingle.violette .tige { color: #c58af0; } body.jour .etiquette.epingle.violette .tige { color: #7a2aa6; }
   .etiquette.epingle.bleue .tige { color: var(--accent-2); } .etiquette.epingle.rouge .tige { color: var(--rouge); }
   .etiquette.epingle.ambre .nom { color: var(--accent); } .etiquette.epingle.ambre .tige { color: var(--accent); }
   .etiquette.epingle.verte .tige { color: var(--vert); } body.jour .etiquette.epingle.verte .tige { color: #00553a; }
@@ -236,7 +237,8 @@ const v3 = (x, y, z = altM(x, y)) => new THREE.Vector3(x * KM, sY(z), -y * KM);
 // =====================================================================================
 // Rendu
 // =====================================================================================
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+// antialias du canevas inutile : tout passe par l'EffectComposer, qui a sa propre cible multi-échantillonnée (D76)
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -247,17 +249,20 @@ const scene = new THREE.Scene();
 const FOND_JOUR = new THREE.Color(0x9fb4c8), FOND_NUIT = new THREE.Color(0x05070d);
 scene.background = FOND_NUIT.clone();
 scene.fog = new THREE.FogExp2(0x05070d, 0.012);
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.02, 400);
+// plan proche à 100 m (et non 20 m) : la mer et la plaine côtière basse ne se disputent plus les mêmes pixels (D76)
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 400);
 
 const hemi = new THREE.HemisphereLight(0xdde8ff, 0x3a3026, 0.4); scene.add(hemi);
 const soleil = new THREE.DirectionalLight(0xfff1dc, 2.2); soleil.position.set(30, 40, 25); scene.add(soleil);
 const lune = new THREE.DirectionalLight(0x8fa6d8, 0.35); lune.position.set(-20, 30, -10); scene.add(lune);
 
-const composer = new EffectComposer(renderer);
+// cible MSAA ×4 : sans elle, les 48 000 bâtiments et la côte scintillent dès que la caméra bouge (D76)
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.4, 0.72);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
+composer.setSize(innerWidth, innerHeight);
 
 // état global animé
 const E = { nuit: 0, annee: 0, couche: {}, tq: 0, seg: 0 };
@@ -269,12 +274,62 @@ const FOND = -0.45;                                   // bas du bloc (km de scè
 const texSol = await new THREE.TextureLoader().loadAsync("donnees/prefecture/sol.png");
 texSol.colorSpace = THREE.SRGBColorSpace; texSol.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, metalness: 0 });
+// Mer ou terre, maille par maille (D76). Une maille de 40 m est de la mer si elle est basse au DEM (≤ 0,6 m),
+// si l'image Sentinel-2 y montre de l'eau (bleu plus fort que le rouge, sombre) et si elle touche la pleine mer.
+// Avant, toute maille ≤ 0,6 m était de la mer : la plaine de Smir, des quartiers bas de Martil et les plages
+// passaient sous l'eau. Une tache de terre de moins de 8 mailles (bateau, écume) ne coupe pas la mer.
+const NIV_MER = -0.004;                               // surface de la mer, 4 m sous la terre la plus basse
+const MER = (() => {
+  const nc = RL.colonnes, nl = RL.lignes, N = nc * nl, S = R.sol, im = texSol.image;
+  const cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height;
+  const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(im, 0, 0);
+  const px = cx.getImageData(0, 0, cv.width, cv.height).data;
+  const bas = new Uint8Array(N), eau = new Uint8Array(N);
+  for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) {
+    const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m;
+    const sj = Math.min(cv.width - 1, Math.max(0, Math.floor((x - S.x_min) / S.pas_m)));
+    const si = Math.min(cv.height - 1, Math.max(0, Math.floor((S.y_max - y) / S.pas_m)));
+    const p = 4 * (si * cv.width + sj), r = px[p], g = px[p + 1], b = px[p + 2];
+    bas[k] = Z[k] <= 6;                               // Z en décimètres
+    eau[k] = b > r + 8 && (r + g + b) / 3 < 110;
+  }
+  // terre basse : taches de mailles basses sans eau, en 8-connexité ; celles de 8 mailles et plus arrêtent la mer
+  const tache = new Int32Array(N).fill(-1), tailles = [], pile = [];
+  for (let k0 = 0; k0 < N; k0++) {
+    if (!bas[k0] || eau[k0] || tache[k0] >= 0) continue;
+    const id = tailles.length; let n = 0; tache[k0] = id; pile.push(k0);
+    while (pile.length) {
+      const k = pile.pop(), i = (k / nc) | 0, j = k % nc; n++;
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
+        const a = i + di, b = j + dj, v = a * nc + b;
+        if (a >= 0 && a < nl && b >= 0 && b < nc && bas[v] && !eau[v] && tache[v] < 0) { tache[v] = id; pile.push(v); }
+      }
+    }
+    tailles.push(n);
+  }
+  const passe = k => bas[k] && !(tache[k] >= 0 && tailles[tache[k]] >= 8);
+  // la mer : remplissage en 4-connexité depuis les mailles d'eau du bord de la maquette
+  const mer = new Uint8Array(N);
+  for (let k = 0; k < N; k++) {
+    const i = (k / nc) | 0, j = k % nc;
+    if ((i === 0 || j === 0 || i === nl - 1 || j === nc - 1) && eau[k] && passe(k)) { mer[k] = 1; pile.push(k); }
+  }
+  while (pile.length) {
+    const k = pile.pop(), i = (k / nc) | 0, j = k % nc;
+    for (const [a, b] of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) {
+      const v = a * nc + b;
+      if (a >= 0 && a < nl && b >= 0 && b < nc && !mer[v] && passe(v)) { mer[v] = 1; pile.push(v); }
+    }
+  }
+  return mer;
+})();
+const hauteurSol = k => MER[k] ? -0.03 : Math.max(sY(Z[k] / 10), 0);
 {
   const nc = RL.colonnes, nl = RL.lignes, pos = new Float32Array(nc * nl * 3), uv = new Float32Array(nc * nl * 2);
   const S = R.sol;
   for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) {
     const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m, z = Z[k] / 10;
-    pos[3 * k] = x * KM; pos[3 * k + 1] = z <= 0.6 ? -0.03 : sY(z); pos[3 * k + 2] = -y * KM;
+    pos[3 * k] = x * KM; pos[3 * k + 1] = hauteurSol(k); pos[3 * k + 2] = -y * KM;
     uv[2 * k] = (x - S.x_min) / (S.largeur * S.pas_m); uv[2 * k + 1] = 1 - (S.y_max - y) / (S.hauteur * S.pas_m);
   }
   const idx = new Uint32Array((nc - 1) * (nl - 1) * 6); let n = 0;
@@ -289,7 +344,7 @@ const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, me
 
   // mer, découpée au rectangle de la maquette
   const ax = (X0 + RL.pas_m / 2) * KM, bx = (X1 - RL.pas_m / 2) * KM, az = -(Y1 - RL.pas_m / 2) * KM, bz = -(Y0 + RL.pas_m / 2) * KM;
-  const gm = new THREE.PlaneGeometry(bx - ax, bz - az); gm.rotateX(-Math.PI / 2); gm.translate((ax + bx) / 2, 0.0006, (az + bz) / 2);
+  const gm = new THREE.PlaneGeometry(bx - ax, bz - az); gm.rotateX(-Math.PI / 2); gm.translate((ax + bx) / 2, NIV_MER, (az + bz) / 2);
   const matMer = new THREE.MeshStandardMaterial({ color: 0x1f5878, roughness: 0.32, metalness: 0.15 });
   scene.add(new THREE.Mesh(gm, matMer));
   E.matMer = matMer;
@@ -302,7 +357,7 @@ const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, me
   for (let i = nl - 2; i > 0; i--) bord.push([i, 0]);
   const fp = [], fc = [], strates = [0x6b5a44, 0x8c7458, 0x5a4734, 0x7a6450, 0x4a3a2a].map(c => new THREE.Color(c));
   const eauH = new THREE.Color(0x2a6f96), eauB = new THREE.Color(0x041526);
-  const sommet = ([i, j]) => { const z = Z[i * nc + j] / 10; return [pos[3 * (i * nc + j)], z <= 0.6 ? 0.0006 : sY(z), pos[3 * (i * nc + j) + 2], z <= 0.6]; };
+  const sommet = ([i, j]) => { const k = i * nc + j; return [pos[3 * k], MER[k] ? NIV_MER : hauteurSol(k), pos[3 * k + 2], MER[k] === 1]; };
   for (let k = 0; k < bord.length; k++) {
     const p = sommet(bord[k]), q = sommet(bord[(k + 1) % bord.length]), mer = p[3] && q[3];
     // bandes horizontales : 6 tranches de la surface au fond
@@ -429,17 +484,23 @@ function couche(nom) { const g = new THREE.Group(); g.visible = false; scene.add
 const matsCouche = {};      // matériaux à fondre par couche
 const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.userData.base = base; (matsCouche[nom] ??= []).push(m); return m; };
 
-// --- frontière de Ceuta (Overture) : un trait lumineux posé sur le relief
+// --- frontière de Ceuta (Overture) : trait violet bordé de clair, comme les frontières des cartes (Apple Plans),
+// posé sur le relief. La bordure est dessinée d'abord sans écrire la profondeur : le trait violet passe devant.
 {
   const g = couche("frontiere");
+  const coeur = fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color("#a63fd6"), toneMapped: false }));
+  coeur.userData.coeur = true;                         // seul le cœur passe au rouge quand la frontière ferme
+  const bord = fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color("#f4ecfa"), toneMapped: false, depthWrite: false }), 0.9);
   for (const ligne of R.frontiere) {
     const pts = [];
     for (let k = 0; k < ligne.length - 1; k++) {
       const [xa, ya] = ligne[k], [xb, yb] = ligne[k + 1], n = Math.max(1, Math.ceil(Math.hypot(xb - xa, yb - ya) / 20));
       for (let s = 0; s < n; s++) { const x = xa + (xb - xa) * s / n, y = ya + (yb - ya) * s / n; pts.push(v3(x, y, altM(x, y) + 12)); }
     }
-    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.012, 6, false);
-    g.add(new THREE.Mesh(tube, fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.95, 1.2), toneMapped: false }))));
+    const courbe = new THREE.CatmullRomCurve3(pts);
+    const mBord = new THREE.Mesh(new THREE.TubeGeometry(courbe, pts.length * 2, 0.021, 8, false), bord); mBord.renderOrder = 1;
+    const mCoeur = new THREE.Mesh(new THREE.TubeGeometry(courbe, pts.length * 2, 0.012, 8, false), coeur); mCoeur.renderOrder = 2;
+    g.add(mBord, mCoeur);
   }
 }
 
@@ -547,7 +608,7 @@ const moyAvant = moyenne(nuitsValides.filter(([, i]) => i < iRupture).map(([v]) 
 function poserNuits(jusqua) {          // jusqua : index de nuit (fractionnaire) déjà « tombée »
   nuitsValides.forEach(([v, i], n) => {
     const h = i <= jusqua ? v * K_NUIT : 0.002;
-    mtx.makeScale(BMPAS * 0.78, h, BMPAS * 0.78).setPosition(BMX, 0.0006, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
+    mtx.makeScale(BMPAS * 0.78, h, BMPAS * 0.78).setPosition(BMX, NIV_MER, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
   });
   barresNuit.instanceMatrix.needsUpdate = true;
 }
@@ -660,15 +721,35 @@ for (const c of Object.keys(R.ecart)) {
   etiquette(`<div class="nom">${c}</div><div class="val">${fr(d.ecart_pct)} %</div>`, posCommune(c, () => barres[c].fant.scale.y + 0.25), ["ecart"]);
   E["etqK_" + c] = etiquette(`<div class="nom">${c}</div><div class="sous"></div>`, posCommune(c, () => barres[c].kal.scale.y + 0.2), ["kalman"]);
 }
+// Ancres des épingles (D77) : le cœur du bâti de chaque ville, le carré de 750 m qui compte le plus de bâtiments
+// (Overture), puis la moyenne des bâtiments à moins de 1,5 km. Le centre géométrique de la commune tombait hors
+// de la ville (M'diq : à 5 km, dans les collines). dansAnneau() est déclarée plus haut (zones).
+const centresBati = B.b.map(([zone, , , a]) => { let x = 0, y = 0; const n = a.length / 2;
+  for (let i = 0; i < n; i++) { x += a[2 * i] / 10; y += a[2 * i + 1] / 10; } return [zone, x / n, y / n]; });
+function coeurDuBati(garder) {
+  const pts = centresBati.filter(([z, x, y]) => garder(z, x, y)), PAS = 250, cle = (i, j) => i * 100000 + j, nb = new Map();
+  for (const [, x, y] of pts) { const k = cle(Math.floor(x / PAS), Math.floor(y / PAS)); nb.set(k, (nb.get(k) ?? 0) + 1); }
+  let meil = null, vMeil = -1;
+  for (const k of nb.keys()) { const i = Math.round(k / 100000), j = k - i * 100000; let s = 0;
+    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) s += nb.get(cle(i + di, j + dj)) ?? 0;
+    if (s > vMeil) { vMeil = s; meil = [i, j]; } }
+  const bloc = pts.filter(([, x, y]) => Math.abs(Math.floor(x / PAS) - meil[0]) <= 1 && Math.abs(Math.floor(y / PAS) - meil[1]) <= 1);
+  const px = bloc.reduce((s, p) => s + p[1], 0) / bloc.length, py = bloc.reduce((s, p) => s + p[2], 0) / bloc.length;
+  const pres = pts.filter(([, x, y]) => Math.hypot(x - px, y - py) < 1500);
+  return [pres.reduce((s, p) => s + p[1], 0) / pres.length, pres.reduce((s, p) => s + p[2], 0) / pres.length];
+}
+const ZONE_CEUTA = 1;                                  // code de zone des bâtiments de Ceuta (src/viz/pitch/recit.py, ZONES)
+const ANCRES = Object.fromEntries(Object.keys(R.communes).map(c => [c, coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes[c].anneau))]));
+ANCRES.Sebta = coeurDuBati(z => z === ZONE_CEUTA);
 couche("lieux"); couche("fnideq"); couche("sebta");      // couches sans objet 3D : elles ne portent que des épingles
-for (const nom of Object.keys(R.communes)) { const [x, y] = R.communes[nom].centre;
+for (const nom of Object.keys(R.communes)) { const [x, y] = ANCRES[nom];
   epingle(nom, auSol(x, y), nom === "Fnideq" ? ["lieux", "fnideq"] : ["lieux"], nom === "Fnideq" ? "ambre" : ""); }
 const MILIEU_FRONTIERE = R.frontiere[0][Math.floor(R.frontiere[0].length / 2)];
-{ // Sebta : au-dessus des bâtiments de Ceuta (pixels de la zone Ceuta)
-  const ps = R.pixels.filter(p => p.z === "Ceuta"), x = ps.reduce((s, p) => s + p.x, 0) / ps.length, y = ps.reduce((s, p) => s + p.y, 0) / ps.length;
+{ // Sebta : au cœur du bâti de Ceuta (D77)
+  const [x, y] = ANCRES.Sebta;
   epingle("Sebta", auSol(x, y), ["lieux", "sebta"], "bleue");
   const f = MILIEU_FRONTIERE;
-  epingle("Frontière", auSol(f[0], f[1]), ["frontiere"], "bleue", () => 1 - (E.couche.mur ?? 0));
+  epingle("Frontière", auSol(f[0], f[1]), ["frontiere"], "violette", () => 1 - (E.couche.mur ?? 0));
   epingle("Frontière fermée", auSol(f[0], f[1], 400), ["mur"], "rouge");
 }
 for (const z of R.zones) {
@@ -689,7 +770,7 @@ etiquette(`<div class="sous">moyenne après</div>`, () => new THREE.Vector3(BMX,
   etiquette(`<div class="sous">indice 100 = moyenne 2014-2018</div>`, () => new THREE.Vector3(RX0, YR(100) + 0.1, RZ), ["rubans"], "fin");
   E.etqObs = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.observe[E.seg]), RZ), ["rubans"], "gauche", () => E.seg > 0 ? 1 : 0);
   E.etqSyn = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.synthetique[E.seg]), RZ), ["rubans"], "gauche bleue", () => E.seg > 0 ? 1 : 0);
-  const [fx, fy] = R.communes.Fnideq.centre;
+  const [fx, fy] = ANCRES.Fnideq;
   etiquette(`<div class="nom">Fnideq</div>`, () => v3(fx, fy, altM(fx, fy) + 260), ["rubans"]);
 }
 function poserValeursRubans() {          // valeurs du dernier trimestre atteint, la plus haute au-dessus
@@ -1090,9 +1171,16 @@ const controles = new OrbitControls(camera, renderer.domElement);
 controles.enabled = false; controles.enableDamping = true; controles.dampingFactor = 0.06; controles.maxPolarAngle = Math.PI * 0.49;
 controles.minDistance = 0.8; controles.maxDistance = 80;
 
+const vVisee = new THREE.Vector3();
 function poserLibre(on) {
-  libre = on; controles.enabled = on; elLibre.style.opacity = on ? 1 : 0;
-  if (on) { cam = null; controles.target.copy(cible); }
+  libre = on; controles.enabled = on; elLibre.style.opacity = on ? 1 : 0; distCible = null;
+  if (on) {
+    cam = null; controles.target.copy(cible);
+    // pivot sur la maquette, pas sous elle (la vue large vise 1,2 km sous le sol pour le cadrage) :
+    // le point du niveau de la mer au centre de l'écran, déjà dans l'axe de la caméra, donc sans saut
+    camera.getWorldDirection(vVisee);
+    if (vVisee.y < -0.05) controles.target.copy(camera.position).addScaledVector(vVisee, -camera.position.y / vVisee.y);
+  }
 }
 const GRAPHES = { placebos: graphePlacebos, robustesse: grapheRobustesse };
 const adresse = () => history.replaceState(null, "", `?scene=${courant}${etape ? "&etape=" + etape : ""}${FIGE ? "&fige=1" : ""}`);
@@ -1169,6 +1257,21 @@ addEventListener("keydown", e => {
   if (e.key === "l" || e.key === "L") poserLibre(!libre);
   if (e.key === "f" || e.key === "F") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 });
+// pincement du trackpad : il zoome la maquette, jamais la page. Avant, Safari agrandissait toute la page
+// (texte compris) et faisait défiler le canevas : l'image sautait et clignotait. Le pincement passe en
+// exploration libre (comme L) ; → reprend le récit.
+// Le zoom fixe une distance visée ; la boucle de rendu y amène la caméra en douceur (sans à-coups).
+const vZoom = new THREE.Vector3();
+let distCible = null;
+function zoomer(f) {                                   // f > 1 : se rapprocher
+  if (!libre) poserLibre(true);
+  const d = distCible ?? camera.position.distanceTo(controles.target);
+  distCible = THREE.MathUtils.clamp(d / f, controles.minDistance, controles.maxDistance);
+}
+controles.enableZoom = false;                          // tout zoom passe par zoomer(), lissé
+let gesteSafari = false, echelle = 1;                  // Safari : événements gesture* ; Chrome et Firefox : molette + ctrl
+addEventListener("gesturestart", e => { e.preventDefault(); gesteSafari = true; echelle = 1; }, { passive: false });
+
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
@@ -1195,10 +1298,10 @@ poserNuits(BM.jours.length); poserEcart(3); poserKalman(MOISK.length - 1);
 const depart = +(params.get("scene") ?? 0), etape0 = +(params.get("etape") ?? 0);
 allerA(depart, depart > 0 || FIGE, etape0);
 const chargement = document.getElementById("chargement"); chargement.style.opacity = 0; setTimeout(() => chargement.remove(), 1300);
-console.log(`présentation prête : ${SCENES.length} scènes, ${B.b.length} bâtiments, ${E.nTri | 0} triangles, ${NP} pixels`);
+console.log(`présentation prête : ${SCENES.length} scènes, ${B.b.length} bâtiments, ${E.nTri | 0} triangles, ${NP} pixels, ${MER.reduce((a, b) => a + b, 0)} mailles de mer`);
 
 const horloge = new THREE.Clock(), blanc = new THREE.Color(1, 1, 1), sombre = new THREE.Color(0x3b4763);
-const FRONT_BLEU = new THREE.Color(0.9, 0.95, 1.2), FRONT_ROUGE = new THREE.Color(1.7, 0.22, 0.16);
+const FRONT_VIOLET = new THREE.Color("#a63fd6"), FRONT_ROUGE = new THREE.Color(1.7, 0.22, 0.16);
 E.rouge = 0;
 renderer.setAnimationLoop(() => {
   const now = performance.now(), t = horloge.getElapsedTime(), sc = SCENES[courant], LISSE = FIGE ? 1 : 0.05;
@@ -1212,7 +1315,17 @@ renderer.setAnimationLoop(() => {
     }
     if (!FIGE) { vA.x += Math.sin(t * 0.11) * 0.25 * k; vA.y += Math.sin(t * 0.15) * 0.12 * k; }     // respiration lente
     camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
-  } else if (libre) { controles.update(); cible.copy(controles.target); }
+  } else if (libre) {
+    if (distCible !== null) {                          // zoom lissé : ~90 % du chemin en 0,25 s, quel que soit le rythme d'images
+      const dt = Math.min(0.05, (now - (E.tPrec ?? now)) / 1000);
+      vZoom.subVectors(camera.position, controles.target);
+      const d = vZoom.length(), d2 = d + (distCible - d) * (1 - Math.exp(-dt * 9));
+      vZoom.setLength(d2); camera.position.copy(controles.target).add(vZoom);
+      if (Math.abs(d2 - distCible) < 1e-3 * distCible) distCible = null;
+    }
+    controles.update(); cible.copy(controles.target);
+  }
+  E.tPrec = now;
   // jour → nuit
   E.nuit += ((E.cibleNuit ?? 0) - E.nuit) * (FIGE ? 1 : 0.025);
   U.uNuit.value = E.nuit;
@@ -1253,7 +1366,7 @@ renderer.setAnimationLoop(() => {
   U.uZones.value = E.couche.zones;
   // EFFET « frontière rouge » : le trait de la frontière vire au rouge quand elle ferme
   E.rouge += ((sc.rouge ? 1 : 0) - E.rouge) * (FIGE ? 1 : 0.02);
-  for (const m of matsCouche.frontiere ?? []) m.color.lerpColors(FRONT_BLEU, FRONT_ROUGE, E.rouge);
+  for (const m of matsCouche.frontiere ?? []) if (m.userData.coeur) m.color.lerpColors(FRONT_VIOLET, FRONT_ROUGE, E.rouge);
   UMUR.uH.value = 0.5 * E.couche.mur; UMUR.uO.value = 0.8 * E.couche.mur; UMUR.uT.value = t;
   if (couches.covid.visible) poserVirus(t);
   if (E.scan) { const k = (now - E.scan.t0) / E.scan.d;
