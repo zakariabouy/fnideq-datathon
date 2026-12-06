@@ -2626,6 +2626,13 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Ce qui ne change pas :** les scènes, les textes et les chiffres ; l'allure des épingles de Zakariae (nom, tige, point, sans pastille, `presentation/STYLE.md`, D74). Seule la tige de l'épingle « Frontière » devient violette, comme le trait.
 - **Vérifié :** captures avant / après (scènes du territoire et du Covid), console sans erreur, vérificateur.
 
+## D79 (06/12/2026, pitch) : dans la présentation principale, les barres du verdict et de l'indice mensuel sont posées au cœur des villes
+
+- **Pourquoi :** les épingles sont au cœur du bâti depuis D77 et D78, mais les barres des scènes « Le verdict » et « Un thermomètre mensuel » restaient au centre géométrique des communes, hors des villes (M'diq à environ 5 km).
+- **Ce qui change, dans `presentation/principal.html` seulement :** les barres, leurs anneaux et leurs étiquettes prennent les ancres de D77 (`ANCRES`). Le calcul des ancres est déplacé plus haut dans le fichier, sans être modifié. Les deux vues sont recentrées pour garder Martil dans le cadre.
+- **Aucun chiffre ne change.** `presentation/index.html` n'est pas modifié.
+- **Vérifié :** les deux scènes ouvertes en 1600 × 900 dans Chromium sans écran, les trois communes dans le cadre, console sans erreur.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
