@@ -72,6 +72,31 @@
   .etiquette .sous { font: 300 clamp(10px, .8vw, 13px)/1.4 var(--sans); color: #c9d6dc; letter-spacing: .04em; }
   .etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .25em; text-transform: uppercase; color: #d9d3c6; }
   .etiquette.bleue .nom, .etiquette.bleue .val { color: var(--bleu); }
+  .etiquette.violette .nom { color: #e2b8ff; font-weight: 500; text-shadow: 0 0 6px #05070dcc; }
+  /* épingles des villes (D72) : tête qui flotte, tige, point au sol ; nom dans une pastille sombre, lisible de jour comme de nuit */
+  .etiquette.pin { text-shadow: none; transition: opacity .6s; --c: #e8453c; }
+  .etiquette.pin.ceuta { --c: #3d8ef0; }
+  .pin .flotte { position: relative; display: flex; flex-direction: column; align-items: center; animation: flotter 3.4s ease-in-out infinite; }
+  .pin svg { display: block; width: 34px; height: 46px; filter: drop-shadow(0 5px 5px #0009); }
+  .pin.principale svg { width: 44px; height: 59px; }
+  .pin svg .corps { fill: var(--c); stroke: #0000004d; stroke-width: 1; }
+  .pin .tige { width: 2px; height: 26px; margin-top: -2px; border-radius: 1px; background: linear-gradient(#fffffff2, #ffffff70); }
+  .pin .nom-pin { position: absolute; left: calc(50% + 21px); top: 4px; padding: 5px 12px 6px; border-radius: 999px; white-space: nowrap;
+                  font: 600 clamp(16px, 1.4vw, 25px)/1 var(--serif); color: #fff; letter-spacing: .01em;
+                  background: #0a0f1ad0; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+                  border: 1px solid #ffffff26; box-shadow: 0 4px 14px #0008; }
+  .pin.principale .nom-pin { left: calc(50% + 27px); top: 7px; font-size: clamp(18px, 1.7vw, 30px); }
+  .pin .sol { width: 9px; height: 9px; margin: 2px auto 0; border-radius: 50%; background: var(--c); border: 2px solid #fff;
+              box-shadow: 0 0 0 2px #0006; transform: translateY(50%); }
+  .pin .ombre { position: absolute; left: 50%; bottom: -7px; width: 28px; height: 9px; margin-left: -14px; border-radius: 50%;
+                background: radial-gradient(#000b, transparent 70%); animation: ombre 3.4s ease-in-out infinite; }
+  .pin .onde { display: none; }
+  .pin.principale .onde { display: block; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px;
+                          border-radius: 50%; border: 2px solid var(--c); animation: onde 2.6s ease-out infinite; }
+  @keyframes flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes ombre { 0%, 100% { transform: scale(1); opacity: .65; } 50% { transform: scale(.72); opacity: .35; } }
+  @keyframes onde { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+  .etiquette.sous-pin { transform: translate(-50%, 14px); }
   /* étiquettes des rubans de la jumelle (D70) */
   .etiquette.gauche { transform: translate(10px, -50%); text-align: left; }
   .etiquette.gauche.dessus { transform: translate(10px, calc(-100% + 6px)); }
@@ -381,17 +406,22 @@ function couche(nom) { const g = new THREE.Group(); g.visible = false; scene.add
 const matsCouche = {};      // matériaux à fondre par couche
 const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.userData.base = base; (matsCouche[nom] ??= []).push(m); return m; };
 
-// --- frontière de Ceuta (Overture) : un trait lumineux posé sur le relief
+// --- frontière de Ceuta (Overture) : trait violet bordé de clair, comme les frontières des cartes (Apple Plans),
+// posé sur le relief. La bordure est dessinée d'abord sans écrire la profondeur : le trait violet passe devant.
 {
   const g = couche("frontiere");
+  const coeur = fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color("#a63fd6"), toneMapped: false }));
+  const bord = fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color("#f4ecfa"), toneMapped: false, depthWrite: false }), 0.9);
   for (const ligne of R.frontiere) {
     const pts = [];
     for (let k = 0; k < ligne.length - 1; k++) {
       const [xa, ya] = ligne[k], [xb, yb] = ligne[k + 1], n = Math.max(1, Math.ceil(Math.hypot(xb - xa, yb - ya) / 20));
       for (let s = 0; s < n; s++) { const x = xa + (xb - xa) * s / n, y = ya + (yb - ya) * s / n; pts.push(v3(x, y, altM(x, y) + 12)); }
     }
-    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.012, 6, false);
-    g.add(new THREE.Mesh(tube, fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.95, 1.2), toneMapped: false }))));
+    const courbe = new THREE.CatmullRomCurve3(pts);
+    const mBord = new THREE.Mesh(new THREE.TubeGeometry(courbe, pts.length * 2, 0.021, 8, false), bord); mBord.renderOrder = 1;
+    const mCoeur = new THREE.Mesh(new THREE.TubeGeometry(courbe, pts.length * 2, 0.012, 8, false), coeur); mCoeur.renderOrder = 2;
+    g.add(mBord, mCoeur);
   }
 }
 
@@ -564,15 +594,50 @@ for (const c of Object.keys(R.ecart)) {
             posCommune(c, () => barres[c].fant.scale.y + 0.25), ["ecart"]);
   E["etqK_" + c] = etiquette(`<div class="nom">${c}</div><div class="sous"></div>`, posCommune(c, () => barres[c].kal.scale.y + 0.2), ["kalman"]);
 }
-const etqLieux = [
-  ["Fnideq", R.communes.Fnideq.centre], ["M'diq", R.communes["M'diq"].centre], ["Martil", R.communes.Martil.centre],
+// --- épingles des villes (D72) : une épingle flottante au cœur du bâti de chaque ville, dans toutes les scènes.
+// Cœur du bâti : le carré de 750 m qui compte le plus de bâtiments (Overture), puis la moyenne des bâtiments à
+// moins de 1,5 km. Le centre géométrique de la commune tombait hors de la ville (M'diq : à 5 km, dans les collines).
+const dansAnneau = (x, y, an) => { let d = false;
+  for (let i = 0, j = an.length - 1; i < an.length; j = i++) {
+    const [xi, yi] = an[i], [xj, yj] = an[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d;
+  } return d; };
+const centresBati = B.b.map(([zone, , , a]) => { let x = 0, y = 0; const n = a.length / 2;
+  for (let i = 0; i < n; i++) { x += a[2 * i] / 10; y += a[2 * i + 1] / 10; } return [zone, x / n, y / n]; });
+function coeurDuBati(garder) {
+  const pts = centresBati.filter(([z, x, y]) => garder(z, x, y)), PAS = 250, cle = (i, j) => i * 100000 + j, nb = new Map();
+  for (const [, x, y] of pts) { const k = cle(Math.floor(x / PAS), Math.floor(y / PAS)); nb.set(k, (nb.get(k) ?? 0) + 1); }
+  let meil = null, vMeil = -1;
+  for (const k of nb.keys()) { const i = Math.round(k / 100000), j = k - i * 100000; let s = 0;
+    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) s += nb.get(cle(i + di, j + dj)) ?? 0;
+    if (s > vMeil) { vMeil = s; meil = [i, j]; } }
+  const bloc = pts.filter(([, x, y]) => Math.abs(Math.floor(x / PAS) - meil[0]) <= 1 && Math.abs(Math.floor(y / PAS) - meil[1]) <= 1);
+  const px = bloc.reduce((s, p) => s + p[1], 0) / bloc.length, py = bloc.reduce((s, p) => s + p[2], 0) / bloc.length;
+  const pres = pts.filter(([, x, y]) => Math.hypot(x - px, y - py) < 1500);
+  return [pres.reduce((s, p) => s + p[1], 0) / pres.length, pres.reduce((s, p) => s + p[2], 0) / pres.length];
+}
+const ZONE_CEUTA = 1;                                  // code de zone des bâtiments de Ceuta (src/viz/pitch/recit.py, ZONES)
+const SVG_EPINGLE = `<svg viewBox="0 0 30 40"><path class="corps" d="M15 39C15 39 2 23.5 2 14a13 13 0 0 1 26 0c0 9.5-13 25-13 25z"/>`
+                  + `<circle cx="15" cy="14" r="5.4" fill="#fff"/></svg>`;
+const EPINGLES = [
+  ["Fnideq", "maroc principale", coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes.Fnideq.anneau)), true],
+  ["M'diq", "maroc", coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes["M'diq"].anneau)), true],
+  ["Martil", "maroc", coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes.Martil.anneau)), true],
+  ["Sebta", "ceuta", coeurDuBati(z => z === ZONE_CEUTA), false],
 ];
-for (const [nom, [x, y]] of etqLieux) etiquette(`<div class="nom">${nom}</div>`, () => v3(x, y, altM(x, y) + 120), ["lieux"], "petite");
-{ // Sebta : au-dessus des bâtiments de Ceuta (pixels de la zone Ceuta)
-  const ps = R.pixels.filter(p => p.z === "Ceuta"), x = ps.reduce((s, p) => s + p.x, 0) / ps.length, y = ps.reduce((s, p) => s + p.y, 0) / ps.length;
-  etiquette(`<div class="nom">Sebta</div>`, () => v3(x, y, altM(x, y) + 150), ["lieux"], "petite bleue");
+// effacements : sur les barres (écart, Kalman), les communes sont déjà nommées ; sous les rubans de la jumelle, seule Fnideq
+// reste ; devant les barres nuit par nuit (Black Marble), aucune
+const effaceEpingle = (nom, commune) => () => (commune ? 1 - Math.max(E.couche.ecart ?? 0, E.couche.kalman ?? 0) : 1)
+                                            * (nom === "Fnideq" ? 1 : 1 - (E.couche.rubans ?? 0)) * (1 - (E.couche.nuits ?? 0));
+EPINGLES.forEach(([nom, classe, [x, y], commune], i) => {
+  const e = etiquette(`<div class="flotte" style="animation-delay:${-i * 0.9}s">${SVG_EPINGLE}<div class="nom-pin">${nom}</div><div class="tige"></div></div>`
+                    + `<div class="ombre" style="animation-delay:${-i * 0.9}s"></div><div class="onde"></div><div class="sol"></div>`,
+                      () => v3(x, y, altM(x, y)), ["epingles"], "pin " + classe, effaceEpingle(nom, commune));
+  e.epingle = nom;
+});
+{
   const f = R.frontiere[0][Math.floor(R.frontiere[0].length / 2)];
-  etiquette(`<div class="nom">Frontière</div>`, () => v3(f[0], f[1], altM(f[0], f[1]) + 80), ["frontiere"], "petite bleue");
+  etiquette(`<div class="nom">Frontière</div>`, () => v3(f[0], f[1], altM(f[0], f[1]) + 80), ["frontiere"], "petite violette");
 }
 for (const z of R.zones) {
   const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length;
@@ -590,8 +655,8 @@ BM.jours.forEach((j, i) => { if (j.endsWith("-01")) etiquette(`<div class="sous"
   etiquette(`<div class="sous">indice 100 = moyenne 2014-2018</div>`, () => new THREE.Vector3(RX0, YR(100) + 0.1, RZ), ["rubans"], "fin");
   E.etqObs = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.observe[E.seg]), RZ), ["rubans"], "gauche", () => E.seg > 0 ? 1 : 0);
   E.etqSyn = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.synthetique[E.seg]), RZ), ["rubans"], "gauche bleue", () => E.seg > 0 ? 1 : 0);
-  const [fx, fy] = R.communes.Fnideq.centre;
-  etiquette(`<div class="nom">Fnideq</div><div class="sous">chaque bâtiment brille à la lumière mesurée de son pixel</div>`, () => v3(fx, fy, altM(fx, fy) + 260), ["rubans"]);
+  const [fx, fy] = EPINGLES[0][2];                    // sous l'épingle de Fnideq, qui porte déjà le nom
+  etiquette(`<div class="sous">chaque bâtiment brille à la lumière mesurée de son pixel</div>`, () => v3(fx, fy, altM(fx, fy)), ["rubans"], "sous-pin");
 }
 function poserValeursRubans() {          // valeurs du dernier trimestre atteint, la plus haute au-dessus
   if (E.segAff === E.seg) return; E.segAff = E.seg;
@@ -603,14 +668,30 @@ function poserValeursRubans() {          // valeurs du dernier trimestre atteint
 }
 
 const vp = new THREE.Vector3();
+// Une épingle s'efface quand elle passerait sur le texte, le grand chiffre, un graphique, les cartes ou le voile.
+let obstacles = [], tObstacles = -1e9;
+function majObstacles(now) {
+  if (now - tObstacles < 250) return; tObstacles = now;
+  obstacles = [elTitre, elRecit, elChiffre, elG, elCartes, elPanneau].filter(el => el.textContent.trim() && !el.classList.contains("cache"))
+    .map(el => el.getBoundingClientRect());
+  if (+elVoile.style.opacity > 0.5) obstacles.push({ left: innerWidth * 0.42, right: innerWidth, top: 0, bottom: innerHeight });
+}
 function poserEtiquettes() {
+  majObstacles(performance.now());
   for (const e of etiquettes) {
     const o = Math.max(...e.couches.map(c => E.couche[c] ?? 0)) * (e.cond ? e.cond() : 1);
     if (o < 0.01) { e.el.style.opacity = 0; continue; }
     vp.copy(e.pos()).project(camera);
     const dedans = vp.z < 1 && Math.abs(vp.x) < 1.1 && Math.abs(vp.y) < 1.1;
-    e.el.style.opacity = dedans ? o : 0;
-    e.el.style.left = ((vp.x + 1) / 2 * innerWidth) + "px"; e.el.style.top = ((1 - vp.y) / 2 * innerHeight) + "px";
+    const x = (vp.x + 1) / 2 * innerWidth, y = (1 - vp.y) / 2 * innerHeight;
+    let libreDeTexte = true;
+    if (e.epingle) {                                   // boîte de l'épingle : tête, tige et nom à droite
+      const b = { left: x - 28, right: x + 44 + e.epingle.length * 15, top: y - 112, bottom: y + 12 };
+      libreDeTexte = b.left > 8 && b.right < innerWidth - 40 && b.top > 8 && b.bottom < innerHeight - 8   // entière à l'écran
+                  && !obstacles.some(r => b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top);
+    }
+    e.el.style.opacity = dedans && libreDeTexte ? o : 0;
+    e.el.style.left = x + "px"; e.el.style.top = y + "px";
   }
 }
 
@@ -892,6 +973,7 @@ function allerA(n, instant = false) {
   const lc = s.couches.map(c => c === "colonnesMem" ? "colonnes" : c);
   for (const k of Object.keys(couches)) couches[k].userData.cible = lc.includes(k) ? 1 : 0;
   E.cibleLieux = s.couches.includes("lieux") ? 1 : 0;
+  E.cibleEpingles = s.epingles === false ? 0 : 1;      // épingles des villes : partout, sauf scène qui les retire
   memoire.visible = s.couches.includes("colonnesMem") || s.colonnes;
   colonnes.visible = !!s.colonnes;
   if (s.an) {
@@ -1038,6 +1120,7 @@ renderer.setAnimationLoop(() => {
     for (const m of matsCouche[k] ?? []) m.opacity = m.userData.base * E.couche[k];
   }
   E.couche.lieux = (E.couche.lieux ?? 0) + ((E.cibleLieux ?? 0) - (E.couche.lieux ?? 0)) * 0.05;
+  E.couche.epingles = (E.couche.epingles ?? 0) + ((E.cibleEpingles ?? 0) - (E.couche.epingles ?? 0)) * 0.05;
   for (const m of matsCouche.zones ?? []) m.opacity *= 0.55 + 0.45 * Math.sin(t * 2.4);
   // nuits, écart, Kalman
   if (animNuits && now >= animNuits.t0) { const k = Math.min(1, (now - animNuits.t0) / animNuits.d); poserNuits(k * (BM.jours.length - 1));
