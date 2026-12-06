@@ -25,6 +25,12 @@
     --nuit: #05070d; --ambre: #ffb347; --ambre-2: #ff8a5c; --bleu: #8cc4ff; --rouge: #ff5a48; --vert: #7dffcf; --texte: #f1ece2; --texte-2: #a9a59b;
     --serif: "Cormorant Garamond", Baskerville, Georgia, serif; --sans: Inter, "Avenir Next", Helvetica, sans-serif;
     /* couleurs qui changent entre le jour et la nuit (classe « jour » sur body) */
+    /* échelle typographique unique (D83) : un type de texte = une taille, dans toutes les scènes */
+    --s-titre: clamp(34px, 4.1vw, 74px);      /* titre de scène, grands chiffres des planches (serif 600) */
+    --s-sous: clamp(22px, 2.3vw, 42px);       /* sous-titres (serif 600) */
+    --s-chiffre: clamp(28px, 2.9vw, 52px);    /* chiffres clés (serif 600, chiffres alignés) */
+    --s-corps: clamp(18px, 1.5vw, 27px);      /* texte courant, noms des lieux et des séries */
+    --s-label: clamp(15px, 1.15vw, 21px);     /* axes, légendes, mentions : rien n'est plus petit */
     --encre: #f6f2ea; --halo: #000000e0; --accent: var(--ambre); --accent-2: var(--bleu); --point: #ffffff38;
   }
   body.jour { --encre: #0c1422; --halo: #ffffffee; --accent: #8a3d00; --accent-2: #0b3f7a; --point: #0c142255; }
@@ -34,13 +40,13 @@
   #vignette { background: radial-gradient(ellipse at 62% 42%, transparent 48%, #05070dcc 100%), linear-gradient(to top, #05070df5 0%, #05070db0 22%, transparent 42%); }
   #voile-droit { background: linear-gradient(to left, #05070df2 0%, #05070dc0 44%, transparent 66%); opacity: 0; }
   #voile-plein { background: #05070de6; opacity: 0; }
-  #date { position: fixed; top: 6vh; left: 6vw; font: 600 clamp(14px, 1.25vw, 22px)/1 var(--sans); letter-spacing: .01em; color: var(--accent); transition: opacity .8s, color 1.5s; }
+  #date { position: fixed; top: 6vh; left: 6vw; font: 600 var(--s-label)/1 var(--sans); letter-spacing: .01em; color: var(--accent); transition: opacity .8s, color 1.5s; }
   #compteur { position: fixed; top: 10vh; left: 6vw; font: 600 clamp(44px, 5.4vw, 96px)/1 var(--serif); color: var(--encre);
               opacity: 0; transition: opacity 1s, color 1.5s; font-variant-numeric: lining-nums; }
-  #compteur small { font: 400 clamp(14px, 1.3vw, 22px)/1 var(--sans); color: var(--texte-2); margin-left: .5em; }
+  #compteur small { font: 400 var(--s-label)/1 var(--sans); color: var(--texte-2); margin-left: .5em; }
   #bas { position: fixed; left: 6vw; bottom: 7vh; max-width: 46vw; display: flex; flex-direction: column; gap: 1.8vh; pointer-events: none; }
-  #titre { font: 600 clamp(32px, 4.1vw, 74px)/1.04 var(--serif); transition: opacity 1.1s ease, transform 1.1s ease; }
-  #recit { max-width: 40vw; font: 400 clamp(17px, 1.5vw, 27px)/1.42 var(--sans); color: #e4dfd4;
+  #titre { font: 600 var(--s-titre)/1.04 var(--serif); transition: opacity 1.1s ease, transform 1.1s ease; }
+  #recit { max-width: 40vw; font: 400 var(--s-corps)/1.42 var(--sans); color: #e4dfd4;
            transition: opacity 1.1s ease .25s, transform 1.1s ease .25s; }
   .cache { opacity: 0 !important; transform: translateY(14px); pointer-events: none !important; }
   #points { position: fixed; right: 1.6vw; top: 50%; transform: translateY(-50%); display: grid; gap: 9px; pointer-events: auto; }
@@ -49,73 +55,89 @@
   #points i.actif { background: var(--ambre); transform: scale(1.5); }
   #chiffre { position: fixed; right: 6vw; bottom: 9vh; text-align: right; font: 600 clamp(72px, 10.5vw, 190px)/.95 var(--serif); font-variant-numeric: lining-nums;
              color: var(--ambre); transition: opacity 1.4s ease 1.2s, transform 1.4s ease 1.2s; }
-  #chiffre small { display: block; margin-top: 2vh; font: 400 clamp(15px, 1.25vw, 23px)/1.45 var(--sans); color: var(--texte); }
-  #flash { position: fixed; inset: 0; background: #fff; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
+  #chiffre small { display: block; margin-top: 2vh; font: 400 var(--s-corps)/1.42 var(--sans); color: var(--texte); }
   #chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
-                font: 500 24px var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
-  #libre { position: fixed; right: 4vw; top: 4vh; font: 400 13px var(--sans); color: var(--accent-2); opacity: 0; transition: opacity .6s; }
+                font: 600 var(--s-sous) var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
+  #libre { position: fixed; right: 4vw; top: 4vh; font: 400 var(--s-label) var(--sans); color: var(--accent-2); opacity: 0; transition: opacity .6s; }
+  /* couverture (D83) : titre centré sur la maquette vue du dessus, logos en haut */
+  #couverture { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 5vh 6vw; text-align: center;
+                pointer-events: none; color: #f6f2ea; transition: opacity 1.2s ease, transform 1.2s ease; }
+  #couverture .logos { display: flex; gap: 3vw; align-items: center; height: 9vh; }
+  #couverture .logos img { height: 100%; width: auto; }
+  #couverture .logos span { display: grid; place-items: center; height: 100%; aspect-ratio: 2.2; border: 1px dashed #ffffff80; font: 400 var(--s-label) var(--sans); color: #ffffffb0; }
+  #couverture .centre { align-self: center; display: grid; gap: 2.4vh; max-width: 70vw; }
+  #couverture small { font: 600 var(--s-label)/1 var(--sans); color: var(--ambre); }
+  #couverture h1 { margin: 0; font: 600 clamp(48px, 6.2vw, 112px)/1 var(--serif); }
+  #couverture p { margin: 0 auto; max-width: 46vw; font: 400 var(--s-corps)/1.42 var(--sans); color: #ece7dc; }
+  #couverture .pied { font: 400 var(--s-label)/1 var(--sans); color: #d9d4c8; }
+  body.couv #vignette { background: radial-gradient(ellipse at 50% 50%, #05070de0 0%, #05070db8 34%, #05070d70 62%, #05070d96 100%); }
   /* graphiques */
   #graphe { position: fixed; right: 5vw; top: 11vh; width: 50vw; height: 60vh; transition: opacity 1.2s ease .4s, transform 1.2s ease .4s; pointer-events: auto; }
   #graphe svg, #mini svg { width: 100%; height: 100%; overflow: visible; }
-  svg .axe text, svg .libelle { font: 400 clamp(13px, 1.05vw, 19px) var(--sans); fill: #c9c4b8; }
-  svg .titre-axe { font: 600 clamp(14px, 1.15vw, 21px) var(--sans); fill: var(--texte); }
+  body[data-graphe="nuits"] #graphe { left: 6vw; right: 7vw; width: auto; top: 9vh; height: 58vh; }      /* graphique des nuits : pleine largeur */
+  svg .axe text, svg .libelle { font: 400 var(--s-label) var(--sans); fill: #c9c4b8; }
+  svg .titre-axe { font: 600 var(--s-label) var(--sans); fill: var(--texte); }
   svg .grille line { stroke: #ffffff14; }
   svg .ligne-zero { stroke: #ffffff66; }
-  svg .phase-texte { font: 400 clamp(12px, .95vw, 17px) var(--sans); fill: #d8d2c4; }
-  svg .nom-serie { font: 600 clamp(17px, 1.5vw, 27px) var(--serif); }
-  svg .valeur { font: 600 clamp(17px, 1.5vw, 27px) var(--serif); font-variant-numeric: lining-nums; }
+  svg .phase-texte { font: 400 var(--s-label) var(--sans); fill: #d8d2c4; }
+  svg .nom-serie { font: 600 var(--s-corps) var(--serif); }
+  svg .valeur { font: 600 var(--s-corps) var(--serif); font-variant-numeric: lining-nums; }
   #info { position: fixed; pointer-events: none; padding: 9px 12px; background: #0a1220f0; border: 1px solid #ffb34780;
-          font: 400 14px/1.5 var(--sans); color: var(--texte); opacity: 0; transition: opacity .2s; z-index: 5; max-width: 300px; }
+          font: 400 var(--s-label)/1.5 var(--sans); color: var(--texte); opacity: 0; transition: opacity .2s; z-index: 5; max-width: 26vw; }
   #info b { color: var(--ambre); font-weight: 600; }
   /* EFFET « courbe de lumière » : petite courbe de la scène 4 */
   #mini { position: fixed; right: 6vw; bottom: 9vh; width: 34vw; height: 32vh; transition: opacity 1.2s ease .6s, transform 1.2s ease .6s; }
   /* étiquettes 3D */
   .etiquette { position: fixed; left: 0; top: 0; pointer-events: none; transform: translate(-50%, -100%); text-align: center; white-space: nowrap;
                transition: opacity .9s; opacity: 0; text-shadow: 0 0 3px var(--halo), 0 0 10px var(--halo), 0 0 18px var(--halo); }
-  .etiquette .nom { font: 600 clamp(17px, 1.6vw, 29px)/1.1 var(--serif); color: var(--encre); }
-  .etiquette .val { font: 600 clamp(26px, 2.9vw, 52px)/1.05 var(--serif); color: var(--accent); font-variant-numeric: lining-nums; }
-  .etiquette .sous { font: 400 clamp(12px, .95vw, 17px)/1.4 var(--sans); color: var(--encre); }
+  .etiquette .nom { font: 600 var(--s-corps)/1.1 var(--serif); color: var(--encre); }
+  .etiquette .val { font: 600 var(--s-chiffre)/1.05 var(--serif); color: var(--accent); font-variant-numeric: lining-nums; }
+  .etiquette .sous { font: 400 var(--s-label)/1.4 var(--sans); color: var(--encre); }
   .etiquette.bleue .nom, .etiquette.bleue .val { color: var(--accent-2); }
   .etiquette.rouge .nom { color: var(--rouge); }
   .etiquette.verte .nom { color: var(--vert); } body.jour .etiquette.verte .nom { color: #00553a; }
   /* EFFET « épingles » : un nom, une tige, un point posé sur le lieu */
-  .etiquette.epingle .nom { font: 600 clamp(18px, 1.65vw, 30px)/1.1 var(--sans); letter-spacing: .01em; }
+  .etiquette.epingle .nom { font: 600 var(--s-corps)/1.1 var(--sans); letter-spacing: .01em; }
   .etiquette.epingle .tige { display: block; width: 2px; height: clamp(26px, 5vh, 60px); margin: 6px auto 0; background: currentColor; color: var(--encre); box-shadow: 0 0 6px var(--halo); position: relative; }
   .etiquette.epingle .tige::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px var(--halo); }
-  body.jour .etiquette.epingle .nom, body.jour .etiquette.epingle .sous { color: var(--encre); }
+  /* noms des épingles : blancs avec une ombre noire, de jour comme de nuit (D83) ; la tige garde sa couleur */
+  body.jour .etiquette.epingle { text-shadow: 0 1px 2px #000, 0 0 5px #000d, 0 0 12px #000b; }
+  body.jour .etiquette.epingle .nom, body.jour .etiquette.epingle .sous, body.jour .etiquette.epingle.ambre .nom { color: #fff; }
+  body.jour .etiquette.epingle .tige { box-shadow: 0 0 5px #000c; } body.jour .etiquette.epingle .tige::after { box-shadow: 0 0 0 2px #000c; }
   .etiquette.epingle.violette .tige { color: #c58af0; } body.jour .etiquette.epingle.violette .tige { color: #7a2aa6; }
   .etiquette.epingle.bleue .tige { color: var(--accent-2); } .etiquette.epingle.rouge .tige { color: var(--rouge); }
   .etiquette.epingle.ambre .nom { color: var(--accent); } .etiquette.epingle.ambre .tige { color: var(--accent); }
   .etiquette.epingle.verte .tige { color: var(--vert); } body.jour .etiquette.epingle.verte .tige { color: #00553a; }
   .etiquette.gauche { transform: translate(10px, -50%); text-align: left; }
   .etiquette.gauche.dessus { transform: translate(10px, calc(-100% + 6px)); }
+  .etiquette.gauche.dessus { display: flex; flex-direction: column-reverse; }      /* la légende au-dessus du chiffre : les deux valeurs ne se recouvrent plus */
   .etiquette.gauche.dessous { transform: translate(10px, -6px); }
   .etiquette.fin { transform: translate(calc(-100% - 8px), -100%); text-align: right; }
   .etiquette.debut { transform: translate(8px, -100%); text-align: left; }
   .etiquette.bas { transform: translate(-50%, 0); }
   /* panneau de commune (clic sur une barre) */
-  #panneau { position: fixed; left: 6vw; top: 16vh; z-index: 4; width: 360px; padding: 18px 20px; background: #070c16ee; border-left: 2px solid var(--ambre);
-             transition: opacity .6s, transform .6s; pointer-events: auto; font: 400 14px/1.5 var(--sans); }
-  #panneau h3 { margin: 0 0 10px; font: 600 32px/1 var(--serif); color: var(--ambre); }
+  #panneau { position: fixed; left: 6vw; top: 16vh; z-index: 4; width: clamp(360px, 30vw, 560px); padding: 18px 20px; background: #070c16ee; border-left: 2px solid var(--ambre);
+             transition: opacity .6s, transform .6s; pointer-events: auto; font: 400 var(--s-label)/1.5 var(--sans); }
+  #panneau h3 { margin: 0 0 10px; font: 600 var(--s-sous)/1 var(--serif); color: var(--ambre); }
   #panneau table { width: 100%; border-collapse: collapse; }
   #panneau td { padding: 7px 4px; border-bottom: 1px solid #ffffff18; vertical-align: top; }
-  #panneau td.v { font: 600 20px var(--serif); color: var(--ambre); white-space: nowrap; text-align: right; }
+  #panneau td.v { font: 600 var(--s-corps) var(--serif); color: var(--ambre); white-space: nowrap; text-align: right; }
   /* planches 2D posées sur la maquette voilée (style des scènes D à I, presentation/STYLE.md) */
   #planche { position: fixed; left: 6vw; right: 6vw; top: 12vh; bottom: 31vh; pointer-events: none; }
   .pl { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
   .pl.active { opacity: 1; transition-delay: .5s; }
   .pl [data-etape] { transition: opacity 1.1s ease, transform 1.1s ease; }
-  .pl small, .pl .lib { font: 400 clamp(15px, 1.35vw, 25px)/1.3 var(--sans); color: var(--texte-2); }
+  .pl small, .pl .lib { font: 400 var(--s-corps)/1.3 var(--sans); color: var(--texte-2); }
   .pl .rg { border-top: 1px solid #ffffff30; display: flex; align-items: baseline; justify-content: space-between; gap: 3vw; min-height: 0; padding-top: 1.6vh; }
-  .pl .rg b { font: 600 clamp(24px, 2.7vw, 50px)/1.05 var(--serif); font-variant-numeric: lining-nums; }
-  .pl .rg span { font: 400 clamp(15px, 1.35vw, 25px)/1.35 var(--sans); color: var(--texte-2); text-align: right; }
+  .pl .rg b { font: 600 var(--s-chiffre)/1.05 var(--serif); font-variant-numeric: lining-nums; }
+  .pl .rg span { font: 400 var(--s-corps)/1.35 var(--sans); color: var(--texte-2); text-align: right; }
   .pl em { font-style: normal; color: var(--ambre); }
   #titre em { font-style: italic; color: var(--ambre); }
   body[data-pl] #bas { max-width: 60vw; } body[data-pl] #recit { max-width: 52vw; }
   /* objectif et défis */
   #pl-defis { display: grid; grid-template-columns: 1fr 1.25fr; gap: 6vw; align-items: stretch; }
   #pl-defis .objectif { display: flex; flex-direction: column; justify-content: center; gap: 2.4vh; }
-  #pl-defis .objectif b { font: 600 clamp(30px, 3.6vw, 66px)/1.08 var(--serif); }
+  #pl-defis .objectif b { font: 600 var(--s-titre)/1.08 var(--serif); }
   #pl-defis .liste { display: grid; grid-template-rows: repeat(4, 1fr); }
   /* l'instrument (scène H, D72) */
   #pl-instrument { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 3vh 5vw; }
@@ -123,49 +145,53 @@
   #pl-instrument figure { margin: 0; display: flex; flex-direction: column; gap: 1vh; min-height: 0; height: 100%; }
   #pl-instrument figure + figure { height: 62%; }
   #pl-instrument img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
-  #pl-instrument figcaption { font: 400 clamp(13px, 1.1vw, 20px)/1.2 var(--sans); color: var(--texte-2); }
+  #pl-instrument figcaption { font: 400 var(--s-label)/1.2 var(--sans); color: var(--texte-2); }
   #pl-instrument .reperes { display: grid; grid-template-rows: repeat(4, 1fr); min-height: 0; }
   #pl-instrument .rg:first-child b { color: var(--ambre); }
   #pl-instrument .outils { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr .6fr .6fr; gap: 5vw; border-top: 1px solid #ffffff30; padding-top: 1.6vh; }
-  #pl-instrument .outils p { margin: 0; font: 400 clamp(14px, 1.2vw, 22px)/1.5 var(--sans); color: #d6d0c4; }
-  #pl-instrument .outils p i { display: block; font: 600 1.3em/1.3 var(--serif); font-style: normal; color: var(--texte); }
-  /* de la lumière brute à l'indice (scène I, D72) */
-  #pl-filtres { left: 38vw; right: -2vw; top: -5vh; bottom: -22vh; }
+  #pl-instrument .outils p { margin: 0; font: 400 var(--s-label)/1.5 var(--sans); color: #d6d0c4; }
+  #pl-instrument .outils p i { display: block; font: 600 var(--s-corps)/1.3 var(--serif); font-style: normal; color: var(--texte); }
+  /* de la lumière brute à l'indice (scène I, D72 ; pile dessinée sur le relief de la maquette, D84) */
+  #pl-filtres { left: 30vw; right: -4vw; top: -12vh; bottom: -31vh; }
   body[data-pl="filtres"] #bas { max-width: 36vw; bottom: 12vh; } body[data-pl="filtres"] #recit { max-width: 34vw; }
-  #pl-filtres .couche { position: absolute; left: 0; right: 0; height: 25%; display: flex; align-items: center; }
-  #pl-filtres .plan { flex: none; width: 31vw; display: flex; justify-content: center; perspective: 220vh; }
-  #pl-filtres canvas { height: 30vh; aspect-ratio: var(--forme); transform: rotateX(62deg) rotateZ(-32deg); border: 1px solid #ffffff3d; background: #070b14e6; }
-  #pl-filtres .nom { flex: 1; min-width: 0; padding-left: 1.4vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: 1.2vh; }
-  #pl-filtres .nom b { font: 600 clamp(24px, 2.6vw, 46px)/1.05 var(--serif); font-variant-numeric: lining-nums; }
-  #pl-filtres .nom b em { font: 600 2.2em/.9 var(--serif); }
+  #pl-filtres canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #pl-filtres .couche { position: absolute; right: 1vw; width: 20vw; pointer-events: auto; cursor: default; }
+  #pl-filtres .nom { padding-left: 1.2vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: .9vh; }
+  #pl-filtres .nom b { font: 600 var(--s-chiffre)/1.05 var(--serif); font-variant-numeric: lining-nums; }
+  #pl-filtres .nom b em { font: 600 2.2em/.9 var(--serif); font-variant-numeric: lining-nums; }
+  #pl-filtres .nom i { font: 400 var(--s-label)/1.3 var(--sans); font-style: normal; color: var(--texte-2); }
+  #pl-filtres .lieu { position: absolute; transform: translate(-50%, -100%); font: 600 var(--s-label)/1 var(--sans); color: #fff; white-space: nowrap;
+                      text-shadow: 0 1px 3px #000, 0 0 8px #000; transition: opacity 1.1s ease; }
+  #pl-filtres .lieu::after { content: ""; display: block; width: 2px; height: 3.2vh; margin: 5px auto 0; background: #fff; box-shadow: 0 0 5px #000; }
+  #pl-filtres .lieu.cache { transform: translate(-50%, -100%); }
   /* construire l'indice */
   #pl-indice { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
-  #pl-indice .formule { display: flex; align-items: baseline; gap: 1.6vw; font: 600 clamp(24px, 2.7vw, 50px)/1.1 var(--serif); }
+  #pl-indice .formule { display: flex; align-items: baseline; gap: 1.6vw; font: 600 var(--s-chiffre)/1.1 var(--serif); }
   #pl-indice .formule i { font-style: normal; color: var(--texte-2); }
   #pl-indice .formule span.d { color: var(--bleu); } #pl-indice .formule span.n { color: var(--ambre); }
   #pl-indice .courbe { min-height: 0; } #pl-indice svg { width: 100%; height: 100%; overflow: visible; }
   /* la recette de la jumelle */
   #pl-recette { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; }
-  #pl-recette .candidates { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 1.3vh 2vw; font: 400 clamp(15px, 1.35vw, 25px)/1.25 var(--sans); color: #8f8b82; }
+  #pl-recette .candidates { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 1.3vh 2vw; font: 400 var(--s-corps)/1.25 var(--sans); color: #8f8b82; }
   #pl-recette .candidates span { transition: color 1s; } #pl-recette.choix .candidates span.oui { color: var(--bleu); font-weight: 600; }
   #pl-recette .melange { display: grid; grid-template-rows: auto repeat(3, 1fr); align-items: center; }
   #pl-recette .ing { display: grid; grid-template-columns: 9vw 1fr; align-items: center; gap: 1.5vw; border-top: 1px solid #ffffff30; height: 100%; }
-  #pl-recette .ing b { font: 600 clamp(34px, 4.2vw, 78px)/1 var(--serif); font-variant-numeric: lining-nums; color: var(--bleu); }
-  #pl-recette .ing div { display: grid; gap: 1vh; } #pl-recette .ing div span { font: 600 clamp(17px, 1.5vw, 27px)/1.1 var(--sans); }
+  #pl-recette .ing b { font: 600 var(--s-titre)/1 var(--serif); font-variant-numeric: lining-nums; color: var(--bleu); }
+  #pl-recette .ing div { display: grid; gap: 1vh; } #pl-recette .ing div span { font: 600 var(--s-corps)/1.1 var(--sans); }
   #pl-recette .ing div i { display: block; height: .9vh; background: var(--bleu); width: 0; transition: width 1.6s cubic-bezier(.65,0,.35,1) .6s; }
   /* bilan et limites */
   #pl-bilan { display: grid; grid-template-rows: repeat(4, 1fr); }
   #pl-bilan .rg { align-items: center; padding-top: 0; }
-  #pl-bilan .rg h3 { margin: 0; flex: none; width: 24vw; font: 600 clamp(22px, 2.3vw, 42px)/1.05 var(--serif); }
-  #pl-bilan .rg b { flex: none; font-size: clamp(34px, 4vw, 74px); color: var(--ambre); white-space: nowrap; }
-  #pl-bilan .rg span { flex: 1; text-align: left; font-size: clamp(15px, 1.3vw, 24px); color: var(--texte); }
+  #pl-bilan .rg h3 { margin: 0; flex: none; width: 24vw; font: 600 var(--s-sous)/1.05 var(--serif); }
+  #pl-bilan .rg b { flex: none; font-size: var(--s-titre); color: var(--ambre); white-space: nowrap; }
+  #pl-bilan .rg span { flex: 1; text-align: left; font-size: var(--s-corps); color: var(--texte); }
   #pl-limites { display: grid; grid-template-columns: 1fr 1.35fr; gap: 7vw; }
   #pl-limites .col { display: grid; grid-template-rows: auto repeat(3, 1fr); }
   #pl-limites .col > small { padding-bottom: 1.4vh; }
   #pl-limites .rg { flex-direction: column; justify-content: center; align-items: flex-start; gap: .8vh; padding-top: 0; }
   #pl-limites .rg span { text-align: left; }
-  #pl-limites .lim .rg b { font-size: clamp(20px, 2vw, 36px); color: #d6d0c4; }
-  #pl-limites .per .rg b { font-size: clamp(26px, 2.9vw, 54px); color: var(--ambre); }
+  #pl-limites .lim .rg b { font-size: var(--s-sous); color: #d6d0c4; }
+  #pl-limites .per .rg b { font-size: var(--s-chiffre); color: var(--ambre); }
 </style>
 </head>
 <body>
@@ -184,7 +210,16 @@
 <div id="etiquettes"></div>
 <div id="info"></div>
 <div id="points"></div>
-<div id="flash"></div>
+<!-- Couverture (D83). Logos : déposer les fichiers dans presentation/logos/ et remplacer chaque <span> par <img src="logos/…" alt="…">. -->
+<div id="couverture" class="cache">
+  <div class="logos"><span>logo à fournir</span><span>logo à fournir</span><span>logo à fournir</span></div>
+  <div class="centre">
+    <small>Datathon Data-Territoires 2026</small>
+    <h1>Fnideq, après la contrebande</h1>
+    <p>Mesurer la reconversion économique d'un territoire frontalier par les données satellitaires</p>
+  </div>
+  <div class="pied">Zakariae Bouyaknifen · Adam Daoudi · Mouad Aoussar</div>
+</div>
 <div id="chargement">Fnideq, après la contrebande…</div>
 
 <script type="importmap">
@@ -247,7 +282,7 @@ renderer.toneMappingExposure = 1.0;
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
-const FOND_JOUR = new THREE.Color(0x9fb4c8), FOND_NUIT = new THREE.Color(0x05070d);
+const FOND_JOUR = new THREE.Color(0x9fb4c8), FOND_NUIT = new THREE.Color(0x0a0f1c);      // nuit : bleu profond, pas noir (D83)
 scene.background = FOND_NUIT.clone();
 scene.fog = new THREE.FogExp2(0x05070d, 0.012);
 // plan proche à 100 m (et non 20 m) : la mer et la plaine côtière basse ne se disputent plus les mêmes pixels (D76)
@@ -380,7 +415,7 @@ const hauteurSol = k => MER[k] ? -0.03 : Math.max(sY(Z[k] / 10), 0);
   const pl = new THREE.Mesh(new THREE.BoxGeometry(bx - ax + 0.5, 0.08, bz - az + 0.5),
                             new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.4, metalness: 0.2 }));
   pl.position.set((ax + bx) / 2, FOND - 0.04, (az + bz) / 2); scene.add(pl);
-  E.centre = new THREE.Vector3((ax + bx) / 2, 0, (az + bz) / 2);
+  E.centre = new THREE.Vector3((ax + bx) / 2, 0, (az + bz) / 2); E.etendue = [bx - ax, bz - az];
 }
 
 // =====================================================================================
@@ -479,7 +514,8 @@ matSol.onBeforeCompile = sh => {
         vec3 teinte = vZone > 0.5 ? vec3(0.55, 0.76, 1.0) : vec3(1.0, 0.6, 0.26);
         // EFFET « balayage du satellite » : la lumière s'allume au passage du front, du nord au sud
         float allume = 1.0 - smoothstep(uScan - 0.6, uScan, vW.z), front = exp(-pow((vW.z - uScan) / 0.35, 2.0));
-        vec3 nuit = vec3(0.018, 0.02, 0.028) + teinte * l * uK * (0.75 + 0.25 * toit) * allume + vec3(0.35, 0.6, 1.0) * front * 0.5;
+        // bâtiments éteints : ardoise bleutée, ombrée par la lune, pour que la ville reste lisible la nuit (D83)
+        vec3 nuit = vec3(0.070, 0.082, 0.118) * (0.62 + 0.5 * max(dot(n, uSoleil), 0.0)) + teinte * l * uK * (0.75 + 0.25 * toit) * allume + vec3(0.35, 0.6, 1.0) * front * 0.5;
         if (vChute > 0.5) { jour = mix(jour, vec3(0.1, 0.8, 0.55) * (0.55 + 0.6 * max(dot(n, uSoleil), 0.0)), 0.8 * uZones); nuit += vec3(0.2, 0.9, 0.65) * 0.5 * uZones; }
         vec3 c = mix(jour, nuit, uNuit);
         float f = 1.0 - exp(-uFogD * uFogD * vProf * vProf);
@@ -641,36 +677,11 @@ const geoBoite = new THREE.BoxGeometry(1, 1, 1); geoBoite.translate(0, 0.5, 0);
 const mtx = new THREE.Matrix4(), coul = new THREE.Color();
 
 // --- Black Marble nuit par nuit (D24) : une barre par nuit valide, sur la mer à l'est de Fnideq
-const BMX = 3.5, BMZ0 = 9.5, BMPAS = 0.07, K_NUIT = 0.04;
+// Black Marble nuit par nuit (D24) : dessiné en 2D par grapheNuits() (D83)
 const BM = R.blackmarble, nuitsValides = BM.rad.map((v, i) => [v, i]).filter(([v]) => v != null);
-const barresNuit = new THREE.InstancedMesh(geoBoite, fondre("nuits", new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })), nuitsValides.length);
-couche("nuits").add(barresNuit);
 const iRupture = BM.jours.indexOf(BM.rupture);
 const moyenne = l => l.reduce((s, v) => s + v, 0) / l.length;
 const moyAvant = moyenne(nuitsValides.filter(([, i]) => i < iRupture).map(([v]) => v)), moyApres = moyenne(nuitsValides.filter(([, i]) => i >= iRupture).map(([v]) => v));
-{
-  const g = couches.nuits, bl = fondre("nuits", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.6), toneMapped: false }));
-  const vmax = Math.max(...nuitsValides.map(([v]) => v));
-  const mat = new THREE.Mesh(new THREE.BoxGeometry(0.014, 1, 0.014).translate(0, 0.5, 0), bl);
-  mat.scale.y = vmax * K_NUIT * 1.25; mat.position.set(BMX, 0, BMZ0 - (iRupture - 0.5) * BMPAS); g.add(mat);
-  const axe = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.004, BM.jours.length * BMPAS + 0.1),
-                             fondre("nuits", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, toneMapped: false }), 0.6));
-  axe.position.set(BMX, 0.002, BMZ0 - (BM.jours.length - 1) * BMPAS / 2); g.add(axe);
-  // EFFET « avant / après » : barres orangées avant la rupture, rouges après, et la moyenne de chaque côté
-  nuitsValides.forEach(([, i], n) => barresNuit.setColorAt(n, i < iRupture ? new THREE.Color(0.95, 0.6, 0.2) : new THREE.Color(0.8, 0.22, 0.15)));
-  const gm = couche("moyennes");
-  const palier = (i0, i1, v, c) => { const l = (i1 - i0) * BMPAS, m = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, l), fondre("moyennes", new THREE.MeshBasicMaterial({ color: c, toneMapped: false })));
-    m.position.set(BMX, v * K_NUIT, BMZ0 - (i0 + i1) / 2 * BMPAS); gm.add(m); };
-  palier(-0.5, iRupture - 0.5, moyAvant, new THREE.Color(1.0, 0.9, 0.7)); palier(iRupture - 0.5, BM.jours.length - 0.5, moyApres, new THREE.Color(1.0, 0.5, 0.42));
-  E.bmMax = vmax;
-}
-function poserNuits(jusqua) {          // jusqua : index de nuit (fractionnaire) déjà « tombée »
-  nuitsValides.forEach(([v, i], n) => {
-    const h = i <= jusqua ? v * K_NUIT : 0.002;
-    mtx.makeScale(BMPAS * 0.78, h, BMPAS * 0.78).setPosition(BMX, NIV_MER, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
-  });
-  barresNuit.instanceMatrix.needsUpdate = true;
-}
 
 // Ancres des épingles (D77) et des barres (D79) : le cœur du bâti de chaque ville, le carré de 750 m qui compte le plus de bâtiments
 // (Overture), puis la moyenne des bâtiments à moins de 1,5 km. Le centre géométrique de la commune tombait hors
@@ -816,12 +827,6 @@ for (const z of R.zones) {
   const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length;
   etiquette(`<div class="nom">${z.nom}</div><div class="sous">${z.nom_long ?? ""}</div><i class="tige"></i>`, auSol(x, y, 40), ["zones"], "epingle verte");
 }
-etiquette(`<div class="val">${dateFr(BM.rupture)}</div><div class="sous">la rupture</div>`,
-          () => new THREE.Vector3(BMX, E.bmMax * K_NUIT * 1.25 + 0.06, BMZ0 - (iRupture - 0.5) * BMPAS), ["nuits"]);
-BM.jours.forEach((j, i) => { if (j.endsWith("-01")) etiquette(`<div class="nom">${MOIS[+j.slice(5, 7) - 1]}</div>`,
-  () => new THREE.Vector3(BMX, -0.08, BMZ0 - (i + 14) * BMPAS), ["nuits"], "bas"); });
-etiquette(`<div class="sous">moyenne avant</div>`, () => new THREE.Vector3(BMX, moyAvant * K_NUIT + 0.05, BMZ0 + 0.4 * BMPAS), ["moyennes"], "fin");
-etiquette(`<div class="sous">moyenne après</div>`, () => new THREE.Vector3(BMX, moyApres * K_NUIT + 0.05, BMZ0 - (BM.jours.length - 0.4) * BMPAS), ["moyennes"], "debut");
 { // la jumelle en 3D (D70) : débuts de phase, niveau 100, valeurs au bout des rubans, la ville
   const libPhase = { 2: "fin de la contrebande", 3: "frontière fermée", 4: "réouverture" }, hautJ = YR(Math.max(...SJ.synthetique)) + 0.14;
   for (const k of [2, 3, 4]) { const i = Q.indexOf(TR.debut_phases[k]);
@@ -846,11 +851,15 @@ const vp = new THREE.Vector3();
 function poserEtiquettes() {
   for (const e of etiquettes) {
     const o = Math.max(...e.couches.map(c => E.couche[c] ?? 0)) * (e.cond ? e.cond() : 1);
-    if (o < 0.01) { e.el.style.opacity = 0; continue; }
+    if (o < 0.01) { if (e.op !== 0) { e.op = 0; e.el.style.opacity = 0; } continue; }
     vp.copy(e.pos()).project(camera);
     const dedans = vp.z < 1 && Math.abs(vp.x) < 1.1 && Math.abs(vp.y) < 1.1;
-    e.el.style.opacity = dedans ? o : 0;
-    e.el.style.left = ((vp.x + 1) / 2 * innerWidth) + "px"; e.el.style.top = ((1 - vp.y) / 2 * innerHeight) + "px";
+    // au pixel entier, et seulement quand l'ancre a bougé d'un pixel : à des positions fractionnaires, redessinées à
+    // chaque image par la respiration de la caméra, le texte tremblait et scintillait (D83)
+    const op = dedans ? Math.round(o * 50) / 50 : 0; if (op !== e.op) { e.op = op; e.el.style.opacity = op; }
+    const x = (vp.x + 1) / 2 * innerWidth, y = (1 - vp.y) / 2 * innerHeight;
+    if (e.x === undefined || Math.abs(x - e.x) >= 1 || Math.abs(y - e.y) >= 1) {
+      e.x = Math.round(x); e.y = Math.round(y); e.el.style.left = e.x + "px"; e.el.style.top = e.y + "px"; }
   }
 }
 
@@ -944,6 +953,55 @@ function grapheRobustesse() {
 // EFFET « courbe de lumière » (scène « Quand l'économie tourne ») : somme annuelle de la radiance des pixels de Fnideq, 2014 = 100
 const LUM = (() => { const s = ANNEES.map((_, a) => R.pixels.reduce((t, p) => t + (p.z === "Fnideq" ? (p.rad[a] ?? 0) : 0), 0)); return s.map(v => v / s[0] * 100); })();
 const MINI = {};
+// La nuit où tout bascule (D24, D83) : une barre par nuit valide, deux axes gradués, la rupture, son intervalle à 90 %
+// et la moyenne de chaque côté. Tout vient de recit.json (blackmarble) ; l'unité est celle du produit VNP46A2.
+function grapheNuits() {
+  const { W, H } = cadre(), m = { l: 92, r: 190, t: 96, b: 84 }, N = BM.jours.length;
+  const vmax = Math.max(...nuitsValides.map(([v]) => v)), yMax = Math.ceil(vmax * 1.05 / 10) * 10;
+  const pas = (W - m.l - m.r) / N, X = i => m.l + (i + 0.5) * pas, Y = v => H - m.b - v / yMax * (H - m.t - m.b), bas = H - m.b;
+  const xR = X(iRupture) - pas / 2, [c0, c1] = BM.ic90.map(j => BM.jours.indexOf(j));
+  // intervalle à 90 % de la date de rupture
+  el("rect", { x: X(c0) - pas / 2, y: m.t, width: X(c1) - X(c0) + pas, height: bas - m.t, fill: "#ffffff0b" });
+  el("text", { x: X(c1) + pas / 2 - 8, y: m.t + 22, "text-anchor": "end", class: "phase-texte" }).textContent =
+    `intervalle à 90 % : ${+BM.ic90[0].slice(8)} ${MOIS[+BM.ic90[0].slice(5, 7) - 1]} – ${+BM.ic90[1].slice(8)} ${MOIS[+BM.ic90[1].slice(5, 7) - 1]}`;
+  // axe des valeurs
+  axeY(W, H, m, Y, Array.from({ length: yMax / 10 + 1 }, (_, k) => k * 10));
+  el("text", { x: 0, y: m.t - 60, class: "titre-axe" }).textContent = "Lumière de Fnideq, nuit par nuit";
+  el("text", { x: 0, y: m.t - 32, class: "libelle" }).textContent = "radiance moyenne (nW/cm²/sr), NASA Black Marble";
+  // axe des dates : un repère par semaine, le nom du mois au milieu du mois
+  const ga = el("g", { class: "axe" });
+  el("line", { x1: m.l, x2: W - m.r, y1: bas, y2: bas, class: "ligne-zero" });
+  BM.jours.forEach((j, i) => { const jour = +j.slice(8);
+    if ([1, 8, 15, 22].includes(jour)) { el("line", { x1: X(i), x2: X(i), y1: bas, y2: bas + (jour === 1 ? 12 : 7), stroke: "#ffffff66" });
+      el("text", { x: X(i), y: bas + 30, "text-anchor": "middle" }, ga).textContent = jour === 1 ? "1ᵉʳ" : jour; }
+    if (jour === 15) el("text", { x: X(i), y: bas + 62, "text-anchor": "middle", class: "nom-serie", fill: "#f1ece2" }).textContent = MOIS[+j.slice(5, 7) - 1]; });
+  // barres : ambre avant la rupture, corail après ; elles montent de gauche à droite
+  const gb = el("g");
+  nuitsValides.forEach(([v, i]) => {
+    const r = el("rect", { x: X(i) - pas * 0.39, y: Y(v), width: pas * 0.78, height: bas - Y(v), fill: i < iRupture ? "#f0b860" : "#e9765c" }, gb);
+    r.style.cssText = "transform-box: fill-box; transform-origin: 50% 100%;" + (FIGE ? "" : ` transform: scaleY(0); transition: transform .55s cubic-bezier(.2,.7,.2,1) ${Math.round(i / N * 5200)}ms`);
+    r.addEventListener("mousemove", e => montrerInfo(`nuit du ${dateFr(BM.jours[i])}<br><b>${fr(v, 1, false)}</b> nW/cm²/sr`, e.clientX, e.clientY));
+    r.addEventListener("mouseleave", cacherInfo);
+  });
+  if (!FIGE) { gb.getBoundingClientRect(); gb.querySelectorAll("rect").forEach(r => r.style.transform = "scaleY(1)"); }
+  // moyennes avant et après, rupture : affichées quand les barres sont montées
+  const gf = el("g");
+  el("line", { x1: m.l, x2: xR, y1: Y(moyAvant), y2: Y(moyAvant), stroke: "#fff3d6", "stroke-width": 3 }, gf);
+  el("line", { x1: xR, x2: W - m.r, y1: Y(moyApres), y2: Y(moyApres), stroke: "#ffc2b3", "stroke-width": 3 }, gf);
+  { // « moyenne avant » sur une plaque sombre, pour rester lisible devant les barres
+    const fond = el("rect", { fill: "#05070de6" }, gf), g1 = el("g", {}, gf);
+    el("text", { x: m.l + 14, y: Y(moyAvant) - 52, class: "libelle", style: "fill: #fff3d6" }, g1).textContent = "moyenne avant";
+    el("text", { x: m.l + 14, y: Y(moyAvant) - 14, class: "valeur", fill: "#fff3d6", style: "font-size: var(--s-chiffre)" }, g1).textContent = fr(moyAvant, 1, false);
+    const b = g1.getBBox(); for (const [k, v] of Object.entries({ x: b.x - 10, y: b.y - 4, width: b.width + 20, height: b.height + 6 })) fond.setAttribute(k, v); }
+  el("text", { x: W - m.r + 14, y: Y(moyApres) - 10, class: "libelle", style: "fill: #ffc2b3" }, gf).textContent = "moyenne après";
+  el("text", { x: W - m.r + 14, y: Y(moyApres) + 30, class: "valeur", fill: "#ffc2b3", style: "font-size: var(--s-chiffre)" }, gf).textContent = fr(moyApres, 1, false);
+  el("line", { x1: xR, x2: xR, y1: m.t - 6, y2: bas, stroke: "#ffffff", "stroke-width": 2.5 }, gf);
+  el("text", { x: xR, y: m.t - 46, "text-anchor": "middle", class: "valeur", fill: "#ffb347", style: "font-size: var(--s-sous)" }, gf).textContent = dateFr(BM.rupture);
+  el("text", { x: xR, y: m.t - 18, "text-anchor": "middle", class: "libelle" }, gf).textContent = "la rupture";
+  el("text", { x: W - m.r + 14, y: bas + 30, class: "libelle" }, gf).textContent = `${nuitsValides.length} nuits valides`;
+  el("text", { x: W - m.r + 14, y: bas + 58, class: "libelle" }, gf).textContent = `sur ${N}`;
+  if (!FIGE) { gf.style.opacity = 0; gf.style.transition = "opacity 1.2s ease 5.6s"; gf.getBoundingClientRect(); gf.style.opacity = 1; }
+}
 function miniLumiere() {
   const sv = document.querySelector("#mini svg"); sv.innerHTML = "";
   const r = sv.getBoundingClientRect(), W = r.width, H = r.height, m = { l: 10, r: 70, t: 46, b: 34 }, aF = an(2018), vals = LUM.slice(0, aF + 1);
@@ -1009,28 +1067,127 @@ planche("instrument", `
        ["Montrer", ["Streamlit", "three.js", "Blender"]]].map(([nom, liste]) => `<p><i>${nom}</i>${liste.join(", ")}</p>`).join("")}
   </div>`);
 
-// De la lumière brute à l'indice (scène I, D72) : les pixels mesurés du dernier mois, couche par couche
-{
-  const [LARGEUR, HAUTEUR] = I.pixel_m, ECH = 0.05, maxRad = Math.max(...F.pixels.map(p => p[2])), [nMin, nMax] = F.nuits;
+// De la lumière brute à l'indice (scène I, D72 ; D84) : les pixels mesurés du dernier mois, couche par couche.
+// Chaque couche est le relief de la maquette (même DEM, même exagération), coupé à la côte, vu du sud-est comme les
+// vues de Fnideq. Les pixels VIIRS y sont posés à leur place (coins de la grille en mètres de la maquette, scenes.json).
+// Conventions d'affichage (D84) : la mer n'est pas dessinée, l'ouest de la grille (x < X_OUEST) est hors cadre.
+const pileFiltres = (() => {
+  const maxRad = Math.max(...F.pixels.map(p => p[2])), [nMin, nMax] = F.nuits, nFnideq = F.pixels.filter(p => p[4] === 1).length;
   const melange = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
-  const AMBRE = [[26, 20, 14], [255, 179, 71]], BLEU = [[16, 26, 44], [191, 224, 255]];
-  const lumiere = r => melange(...AMBRE, Math.pow(r / maxRad, 0.6));
+  const AMBRE = [[52, 38, 22], [255, 184, 82]], BLEU = [[34, 52, 86], [196, 226, 255]], TERRE = "rgb(27,32,43)";
+  const lumiere = r => melange(...AMBRE, Math.pow(r / maxRad, 0.5));
   const COUCHES = [
-    { etiquette: moisFr(F.mois), nom: "Lumière brute", couleur: p => lumiere(p[2]) },
-    { etiquette: "filtre 1", nom: "Nuits sans nuage", couleur: p => melange(...BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1) },
-    { etiquette: "filtre 2", nom: "Pixels allumés", couleur: p => p[4] === 1 ? "rgb(236,230,218)" : "rgb(88,92,100)" },
-    { etiquette: "filtre 3 · Fnideq, base 100", nom: `<em>${fr(F.indice, 0, false)}</em>`, couleur: p => p[4] === 1 ? lumiere(p[2]) : null },
+    { etiquette: moisFr(F.mois), nom: "Lumière brute", note: `un carré : un pixel de ${I.pixel_m[0]} × ${I.pixel_m[1]} m`, couleur: p => lumiere(p[2]) },
+    { etiquette: "filtre 1", nom: "Nuits sans nuage", note: `${nMin} à ${nMax} nuits claires par pixel`, couleur: p => melange(...BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1) },
+    { etiquette: "filtre 2", nom: "Pixels allumés", note: `${nFnideq} pixels pour Fnideq`, couleur: p => p[4] === 1 ? "rgb(238,232,220)" : "rgb(92,97,108)" },
+    { etiquette: "filtre 3 · Fnideq, base 100", nom: `<em>${fr(F.indice, 0, false)}</em>`, note: `${Math.round(F.somme).toLocaleString("fr-FR")} ÷ ${Math.round(F.reference).toLocaleString("fr-FR")} × 100`, couleur: p => p[4] === 1 ? lumiere(p[2]) : null, terre: "rgb(17,20,28)" },
   ];
-  const s = planche("filtres", COUCHES.map((c, i) => `<div class="couche" data-etape="${i}" style="top:${i * 25}%">
-    <div class="plan"><canvas style="--forme:${F.n_col * LARGEUR} / ${F.n_lig * HAUTEUR}"></canvas></div>
-    <div class="nom"><small>${c.etiquette}</small><b>${c.nom}</b></div></div>`).join(""));
-  s.querySelectorAll("canvas").forEach((cv, i) => {
-    const l = LARGEUR * ECH, h = HAUTEUR * ECH, g = cv.getContext("2d");
-    cv.width = Math.round(F.n_col * l); cv.height = Math.round(F.n_lig * h);
-    for (const p of F.pixels) { const teinte = COUCHES[i].couleur(p); if (!teinte) continue;
-      g.fillStyle = teinte; g.fillRect(p[0] * l + .75, (F.n_lig - 1 - p[1]) * h + .75, l - 1.5, h - 1.5); }
+  const s = planche("filtres", `<canvas></canvas>` + COUCHES.map((c, i) => `<div class="couche" data-etape="${i}">
+    <div class="nom"><small>${c.etiquette}</small><b>${c.nom}</b><i>${c.note}</i></div></div>`).join("")
+    + `<span class="lieu" data-etape="0" data-lieu="Fnideq">Fnideq</span><span class="lieu" data-etape="0" data-lieu="Sebta">Sebta</span>`);
+
+  // --- emprise : la grille de scenes.json, à l'est de X_OUEST, dans le rectangle du relief
+  const X_OUEST = -7600, PAS_TEX = 10, K = F.coins, nc = RL.colonnes, nl = RL.lignes;
+  const yS = Math.max(Y0, Math.min(...K[0].map(q => q[1]))), yN = Math.min(Y1, Math.max(...K[F.n_lig].map(q => q[1]))), xE = Math.min(X1, Math.max(...K.map(l => l[F.n_col][0])));
+  const LT = Math.round((xE - X_OUEST) / PAS_TEX), HT = Math.round((yN - yS) / PAS_TEX);
+  const tx = x => (x - X_OUEST) / PAS_TEX, ty = y => (yN - y) / PAS_TEX;
+
+  // --- une texture par couche : terre nue, pixels à leur place, contour de Fnideq (GADM) et frontière
+  const tracer = (g, pts, ferme) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(tx(x), ty(y)) : g.moveTo(tx(x), ty(y))); if (ferme) g.closePath(); };
+  const textures = COUCHES.map(c => {
+    const cv = document.createElement("canvas"); cv.width = LT; cv.height = HT; const g = cv.getContext("2d");
+    // l'étendue de la grille : hors d'elle, rien n'est mesuré ici, la couche est coupée
+    tracer(g, [...K[0], ...K.map(l => l[F.n_col]), ...[...K[F.n_lig]].reverse(), ...[...K].reverse().map(l => l[0])], true);
+    g.fillStyle = c.terre ?? TERRE; g.fill();
+    g.lineJoin = "round"; g.lineWidth = 2.4; g.strokeStyle = c.terre ?? TERRE;
+    for (const p of F.pixels) { const teinte = c.couleur(p); if (!teinte) continue; const [col, lig] = p;
+      tracer(g, [K[lig][col], K[lig][col + 1], K[lig + 1][col + 1], K[lig + 1][col]], true); g.fillStyle = teinte; g.fill(); g.stroke(); }
+    const trait = (pts, ferme, couleur) => { tracer(g, pts, ferme); g.lineWidth = 17; g.strokeStyle = "#0a0d14"; g.stroke(); g.lineWidth = 10; g.strokeStyle = couleur; g.stroke(); };
+    trait(R.communes.Fnideq.anneau, true, "#ffffff");
+    for (const l of R.frontiere) trait(l, false, "#c77dee");
+    const t = new THREE.CanvasTexture(cv); t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
   });
-}
+  // mer ou terre (D76), à la maille du relief ; lissée par l'interpolation de la texture, la côte est coupée à mi-chemin
+  const texMer = new THREE.DataTexture(MER.map(v => v * 255), nc, nl, THREE.RedFormat, THREE.UnsignedByteType);
+  texMer.minFilter = texMer.magFilter = THREE.LinearFilter; texMer.needsUpdate = true;
+
+  // --- le relief de la maquette, découpé à l'emprise (mer à plat)
+  const j0 = Math.max(0, Math.floor((X_OUEST - X0) / RL.pas_m)), j1 = Math.min(nc - 1, Math.ceil((xE - X0) / RL.pas_m)), i0 = Math.max(0, Math.floor((Y1 - yN) / RL.pas_m)), i1 = Math.min(nl - 1, Math.ceil((Y1 - yS) / RL.pas_m));
+  const mc = j1 - j0 + 1, ml = i1 - i0 + 1, pos = new Float32Array(mc * ml * 3), uv = new Float32Array(mc * ml * 2), uvm = new Float32Array(mc * ml * 2);
+  let hMax = 0;
+  for (let i = 0; i < ml; i++) for (let j = 0; j < mc; j++) {
+    const k = (i0 + i) * nc + j0 + j, n = i * mc + j, x = X0 + (j0 + j + 0.5) * RL.pas_m, y = Y1 - (i0 + i + 0.5) * RL.pas_m, h = MER[k] ? 0 : Math.max(sY(Z[k] / 10), 0);
+    pos[3 * n] = x * KM; pos[3 * n + 1] = h; pos[3 * n + 2] = -y * KM; hMax = Math.max(hMax, h);
+    uv[2 * n] = tx(x) / LT; uv[2 * n + 1] = 1 - ty(y) / HT; uvm[2 * n] = (j0 + j + 0.5) / nc; uvm[2 * n + 1] = (i0 + i + 0.5) / nl;
+  }
+  const idx = new Uint32Array((mc - 1) * (ml - 1) * 6); let q = 0;
+  for (let i = 0; i < ml - 1; i++) for (let j = 0; j < mc - 1; j++) { const a = i * mc + j, b = a + 1, c = a + mc, d = c + 1; idx.set([a, c, b, b, c, d], q); q += 6; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); geo.setAttribute("aMer", new THREE.BufferAttribute(uvm, 2));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.computeVertexNormals();
+
+  // --- la pile : quatre fois le même relief, une texture chacune ; caméra sans perspective, du sud-est
+  const cv = s.querySelector("canvas"), rendu = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  rendu.setClearColor(0x000000, 0);
+  const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
+  const PAS_V = 6.0, MONTEE = 1.6;                      // écart entre deux couches, hauteur d'où une couche descend (km de scène)
+  const mailles = COUCHES.map((_, i) => {
+    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true,
+      uniforms: { uCarte: { value: textures[i] }, uMer: { value: texMer }, uO: { value: 0 }, uVif: { value: 1 }, uSol: { value: new THREE.Vector3(-0.5, 0.74, -0.45).normalize() } },
+      vertexShader: `attribute vec2 aMer; varying vec2 vUv; varying vec2 vMer; varying vec3 vN;
+        void main() { vUv = uv; vMer = aMer; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform sampler2D uCarte, uMer; uniform float uO, uVif; uniform vec3 uSol; varying vec2 vUv; varying vec2 vMer; varying vec3 vN;
+        void main() { if (texture2D(uMer, vec2(vMer.x, vMer.y)).r > 0.5) discard;
+          vec4 c = texture2D(uCarte, vUv); if (c.a < 0.5) discard;
+          float o = min(0.46 + 0.8 * max(dot(normalize(vN), uSol), 0.0), 1.2);          // ombrage du relief, lumière du nord-ouest
+          gl_FragColor = vec4(c.rgb * o * uVif, uO); }` }));
+    m.userData = { y: (COUCHES.length - 1 - i) * PAS_V, o: 0, vif: 1 }; m.position.y = m.userData.y + MONTEE; m.renderOrder = COUCHES.length - i; sc.add(m); return m;
+  });
+  // repère de la caméra : azimut 138° (vue du sud-est), 26° au-dessus de l'horizon
+  const AZ = 138 * Math.PI / 180, EL = 26 * Math.PI / 180, vers = new THREE.Vector3(Math.sin(AZ) * Math.cos(EL), Math.sin(EL), -Math.cos(AZ) * Math.cos(EL));
+  const centre = new THREE.Vector3((X_OUEST + xE) / 2 * KM, 0, -(yS + yN) / 2 * KM);
+  cam.position.copy(centre).addScaledVector(vers, 120); cam.lookAt(centre); cam.updateMatrixWorld();
+  const droite = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), haut = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+  // étendue de la pile dans ce repère : les mailles de terre d'une couche, puis l'écart entre la couche du bas et celle du haut
+  let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; const p = new THREE.Vector3();
+  for (let i = 0; i < ml; i += 2) for (let j = 0; j < mc; j += 2) { if (MER[(i0 + i) * nc + j0 + j]) continue; const n = 3 * (i * mc + j);
+    if (pos[n + 2] > -yS * KM || pos[n + 2] < -yN * KM) continue;
+    p.set(pos[n], pos[n + 1], pos[n + 2]).sub(centre); const u = p.dot(droite), v = p.dot(haut); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+  v1 += (COUCHES.length - 1) * PAS_V * haut.y;
+  const PART = 0.62, CX = 0.325;                        // part de la largeur de la planche laissée à la pile, et position de son milieu ; le reste porte les noms
+  const ecran = (x, y, h) => { p.set(x * KM, h, -y * KM).project(cam); return [(p.x + 1) / 2 * cv.clientWidth, (1 - p.y) / 2 * cv.clientHeight]; };
+  const noms = [...s.querySelectorAll(".couche")], lieux = [...s.querySelectorAll(".lieu")];
+  function taille() {
+    const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+    rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.setSize(W, H, false);
+    const k = Math.max((u1 - u0) / (W * PART), (v1 - v0) / (H * 0.94)), cu = (u0 + u1) / 2 + (0.5 - CX) * W * k, cvv = (v0 + v1) / 2;   // km par pixel
+    cam.left = cu - W * k / 2; cam.right = cu + W * k / 2; cam.top = cvv + H * k / 2; cam.bottom = cvv - H * k / 2; cam.updateProjectionMatrix();
+    noms.forEach((e, i) => { const [, y] = ecran((X_OUEST + xE) / 2, (yS + yN) / 2, mailles[i].userData.y); e.style.top = Math.round(y - e.offsetHeight / 2) + "px"; });
+    for (const e of lieux) { const [x, y] = ANCRES[e.dataset.lieu], [ex, ey] = ecran(x, y, mailles[0].userData.y + sY(altM(x, y)));
+      e.style.left = Math.round(ex) + "px"; e.style.top = Math.round(ey) + "px"; }
+    rendu.render(sc, cam);
+  }
+  // --- étapes et survol : une couche descend à sa place en se dévoilant ; survoler un nom met sa couche en avant
+  let visibles = -1, survol = -1, boucle = 0, depart = 0;
+  function animer() {
+    const now = performance.now(); let bouge = false;
+    mailles.forEach((m, i) => { const d = m.userData, co = i <= visibles && now >= depart ? 1 : 0, cv_ = survol < 0 || survol === i ? 1 : 0.32;
+      if (now < depart && i <= visibles) bouge = true;
+      d.o += (co - d.o) * 0.085; d.vif += (cv_ - d.vif) * 0.14;
+      if (Math.abs(co - d.o) < 0.002) d.o = co; else bouge = true;
+      if (Math.abs(cv_ - d.vif) < 0.004) d.vif = cv_; else bouge = true;
+      m.visible = d.o > 0.001; m.material.uniforms.uO.value = d.o; m.material.uniforms.uVif.value = d.vif; m.position.y = d.y + MONTEE * Math.pow(1 - d.o, 2); });
+    rendu.render(sc, cam);
+    boucle = bouge ? requestAnimationFrame(animer) : 0;
+  }
+  const lancer = () => { if (!boucle) boucle = requestAnimationFrame(animer); };
+  noms.forEach((e, i) => { e.addEventListener("mouseenter", () => { survol = i; lancer(); }); e.addEventListener("mouseleave", () => { survol = -1; lancer(); }); });
+  taille();
+  return { taille,
+    etape(k, instant, entree) { visibles = k; depart = performance.now() + (entree && !instant ? 900 : 0);      // à l'entrée : après le fondu de la planche
+      if (instant || entree) mailles.forEach((m, i) => { m.userData.o = instant && i <= k ? 1 : 0; m.userData.vif = 1; });
+      survol = -1; taille(); lancer(); } };
+})();
 
 // Construire l'indice (D7) : chaque mois divisé par la moyenne du même mois sur 2014-2018, fois 100
 const elIndice = planche("indice", `
@@ -1055,7 +1212,7 @@ function dessinerIndice(anime) {
   if (anime) tracer(p, 3200, 700);
   const g2 = el("g", { "data-etape": 2 }, sv); g2.style.transition = "opacity 1.1s ease";
   el("circle", { cx: X(N - 1), cy: Y(v.at(-1)), r: 8, fill: "#ffb347" }, g2);
-  el("text", { x: X(N - 1) + 16, y: Y(v.at(-1)) + 8, class: "valeur", fill: "#ffb347", style: "font-size: clamp(30px, 3.2vw, 58px)" }, g2).textContent = fr(v.at(-1), 0, false);
+  el("text", { x: X(N - 1) + 16, y: Y(v.at(-1)) + 8, class: "valeur", fill: "#ffb347", style: "font-size: var(--s-chiffre)" }, g2).textContent = fr(v.at(-1), 0, false);
   el("text", { x: X(N - 1) + 16, y: Y(v.at(-1)) + 34, class: "libelle" }, g2).textContent = moisFr(G.mois.at(-1));
 }
 
@@ -1093,12 +1250,14 @@ const elRecette = (() => {
 // =====================================================================================
 // Récit : scènes. « source » n'est pas affiché : il garde la trace de l'origine de chaque scène.
 // =====================================================================================
+// Couverture (D83) : la maquette vue du dessus, entière, le nord à droite (son grand côté dans la largeur de l'écran)
+const H_COUV = Math.max(E.etendue[1] * 1.08 / (2 * Math.tan(Math.PI / 10) * innerWidth / innerHeight), E.etendue[0] * 1.12 / (2 * Math.tan(Math.PI / 10)));
 const VUES = {
+  couverture: [[E.centre.x + 0.02, H_COUV, E.centre.z], [E.centre.x, 0, E.centre.z]],
   large:      [[E.centre.x + 20, 21, E.centre.z + 27], [E.centre.x, -1.2, E.centre.z]],
   territoire: [[20, 11, -9], [1.9, 0, 6.6]],
   fnideq:     [[3.0, 2.4, 6.4], [-1.3, 0.05, 2.0]],
   frontiere:  [[5.6, 2.9, 3.4], [-1.1, 0.1, -1.0]],
-  nuits:      [[13.2, 1.9, 5.5], [3.5, 0.72, 5.25]],
   zones:      [[5.4, 5.6, -0.4], [-0.7, 0, 1.5]],
   haut:       [[1.5, 11, 18], [-3.5, -0.5, 8]],
   communes:   [[31, 9.5, 14.2], [0.6, 1.3, 13.4]],
@@ -1123,6 +1282,8 @@ for (const z of R.zones) {      // une vue rapprochée, du dessus, par zone d'ac
 }
 const PL = { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1] };        // fond commun des planches
 const SCENES = [
+  { vue: "couverture", nuit: 0, couches: [], an: [0, 0], couverture: true, titre: "", recit: "",
+    source: "Couverture (D83) : maquette vue du dessus. Titre du dossier de candidature ; logos et mentions du concours à fournir." },
   { vue: "large", nuit: 0, couches: [], an: [0, 0],
     titre: "Fnideq, après la contrebande",
     recit: "Six ans après la fermeture de Bab Sebta, la lumière d'une ville raconte ce que les statistiques ne voient pas.",
@@ -1139,7 +1300,7 @@ const SCENES = [
     titre: "Quand l'économie tourne, la ville brille",
     recit: "De 2014 à 2018, la frontière fait vivre Fnideq : sa lumière monte, puis tient.",
     source: "Radiance annuelle de chaque pixel (D59). Courbe : somme des pixels de Fnideq, 2014 = 100. Hauteur des bâtiments : convention d'affichage (D75)." },
-  { vue: "frontiere", nuit: 1, couches: ["frontiere", "fnideq", "sebta"], an: [an(2018), an(2019)], duree: 3, flash: true, rouge: true, date: "octobre 2019",
+  { vue: "frontiere", nuit: 1, couches: ["frontiere", "fnideq", "sebta"], an: [an(2018), an(2019)], duree: 3, rouge: true, date: "octobre 2019",
     titre: "Octobre 2019 : la contrebande s'arrête",
     recit: "Le passage des porteurs ferme à Bab Sebta, du jour au lendemain.",
     source: "Fermeture du passage des porteurs : D5, D39." },
@@ -1147,10 +1308,10 @@ const SCENES = [
     titre: "Mesurer l'effet, <em>sans les chiffres habituels</em>",
     recit: ["Notre objectif.", "Premier défi : le recensement est trop rare.", "Deuxième défi : aucun PIB à l'échelle de la ville.", "Troisième défi : l'informel échappe aux statistiques.", "Quatrième défi : le Covid arrive cinq mois plus tard."],
     source: "RGPH 2014 et 2024 ; comptes régionaux du HCP (D40) ; fermeture totale en mars 2020 (D39)." },
-  { vue: "nuits", nuit: 1, couches: ["nuits"], nuits: true,
+  { vue: "fnideq", nuit: 1, couches: [], an: [an(2019), an(2019)], graphe: "nuits", voilePlein: 0.78, date: "septembre – décembre 2019",
     titre: "La nuit où tout bascule",
     recit: () => `Nuit après nuit, la NASA voit la lumière de Fnideq décrocher le ${dateFr(BM.rupture)}.`,
-    source: () => `NASA Black Marble VNP46A2, Fnideq, une barre par nuit valide (${nuitsValides.length} sur ${BM.jours.length}) ; rupture : D24. Paliers : moyenne des nuits valides avant et après (D75).` },
+    source: () => `NASA Black Marble VNP46A2, Fnideq, radiance moyenne des pixels valides (nW/cm²/sr), une barre par nuit valide (${nuitsValides.length} sur ${BM.jours.length}) ; rupture et intervalle à 90 % : D24. Paliers : moyenne des nuits valides avant et après (D75). Graphique en 2D : D83.` },
   { vue: "frontiere", nuit: 1, couches: ["frontiere", "mur", "covid"], an: [an(2019), an(2022)], duree: 7, compteur: true, rouge: true,
     titre: "Mars 2020 : le deuxième choc",
     recit: "Le Covid ferme complètement la frontière, pendant plus de deux ans. Ailleurs, la lumière revient. À Fnideq, non.",
@@ -1218,9 +1379,9 @@ const val = v => { v = typeof v === "function" ? v() : v; return Array.isArray(v
 
 const elTitre = document.getElementById("titre"), elRecit = document.getElementById("recit"),
       elDate = document.getElementById("date"), elCompteur = document.getElementById("compteur"), elChiffre = document.getElementById("chiffre"),
-      elFlash = document.getElementById("flash"), elPoints = document.getElementById("points"), elMini = document.getElementById("mini"),
+      elPoints = document.getElementById("points"), elMini = document.getElementById("mini"),
       elVoile = document.getElementById("voile-droit"), elVoilePlein = document.getElementById("voile-plein"), elLibre = document.getElementById("libre");
-SCENES.forEach((s, i) => { const p = document.createElement("i"); p.title = val(s.titre).replace(/<[^>]+>/g, " "); p.onclick = () => allerA(i); elPoints.appendChild(p); });
+SCENES.forEach((s, i) => { const p = document.createElement("i"); p.title = val(s.titre).replace(/<[^>]+>/g, " ") || "Couverture"; p.onclick = () => allerA(i); elPoints.appendChild(p); });
 
 // le grand chiffre : −42 % depuis fin 2019, comme le rapport et les slides (D67, D70). EFFET « compteur » : il monte de 0 à sa valeur.
 function texteChiffre(type) {
@@ -1235,7 +1396,7 @@ function compter(retard = 0) {
 }
 
 // ---------- moteur ----------
-let courant = -1, etape = 0, cam = null, animAn = null, animTq = null, animNuits = null, animEcart = null, animKalman = null, libre = false;
+let courant = -1, etape = 0, cam = null, animAn = null, animTq = null, animEcart = null, animKalman = null, libre = false;
 const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const rebond = x => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + 0.75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + 0.9375 : n * (x -= 2.625 / d) * x + 0.984375; };
 const cible = new THREE.Vector3(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
@@ -1254,7 +1415,8 @@ function poserLibre(on) {
     if (vVisee.y < -0.05) controles.target.copy(camera.position).addScaledVector(vVisee, -camera.position.y / vVisee.y);
   }
 }
-const GRAPHES = { placebos: graphePlacebos, robustesse: grapheRobustesse };
+const GRAPHES = { placebos: graphePlacebos, robustesse: grapheRobustesse, nuits: grapheNuits };
+const elCouv = document.getElementById("couverture");
 const adresse = () => history.replaceState(null, "", `?scene=${courant}${etape ? "&etape=" + etape : ""}${FIGE ? "&fige=1" : ""}`);
 
 // EFFET « étapes » : dans une planche, chaque appui révèle un bloc de plus
@@ -1267,6 +1429,7 @@ function poserEtape(k, instant = false, entree = false) {
     setTimeout(() => { elRecit.textContent = texte; elRecit.classList.remove("cache"); }, instant ? 0 : 650); }
   if (s.planche === "recette") { elRecette.classList.toggle("choix", etape >= 1); elRecette.querySelectorAll(".ing i").forEach(i => i.style.width = etape >= 1 ? i.dataset.l + "%" : "0"); }
   if (s.planche === "indice" && etape === 1 && !instant) dessinerIndice(true);
+  if (s.planche === "filtres") pileFiltres.etape(etape, instant || FIGE, entree);
   if (s.vuesEtape && !entree) { const [p1, c1] = VUES[s.vuesEtape[etape]];
     cam = { t0: performance.now(), d: instant ? 1 : 3000, p0: camera.position.clone(), c0: cible.clone(), p1: new THREE.Vector3(...p1), c1: new THREE.Vector3(...c1) }; }
   // EFFET « chute des zones » : la zone i tombe à sa place à l'étape i + 1
@@ -1280,11 +1443,13 @@ function allerA(n, instant = false, etapeDepart = 0) {
   poserLibre(false); E.dateFixe = undefined;
   document.body.classList.toggle("jour", !(s.nuit ?? 1));                          // couleurs du texte : jour ou nuit
   if (s.planche) document.body.dataset.pl = s.planche; else delete document.body.dataset.pl;
+  document.body.classList.toggle("couv", !!s.couverture); elCouv.classList.toggle("cache", !s.couverture);
   [...elPoints.children].forEach((p, i) => p.classList.toggle("actif", i === n));
   elTitre.classList.add("cache"); elRecit.classList.add("cache"); elRecit.textContent = "";
   setTimeout(() => { elTitre.innerHTML = val(s.titre); elTitre.classList.remove("cache"); }, instant ? 0 : 650);
   document.querySelectorAll(".pl").forEach(p => p.classList.toggle("active", p.id === "pl-" + s.planche));
-  elVoilePlein.style.opacity = s.planche ? 1 : 0;
+  elVoilePlein.style.opacity = s.planche ? 1 : (s.voilePlein ?? 0);
+  document.body.dataset.graphe = s.graphe ?? "";
   if (s.planche === "indice") dessinerIndice(false);
   etape = -1; E.chute = null; poserEtape(etapeDepart === "fin" ? (s.etapes ?? 1) - 1 : etapeDepart, instant, true);
   const [p1, c1] = VUES[s.vuesEtape?.[etape] ?? s.vue];
@@ -1303,11 +1468,7 @@ function allerA(n, instant = false, etapeDepart = 0) {
     animAn = { t0: now, d: instant ? 1 : 1400, de: E.annee, a: anDe(animTq.de) };
   } else animTq = null;
   elCompteur.style.opacity = s.compteur ? 1 : 0;
-  // EFFET « éclair » : un flash blanc à la fermeture d'octobre 2019
-  if (s.flash && avant && !instant) { setTimeout(() => elFlash.style.opacity = 0.75, 2300); setTimeout(() => elFlash.style.opacity = 0, 2700); }
   E.scan = s.scan && avant && !instant ? { t0: now + 2600, d: 3600 } : null;       // EFFET « balayage du satellite »
-  animNuits = s.nuits ? { t0: now + (instant ? 0 : 2600), d: instant ? 1 : 9000 } : null;
-  if (!s.nuits) poserNuits(BM.jours.length);
   animEcart = s.ecart ? { t0: now + (instant ? 0 : 2400), d: instant ? 1 : 6500 } : null;
   animKalman = s.kalman ? { t0: now + (instant ? 0 : 2400), d: instant ? 1 : 11000 } : null;
   elG.classList.toggle("cache", !s.graphe); elVoile.style.opacity = s.voile ? 1 : 0;
@@ -1357,6 +1518,7 @@ addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   const s = SCENES[courant]; if (s?.graphe) GRAPHES[s.graphe](); if (s?.mini) miniLumiere(); if (s?.planche === "indice") dessinerIndice(false);
+  if (s?.planche === "filtres") pileFiltres.taille();
 });
 
 // clic sur une barre : détail de la commune ; survol : curseur
@@ -1375,13 +1537,13 @@ renderer.domElement.addEventListener("click", e => {
 
 // départ
 camera.position.set(...VUES.large[0]); cible.set(...VUES.large[1]); camera.lookAt(cible);
-poserNuits(BM.jours.length); poserEcart(3); poserKalman(MOISK.length - 1);
+poserEcart(3); poserKalman(MOISK.length - 1);
 const depart = +(params.get("scene") ?? 0), etape0 = +(params.get("etape") ?? 0);
 allerA(depart, depart > 0 || FIGE, etape0);
 const chargement = document.getElementById("chargement"); chargement.style.opacity = 0; setTimeout(() => chargement.remove(), 1300);
 console.log(`présentation prête : ${SCENES.length} scènes, ${B.b.length} bâtiments, ${E.nTri | 0} triangles, ${NP} pixels, ${MER.reduce((a, b) => a + b, 0)} mailles de mer`);
 
-const horloge = new THREE.Clock(), blanc = new THREE.Color(1, 1, 1), sombre = new THREE.Color(0x3b4763);
+const horloge = new THREE.Clock(), blanc = new THREE.Color(1, 1, 1), sombre = new THREE.Color(0x6a7aa6);              // teinte du sol la nuit (D83 : éclaircie)
 const FRONT_VIOLET = new THREE.Color("#a63fd6"), FRONT_ROUGE = new THREE.Color(1.7, 0.22, 0.16);
 E.rouge = 0;
 renderer.setAnimationLoop(() => {
@@ -1412,10 +1574,10 @@ renderer.setAnimationLoop(() => {
   E.nuit += ((E.cibleNuit ?? 0) - E.nuit) * (FIGE ? 1 : 0.025);
   U.uNuit.value = E.nuit;
   scene.background.lerpColors(FOND_JOUR, FOND_NUIT, E.nuit); scene.fog.color.copy(scene.background); U.uFog.value.copy(scene.background);
-  scene.fog.density = 0.006 + 0.006 * E.nuit; U.uFogD.value = scene.fog.density;
-  soleil.intensity = 2.4 * (1 - E.nuit); hemi.intensity = 0.55 * (1 - E.nuit) + 0.08; lune.intensity = 0.55 * E.nuit;
+  scene.fog.density = 0.006 + 0.003 * E.nuit; U.uFogD.value = scene.fog.density;
+  soleil.intensity = 2.4 * (1 - E.nuit); hemi.intensity = 0.55 * (1 - E.nuit) + 0.3 * E.nuit + 0.08; lune.intensity = 1.25 * E.nuit;
   matSol.color.lerpColors(blanc, sombre, E.nuit);
-  E.matMer.color.setRGB(0.12 - 0.105 * E.nuit, 0.35 - 0.33 * E.nuit, 0.47 - 0.43 * E.nuit);
+  E.matMer.color.setRGB(0.12 - 0.095 * E.nuit, 0.35 - 0.31 * E.nuit, 0.47 - 0.38 * E.nuit);
   E.matFlanc.color.lerpColors(blanc, new THREE.Color(0x3a4252), E.nuit);
   bloom.strength = 0.15 + 0.5 * E.nuit;
   renderer.toneMappingExposure = 1.0 + 0.15 * E.nuit;
@@ -1435,11 +1597,10 @@ renderer.setAnimationLoop(() => {
   U.uAn.value = E.annee;
   U.uCroit.value += ((sc.croit ? 1 : 0) - U.uCroit.value) * LISSE;
   if (sc.mini) majMini(E.annee);
-  elDate.textContent = E.dateFixe ?? (sc.nuits ? "nuit par nuit · 2019" : (sc.date ?? (sc.compteur ? "lumière mesurée par satellite" : "")));
+  elDate.textContent = E.dateFixe ?? sc.date ?? (sc.compteur ? "lumière mesurée par satellite" : "");
   if (sc.tq) elCompteur.innerHTML = `${Q[E.seg].slice(0, 4)}<small>T${Q[E.seg].slice(5)}</small>`;
   else elCompteur.textContent = Math.round(ANNEES[0] + E.annee);
   // couches
-  couches.moyennes.userData.cible = sc.nuits && !animNuits ? 1 : 0;
   for (const [k, g] of Object.entries(couches)) {
     E.couche[k] += ((g.userData.cible ?? 0) - E.couche[k]) * LISSE; g.visible = E.couche[k] > 0.01;
     for (const m of matsCouche[k] ?? []) m.opacity = m.userData.base * E.couche[k];
@@ -1464,10 +1625,7 @@ renderer.setAnimationLoop(() => {
     d.bz.position.y = H_POSE * (1 - x) ** 3; d.uKb.value = d.uK.value * Math.min(1, x / 0.3);
     for (const m of matsCouche.zones ?? []) if (m.userData.zone === R.zones[d.i].nom) m.opacity *= 1 - d.uK.value;
   }
-  // nuits, écart, Kalman
-  if (animNuits && now >= animNuits.t0) { const k = Math.min(1, (now - animNuits.t0) / animNuits.d); poserNuits(k * (BM.jours.length - 1));
-    elDate.textContent = "nuit du " + dateFr(BM.jours[Math.round(k * (BM.jours.length - 1))]); if (k === 1) { animNuits = null; E.dateFixe = "septembre – décembre 2019"; } }
-  else if (animNuits) poserNuits(-1);
+  // écart, Kalman
   if (animEcart && now >= animEcart.t0) {
     const k = Math.min(1, (now - animEcart.t0) / animEcart.d), ph = R.ecart.Fnideq.phases, seg = 1 / ph.length;
     const i = Math.min(ph.length - 1, Math.floor(k / seg)), f = Math.min(1, ((k - i * seg) / seg) / 0.35);   // chaque phase : passage puis maintien

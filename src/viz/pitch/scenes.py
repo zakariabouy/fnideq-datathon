@@ -13,7 +13,8 @@ instrument.html et filtres.html, D72) lisent ce fichier, en plus de presentation
 - filtres   : le nord de l'emprise de la maquette (Fnideq et Sebta), pixel par pixel, pour le dernier mois
               mesuré : radiance, nuits sans nuage, pixels gardés par le masque de D2
               (data/raw/viirs/viirs_pixels_maquette.csv), puis la somme et l'indice de Fnideq ce mois-là
-              (data/processed/indice_mensuel.csv, D7) ;
+              (data/processed/indice_mensuel.csv, D7) ; « coins » place la grille sur la maquette (D84) :
+              les coins des pixels en mètres locaux, même projection et même origine que ville.py ;
 - chiffres  : les chiffres des slides, relus par src.viz.slides.chiffres() dans reports/tables/.
 
 Sortie : presentation/donnees/scenes/scenes.json. Usage : python -m src.viz.pitch.scenes
@@ -23,6 +24,7 @@ from __future__ import annotations
 import json
 
 import pandas as pd
+from pyproj import Transformer
 
 from src.config import DATA_PROCESSED, DATA_RAW, INDICE_CSV, INDICE_ELARGI_CSV, ROOT, VIIRS_CSV
 from src.viz import slides
@@ -37,6 +39,7 @@ SATELLITE = {"nom": "Suomi NPP", "capteur": "VIIRS", "lancement": "fin 2011", "p
 REFERENCE = (2014, 2018)   # années de la base 100 (D7)
 LAT_NORD = 35.79           # la scène des filtres montre le nord de l'emprise : Fnideq et Sebta
 PAS = 15 / 3600            # un pixel VIIRS = 15 secondes d'arc (D1)
+CRS, ORIGINE_LONLAT = "EPSG:32630", (-5.345, 35.85)   # repère de la maquette, comme src/viz/pitch/ville.py
 
 
 def grille() -> dict:
@@ -78,13 +81,22 @@ def filtres() -> dict:
     zone = p["zone"].map({COMMUNE: 1, "Ceuta": 2}).fillna(0).astype(int)
     pixels = [[int(c), int(l), round(float(r), 2), int(n), int(z)]
               for c, l, r, n, z in zip(col, lig, p["avg_rad"], p["cf_cvg"], zone)]
+    # Coins de la grille en mètres de la maquette (D84) : (n_lig + 1) lignes du sud au nord, (n_col + 1) points d'ouest en est.
+    # Le pixel (colonne c, ligne l) a pour coins coins[l][c], coins[l][c + 1], coins[l + 1][c + 1], coins[l + 1][c].
+    n_lig = int(lig.max()) + 1
+    vers_utm = Transformer.from_crs("EPSG:4326", CRS, always_xy=True)
+    x0, y0 = vers_utm.transform(*ORIGINE_LONLAT)
+    coins = []
+    for i in range(n_lig + 1):
+        xs, ys = vers_utm.transform([lon0 + (j - 0.5) * PAS for j in range(n_col + 1)], [lat0 + (ligne0 + i - 0.5) * PAS] * (n_col + 1))
+        coins.append([[int(round(x - x0)), int(round(y - y0))] for x, y in zip(xs, ys)])
 
     v = pd.read_csv(VIIRS_CSV)
     v = v[v["commune"] == COMMUNE]
     ind = pd.read_csv(INDICE_CSV)
     ind = ind[ind["commune"] == COMMUNE].set_index("mois")
     ref = ind.loc[[f"{a}-{mois[5:]}" for a in range(REFERENCE[0], REFERENCE[1] + 1)], "sol_masque"]
-    return {"mois": mois, "n_col": n_col, "n_lig": int(lig.max()) + 1, "pixels": pixels,
+    return {"mois": mois, "n_col": n_col, "n_lig": n_lig, "pixels": pixels, "coins": coins,
             "colonnes": ["colonne", "ligne (0 = sud)", "avg_rad", "cf_cvg", "zone (1 = Fnideq, 2 = Sebta, 0 = autre)"],
             "nuits": [int(p["cf_cvg"].min()), int(p["cf_cvg"].max())],
             "masque_sans_effet": bool((v["sol_brut"] - v["sol_masque"]).abs().max() < 1e-9),
@@ -118,7 +130,7 @@ def main() -> None:
               "sources": {"grille": "data/processed/indice_mensuel.csv, indice_mensuel_elargi.csv (D7, D15)",
                           "jumelle": "reports/tables/sc_poids_elargi.csv (D15) ; data/processed/communes_centroides.csv (D71)",
                           "instrument": "data/raw/viirs/viirs_mensuel_communes.csv (D1) ; docs/GUIDE_PROJET.md, D21, D59",
-                          "filtres": "data/raw/viirs/viirs_pixels_maquette.csv (D1, D2, D59) ; data/processed/indice_mensuel.csv (D7)",
+                          "filtres": "data/raw/viirs/viirs_pixels_maquette.csv (D1, D2, D59) ; data/processed/indice_mensuel.csv (D7) ; coins : grille de 15 secondes d'arc en UTM 30N, origine de la maquette (D84)",
                           "chiffres": "reports/tables/, relus par src.viz.slides.chiffres() (D67)"}}
     SORTIE.write_text(json.dumps(scenes, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{SORTIE} : {SORTIE.stat().st_size} octets")

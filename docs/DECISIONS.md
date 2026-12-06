@@ -2795,6 +2795,63 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - `presentation/donnees/zones3d/haidara.glb` passe à 3,0 Mo ;
   - `blender_zones.py` accepte le nom d'une zone après `--`, pour ne refaire qu'elle.
 
+## D83 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : lisibilité de la présentation principale, couverture et graphique des nuits
+
+- **Pourquoi :** après relecture de `presentation/principal.html`, Adam demande des tailles de texte identiques d'une scène à l'autre, une couverture, des noms de villes stables, une nuit moins noire, plus d'éclair blanc avant octobre 2019 et un graphique des nuits plus net. Aucun chiffre ni résultat ne change.
+- **Une seule échelle de tailles**, en variables CSS, pour toutes les scènes :
+
+  | Type de texte | Taille |
+  |---|---|
+  | Titre de scène, grands chiffres des planches | 34 à 74 px |
+  | Chiffres clés | 28 à 52 px |
+  | Sous-titres | 22 à 42 px |
+  | Texte courant, noms des lieux et des séries | 18 à 27 px |
+  | Axes, légendes, mentions | 15 à 21 px |
+
+  - Plus aucun texte sous 15 px ; avant, certains faisaient 12 à 14 px.
+  - Le compteur d'année, le grand chiffre de droite et le titre de la couverture gardent une taille à part.
+  - Les polices restent Cormorant Garamond et Inter (D74).
+- **Couverture (nouvelle scène 0) :**
+  - la maquette vue du dessus, entière, le nord à droite ; le titre du projet au centre, l'équipe en bas ;
+  - trois emplacements de logo vides en haut : logos et mentions du concours à fournir ;
+  - les numéros de scène de l'adresse (`?scene=N`) sont décalés d'un : la présentation compte 23 scènes.
+- **Épingles :**
+  - les noms sont blancs avec une ombre noire, de jour comme de nuit ; la tige garde sa couleur ;
+  - les étiquettes sont posées au pixel entier, et seulement quand leur ancre a bougé d'un pixel. Avant, leur position fractionnaire changeait à chaque image avec la respiration de la caméra : le texte tremblait.
+- **Nuit moins noire :** fond bleu profond, sol et mer éclaircis, bâtiments éteints en ardoise ombrée par la lune, brume réduite. Le relief et la côte restent lisibles ; les pixels éclairés gardent leur intensité. Modèle : la vue de nuit d'Apple Plans, fournie par Adam.
+- **Éclair retiré :** l'éclair blanc à l'entrée de la scène « Octobre 2019 » est supprimé. La frontière passe toujours au rouge.
+- **Graphique des nuits (« La nuit où tout bascule », D24) :**
+  - les barres en 3D, vues en perspective, font place à un graphique en 2D posé sur la ville voilée ;
+  - axe des valeurs gradué, en nW/cm²/sr : l'unité de la bande `DNB_BRDF_Corrected_NTL` du produit VNP46A2 (D24) ;
+  - axe des dates avec un repère par semaine et le nom des mois ;
+  - la rupture du 26 octobre 2019, son intervalle à 90 % (25 septembre – 12 décembre), la moyenne des nuits valides avant et après (33,1 et 25,8), et le nombre de nuits valides (71 sur 122) : tout est lu dans `recit.json` ;
+  - la baisse en pourcentage entre les deux moyennes n'est pas affichée : ce serait un chiffre de plus, différent de l'écart à la jumelle (−42 %), qui reste le résultat ;
+  - au survol, la date et la valeur de chaque nuit.
+- **Vérifié :** les 23 scènes capturées à leur dernière étape en 1920 × 1080 (Chrome sans écran), console sans erreur, avant et après ; vérificateur.
+
+## D84 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : la pile des filtres dessinée sur le relief de la maquette
+
+- **Pourquoi :** sur la planche « De la lumière brute à l'indice » de `presentation/principal.html` (D72), les quatre couches étaient des rectangles de pixels inclinés. On n'y reconnaissait pas Fnideq : ni côte, ni relief, ni contour de commune. Adam demande des couches lisibles, à la forme du territoire, comme la maquette. Modèle fourni par Adam : des cartes empilées, découpées à la forme du territoire.
+- **Ce qui ne change pas :** les quatre couches, leurs données (septembre 2026) et leurs chiffres (indice 56). Aucun résultat ne change.
+- **Ce qui est mesuré :**
+  - la radiance de chaque pixel éclairé, le nombre de nuits sans nuage (14 à 19), les 155 pixels de Fnideq, l'indice : lus dans `scenes.json`, comme avant ;
+  - la légende de l'indice montre son calcul : somme du mois ÷ moyenne du même mois de 2014 à 2018, × 100 (2 526 ÷ 4 487, D7).
+- **La place de chaque pixel :** `src/viz/pitch/scenes.py` ajoute à `scenes.json` la clé `filtres.coins`, les coins de la grille VIIRS (15 secondes d'arc) en mètres de la maquette : UTM 30N, même origine que `ville.py`.
+  - Contrôle : le centre de chaque pixel tombe à moins de 0,6 m de sa position dans `recit.json`, calculée à part (`indicateurs.py`).
+  - Le reste de `scenes.json` est identique après régénération.
+- **Le dessin :**
+  - chaque couche est le relief de la maquette (Copernicus DEM, exagéré 1,3 fois comme elle), coupé à la côte avec le même partage terre-mer (D76) ;
+  - les pixels y sont posés à leur place, avec le contour de Fnideq (GADM) et la frontière de Sebta ;
+  - la pile est vue du sud-est, comme les vues de Fnideq de la présentation ;
+  - une couche descend à sa place à chaque étape ; survoler un nom met sa couche en avant.
+- **Conventions d'affichage, pas des mesures :**
+  - la mer n'est pas dessinée, alors que le satellite la mesure aussi ; ses pixels n'entrent dans aucun indice ;
+  - l'ouest de la grille (à plus de 7,6 km à l'ouest du centre de Fnideq) est hors cadre ;
+  - la terre sans pixel éclairé reste en relief sombre ; sur la dernière couche, seuls les pixels de Fnideq sont colorés ;
+  - l'exagération du relief, l'écart entre les couches, les couleurs et l'angle de vue.
+- **Limite :** la page `presentation/filtres.html` (D72) garde l'ancien dessin.
+- **Vérifié :** la scène capturée à ses quatre étapes en 1920 × 1080 et à la dernière en 1440 × 900 (Chrome sans écran), console sans erreur ; les pixels de Fnideq tombent dans le contour GADM ; la boucle principale reste à 16,7 ms par image avec la planche ouverte ; vérificateur.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
