@@ -524,8 +524,9 @@ const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.user
   for (const z of R.zones) {
     const pts = z.anneau.concat([z.anneau[0]]).map(([x, y]) => v3(x, y, altM(x, y) + 15));
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    const m = z.validee ? new THREE.LineBasicMaterial({ color: 0x7dffcf, toneMapped: false })
-                        : new THREE.LineDashedMaterial({ color: 0x7dffcf, dashSize: 0.04, gapSize: 0.03, toneMapped: false });
+    // sans écrire la profondeur : effacé (maquette détaillée, D82), le trait ne doit pas trouer ce qui est dessiné après lui
+    const m = z.validee ? new THREE.LineBasicMaterial({ color: 0x7dffcf, toneMapped: false, depthWrite: false })
+                        : new THREE.LineDashedMaterial({ color: 0x7dffcf, dashSize: 0.04, gapSize: 0.03, toneMapped: false, depthWrite: false });
     m.userData.zone = z.nom;
     const l = new THREE.Line(geo, fondre("zones", m)); if (!z.validee) l.computeLineDistances(); g.add(l);
   }
@@ -534,9 +535,12 @@ const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.user
 // --- maquettes détaillées des zones (D80) : faites dans Blender (src/viz/pitch/blender_zones.py), en mètres centrés
 // sur la zone, relief ×1,3 comme ici. Posées à leur place, elles remplacent la maquette générale dans un disque de
 // 760 m, bordé d'un filet clair, quand la caméra plonge sur la zone. L'éclairage du sol est déjà dans sa texture.
-// La ZAEF est détaillée (D81) : entrepôts en couleur et décor (matériaux du .glb), et un calque de sol à 0,18 m
-// par pixel posé sur la zone, fondu sur ses 15 derniers mètres.
-const R_DISQUE = 760, DETAILS = {};
+// La ZAEF (D81) et Haidara (D82) sont détaillées : bâtiments en couleur et décor (matériaux du .glb), et un calque de
+// sol à haute définition (0,18 et 0,14 m par pixel) posé sur la zone, fondu sur ses 15 derniers mètres.
+// Pose des bâtiments d'une maquette détaillée (D82) : ils descendent de 300 m en 1,5 s, en ralentissant jusqu'au sol,
+// et apparaissent en fondu sur le premier tiers. La chute de 14 km avec rebonds des bâtiments de la maquette générale
+// (D75) est faite pour la vue lointaine : de près, elle traversait le cadre en deux images, puis en ressortait.
+const R_DISQUE = 760, DETAILS = {}, H_POSE = 300, D_POSE = 1500;
 {
   const fonduRadial = (m, uK, sol, cadre) => { m.transparent = true;
     m.customProgramCacheKey = () => "fondu" + (sol ? "S" : "") + (cadre ? "C" : "");    // trois variantes de shader
@@ -552,18 +556,22 @@ const R_DISQUE = 760, DETAILS = {};
   const glb = new GLTFLoader(), aniso = renderer.capabilities.getMaxAnisotropy();
   R.zones.forEach((z, i) => glb.loadAsync(`donnees/zones3d/${z.nom.toLowerCase()}.glb`).then(({ scene: g }) => {
     const sol = g.getObjectByName("sol"), bz = g.getObjectByName("batiments_zone"), b = g.getObjectByName("batiments");
-    const [cx, cy] = sol.userData.centre, uK = { value: 0 };
+    const [cx, cy] = sol.userData.centre, uK = { value: 0 }, uKb = { value: 0 };     // uKb : fondu des bâtiments de la zone
     sol.material.map.anisotropy = aniso;
     sol.material = fonduRadial(new THREE.MeshBasicMaterial({ map: sol.material.map, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), uK, true);
     b.material = fonduRadial(new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.85 }), uK, false);
-    if (bz.isMesh) bz.material = fonduRadial(new THREE.MeshStandardMaterial({ color: 0xcdf3df, roughness: 0.7 }), uK, false);
-    else habiller(bz, m => fonduRadial(m, uK, false));                                // ZAEF détaillée : matériaux du .glb
+    if (bz.isMesh) bz.material = fonduRadial(new THREE.MeshStandardMaterial({ color: 0xcdf3df, roughness: 0.7 }), uKb, false);
+    else habiller(bz, m => fonduRadial(m, uKb, false));                               // zone détaillée : matériaux du .glb
     const calque = g.getObjectByName("sol_zone"), decor = g.getObjectByName("decor");
     if (calque) { calque.material.map.anisotropy = aniso; calque.renderOrder = 1;
       calque.material = fonduRadial(new THREE.MeshBasicMaterial({ map: calque.material.map, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), uK, false, calque.userData.cadre); }
-    if (decor) habiller(decor, m => { if (m.name === "zaef_cloture") Object.assign(m, { opacity: 0.55, depthWrite: false }); return fonduRadial(m, uK, false); });
+    if (decor) habiller(decor, m => { if (m.name.endsWith("_cloture")) Object.assign(m, { opacity: 0.55, depthWrite: false }); return fonduRadial(m, uK, false); });
     g.scale.setScalar(KM); g.position.set(cx * KM, 0, -cy * KM); g.visible = false; scene.add(g);
-    DETAILS[z.nom] = { i, g, bz, uK, cx, cy };
+    // Préchauffage : sans cela, les shaders et les textures (4 096 px) ne partent vers la carte graphique qu'à la
+    // première image où la maquette entre dans le cadre, en plein plongeon, et l'image se fige. La maquette est donc
+    // dessinée quelques images dès son chargement, invisible (uK = 0), sans tri par le cadre de la caméra.
+    g.traverse(c => { if (c.isMesh) c.frustumCulled = false; });
+    DETAILS[z.nom] = { i, g, bz, uK, uKb, cx, cy, chauffe: 4 };
   }).catch(e => console.warn("maquette détaillée absente :", z.nom, e.message)));
 }
 
@@ -1106,6 +1114,12 @@ for (const z of R.zones) {      // une vue rapprochée, du dessus, par zone d'ac
     const t = [c.x - 0.2 * dr[0] + 0.14 * h[0], c.y, c.z - 0.2 * dr[1] + 0.14 * h[1]];
     VUES.zone_ZAEF = [[t[0] + d * Math.cos(el) * h[0], t[1] + d * Math.sin(el), t[2] + d * Math.cos(el) * h[1]], t];
   }
+  if (z.nom === "Haidara") {      // maquette détaillée (D82) : vue du sud-est (azimut 140°, 33°, 0,6 km), visée sur la plateforme
+    const az = 140 * Math.PI / 180, el = 33 * Math.PI / 180, d = 0.6;            // mesurée, à 99 m à l'est et 53 m au nord de c
+    const h = [Math.sin(az), -Math.cos(az)], dr = [h[1], -h[0]], p = v3(x + 99, y + 53);
+    const t = [p.x - 0.07 * dr[0] + 0.08 * h[0], p.y, p.z - 0.07 * dr[1] + 0.08 * h[1]];
+    VUES.zone_Haidara = [[t[0] + d * Math.cos(el) * h[0], t[1] + d * Math.sin(el), t[2] + d * Math.cos(el) * h[1]], t];
+  }
 }
 const PL = { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1] };        // fond commun des planches
 const SCENES = [
@@ -1144,7 +1158,7 @@ const SCENES = [
   { vue: "zones", nuit: 0, couches: ["zones"], an: [NA - 1, NA - 1], chute: true, etapes: 1 + R.zones.length, vuesEtape: ["zones", ...R.zones.map(z => "zone_" + z.nom)],
     titre: "La réponse : deux zones d'activités",
     recit: () => ["Deux projets pour relancer l'économie de Fnideq.", ...R.zones.map((z, i) => `${z.nom_long}.${i === R.zones.length - 1 ? " Est-ce que cela a suffi ?" : ""}`)],
-    source: "ZAEF (OpenStreetMap) et Haidara (détectée, contour non validé, en pointillé), D13, D50. Chute des bâtiments : décor (D75)." },
+    source: "ZAEF (OpenStreetMap) et Haidara (détectée, contour non validé, en pointillé), D13, D50. Maquettes : ZAEF (D81), Haidara (Sentinel-2 et OpenStreetMap, D82). Chute des bâtiments : décor (D75)." },
   { ...PL, planche: "instrument", etapes: 3, date: "nos outils",
     titre: () => `${I.nom}, <em>l'œil de nuit</em>`,
     recit: ["Un seul satellite pour toute la lumière.", "Même heure, même capteur, chaque nuit.", "D'autres mesures recoupent la lumière."],
@@ -1444,9 +1458,10 @@ renderer.setAnimationLoop(() => {
   else U.uChute.value.set(0, 0);
   for (const d of Object.values(DETAILS)) {                                        // maquettes détaillées des zones (D80)
     const voulu = sc.chute && etape >= d.i + 1 ? 1 - E.nuit : 0;
-    d.uK.value += (voulu - d.uK.value) * LISSE; d.g.visible = d.uK.value > 0.01;
+    d.uK.value += (voulu - d.uK.value) * LISSE; d.g.visible = d.uK.value > 0.01 || d.chauffe-- > 0;
     U.uTrou.value[d.i].set(d.cx * KM, -d.cy * KM, R_DISQUE * KM, d.g.visible ? d.uK.value : 0);
-    d.bz.position.y = (d.i === 0 ? U.uChute.value.x : U.uChute.value.y) * 14000;   // même chute que les bâtiments des zones
+    const t0 = E.chute?.[d.i], x = t0 == null ? 0 : Math.min(1, Math.max(0, (now - t0 + 300) / D_POSE));   // pose (D82)
+    d.bz.position.y = H_POSE * (1 - x) ** 3; d.uKb.value = d.uK.value * Math.min(1, x / 0.3);
     for (const m of matsCouche.zones ?? []) if (m.userData.zone === R.zones[d.i].nom) m.opacity *= 1 - d.uK.value;
   }
   // nuits, écart, Kalman

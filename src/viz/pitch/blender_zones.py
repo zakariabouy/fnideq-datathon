@@ -9,6 +9,8 @@ La ZAEF est détaillée (D81), en couleur au milieu du contexte blanc, comme un 
 entrepôts au bardage bleu et blanc sur leur plateforme en gradins, toitures, acrotères et lanterneaux,
 portes de quai et entrées vitrées, voies en enrobé avec leur marquage, parking, pelouse plantée de palmiers,
 lampadaires, clôture, administration, loges et auvent du portail.
+Haidara est détaillée de la même façon (D82) : plateforme en terre, cours bétonnées, voies et marquage, trois grands
+bâtiments au bardage gris clair (convention), gare routière, places de car, lampadaires et clôtures.
 
 Pour chaque zone, Blender :
 1. construit le relief (8 m), les bâtiments extrudés (murs jusqu'au point le plus bas de l'empreinte − 1 m,
@@ -21,6 +23,8 @@ Pour chaque zone, Blender :
    la page les met à l'échelle du kilomètre) ;
 4. rend un aperçu en perspective.
 
+Pour ne refaire qu'une zone : ... -P src/viz/pitch/blender_zones.py -- haidara
+
 Sorties :
     presentation/donnees/zones3d/<zone>.glb       (versionné : lu par presentation/principal.html)
     presentation/blender/zones_<zone>_apercu.jpg  (aperçu)
@@ -28,6 +32,7 @@ Sorties :
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 import bmesh
@@ -51,6 +56,7 @@ EMPRISE, EMPRISE_ZONE = C("#d6cdbd"), C("#a9dcc2")     # emprise au sol des bât
 # ZAEF détaillée (D81) : sol vu de dessus
 PAVE, ENROBE, PELOUSE, MARQUAGE, JAUNE, ILOT, DALLE = (C("#cbccc8"), C("#575b60"), C("#9cb07a"), C("#f3f3ee"),
                                                      C("#e5c140"), C("#cfc9bd"), C("#c9c3b7"))
+TERRE = C("#d2c09f")           # Haidara (D82) : terre nue de la plateforme
 
 
 def lin(c):
@@ -147,13 +153,13 @@ def construire(info, relief):
     xs = -cote / 2 + np.arange(n) * pas
     z_sol = fabrique_z_sol(relief, n, pas, cote)
 
-    # --- sol : grille, mer à −4 m, attributs « mer » et « zone » pour les couleurs
-    anneau = info["anneau"]
+    # --- sol : grille, mer à −4 m, attributs « mer » et « zone » pour les couleurs (teinte : site de la zone détaillée)
+    anneau = info["anneau"]; teinte = info.get("teinte", anneau)
 
     def dedans(x, y):
         d = False
-        for k in range(len(anneau)):
-            (xa, ya), (xb, yb) = anneau[k], anneau[k - 1]
+        for k in range(len(teinte)):
+            (xa, ya), (xb, yb) = teinte[k], teinte[k - 1]
             if (ya > y) != (yb > y) and x < (xb - xa) * (y - ya) / (yb - ya) + xa: d = not d
         return d
 
@@ -219,9 +225,12 @@ def construire(info, relief):
 
 
 def sol_detail(D, z_sol):
-    """ZAEF (D81) : sol du site pour les vues de dessus (dallage, pelouse, enrobé, marquage, parking, cales)."""
+    """Zones détaillées (D81, D82) : sol du site pour les vues de dessus (terre, dallage, pelouse, enrobé, marquage, parking, cales)."""
     m = {k: materiau("zsol_" + k, c, 0.95) for k, c in
-         (("pave", PAVE), ("pelouse", PELOUSE), ("enrobe", ENROBE), ("ilot", ILOT), ("marquage", MARQUAGE), ("jaune", JAUNE))}
+         (("pave", PAVE), ("pelouse", PELOUSE), ("enrobe", ENROBE), ("ilot", ILOT), ("marquage", MARQUAGE), ("jaune", JAUNE),
+          ("terre", TERRE))}
+    if D.get("terre"):
+        dalles("zsol_terre", D["terre"], m["terre"], 0.80, z_sol)
     dalles("zsol_pave", D["pave"], m["pave"], 0.85, z_sol)
     dalles("zsol_pelouse", D["pelouse"], m["pelouse"], 0.86, z_sol)
     dalles("zsol_parking", D["parking"], m["enrobe"], 0.90, z_sol)
@@ -238,26 +247,28 @@ def sol_detail(D, z_sol):
         for o in np.arange(-zb["w"] / 2 + 0.9, zb["w"] / 2 - 0.6, 1.0):
             bandes.append([q.tolist() for q in rectangle(np.array(zb["p"]) + e * o, d, 1.5, 0.25)])
     dalles("zsol_zebras", bandes, m["marquage"], 1.03, z_sol)
-    dalles("zsol_cales", [[q.tolist() for q in rectangle(c["p"], c["d"], 0.6, 0.13)] for c in D["cales"]], m["jaune"], 1.03, z_sol)
+    dalles("zsol_cales", [[q.tolist() for q in rectangle(c["p"], c["d"], 0.6, 0.13)] for c in D.get("cales", [])], m["jaune"], 1.03, z_sol)
 
 
 def construire_detail(D, z_sol):
-    """ZAEF (D81) : entrepôts, petits bâtiments et auvent (« batiments_zone »), lampadaires, palmiers et clôture (« decor »)."""
+    """Zones détaillées (D81, D82) : entrepôts, petits bâtiments et auvent (« batiments_zone »), lampadaires, palmiers et
+    clôture (« decor »). Les matériaux portent le préfixe de la zone (zaef_, haidara_) ; la page les reconnaît à leur nom."""
     K = D["constantes"]; HM, HA, MOT, MOTF = K["h_mur"], K["h_acrotere"], K["motif"], K["motif_fen"]
+    pre = D.get("prefixe", "zaef"); tx = D.get("textures", {"bardage": "zaef_facade.png", "administration": "zaef_fenetres.png"})
     mats = {
-        "bardage": materiau_image("zaef_bardage", ENTREE / "zaef_facade.png", 0.55),
-        "coupe_feu": materiau("zaef_coupe_feu", C("#b9bfc4"), 0.6),
-        "toiture": materiau("zaef_toiture", C("#8f959b"), 0.8),
-        "acrotere": materiau("zaef_acrotere", C("#ecebe6"), 0.6),
-        "lanterneau": materiau("zaef_lanterneau", C("#eef1f3"), 0.3),
-        "porte": materiau("zaef_porte_quai", C("#3a3f45"), 0.5),
-        "vitrage": materiau("zaef_vitrage", C("#2a4651"), 0.15, 0.3),
-        "auvent": materiau("zaef_auvent", C("#d8dbde"), 0.5),
-        "administration": materiau_image("zaef_administration", ENTREE / "zaef_fenetres.png", 0.7),
-        "loge": materiau("zaef_loge", C("#f1f0eb"), 0.8),
-        "toit_clair": materiau("zaef_toit_clair", C("#cdd0d2"), 0.8),
-        "auvent_bleu": materiau("zaef_auvent_bleu", C("#2445b5"), 0.4),
-        "poteau": materiau("zaef_poteau", C("#e9e9e6"), 0.6),
+        "bardage": materiau_image(f"{pre}_bardage", ENTREE / tx["bardage"], 0.55),
+        "coupe_feu": materiau(f"{pre}_coupe_feu", C("#b9bfc4"), 0.6),
+        "toiture": materiau(f"{pre}_toiture", C("#8f959b"), 0.8),
+        "acrotere": materiau(f"{pre}_acrotere", C("#ecebe6"), 0.6),
+        "lanterneau": materiau(f"{pre}_lanterneau", C("#eef1f3"), 0.3),
+        "porte": materiau(f"{pre}_porte_quai", C("#3a3f45"), 0.5),
+        "vitrage": materiau(f"{pre}_vitrage", C("#2a4651"), 0.15, 0.3),
+        "auvent": materiau(f"{pre}_auvent", C("#d8dbde"), 0.5),
+        "administration": materiau_image(f"{pre}_administration", ENTREE / tx["administration"], 0.7),
+        "loge": materiau(f"{pre}_loge", C("#f1f0eb"), 0.8),
+        "toit_clair": materiau(f"{pre}_toit_clair", C("#cdd0d2"), 0.8),
+        "auvent_bleu": materiau(f"{pre}_auvent_bleu", C("#2445b5"), 0.4),
+        "poteau": materiau(f"{pre}_poteau", C("#e9e9e6"), 0.6),
     }
     cles = list(mats); idx = {k: i for i, k in enumerate(cles)}
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new("UVMap")
@@ -300,7 +311,7 @@ def construire_detail(D, z_sol):
     for o in D["portes"]:                               # porte sectionnelle au niveau du quai
         g = o["g"] * EXAG; p = np.array(o["p"]) + np.array(o["n"]) * 0.05
         boite(p, o["d"], 1.6, 0.05, g + 1.0, g + 4.8, "porte")
-    for o in D["entrees"]:                              # entrée vitrée et son auvent
+    for o in D.get("entrees", []):                      # entrée vitrée et son auvent
         g = o["g"] * EXAG; p = np.array(o["p"]); n_ = np.array(o["n"])
         boite(p + n_ * 0.05, o["d"], 1.3, 0.05, g + 0.1, g + 2.9, "vitrage")
         boite(p + n_ * 0.9, o["d"], 2.2, 0.85, g + 3.15, g + 3.42, "auvent")
@@ -311,23 +322,27 @@ def construire_detail(D, z_sol):
             a, b = P[k], P[(k + 1) % len(P)]; L = math.dist(a, b)
             if L < 0.2: continue
             mur(a, b, g - 1.0, zt, "administration" if adm else "loge", per / MOTF, (per + L) / MOTF); per += L
+            if o.get("socle"):                          # socle de béton, sur un sol en pente (gare de Haidara)
+                mur(a, b, g - 1.0 - o["socle"] * EXAG, g - 1.0, "coupe_feu")
         try:
-            dessus(P, zt, "toit_clair")
+            dessus(P, zt, o.get("toit", "toit_clair"))
         except ValueError:
             pass
-    # auvent bleu du portail, sur ses poteaux
-    a = D["auvent"]; g = a["g"] * EXAG; c = np.array(a["p"])
-    boite(c, v, a["longueur"] / 2, a["profondeur"] / 2, g + 5.6, g + 6.1, "auvent_bleu")
-    for o in np.arange(-a["longueur"] / 2 + 1.0, a["longueur"] / 2 - 0.5, 8.0):
-        for s_ in (1, -1):
-            boite(c + v * o + u * s_ * (a["profondeur"] / 2 - 0.5), u, 0.15, 0.15, g - 0.5, g + 5.6, "poteau")
+    # auvent bleu du portail, sur ses poteaux (ZAEF)
+    a = D.get("auvent")
+    if a:
+        g = a["g"] * EXAG; c = np.array(a["p"])
+        boite(c, v, a["longueur"] / 2, a["profondeur"] / 2, g + 5.6, g + 6.1, "auvent_bleu")
+        for o in np.arange(-a["longueur"] / 2 + 1.0, a["longueur"] / 2 - 0.5, 8.0):
+            for s_ in (1, -1):
+                boite(c + v * o + u * s_ * (a["profondeur"] / 2 - 0.5), u, 0.15, 0.15, g - 0.5, g + 5.6, "poteau")
     me = bpy.data.meshes.new("batiments_zone"); bm.to_mesh(me); bm.free()
     for k in cles: me.materials.append(mats[k])
     bz = objet("batiments_zone", me)
 
     # décor : lampadaires, mât du giratoire, palmiers, clôture
-    md = {"lampadaire": materiau("zaef_lampadaire", C("#6c7278"), 0.5, 0.4), "tronc": materiau("zaef_tronc", C("#8a6f52"), 0.9),
-          "palme": materiau("zaef_palme", C("#5c8a3c"), 0.8), "cloture": materiau("zaef_cloture", C("#8e959b"), 0.6, 0.5)}
+    md = {"lampadaire": materiau(f"{pre}_lampadaire", C("#6c7278"), 0.5, 0.4), "tronc": materiau(f"{pre}_tronc", C("#8a6f52"), 0.9),
+          "palme": materiau(f"{pre}_palme", C("#5c8a3c"), 0.8), "cloture": materiau(f"{pre}_cloture", C("#8e959b"), 0.6, 0.5)}
     cles = list(md); idx = {k: i for i, k in enumerate(cles)}
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new("UVMap")
     for l in D["lampes"]:
@@ -335,13 +350,13 @@ def construire_detail(D, z_sol):
         boite(p, w, 0.11, 0.11, g - 0.3, g + 10.0, "lampadaire")
         boite(p + w * 0.9, w, 0.9, 0.05, g + 9.8, g + 9.95, "lampadaire")
         boite(p + w * 1.75, w, 0.4, 0.17, g + 9.62, g + 9.86, "lampadaire")
-    for l in D["mats"]:
+    for l in D.get("mats", []):
         g = l["g"] * EXAG; p = np.array(l["p"])
         boite(p, (1.0, 0.0), 0.25, 0.25, g - 0.3, g + 18.0, "lampadaire")
         for k in range(3):
             w = np.array([math.cos(k * 2.094), math.sin(k * 2.094)])
             boite(p + w * 0.8, w, 0.6, 0.25, g + 17.4, g + 17.8, "lampadaire")
-    for k, l in enumerate(D["palmiers"]):
+    for k, l in enumerate(D.get("palmiers", [])):
         g = l["g"] * EXAG; p = np.array(l["p"]); top = (p[0], p[1], g + 7.5)
         boite(p, (1.0, 0.0), 0.2, 0.2, g - 0.3, g + 7.5, "tronc")
         for j in range(8):
@@ -424,9 +439,11 @@ def camera_dessus(nom, centre, largeur, angle=0.0):
 
 def main():
     GLB.mkdir(parents=True, exist_ok=True)
+    choix = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []     # zones à refaire (toutes par défaut)
     for f in sorted(ENTREE.glob("*.json")):
         if f.name.startswith("osm_"): continue
         info = json.loads(f.read_text(encoding="utf-8")); nom = info["zone"].lower(); D = info.get("detail")
+        if choix and nom not in choix: continue
         relief = np.load(ENTREE / f"{nom}_relief.npy")
         bpy.ops.wm.read_factory_settings(use_empty=True)
         sol, objs, z_sol = construire(info, relief); eclairage()
@@ -489,7 +506,9 @@ def main():
         zc = float(relief[info["n"] // 2, info["n"] // 2]) * EXAG
         if D:
             u = np.array(D["u"]); v = np.array(D["v"]); cp.lens = 50
-            cible = Vector((*(u * -20.0), zc)); op.location = Vector((*(u * -420.0 + v * 330.0), zc + 330))
+            ap = D.get("apercu", {"u": -420.0, "v": 330.0, "h": 330.0, "cible_u": -20.0})
+            cible = Vector((*(u * ap["cible_u"] + v * ap.get("cible_v", 0.0)), zc))
+            op.location = Vector((*(u * ap["u"] + v * ap["v"]), zc + ap["h"]))
         else:
             cible = Vector((0, 0, zc)); op.location = (520, -760, zc + 620)
         op.rotation_euler = (cible - Vector(op.location)).to_track_quat("-Z", "Y").to_euler()

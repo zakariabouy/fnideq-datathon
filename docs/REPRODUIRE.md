@@ -477,14 +477,15 @@ python -m src.viz.slides --pdf --navigateur "C:/Program Files (x86)/Microsoft/Ed
 
 Sorties : `reports/slides/slides_fnideq.html` et `reports/slides_fnideq.pdf`. Sans Playwright, `python -m src.viz.slides` écrit le HTML seul : l'ouvrir dans Edge ou Chrome, Imprimer, « Enregistrer au format PDF », marges « Aucune », graphismes d'arrière-plan cochés.
 
-**45. Les maquettes détaillées des deux zones d'activités** (voir `docs/DECISIONS.md`, D80 et D81). Le script Python prépare les couches (relief, bâtiments, routes, courbes de niveau) à partir des fichiers du récit. Pour la ZAEF, il ajoute le plan d'OpenStreetMap dans son état du 6 décembre 2026 : la première exécution demande un accès réseau (API Overpass), puis le script lit le cache `data/raw/pitch/_zones3d/osm_zaef.json`. Blender (5.x, gratuit) construit les maquettes, rend les textures du sol et exporte les `.glb` lus par `presentation/principal.html` :
+**45. Les maquettes détaillées des deux zones d'activités** (voir `docs/DECISIONS.md`, D80 à D82). Le premier script mesure le plan de Haidara sur Sentinel-2 (Earth Engine et API Overpass, environ une minute) et écrit `data/processed/haidara_plan.geojson`. Le deuxième prépare les couches (relief, bâtiments, routes, courbes de niveau) à partir des fichiers du récit. Pour les deux zones, il ajoute le plan d'OpenStreetMap dans son état du 6 décembre 2026 : la première exécution demande un accès réseau (API Overpass), puis le script lit les caches `data/raw/pitch/_zones3d/osm_zaef.json` et `osm_haidara.json`. Blender (5.x, gratuit) construit les maquettes, rend les textures du sol et exporte les `.glb` lus par `presentation/principal.html` :
 
 ```powershell
+python -m src.collect.haidara_plan --project fnideq-datathon
 python -m src.viz.pitch.zones_3d
 & "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b -P src/viz/pitch/blender_zones.py
 ```
 
-Sorties : `presentation/donnees/zones3d/zaef.glb` et `haidara.glb`, les aperçus `presentation/blender/zones_*_apercu.jpg` et les fichiers de travail `zones_*.blend` (non versionnés). Sous macOS, Blender est `/Applications/Blender.app/Contents/MacOS/Blender`.
+Sorties : `presentation/donnees/zones3d/zaef.glb` et `haidara.glb`, les aperçus `presentation/blender/zones_*_apercu.jpg` et les fichiers de travail `zones_*.blend` (non versionnés). Sous macOS, Blender est `/Applications/Blender.app/Contents/MacOS/Blender`. Pour ne refaire qu'une zone, ajouter son nom après `--` : `... -P src/viz/pitch/blender_zones.py -- haidara`. Si l'API Overpass répond « 502 », relancer : les serveurs publics sont parfois saturés.
 
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 

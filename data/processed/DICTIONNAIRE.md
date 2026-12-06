@@ -1081,6 +1081,26 @@ Un polygone. Produit par `python -m src.collect.haidara_validation --project fni
 
 ---
 
+## `data/processed/haidara_plan.geojson` : plan de la zone industrielle de Haidara pour la maquette 3D
+
+Six objets en WGS84 : trois bâtiments (polygones), deux voies (lignes), une plateforme (polygone). Produit par `python -m src.collect.haidara_plan --project fnideq-datathon` (docs/DECISIONS.md, D82), à partir de Sentinel-2 (Copernicus) et d'OpenStreetMap au 6 décembre 2026. Il sert à l'affichage de la maquette du pitch. Il n'est **pas utilisé dans les résultats** : le contour de D13 et la vérification de D50 restent.
+
+| Variable | Type | Unité | Définition |
+|---|---|---|---|
+| `element` | texte | | `batiment`, `voie` ou `plateforme`. |
+| `nom` | texte | | `batiment_nord_est`, `batiment_centre`, `batiment_sud_ouest`, `ceinture`, `diagonale` ou `plateforme`. |
+| `longueur_m`, `largeur_m` | réel | m | Bâtiments : côtés du rectangle ajusté au toit. Voies : `longueur_m` seule, longueur de l'axe. |
+| `orientation_deg` | réel | degré | Bâtiments : angle du grand côté, compté depuis l'est dans le sens direct (UTM 30N), entre 0 et 180. |
+| `aire_m2` | entier | m² | Bâtiments : surface du rectangle. |
+| `contraste` | entier | réflectance × 10 000 | Bâtiments : écart du score -(B8 - B2) entre le toit et son voisinage, estimé par l'ajustement. |
+| `precision_m` | entier | m | Ordre de grandeur de l'erreur de position : 3 m pour les toits (contrôle ci-dessous), 5 m pour l'axe des voies. |
+| `aire_ha` | réel | ha | Plateforme : surface fermée par les voies, élargie de 5 m (6,92). |
+| `validee` | booléen | | Plateforme : faux. Contour d'affichage, non validé. |
+| `source` | texte | | Image, méthode et date de chaque objet. |
+| `controle` (en tête du fichier) | objet | | Même ajustement appliqué au terrain de football d'OpenStreetMap (`terrain_osm`, way 1149227802) : `ecart_centre_m` (2,5), `ecart_longueur_m` (2,8), `ecart_largeur_m` (0,2), `ecart_angle_deg` (1,3), `methode`. Voies écartées des toits : `recul_toits_m` (7), `deplacement_max_ceinture_m` (2,9), `deplacement_max_diagonale_m` (0), `distance_min_ceinture_toits_m` (7,3). |
+
+---
+
 ## `reports/tables/haidara_validation.csv` : critères de validation du contour de Haidara
 
 Produit par `python -m src.collect.haidara_validation` (D50). Deux colonnes, `mesure` et `valeur` : surface du contour (ha), distance au village de Haïdra (m), nouveau bâti dans un rayon de 1 km, dans le contour et dans le contour élargi de 50 m (ha), part dans le contour élargi, verdict de chacun des trois critères (vrai ou faux), coordonnées du village (OpenStreetMap).

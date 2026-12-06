@@ -2724,6 +2724,77 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - `presentation/donnees/zones3d/zaef.glb` passe à 3,8 Mo ;
   - la première exécution de `zones_3d.py` demande un accès réseau (Overpass), puis lit le cache.
 
+## D82 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : une zone industrielle de Haidara détaillée, mesurée sur Sentinel-2, complétée par OpenStreetMap
+
+- **Pourquoi :** après la ZAEF (D81), Adam demande la même maquette pour Haidara : chercher des images et l'architecture de la zone sur le web, bien la délimiter avec les cartes, puis la construire en 3D. La maquette de D80 n'y montrait que des empreintes blanches dans un contour en pointillé.
+- **Ce que dit la presse :**
+  - **Annonce :** Le360 (Said Kadry), « Recyclage textile : bientôt une nouvelle Zone industrielle près de Fnideq », 19/12/2021, https://fr.le360.ma/economie/recyclage-textile-bientot-une-nouvelle-zone-industrielle-pres-de-fnideq-251549/. La zone couvre 15 ha au quartier Haidara, hors du périmètre urbain. Elle prévoit trois grandes unités pour le textile, que l'État construit et loue.
+  - **Lancement des travaux :** MAP, reprise par La Vie éco, « Fnideq : lancement des travaux de la zone industrielle de Haidara », 24/12/2021, https://www.lavieeco.com/actualite-maroc/fnideq-lancement-des-travaux-de-la-zone-industrielle-de-haidara/. Le chantier comprend le terrassement, la voirie, l'eau, l'électricité, l'éclairage public et l'assainissement.
+  - **Deuxième tranche :** L'Economiste, « Fnideq : 50 millions de DH pour la 2e tranche de la ZAI de Haidara », 03/04/2025, https://www.leconomiste.com/flash-infos/fnideq-50-millions-de-dh-pour-la-2e-tranche-de-la-zai-de-haidara. Elle annonce 27 unités de 180 à 300 m².
+  - **État en décembre 2026 :** Hespress, « ورش صناعي ينتظر التمويل بالفنيدق », 03/12/2026, https://www.hespress.com/%d9%88%d8%b1%d8%b4-%d8%b5%d9%86%d8%a7%d8%b9%d9%8a-%d9%8a%d9%86%d8%aa%d8%b8%d8%b1-%d8%a7%d9%84%d8%aa%d9%85%d9%88%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%81%d9%86%d9%8a%d8%af%d9%82-1849380.html. Selon l'article, la viabilisation attend son financement et la zone ne fonctionne pas encore.
+  - Aucune de ces sources ne publie de plan, de photo aérienne ni de hauteur des bâtiments.
+- **Le plan vient de sources ouvertes seulement :**
+  - **OpenStreetMap** (ODbL, état du 6 décembre 2026) a la gare routière (way 1223330255, étiqueté `building=yes`), ses voies de service, la route du sud-est, la voie latérale de l'autoroute et le pont. Il n'a ni les grands bâtiments ni la route de ceinture.
+  - **Sentinel-2** (Copernicus, licence ouverte) donne le reste, par `src/collect/haidara_plan.py`. L'image est la médiane de 101 images de juin 2025 à novembre 2026, à moins de 10 % de nuages, lue sur sa grille native de 10 m.
+  - **Overture** donne deux petits bâtiments.
+  - **Google Maps** n'a servi qu'à des contrôles à l'œil. Aucune géométrie n'en est tirée, et le nom commercial qu'il affiche sur un bâtiment n'est pas repris.
+  - **Gare routière :** OpenStreetMap ne dit pas ce qu'est ce bâtiment. Son usage est lu sur les libellés de Google Maps ; source ouverte ou de presse à trouver.
+- **Mesure des toits :**
+  - Une toiture de tôle grise a un spectre plat : le score −(B8 − B2) la sépare du béton, de l'enrobé, du sol nu et de la végétation.
+  - Chaque toit est un rectangle orienté, ajusté sous le pixel : moindres carrés entre le score observé et la part de chaque pixel de 10 m que couvre le rectangle.
+  - **Trois toits sont détectés**, ce qui concorde avec les « trois grandes unités » annoncées, sans que le lien soit confirmé :
+
+    | Bâtiment | Dimensions | Surface |
+    |---|---|---|
+    | Nord-est | 75,7 × 38,0 m | 2 878 m² |
+    | Centre | 72,6 × 54,0 m | 3 924 m² |
+    | Sud-ouest | 80,4 × 60,5 m | 4 862 m² |
+
+  - **Contrôle :** le même ajustement, appliqué au terrain de football voisin, retrouve le rectangle d'OpenStreetMap (way 1149227802) à 2,5 m près pour le centre, 2,8 m pour la longueur, 0,2 m pour la largeur et 1,3° pour l'angle. D'où la précision de 3 m retenue.
+- **Mesure des voies :**
+  - La route de ceinture (751 m) et la route diagonale (175 m) sont le plus court chemin sur une carte de coût « enrobé » au pas de 2 m, entre des nœuds d'OpenStreetMap et un point lu sur Sentinel-2, puis une spline lissante. Précision : environ 5 m.
+  - **Une chaussée ne mord pas sur un bâtiment.** Le plus court chemin serre l'intérieur des virages et le lissage coupe les angles : la première version passait sur le coin du bâtiment du centre. L'axe est donc tenu à 7 m au moins des toits (demi-chaussée et accotement). Cette règle l'a déplacé de 2,9 m au plus ; il passe à 7,3 m du toit le plus proche.
+- **Plateforme :**
+  - C'est la surface fermée par la route de ceinture, la route du sud-est et la voie latérale de l'autoroute, close au sud-ouest à 10 m du dernier bâtiment. Elle fait **6,92 ha**.
+  - C'est moins que les 15 ha annoncés et que les 15,3 ha de nouveau bâti d'Esri (D50). L'écart n'est pas expliqué : le reste peut être hors des voies, par exemple le terrassement nu au sud-ouest.
+  - C'est un contour d'affichage, non validé (`validee = false`).
+- **Ce que montre la maquette :**
+  - les trois grands bâtiments, avec 16 portes de quai et 65 lanterneaux ;
+  - la gare routière (deux niveaux, façade vitrée courbe, d'après son empreinte) et son parvis, avec 82 lignes de places ;
+  - 2 petits bâtiments ;
+  - 8 voies en enrobé, avec axe en tirets, lignes de rive et 13 passages piétons ;
+  - 51 lampadaires et les clôtures des cours ;
+  - la plateforme en terre nue ;
+  - un calque du sol de 4 096 × 1 872 pixels, soit 0,14 m par pixel.
+- **Conventions d'affichage, pas des mesures :**
+  - **Hauteurs :** 9 m hors tout pour les grands bâtiments, comme à la ZAEF ; 8 m pour la gare ; 3,5 m pour les petits bâtiments. Aucune n'est mesurée.
+  - **Niveaux :** le DEM (Copernicus GLO-30) date d'avant le terrassement, donc les niveaux réels ne sont pas connus.
+    - La plateforme suit le profil du DEM le long de son axe, comme à la ZAEF. Elle rejoint le relief sur 60 m.
+    - Les deux bâtiments voisins, dont la cour touche une voie, partagent un palier plat, voies comprises. Il est à 73,2 m, à mi-hauteur du profil sous eux.
+    - Le bâtiment du nord-est, isolé, a une terrasse locale à 46,5 m, bordée d'un talus qui s'arrête avant les voies.
+    - La gare suit la pente de son parvis, sur un socle de béton.
+  - **Façades et toits :** bardage gris clair et lanterneaux en rangées. Sentinel-2 ne montre qu'un toit gris uniforme.
+  - **Portes de quai :** une tous les 12 m, sur la façade la plus proche d'une voie parmi celles qui gardent 8 m de cour devant elles. La vraie place des portes n'est pas connue.
+  - **Abords :** cours bétonnées de 10 m, clôture de 2,2 m, places de car de 4 × 12 m le long des voies de la gare.
+  - **Voies :** largeurs de 6,5 à 9 m et marquage, comme à la ZAEF.
+  - **Lampadaires :** un tous les 36 m. L'éclairage public fait partie de la viabilisation annoncée (MAP, 2021) ; sa pose n'est pas vérifiée.
+- **Dans la page (`presentation/principal.html`) :**
+  - la vue de l'étape Haidara est rapprochée : 0,6 km, du sud-est, 33° au-dessus de l'horizon, visée sur la plateforme mesurée, à environ 110 m du centre du contour de D13 ;
+  - le contour pointillé de D13 s'efface quand la maquette apparaît, comme pour la ZAEF. Il continuait d'écrire dans le tampon de profondeur et trouait les toits : les contours des zones ne l'écrivent plus ;
+  - la ligne de source de la scène cite D81 et D82 ;
+  - **pose des bâtiments, pour les deux zones :** ils descendent de 300 m en 1,5 s, en ralentissant jusqu'au sol, et apparaissent en fondu sur le premier tiers. Avant, ils tombaient de 14 km avec rebonds, comme les bâtiments de la maquette générale (D75). Cette chute est faite pour la vue lointaine : dans la vue rapprochée, sur l'enregistrement d'écran d'Adam, ils traversaient le cadre en deux images, en ressortaient au rebond (3,5 km), puis revenaient. Cela remplace « les entrepôts tombent comme en D80 » de D81 ;
+  - **préchauffage :** chaque maquette est dessinée quelques images dès son chargement, invisible, pour que ses shaders et ses textures soient prêts avant le plongeon. Sous Chrome sans écran, aucune image ne dépasse 17 ms pendant la transition, avant comme après ; l'effet sous Safari n'est pas mesuré.
+- **Aucun résultat ne change.** Le contour de D13 et la vérification de D50 restent tels quels ; le plan de D82 ne sert qu'à l'affichage.
+- **Vérifié :**
+  - la ZAEF sort identique de `zones_3d.py`, au numéro de décision près dans sa ligne de source ; son `.glb` n'est pas refait ;
+  - captures des étapes ZAEF et Haidara, console sans erreur ;
+  - gros plans rendus dans Blender ;
+  - plan superposé à l'image, à l'œil.
+- **Fichiers :**
+  - `data/processed/haidara_plan.geojson` (nouveau, dans le manifeste et le dictionnaire) ;
+  - `presentation/donnees/zones3d/haidara.glb` passe à 3,0 Mo ;
+  - `blender_zones.py` accepte le nom d'une zone après `--`, pour ne refaire qu'elle.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
