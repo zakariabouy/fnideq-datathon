@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Récit 3D : les versions</title>
+<title>Fnideq : présentation principale et concepts</title>
 <!--
-  Sommaire des versions du récit 3D (D69, D71). Il ne contient aucun chiffre : il renvoie aux pages.
-  Le récit d'Adam (index.html, D61) est la version de référence ; les trois autres sont des prototypes
-  d'une seule scène, la jumelle de Fnideq, à comparer avant d'en retenir une.
+  Sommaire du pitch (D69, D71, D75). Il ne contient aucun chiffre : il renvoie aux pages.
+  En haut, la présentation principale (principal.html, D75), celle que l'on déroule devant le jury.
+  En dessous, les concepts : une simulation détaillée par idée, à ouvrir quand le jury demande une explication.
+  Le premier récit 3D (index.html, D61) est conservé parmi les concepts.
 -->
 <link rel="stylesheet" href="commun/habillage.css">
 <style>
@@ -15,7 +16,10 @@
   main { max-width: 1280px; margin: 0 auto; padding: 7vh 5vw 6vh; }
   h1 { margin: 0; font: 600 clamp(34px, 4.4vw, 68px)/1.05 var(--serif); }
   .chapeau { margin: 1.6vh 0 5vh; max-width: 760px; font: italic 500 clamp(17px, 1.5vw, 24px)/1.4 var(--serif); color: var(--texte); }
-  h2 { margin: 5vh 0 2vh; font: 300 13px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--ambre); }
+  h2 { margin: 6vh 0 .6vh; font: 600 clamp(26px, 2.6vw, 42px)/1.1 var(--serif); color: var(--texte); }
+  h2 + p { margin: 0 0 2.4vh; max-width: 760px; font: 300 15px/1.5 var(--sans); color: var(--texte-2); }
+  h3 { margin: 4vh 0 1.6vh; font: 400 15px/1.2 var(--sans); color: var(--ambre); }
+
   .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   @media (max-width: 900px) { .grille { grid-template-columns: 1fr; } }
   a.carte { display: block; color: inherit; text-decoration: none; background: #0a101c; border: 1px solid #ffffff1c; border-radius: 10px; overflow: hidden;
@@ -27,6 +31,8 @@
   a.carte small { display: block; margin-top: 4px; font: 300 11px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--texte-2); }
   a.carte p { margin: 10px 0 0; font: 300 14px/1.5 var(--sans); color: #d6d0c4; }
   a.carte.reference { border-color: #ffb34760; }
+  .grille.principale { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .grille.principale a.carte b { font-size: 38px; }
   footer { margin-top: 6vh; font: 300 12px/1.6 var(--sans); color: var(--texte-2); max-width: 820px; }
   code { font: 400 12px ui-monospace, Consolas, monospace; color: #c9d6dc; }
 </style>
@@ -34,18 +40,22 @@
 <body>
 <main>
   <h1>Fnideq, après la contrebande</h1>
-  <p class="chapeau">Le récit 3D du pitch et les prototypes de sa scène clé. Tous lisent les mêmes données du dépôt ; aucun chiffre n'est écrit à la main.</p>
+  <p class="chapeau">La présentation du pitch, puis une simulation par concept. Toutes lisent les mêmes données du dépôt.</p>
 
-  <h2>Le récit complet</h2>
-  <div class="grille">
-    <a class="carte reference" href="index.html">
-      <img src="commun/apercus/recit.jpg" alt="Maquette de nuit de Fnideq et de Sebta">
-      <div><b>Le récit 3D</b><small>Adam · version de référence · D58 à D61</small>
-      <p>Quinze scènes : la ville, le choc d'octobre 2019, la jumelle, les placebos, le verdict, la robustesse, l'indice mensuel.</p></div>
+  <h2>Présentation principale</h2>
+  <p>Celle que l'on déroule devant le jury, du début à la fin.</p>
+  <div class="grille principale">
+    <a class="carte reference" href="principal.html">
+      <img src="commun/apercus/principal.jpg" alt="Fnideq de nuit, éclairée à la lumière mesurée par satellite">
+      <div><b>Fnideq, après la contrebande</b><small>Présentation principale · D75</small>
+      <p>Le territoire, le choc de 2019, le Covid, les zones d'activités ; puis la mesure, la jumelle, le verdict, les limites et les perspectives.</p></div>
     </a>
   </div>
 
-  <h2>Une scène, trois images : la jumelle de Fnideq</h2>
+  <h2>Concepts</h2>
+  <p>Une simulation détaillée par idée, à ouvrir quand le jury demande une explication.</p>
+
+  <h3>La jumelle de Fnideq, en trois images</h3>
   <div class="grille">
     <a class="carte" href="fantome.html">
       <img src="commun/apercus/jumelle.jpg" alt="La vraie Fnideq en orangé et sa jumelle blanc-bleu posée sur la mer">
@@ -64,7 +74,7 @@
     </a>
   </div>
 
-  <h2>Quatre scènes pour lire le résultat</h2>
+  <h3>Lire le résultat</h3>
   <div class="grille" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
     <a class="carte" href="grille.html">
       <img src="commun/apercus/grille.jpg" alt="Deux grilles de cases, une par mois : Fnideq en orangé, les villes comparables en bleu">
@@ -88,7 +98,7 @@
     </a>
   </div>
 
-  <h2>Deux scènes sur la mesure</h2>
+  <h3>La mesure</h3>
   <div class="grille" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
     <a class="carte" href="instrument.html">
       <img src="commun/apercus/instrument.jpg" alt="Deux photographies de la NASA, quatre repères sur le satellite, puis les sources et les outils du projet">
@@ -102,8 +112,17 @@
     </a>
   </div>
 
+  <h3>La première version du récit</h3>
+  <div class="grille">
+    <a class="carte" href="index.html">
+      <img src="commun/apercus/recit.jpg" alt="Maquette de nuit de Fnideq et de Sebta">
+      <div><b>Le récit 3D</b><small>Adam · première version · D58 à D61</small>
+      <p>La ville, le choc d'octobre 2019, la jumelle commune par commune, les placebos, le verdict, la robustesse, l'indice mensuel.</p></div>
+    </a>
+  </div>
+
   <footer>
-    Dans chaque page : <code>→</code> ou espace pour avancer, <code>←</code> pour revenir, <code>L</code> pour tourner librement, <code>F</code> pour le plein écran.
+    Dans chaque page : <code>→</code> ou espace pour avancer (une étape, puis la scène suivante), <code>←</code> pour revenir, <code>L</code> pour tourner librement, <code>F</code> pour le plein écran.
     Lancement : <code>cd presentation</code>, <code>python -m http.server 8766</code>, puis <code>http://127.0.0.1:8766/versions.html</code>.
     Les scènes D à I (D71, D72) posent une planche sur la même maquette de nuit ; elles se rangent où l'on veut dans le récit.
     Les trois prototypes sont concurrents : un seul devrait entrer dans le récit. Dans les trois, la jumelle est une convention d'affichage, pas une mesure (D68, D69).

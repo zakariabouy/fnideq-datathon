@@ -2551,6 +2551,32 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Bas de page nu :** la ligne de source et le rappel des touches ne s'affichent plus dans les six scènes. Les sources restent dans l'en-tête de chaque page et dans les décisions D71 à D73 ; les touches restent au sommaire `versions.html`. **Conséquence à connaître :** à l'écran, une scène ne cite plus sa source ; c'est à l'orateur de la dire si on la demande.
 - **Vérifié :** les six pages ouvertes à leur dernière étape en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
 
+## D75 (06/12/2026, pitch) : une présentation principale, et les autres pages rangées en « concepts »
+
+- **Pourquoi :** le 14 décembre, l'équipe déroule une seule présentation devant le jury, puis ouvre une simulation détaillée quand le jury demande d'expliquer une idée (le rideau, la jumelle, les filtres…).
+- **Nouvelle page, `presentation/principal.html`.** C'est une nouvelle version du récit 3D. **`presentation/index.html` n'est pas modifié** : il reste au sommaire, parmi les concepts.
+- **Sommaire, `presentation/versions.html` :** « Présentation principale » en haut, puis « Concepts » (la jumelle en trois images, lire le résultat, la mesure, la première version du récit).
+- **Aucun chiffre nouveau, aucun test nouveau.** La page lit `donnees/recit/recit.json` et `donnees/scenes/scenes.json`. Deux grandeurs sont calculées à l'écran à partir de ces fichiers, pour l'image seulement :
+  - la courbe « lumière de Fnideq, 2014 = 100 » : somme annuelle de la radiance des pixels de Fnideq de la maquette (D59), de 2014 à 2018 ;
+  - les deux paliers de la scène « nuit par nuit » : moyenne des nuits valides de Black Marble avant et après la rupture de D24. Aucun pourcentage n'en est tiré.
+- **22 scènes, dans l'ordre :** ouverture ; le territoire ; la lumière mesurée par satellite ; 2014-2018 ; octobre 2019 ; l'objectif et les défis ; nuit par nuit ; mars 2020 ; les deux zones d'activités ; l'instrument (scène H, D72) ; de la lumière brute à l'indice (scène I, D72) ; la construction de l'indice (D7) ; la recette de la jumelle (poids de D15) ; les rubans avant et après le choc (D70) ; les placebos ; le verdict ; la robustesse ; l'indice mensuel de Kalman ; le bilan ; limites et perspectives ; clôture.
+- **Ce qui change à l'écran par rapport à `index.html` :**
+  - plus de ligne de source ni de rappel des touches (comme D74) ; les sources restent dans le champ `source` de chaque scène, non affiché, et ici ;
+  - le texte courant passe en Inter, les titres et les grands chiffres restent en Cormorant Garamond ; les étiquettes changent de couleur entre les scènes de jour et de nuit ;
+  - le verdict n'affiche plus que le nom et le pourcentage de chaque commune ; le rang reste sous le grand chiffre, la p-valeur se dit à l'oral ;
+  - la robustesse devient neuf barres avec un libellé en clair et la valeur au bout ;
+  - « Commune par commune » et « Tout le littoral, pixel par pixel » ne sont pas reprises : elles restent dans `index.html`.
+- **Conventions d'affichage et décors (aucun n'est une mesure) :**
+  - *ville qui grandit* (scène 2014-2018) : la hauteur des bâtiments suit la lumière de leur pixel, rapportée à son maximum de 2014-2019. Ce ne sont pas des dates de construction ;
+  - *chute des zones* : les bâtiments situés dans les contours de la ZAEF et de Haidara tombent à leur place. Le contour de Haidara reste en pointillé (non validé, D13) ;
+  - *mur de fermeture*, *virus*, *ciel étoilé*, *balayage du satellite*, *éclair*, *frontière rouge*, *tour d'honneur* : décors. Les particules de virus sont dessinées dans la page, sans fichier externe ;
+  - *épingles*, *étapes*, *compteur*, *courbe de lumière*, *avant / après* : mise en forme de valeurs déjà mesurées.
+  - Chaque effet est repéré par le mot « EFFET » dans `principal.html`, pour le retirer seul.
+- **Textes nouveaux, sans chiffre nouveau :** les quatre défis (recensement décennal, pas de PIB communal, activité informelle, Covid cinq mois après), le bilan (−42 % de D67 ; M'diq et Martil en phase 4, D15 ; chômage de D62 à D64 ; zones, D21 et D35), les limites (Roberts 2021, D29 ; LED, D32 ; Melilla, D26) et les perspectives (électricité à demander à la SRM ou à Amendis, D62 ; emploi déclaré par commune ; suivi mensuel).
+- **Noms vérifiés :** les 20 donneuses affichées sont celles de `sc_poids_elargi.csv`. « El Ouatia » (province de Tan-Tan) est bien une donneuse de la règle élargie ; « Oualidia » appartient au premier groupe de 15 donneuses (D8) et n'apparaît donc pas dans ces scènes.
+- **Vérifié :** les 22 scènes ouvertes à chaque étape (`?scene=N&etape=K&fige=1`) en 1600 × 900 dans Chromium sans écran, console sans erreur ; balayage, ville qui grandit et chute des zones regardés en mouvement. Pas vu sur un vidéoprojecteur.
+- **Limite :** l'indice de Kalman affiche Fnideq près de 100 en fin de période alors que l'écart à la jumelle est de −42 % : un indice au-dessus de 100 peut encore être un retard (D34). À dire à l'oral, ou scène à ranger dans les concepts.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
