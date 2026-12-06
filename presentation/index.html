@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Fnideq, après la contrebande</title>
 <!--
   Récit 3D du pitch (D59, D60, D61, D70). Tout tourne hors ligne : three.js et les polices sont dans vendor/.
@@ -21,7 +21,7 @@
     --nuit: #05070d; --ambre: #ffb347; --ambre-2: #ff8a5c; --bleu: #8cc4ff; --texte: #ece6da; --texte-2: #9a968c;
     --serif: "Cormorant Garamond", Baskerville, Georgia, serif; --sans: Inter, "Avenir Next", Helvetica, sans-serif;
   }
-  html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; color: var(--texte); font-family: var(--sans); }
+  html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; overscroll-behavior: none; touch-action: none; color: var(--texte); font-family: var(--sans); }
   canvas { display: block; }
   .calque { position: fixed; inset: 0; pointer-events: none; transition: opacity 1.5s; }
   #vignette { background: radial-gradient(ellipse at 62% 42%, transparent 48%, #05070dcc 100%), linear-gradient(to top, #05070df0 0%, transparent 36%); }
@@ -72,6 +72,31 @@
   .etiquette .sous { font: 300 clamp(10px, .8vw, 13px)/1.4 var(--sans); color: #c9d6dc; letter-spacing: .04em; }
   .etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .25em; text-transform: uppercase; color: #d9d3c6; }
   .etiquette.bleue .nom, .etiquette.bleue .val { color: var(--bleu); }
+  .etiquette.violette .nom { color: #e2b8ff; font-weight: 500; text-shadow: 0 0 6px #05070dcc; }
+  /* épingles des villes (D77) : tête qui flotte, tige, point au sol ; nom dans une pastille sombre, lisible de jour comme de nuit */
+  .etiquette.pin { text-shadow: none; transition: opacity .6s; --c: #e8453c; }
+  .etiquette.pin.ceuta { --c: #3d8ef0; }
+  .pin .flotte { position: relative; display: flex; flex-direction: column; align-items: center; animation: flotter 3.4s ease-in-out infinite; }
+  .pin svg { display: block; width: 34px; height: 46px; filter: drop-shadow(0 5px 5px #0009); }
+  .pin.principale svg { width: 44px; height: 59px; }
+  .pin svg .corps { fill: var(--c); stroke: #0000004d; stroke-width: 1; }
+  .pin .tige { width: 2px; height: 26px; margin-top: -2px; border-radius: 1px; background: linear-gradient(#fffffff2, #ffffff70); }
+  .pin .nom-pin { position: absolute; left: calc(50% + 21px); top: 4px; padding: 5px 12px 6px; border-radius: 999px; white-space: nowrap;
+                  font: 600 clamp(16px, 1.4vw, 25px)/1 var(--serif); color: #fff; letter-spacing: .01em;
+                  background: #0a0f1ad0; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+                  border: 1px solid #ffffff26; box-shadow: 0 4px 14px #0008; }
+  .pin.principale .nom-pin { left: calc(50% + 27px); top: 7px; font-size: clamp(18px, 1.7vw, 30px); }
+  .pin .sol { width: 9px; height: 9px; margin: 2px auto 0; border-radius: 50%; background: var(--c); border: 2px solid #fff;
+              box-shadow: 0 0 0 2px #0006; transform: translateY(50%); }
+  .pin .ombre { position: absolute; left: 50%; bottom: -7px; width: 28px; height: 9px; margin-left: -14px; border-radius: 50%;
+                background: radial-gradient(#000b, transparent 70%); animation: ombre 3.4s ease-in-out infinite; }
+  .pin .onde { display: none; }
+  .pin.principale .onde { display: block; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px;
+                          border-radius: 50%; border: 2px solid var(--c); animation: onde 2.6s ease-out infinite; }
+  @keyframes flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes ombre { 0%, 100% { transform: scale(1); opacity: .65; } 50% { transform: scale(.72); opacity: .35; } }
+  @keyframes onde { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+  .etiquette.sous-pin { transform: translate(-50%, 14px); }
   /* étiquettes des rubans de la jumelle (D70) */
   .etiquette.gauche { transform: translate(10px, -50%); text-align: left; }
   .etiquette.gauche.dessus { transform: translate(10px, calc(-100% + 6px)); }
@@ -162,7 +187,8 @@ const v3 = (x, y, z = altM(x, y)) => new THREE.Vector3(x * KM, sY(z), -y * KM);
 // =====================================================================================
 // Rendu
 // =====================================================================================
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+// antialias du canevas inutile : tout passe par l'EffectComposer, qui a sa propre cible multi-échantillonnée (plus bas)
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -173,17 +199,22 @@ const scene = new THREE.Scene();
 const FOND_JOUR = new THREE.Color(0x9fb4c8), FOND_NUIT = new THREE.Color(0x05070d);
 scene.background = FOND_NUIT.clone();
 scene.fog = new THREE.FogExp2(0x05070d, 0.012);
-const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.02, 400);
+// plan proche à 100 m (et non 20 m) : la précision du tampon de profondeur va de ~5 m à ~1 m à 40 km,
+// ce qui évite que la mer et la plaine côtière basse se disputent les mêmes pixels (scintillement)
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 400);
 
 const hemi = new THREE.HemisphereLight(0xdde8ff, 0x3a3026, 0.4); scene.add(hemi);
 const soleil = new THREE.DirectionalLight(0xfff1dc, 2.2); soleil.position.set(30, 40, 25); scene.add(soleil);
 const lune = new THREE.DirectionalLight(0x8fa6d8, 0.35); lune.position.set(-20, 30, -10); scene.add(lune);
 
-const composer = new EffectComposer(renderer);
+// cible multi-échantillonnée (MSAA ×4) : sans elle, l'EffectComposer rend sans antialiasing, et les
+// 48 000 petits bâtiments et la côte scintillent dès que la caméra bouge
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.4, 0.72);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
+composer.setSize(innerWidth, innerHeight);           // cibles à la taille réelle en pixels de l'écran
 
 // état global animé
 const E = { nuit: 0, annee: 2014, couche: {}, tq: 0, seg: 0 };
@@ -195,12 +226,63 @@ const FOND = -0.45;                                   // bas du bloc (km de scè
 const texSol = await new THREE.TextureLoader().loadAsync("donnees/prefecture/sol.png");
 texSol.colorSpace = THREE.SRGBColorSpace; texSol.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, metalness: 0 });
+
+// Mer ou terre, maille par maille (D76). Une maille de 40 m est de la mer si elle est basse au DEM (≤ 0,6 m),
+// si l'image Sentinel-2 y montre de l'eau (bleu plus fort que le rouge, sombre) et si elle touche la pleine mer.
+// Avant, toute maille ≤ 0,6 m était de la mer : la plaine de Smir, des quartiers bas de Martil et les plages
+// passaient sous l'eau. Une tache de terre de moins de 8 mailles (bateau, écume) ne coupe pas la mer.
+const NIV_MER = -0.004;                               // surface de la mer, 4 m sous la terre la plus basse
+const MER = (() => {
+  const nc = RL.colonnes, nl = RL.lignes, N = nc * nl, S = R.sol, im = texSol.image;
+  const cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height;
+  const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(im, 0, 0);
+  const px = cx.getImageData(0, 0, cv.width, cv.height).data;
+  const bas = new Uint8Array(N), eau = new Uint8Array(N);
+  for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) {
+    const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m;
+    const sj = Math.min(cv.width - 1, Math.max(0, Math.floor((x - S.x_min) / S.pas_m)));
+    const si = Math.min(cv.height - 1, Math.max(0, Math.floor((S.y_max - y) / S.pas_m)));
+    const p = 4 * (si * cv.width + sj), r = px[p], g = px[p + 1], b = px[p + 2];
+    bas[k] = Z[k] <= 6;                               // Z en décimètres
+    eau[k] = b > r + 8 && (r + g + b) / 3 < 110;
+  }
+  // terre basse : taches de mailles basses sans eau, en 8-connexité ; celles de 8 mailles et plus arrêtent la mer
+  const tache = new Int32Array(N).fill(-1), tailles = [], pile = [];
+  for (let k0 = 0; k0 < N; k0++) {
+    if (!bas[k0] || eau[k0] || tache[k0] >= 0) continue;
+    const id = tailles.length; let n = 0; tache[k0] = id; pile.push(k0);
+    while (pile.length) {
+      const k = pile.pop(), i = (k / nc) | 0, j = k % nc; n++;
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
+        const a = i + di, b = j + dj, v = a * nc + b;
+        if (a >= 0 && a < nl && b >= 0 && b < nc && bas[v] && !eau[v] && tache[v] < 0) { tache[v] = id; pile.push(v); }
+      }
+    }
+    tailles.push(n);
+  }
+  const passe = k => bas[k] && !(tache[k] >= 0 && tailles[tache[k]] >= 8);
+  // la mer : remplissage en 4-connexité depuis les mailles d'eau du bord de la maquette
+  const mer = new Uint8Array(N);
+  for (let k = 0; k < N; k++) {
+    const i = (k / nc) | 0, j = k % nc;
+    if ((i === 0 || j === 0 || i === nl - 1 || j === nc - 1) && eau[k] && passe(k)) { mer[k] = 1; pile.push(k); }
+  }
+  while (pile.length) {
+    const k = pile.pop(), i = (k / nc) | 0, j = k % nc;
+    for (const [a, b] of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) {
+      const v = a * nc + b;
+      if (a >= 0 && a < nl && b >= 0 && b < nc && !mer[v] && passe(v)) { mer[v] = 1; pile.push(v); }
+    }
+  }
+  return mer;
+})();
+const hauteurSol = k => MER[k] ? -0.03 : Math.max(sY(Z[k] / 10), 0);
 {
   const nc = RL.colonnes, nl = RL.lignes, pos = new Float32Array(nc * nl * 3), uv = new Float32Array(nc * nl * 2);
   const S = R.sol;
   for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) {
-    const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m, z = Z[k] / 10;
-    pos[3 * k] = x * KM; pos[3 * k + 1] = z <= 0.6 ? -0.03 : sY(z); pos[3 * k + 2] = -y * KM;
+    const k = i * nc + j, x = RL.x_min + (j + 0.5) * RL.pas_m, y = RL.y_max - (i + 0.5) * RL.pas_m;
+    pos[3 * k] = x * KM; pos[3 * k + 1] = hauteurSol(k); pos[3 * k + 2] = -y * KM;
     uv[2 * k] = (x - S.x_min) / (S.largeur * S.pas_m); uv[2 * k + 1] = 1 - (S.y_max - y) / (S.hauteur * S.pas_m);
   }
   const idx = new Uint32Array((nc - 1) * (nl - 1) * 6); let n = 0;
@@ -215,7 +297,7 @@ const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, me
 
   // mer, découpée au rectangle de la maquette
   const ax = (X0 + RL.pas_m / 2) * KM, bx = (X1 - RL.pas_m / 2) * KM, az = -(Y1 - RL.pas_m / 2) * KM, bz = -(Y0 + RL.pas_m / 2) * KM;
-  const gm = new THREE.PlaneGeometry(bx - ax, bz - az); gm.rotateX(-Math.PI / 2); gm.translate((ax + bx) / 2, 0.0006, (az + bz) / 2);
+  const gm = new THREE.PlaneGeometry(bx - ax, bz - az); gm.rotateX(-Math.PI / 2); gm.translate((ax + bx) / 2, NIV_MER, (az + bz) / 2);
   const matMer = new THREE.MeshStandardMaterial({ color: 0x1f5878, roughness: 0.32, metalness: 0.15 });
   scene.add(new THREE.Mesh(gm, matMer));
   E.matMer = matMer;
@@ -228,7 +310,7 @@ const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, me
   for (let i = nl - 2; i > 0; i--) bord.push([i, 0]);
   const fp = [], fc = [], strates = [0x6b5a44, 0x8c7458, 0x5a4734, 0x7a6450, 0x4a3a2a].map(c => new THREE.Color(c));
   const eauH = new THREE.Color(0x2a6f96), eauB = new THREE.Color(0x041526);
-  const sommet = ([i, j]) => { const z = Z[i * nc + j] / 10; return [pos[3 * (i * nc + j)], z <= 0.6 ? 0.0006 : sY(z), pos[3 * (i * nc + j) + 2], z <= 0.6]; };
+  const sommet = ([i, j]) => { const k = i * nc + j; return [pos[3 * k], MER[k] ? NIV_MER : hauteurSol(k), pos[3 * k + 2], MER[k] === 1]; };
   for (let k = 0; k < bord.length; k++) {
     const p = sommet(bord[k]), q = sommet(bord[(k + 1) % bord.length]), mer = p[3] && q[3];
     // bandes horizontales : 6 tranches de la surface au fond
@@ -324,17 +406,22 @@ function couche(nom) { const g = new THREE.Group(); g.visible = false; scene.add
 const matsCouche = {};      // matériaux à fondre par couche
 const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.userData.base = base; (matsCouche[nom] ??= []).push(m); return m; };
 
-// --- frontière de Ceuta (Overture) : un trait lumineux posé sur le relief
+// --- frontière de Ceuta (Overture) : trait violet bordé de clair, comme les frontières des cartes (Apple Plans),
+// posé sur le relief. La bordure est dessinée d'abord sans écrire la profondeur : le trait violet passe devant.
 {
   const g = couche("frontiere");
+  const coeur = fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color("#a63fd6"), toneMapped: false }));
+  const bord = fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color("#f4ecfa"), toneMapped: false, depthWrite: false }), 0.9);
   for (const ligne of R.frontiere) {
     const pts = [];
     for (let k = 0; k < ligne.length - 1; k++) {
       const [xa, ya] = ligne[k], [xb, yb] = ligne[k + 1], n = Math.max(1, Math.ceil(Math.hypot(xb - xa, yb - ya) / 20));
       for (let s = 0; s < n; s++) { const x = xa + (xb - xa) * s / n, y = ya + (yb - ya) * s / n; pts.push(v3(x, y, altM(x, y) + 12)); }
     }
-    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.012, 6, false);
-    g.add(new THREE.Mesh(tube, fondre("frontiere", new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.95, 1.2), toneMapped: false }))));
+    const courbe = new THREE.CatmullRomCurve3(pts);
+    const mBord = new THREE.Mesh(new THREE.TubeGeometry(courbe, pts.length * 2, 0.021, 8, false), bord); mBord.renderOrder = 1;
+    const mCoeur = new THREE.Mesh(new THREE.TubeGeometry(courbe, pts.length * 2, 0.012, 8, false), coeur); mCoeur.renderOrder = 2;
+    g.add(mBord, mCoeur);
   }
 }
 
@@ -396,7 +483,7 @@ const iRupture = BM.jours.indexOf(BM.rupture);
 function poserNuits(jusqua) {          // jusqua : index de nuit (fractionnaire) déjà « tombée »
   nuitsValides.forEach(([v, i], n) => {
     const h = i <= jusqua ? v * K_NUIT : 0.002;
-    mtx.makeScale(BMPAS * 0.72, h, BMPAS * 0.72).setPosition(BMX, 0.0006, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
+    mtx.makeScale(BMPAS * 0.72, h, BMPAS * 0.72).setPosition(BMX, NIV_MER, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
   });
   barresNuit.instanceMatrix.needsUpdate = true;
 }
@@ -507,15 +594,50 @@ for (const c of Object.keys(R.ecart)) {
             posCommune(c, () => barres[c].fant.scale.y + 0.25), ["ecart"]);
   E["etqK_" + c] = etiquette(`<div class="nom">${c}</div><div class="sous"></div>`, posCommune(c, () => barres[c].kal.scale.y + 0.2), ["kalman"]);
 }
-const etqLieux = [
-  ["Fnideq", R.communes.Fnideq.centre], ["M'diq", R.communes["M'diq"].centre], ["Martil", R.communes.Martil.centre],
+// --- épingles des villes (D77) : une épingle flottante au cœur du bâti de chaque ville, dans toutes les scènes.
+// Cœur du bâti : le carré de 750 m qui compte le plus de bâtiments (Overture), puis la moyenne des bâtiments à
+// moins de 1,5 km. Le centre géométrique de la commune tombait hors de la ville (M'diq : à 5 km, dans les collines).
+const dansAnneau = (x, y, an) => { let d = false;
+  for (let i = 0, j = an.length - 1; i < an.length; j = i++) {
+    const [xi, yi] = an[i], [xj, yj] = an[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d;
+  } return d; };
+const centresBati = B.b.map(([zone, , , a]) => { let x = 0, y = 0; const n = a.length / 2;
+  for (let i = 0; i < n; i++) { x += a[2 * i] / 10; y += a[2 * i + 1] / 10; } return [zone, x / n, y / n]; });
+function coeurDuBati(garder) {
+  const pts = centresBati.filter(([z, x, y]) => garder(z, x, y)), PAS = 250, cle = (i, j) => i * 100000 + j, nb = new Map();
+  for (const [, x, y] of pts) { const k = cle(Math.floor(x / PAS), Math.floor(y / PAS)); nb.set(k, (nb.get(k) ?? 0) + 1); }
+  let meil = null, vMeil = -1;
+  for (const k of nb.keys()) { const i = Math.round(k / 100000), j = k - i * 100000; let s = 0;
+    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) s += nb.get(cle(i + di, j + dj)) ?? 0;
+    if (s > vMeil) { vMeil = s; meil = [i, j]; } }
+  const bloc = pts.filter(([, x, y]) => Math.abs(Math.floor(x / PAS) - meil[0]) <= 1 && Math.abs(Math.floor(y / PAS) - meil[1]) <= 1);
+  const px = bloc.reduce((s, p) => s + p[1], 0) / bloc.length, py = bloc.reduce((s, p) => s + p[2], 0) / bloc.length;
+  const pres = pts.filter(([, x, y]) => Math.hypot(x - px, y - py) < 1500);
+  return [pres.reduce((s, p) => s + p[1], 0) / pres.length, pres.reduce((s, p) => s + p[2], 0) / pres.length];
+}
+const ZONE_CEUTA = 1;                                  // code de zone des bâtiments de Ceuta (src/viz/pitch/recit.py, ZONES)
+const SVG_EPINGLE = `<svg viewBox="0 0 30 40"><path class="corps" d="M15 39C15 39 2 23.5 2 14a13 13 0 0 1 26 0c0 9.5-13 25-13 25z"/>`
+                  + `<circle cx="15" cy="14" r="5.4" fill="#fff"/></svg>`;
+const EPINGLES = [
+  ["Fnideq", "maroc principale", coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes.Fnideq.anneau)), true],
+  ["M'diq", "maroc", coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes["M'diq"].anneau)), true],
+  ["Martil", "maroc", coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes.Martil.anneau)), true],
+  ["Sebta", "ceuta", coeurDuBati(z => z === ZONE_CEUTA), false],
 ];
-for (const [nom, [x, y]] of etqLieux) etiquette(`<div class="nom">${nom}</div>`, () => v3(x, y, altM(x, y) + 120), ["lieux"], "petite");
-{ // Sebta : au-dessus des bâtiments de Ceuta (pixels de la zone Ceuta)
-  const ps = R.pixels.filter(p => p.z === "Ceuta"), x = ps.reduce((s, p) => s + p.x, 0) / ps.length, y = ps.reduce((s, p) => s + p.y, 0) / ps.length;
-  etiquette(`<div class="nom">Sebta</div>`, () => v3(x, y, altM(x, y) + 150), ["lieux"], "petite bleue");
+// effacements : sur les barres (écart, Kalman), les communes sont déjà nommées ; sous les rubans de la jumelle, seule Fnideq
+// reste ; devant les barres nuit par nuit (Black Marble), aucune
+const effaceEpingle = (nom, commune) => () => (commune ? 1 - Math.max(E.couche.ecart ?? 0, E.couche.kalman ?? 0) : 1)
+                                            * (nom === "Fnideq" ? 1 : 1 - (E.couche.rubans ?? 0)) * (1 - (E.couche.nuits ?? 0));
+EPINGLES.forEach(([nom, classe, [x, y], commune], i) => {
+  const e = etiquette(`<div class="flotte" style="animation-delay:${-i * 0.9}s">${SVG_EPINGLE}<div class="nom-pin">${nom}</div><div class="tige"></div></div>`
+                    + `<div class="ombre" style="animation-delay:${-i * 0.9}s"></div><div class="onde"></div><div class="sol"></div>`,
+                      () => v3(x, y, altM(x, y)), ["epingles"], "pin " + classe, effaceEpingle(nom, commune));
+  e.epingle = nom;
+});
+{
   const f = R.frontiere[0][Math.floor(R.frontiere[0].length / 2)];
-  etiquette(`<div class="nom">Frontière</div>`, () => v3(f[0], f[1], altM(f[0], f[1]) + 80), ["frontiere"], "petite bleue");
+  etiquette(`<div class="nom">Frontière</div>`, () => v3(f[0], f[1], altM(f[0], f[1]) + 80), ["frontiere"], "petite violette");
 }
 for (const z of R.zones) {
   const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length;
@@ -533,8 +655,8 @@ BM.jours.forEach((j, i) => { if (j.endsWith("-01")) etiquette(`<div class="sous"
   etiquette(`<div class="sous">indice 100 = moyenne 2014-2018</div>`, () => new THREE.Vector3(RX0, YR(100) + 0.1, RZ), ["rubans"], "fin");
   E.etqObs = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.observe[E.seg]), RZ), ["rubans"], "gauche", () => E.seg > 0 ? 1 : 0);
   E.etqSyn = etiquette("", () => new THREE.Vector3(XR(E.seg), YR(SJ.synthetique[E.seg]), RZ), ["rubans"], "gauche bleue", () => E.seg > 0 ? 1 : 0);
-  const [fx, fy] = R.communes.Fnideq.centre;
-  etiquette(`<div class="nom">Fnideq</div><div class="sous">chaque bâtiment brille à la lumière mesurée de son pixel</div>`, () => v3(fx, fy, altM(fx, fy) + 260), ["rubans"]);
+  const [fx, fy] = EPINGLES[0][2];                    // sous l'épingle de Fnideq, qui porte déjà le nom
+  etiquette(`<div class="sous">chaque bâtiment brille à la lumière mesurée de son pixel</div>`, () => v3(fx, fy, altM(fx, fy)), ["rubans"], "sous-pin");
 }
 function poserValeursRubans() {          // valeurs du dernier trimestre atteint, la plus haute au-dessus
   if (E.segAff === E.seg) return; E.segAff = E.seg;
@@ -546,14 +668,30 @@ function poserValeursRubans() {          // valeurs du dernier trimestre atteint
 }
 
 const vp = new THREE.Vector3();
+// Une épingle s'efface quand elle passerait sur le texte, le grand chiffre, un graphique, les cartes ou le voile.
+let obstacles = [], tObstacles = -1e9;
+function majObstacles(now) {
+  if (now - tObstacles < 250) return; tObstacles = now;
+  obstacles = [elTitre, elRecit, elChiffre, elG, elCartes, elPanneau].filter(el => el.textContent.trim() && !el.classList.contains("cache"))
+    .map(el => el.getBoundingClientRect());
+  if (+elVoile.style.opacity > 0.5) obstacles.push({ left: innerWidth * 0.42, right: innerWidth, top: 0, bottom: innerHeight });
+}
 function poserEtiquettes() {
+  majObstacles(performance.now());
   for (const e of etiquettes) {
     const o = Math.max(...e.couches.map(c => E.couche[c] ?? 0)) * (e.cond ? e.cond() : 1);
     if (o < 0.01) { e.el.style.opacity = 0; continue; }
     vp.copy(e.pos()).project(camera);
     const dedans = vp.z < 1 && Math.abs(vp.x) < 1.1 && Math.abs(vp.y) < 1.1;
-    e.el.style.opacity = dedans ? o : 0;
-    e.el.style.left = ((vp.x + 1) / 2 * innerWidth) + "px"; e.el.style.top = ((1 - vp.y) / 2 * innerHeight) + "px";
+    const x = (vp.x + 1) / 2 * innerWidth, y = (1 - vp.y) / 2 * innerHeight;
+    let libreDeTexte = true;
+    if (e.epingle) {                                   // boîte de l'épingle : tête, tige et nom à droite
+      const b = { left: x - 28, right: x + 44 + e.epingle.length * 15, top: y - 112, bottom: y + 12 };
+      libreDeTexte = b.left > 8 && b.right < innerWidth - 40 && b.top > 8 && b.bottom < innerHeight - 8   // entière à l'écran
+                  && !obstacles.some(r => b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top);
+    }
+    e.el.style.opacity = dedans && libreDeTexte ? o : 0;
+    e.el.style.left = x + "px"; e.el.style.top = y + "px";
   }
 }
 
@@ -805,9 +943,16 @@ const controles = new OrbitControls(camera, renderer.domElement);
 controles.enabled = false; controles.enableDamping = true; controles.dampingFactor = 0.06; controles.maxPolarAngle = Math.PI * 0.49;
 controles.minDistance = 0.8; controles.maxDistance = 80;
 
+const vVisee = new THREE.Vector3();
 function poserLibre(on) {
-  libre = on; controles.enabled = on; elLibre.style.opacity = on ? 1 : 0;
-  if (on) { cam = null; controles.target.copy(cible); }
+  libre = on; controles.enabled = on; elLibre.style.opacity = on ? 1 : 0; distCible = null;
+  if (on) {
+    cam = null; controles.target.copy(cible);
+    // pivot sur la maquette, pas sous elle (la vue large vise 1,2 km sous le sol pour le cadrage) :
+    // le point du niveau de la mer au centre de l'écran, déjà dans l'axe de la caméra, donc sans saut
+    camera.getWorldDirection(vVisee);
+    if (vVisee.y < -0.05) controles.target.copy(camera.position).addScaledVector(vVisee, -camera.position.y / vVisee.y);
+  }
 }
 
 function allerA(n, instant = false) {
@@ -828,6 +973,7 @@ function allerA(n, instant = false) {
   const lc = s.couches.map(c => c === "colonnesMem" ? "colonnes" : c);
   for (const k of Object.keys(couches)) couches[k].userData.cible = lc.includes(k) ? 1 : 0;
   E.cibleLieux = s.couches.includes("lieux") ? 1 : 0;
+  E.cibleEpingles = s.epingles === false ? 0 : 1;      // épingles des villes : partout, sauf scène qui les retire
   memoire.visible = s.couches.includes("colonnesMem") || s.colonnes;
   colonnes.visible = !!s.colonnes;
   if (s.an) {
@@ -867,6 +1013,30 @@ addEventListener("keydown", e => {
   if (e.key === "l" || e.key === "L") poserLibre(!libre);
   if (e.key === "f" || e.key === "F") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 });
+// pincement du trackpad : il zoome la maquette, jamais la page. Avant, Safari agrandissait toute la page
+// (texte compris) et faisait défiler le canevas : l'image sautait et clignotait. Le pincement passe en
+// exploration libre (comme L) ; → reprend le récit.
+// Le zoom fixe une distance visée ; la boucle de rendu y amène la caméra en douceur (sans à-coups).
+const vZoom = new THREE.Vector3();
+let distCible = null;
+function zoomer(f) {                                   // f > 1 : se rapprocher
+  if (!libre) poserLibre(true);
+  const d = distCible ?? camera.position.distanceTo(controles.target);
+  distCible = THREE.MathUtils.clamp(d / f, controles.minDistance, controles.maxDistance);
+}
+controles.enableZoom = false;                          // tout zoom passe par zoomer(), lissé
+let gesteSafari = false, echelle = 1;                  // Safari : événements gesture* ; Chrome et Firefox : molette + ctrl
+addEventListener("gesturestart", e => { e.preventDefault(); gesteSafari = true; echelle = 1; }, { passive: false });
+addEventListener("gesturechange", e => { e.preventDefault(); zoomer(e.scale / echelle); echelle = e.scale; }, { passive: false });
+addEventListener("gestureend", e => { e.preventDefault(); gesteSafari = false; }, { passive: false });
+addEventListener("wheel", e => {
+  if (!e.ctrlKey && !libre) return;                    // dans le récit, seul le pincement zoome
+  e.preventDefault();
+  if (gesteSafari) return;
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+  zoomer(Math.exp(THREE.MathUtils.clamp(-dy * (e.ctrlKey ? 0.01 : 0.002), -0.25, 0.25)));   // au plus ×1,28 par cran
+}, { passive: false });
+
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
@@ -893,7 +1063,7 @@ poserColonnes(0); poserNuits(BM.jours.length); poserEcart(3); poserKalman(MOISK.
 const depart = +(new URLSearchParams(location.search).get("scene") ?? 0);
 allerA(depart, depart > 0);
 const chargement = document.getElementById("chargement"); chargement.style.opacity = 0; setTimeout(() => chargement.remove(), 1300);
-console.log(`récit prêt : ${B.b.length} bâtiments, ${E.nTri | 0} triangles, ${NP} pixels`);
+console.log(`récit prêt : ${B.b.length} bâtiments, ${E.nTri | 0} triangles, ${NP} pixels, ${MER.reduce((a, b) => a + b, 0)} mailles de mer`);
 
 const horloge = new THREE.Clock(), cJour = new THREE.Color(), blanc = new THREE.Color(1, 1, 1), sombre = new THREE.Color(0x3b4763);
 renderer.setAnimationLoop(() => {
@@ -904,7 +1074,17 @@ renderer.setAnimationLoop(() => {
     vA.lerpVectors(cam.p0, cam.p1, k); vB.lerpVectors(cam.c0, cam.c1, k);
     vA.x += Math.sin(t * 0.11) * 0.25 * k; vA.y += Math.sin(t * 0.15) * 0.12 * k;     // respiration lente
     camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
-  } else if (libre) { controles.update(); cible.copy(controles.target); }
+  } else if (libre) {
+    if (distCible !== null) {                          // zoom lissé : ~90 % du chemin en 0,25 s, quel que soit le rythme d'images
+      const dt = Math.min(0.05, (now - (E.tPrec ?? now)) / 1000);
+      vZoom.subVectors(camera.position, controles.target);
+      const d = vZoom.length(), d2 = d + (distCible - d) * (1 - Math.exp(-dt * 9));
+      vZoom.setLength(d2); camera.position.copy(controles.target).add(vZoom);
+      if (Math.abs(d2 - distCible) < 1e-3 * distCible) distCible = null;
+    }
+    controles.update(); cible.copy(controles.target);
+  }
+  E.tPrec = now;
   // jour → nuit
   E.nuit += ((E.cibleNuit ?? 0) - E.nuit) * 0.025;
   U.uNuit.value = E.nuit;
@@ -940,6 +1120,7 @@ renderer.setAnimationLoop(() => {
     for (const m of matsCouche[k] ?? []) m.opacity = m.userData.base * E.couche[k];
   }
   E.couche.lieux = (E.couche.lieux ?? 0) + ((E.cibleLieux ?? 0) - (E.couche.lieux ?? 0)) * 0.05;
+  E.couche.epingles = (E.couche.epingles ?? 0) + ((E.cibleEpingles ?? 0) - (E.couche.epingles ?? 0)) * 0.05;
   for (const m of matsCouche.zones ?? []) m.opacity *= 0.55 + 0.45 * Math.sin(t * 2.4);
   // nuits, écart, Kalman
   if (animNuits && now >= animNuits.t0) { const k = Math.min(1, (now - animNuits.t0) / animNuits.d); poserNuits(k * (BM.jours.length - 1));
