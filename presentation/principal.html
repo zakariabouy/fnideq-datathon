@@ -200,6 +200,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 
 // =====================================================================================
@@ -408,6 +409,17 @@ const U = {
   uScan: { value: 1e3 },                             // EFFET « balayage du satellite »
   uChute: { value: new THREE.Vector2(0, 0) },        // EFFET « chute des zones »
   uZones: { value: 0 },                              // teinte des bâtiments des zones d'activités
+  uTrou: { value: [new THREE.Vector4(), new THREE.Vector4()] },   // maquettes détaillées des zones (D79) : x, z, rayon, part
+};
+// la maquette générale s'efface (fondu tramé) dans le disque où la maquette détaillée d'une zone la remplace
+const GLSL_TROU = `uniform vec4 uTrou[2];
+  bool dansTrou(vec3 w) { float b = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    for (int i = 0; i < 2; i++) { vec4 t = uTrou[i]; if (t.w > 0.001 && distance(w.xz, t.xy) < t.z && b < t.w) return true; }
+    return false; }`;
+matSol.onBeforeCompile = sh => {
+  sh.uniforms.uTrou = U.uTrou;
+  sh.vertexShader = 'varying vec3 vTrouW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vTrouW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  sh.fragmentShader = 'varying vec3 vTrouW;\n' + GLSL_TROU + '\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', 'if (dansTrou(vTrouW)) discard;\n#include <clipping_planes_fragment>');
 };
 {
   const pos = [], aPix = [], aZone = [], aTop = [], aChute = [];
@@ -454,9 +466,11 @@ const U = {
         vec4 mv = viewMatrix * w; vProf = -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `
       uniform sampler2D uRad; uniform float uNP, uNA, uNR, uAn, uNuit, uK, uFogD, uScan, uZones; uniform vec3 uSoleil, uFog;
+      ${GLSL_TROU}
       varying vec3 vW; varying float vPix; varying float vZone; varying float vProf; varying float vChute;
       float rad(float a) { return texture2D(uRad, vec2((vPix + 0.5) / uNP, (a + 0.5) / uNR)).r; }
       void main() {
+        if (dansTrou(vW)) discard;
         vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
         float l = 0.0;
         if (vPix >= 0.0) { float a0 = floor(uAn); l = mix(rad(a0), rad(min(a0 + 1.0, uNA - 1.0)), uAn - a0); }
@@ -512,8 +526,45 @@ const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.user
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
     const m = z.validee ? new THREE.LineBasicMaterial({ color: 0x7dffcf, toneMapped: false })
                         : new THREE.LineDashedMaterial({ color: 0x7dffcf, dashSize: 0.04, gapSize: 0.03, toneMapped: false });
+    m.userData.zone = z.nom;
     const l = new THREE.Line(geo, fondre("zones", m)); if (!z.validee) l.computeLineDistances(); g.add(l);
   }
+}
+
+// --- maquettes détaillées des zones (D79) : faites dans Blender (src/viz/pitch/blender_zones.py), en mètres centrés
+// sur la zone, relief ×1,3 comme ici. Posées à leur place, elles remplacent la maquette générale dans un disque de
+// 760 m, bordé d'un filet clair, quand la caméra plonge sur la zone. L'éclairage du sol est déjà dans sa texture.
+// La ZAEF est détaillée (D80) : entrepôts en couleur et décor (matériaux du .glb), et un calque de sol à 0,18 m
+// par pixel posé sur la zone, fondu sur ses 15 derniers mètres.
+const R_DISQUE = 760, DETAILS = {};
+{
+  const fonduRadial = (m, uK, sol, cadre) => { m.transparent = true;
+    m.customProgramCacheKey = () => "fondu" + (sol ? "S" : "") + (cadre ? "C" : "");    // trois variantes de shader
+    m.onBeforeCompile = sh => {
+    sh.uniforms.uK = uK; if (cadre) sh.uniforms.uCadre = { value: new THREE.Vector2(...cadre) };
+    sh.vertexShader = 'varying vec2 vLoc;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vLoc = position.xz;');
+    sh.fragmentShader = 'varying vec2 vLoc; uniform float uK;' + (cadre ? ' uniform vec2 uCadre;' : '') + '\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      `float rL = length(vLoc); if (rL > ${R_DISQUE.toFixed(1)}) discard;\n#include <opaque_fragment>\ngl_FragColor.a *= uK;` +
+      (sol ? `\ngl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.97, 0.95, 0.99), smoothstep(${(R_DISQUE - 9).toFixed(1)}, ${(R_DISQUE - 4).toFixed(1)}, rL));` : "") +
+      (cadre ? `\nvec2 dC = min(vMapUv, 1.0 - vMapUv) * uCadre; gl_FragColor.a *= smoothstep(0.0, 15.0, min(dC.x, dC.y)); if (gl_FragColor.a < 0.004) discard;` : ""));
+  }; return m; };
+  const habiller = (o, f) => o.traverse(c => { if (c.isMesh) c.material = f(c.material); });
+  const glb = new GLTFLoader(), aniso = renderer.capabilities.getMaxAnisotropy();
+  R.zones.forEach((z, i) => glb.loadAsync(`donnees/zones3d/${z.nom.toLowerCase()}.glb`).then(({ scene: g }) => {
+    const sol = g.getObjectByName("sol"), bz = g.getObjectByName("batiments_zone"), b = g.getObjectByName("batiments");
+    const [cx, cy] = sol.userData.centre, uK = { value: 0 };
+    sol.material.map.anisotropy = aniso;
+    sol.material = fonduRadial(new THREE.MeshBasicMaterial({ map: sol.material.map, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), uK, true);
+    b.material = fonduRadial(new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.85 }), uK, false);
+    if (bz.isMesh) bz.material = fonduRadial(new THREE.MeshStandardMaterial({ color: 0xcdf3df, roughness: 0.7 }), uK, false);
+    else habiller(bz, m => fonduRadial(m, uK, false));                                // ZAEF détaillée : matériaux du .glb
+    const calque = g.getObjectByName("sol_zone"), decor = g.getObjectByName("decor");
+    if (calque) { calque.material.map.anisotropy = aniso; calque.renderOrder = 1;
+      calque.material = fonduRadial(new THREE.MeshBasicMaterial({ map: calque.material.map, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), uK, false, calque.userData.cadre); }
+    if (decor) habiller(decor, m => { if (m.name === "zaef_cloture") Object.assign(m, { opacity: 0.55, depthWrite: false }); return fonduRadial(m, uK, false); });
+    g.scale.setScalar(KM); g.position.set(cx * KM, 0, -cy * KM); g.visible = false; scene.add(g);
+    DETAILS[z.nom] = { i, g, bz, uK, cx, cy };
+  }).catch(e => console.warn("maquette détaillée absente :", z.nom, e.message)));
 }
 
 // --- EFFET « mur de fermeture » : un rideau rouge monte le long de la frontière (scène du Covid)
@@ -1048,6 +1099,12 @@ const VUES = {
 for (const z of R.zones) {      // une vue rapprochée, du dessus, par zone d'activités
   const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length, c = v3(x, y);
   VUES["zone_" + z.nom] = [[c.x + 1.15, c.y + 1.25, c.z + 0.95], [c.x - 0.25, c.y, c.z + 0.3]];
+  if (z.nom === "ZAEF") {         // maquette détaillée (D80) : vue rapprochée du sud-est (azimut 120°, 32° au-dessus de l'horizon,
+    const az = 120 * Math.PI / 180, el = 32 * Math.PI / 180, d = 0.66;           // 0,66 km), la zone au-dessus et à droite du titre
+    const h = [Math.sin(az), -Math.cos(az)], dr = [h[1], -h[0]];                 // vers la caméra et vers la droite de l'écran, en (x, z)
+    const t = [c.x - 0.2 * dr[0] + 0.14 * h[0], c.y, c.z - 0.2 * dr[1] + 0.14 * h[1]];
+    VUES.zone_ZAEF = [[t[0] + d * Math.cos(el) * h[0], t[1] + d * Math.sin(el), t[2] + d * Math.cos(el) * h[1]], t];
+  }
 }
 const PL = { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1] };        // fond commun des planches
 const SCENES = [
@@ -1169,7 +1226,7 @@ const rebond = x => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x :
 const cible = new THREE.Vector3(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
 const controles = new OrbitControls(camera, renderer.domElement);
 controles.enabled = false; controles.enableDamping = true; controles.dampingFactor = 0.06; controles.maxPolarAngle = Math.PI * 0.49;
-controles.minDistance = 0.8; controles.maxDistance = 80;
+controles.minDistance = 0.4; controles.maxDistance = 80;
 
 const vVisee = new THREE.Vector3();
 function poserLibre(on) {
@@ -1271,6 +1328,15 @@ function zoomer(f) {                                   // f > 1 : se rapprocher
 controles.enableZoom = false;                          // tout zoom passe par zoomer(), lissé
 let gesteSafari = false, echelle = 1;                  // Safari : événements gesture* ; Chrome et Firefox : molette + ctrl
 addEventListener("gesturestart", e => { e.preventDefault(); gesteSafari = true; echelle = 1; }, { passive: false });
+addEventListener("gesturechange", e => { e.preventDefault(); zoomer(e.scale / echelle); echelle = e.scale; }, { passive: false });
+addEventListener("gestureend", e => { e.preventDefault(); gesteSafari = false; }, { passive: false });
+addEventListener("wheel", e => {
+  if (!e.ctrlKey && !libre) return;                    // dans le récit, seul le pincement zoome
+  e.preventDefault();
+  if (gesteSafari) return;
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+  zoomer(Math.exp(THREE.MathUtils.clamp(-dy * (e.ctrlKey ? 0.01 : 0.002), -0.25, 0.25)));   // au plus ×1,28 par cran
+}, { passive: false });
 
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
@@ -1313,7 +1379,8 @@ renderer.setAnimationLoop(() => {
       const a = Math.max(0, now - cam.t0 - 3000) / 1000 * 0.035, dx = vA.x - vB.x, dz = vA.z - vB.z;
       vA.x = vB.x + dx * Math.cos(a) - dz * Math.sin(a); vA.z = vB.z + dx * Math.sin(a) + dz * Math.cos(a);
     }
-    if (!FIGE) { vA.x += Math.sin(t * 0.11) * 0.25 * k; vA.y += Math.sin(t * 0.15) * 0.12 * k; }     // respiration lente
+    if (!FIGE) { const a = k * Math.min(1, cam.p1.distanceTo(cam.c1) / 2);       // respiration lente, plus faible dans les vues rapprochées (D80)
+      vA.x += Math.sin(t * 0.11) * 0.25 * a; vA.y += Math.sin(t * 0.15) * 0.12 * a; }
     camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
   } else if (libre) {
     if (distCible !== null) {                          // zoom lissé : ~90 % du chemin en 0,25 s, quel que soit le rythme d'images
@@ -1374,6 +1441,13 @@ renderer.setAnimationLoop(() => {
     if (k >= 1) E.scan = null; } else { U.uScan.value = 1e3; nappeScan.visible = false; }
   if (E.chute) { const k = i => E.chute[i] == null ? 1 : 1 - rebond(Math.min(1, Math.max(0, (now - E.chute[i]) / 1300))); U.uChute.value.set(k(0), k(1) ?? 0); }
   else U.uChute.value.set(0, 0);
+  for (const d of Object.values(DETAILS)) {                                        // maquettes détaillées des zones (D79)
+    const voulu = sc.chute && etape >= d.i + 1 ? 1 - E.nuit : 0;
+    d.uK.value += (voulu - d.uK.value) * LISSE; d.g.visible = d.uK.value > 0.01;
+    U.uTrou.value[d.i].set(d.cx * KM, -d.cy * KM, R_DISQUE * KM, d.g.visible ? d.uK.value : 0);
+    d.bz.position.y = (d.i === 0 ? U.uChute.value.x : U.uChute.value.y) * 14000;   // même chute que les bâtiments des zones
+    for (const m of matsCouche.zones ?? []) if (m.userData.zone === R.zones[d.i].nom) m.opacity *= 1 - d.uK.value;
+  }
   // nuits, écart, Kalman
   if (animNuits && now >= animNuits.t0) { const k = Math.min(1, (now - animNuits.t0) / animNuits.d); poserNuits(k * (BM.jours.length - 1));
     elDate.textContent = "nuit du " + dateFr(BM.jours[Math.round(k * (BM.jours.length - 1))]); if (k === 1) { animNuits = null; E.dateFixe = "septembre – décembre 2019"; } }

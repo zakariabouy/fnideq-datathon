@@ -65,6 +65,7 @@ data/raw/ookla/_parquet/
 data/raw/pitch/_overture/
 data/raw/pitch/_overture_prefecture/
 data/raw/pitch/_pixels_maquette/
+data/raw/pitch/_zones3d/
 presentation/blender/*.blend
 presentation/blender/*.blend1
 .playwright-mcp/

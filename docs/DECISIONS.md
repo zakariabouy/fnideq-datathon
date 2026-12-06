@@ -2625,6 +2625,96 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - les ancres de D77 (cœur du bâti) pour les épingles de Fnideq, M'diq, Martil et Sebta, et pour l'étiquette « Fnideq » des rubans.
 - **Ce qui ne change pas :** les scènes, les textes et les chiffres ; l'allure des épingles de Zakariae (nom, tige, point, sans pastille, `presentation/STYLE.md`, D74). Seule la tige de l'épingle « Frontière » devient violette, comme le trait.
 - **Vérifié :** captures avant / après (scènes du territoire et du Covid), console sans erreur, vérificateur.
+- **Correctif (06/12/2026, avec D79) :** le portage de la PR #49 s'était arrêté au premier des quatre gestionnaires du zoom. Il manquait `gesturechange`, `gestureend` et `wheel` ; le pincement ne zoomait donc plus ni la page ni la maquette. Pire, la molette ne zoomait plus en exploration libre, puisque `controles.enableZoom = false` avait été repris. Les trois gestionnaires sont ajoutés ; le pincement simulé (Chrome sans fenêtre) zoome la maquette, jamais la page, et → reprend le récit.
+
+## D79 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : des maquettes détaillées de la ZAEF et de Haidara, faites dans Blender, pour la scène des zones d'activités
+
+- **Pourquoi :** dans la scène « La réponse : deux zones d'activités » (`presentation/principal.html`), la caméra plonge sur chaque zone, mais de près la maquette générale est grossière (relief de 40 m, image Sentinel-2 de 15 m). Adam veut un modèle 3D des deux zones, fait dans Blender, à utiliser quand on se concentre sur elles.
+- **Ce qui est fait :**
+  - pour chaque zone, une maquette d'un carré de 1 600 m, au style « maquette d'architecte » : bâtiments blancs, sol clair avec courbes de niveau tous les 10 m (maîtresses tous les 50 m), routes grises, zone en vert, en pointillé pour Haidara (contour non validé, D13, D50) ;
+  - `src/viz/pitch/zones_3d.py` prépare les couches à partir des fichiers du récit ; `src/viz/pitch/blender_zones.py` construit la maquette dans Blender. Le script rend une vue de dessus (Cycles, 0,78 m par pixel : sol, courbes, routes, emprise et ombre des bâtiments au soleil du récit), qui devient la texture du sol, puis exporte `presentation/donnees/zones3d/zaef.glb` et `haidara.glb` (2,3 Mo chacun) ;
+  - dans la page, la maquette d'une zone apparaît à l'étape où la caméra plonge sur elle. Elle remplace la maquette générale dans un disque de 760 m, bordé d'un filet clair : le sol et les bâtiments de la maquette générale s'y effacent en fondu tramé. Les bâtiments de la zone tombent sur leur emprise en même temps que dans la maquette générale (chute de D75). Le contour pulsant de la zone s'efface, puisque la maquette le porte.
+- **Données, toutes déjà dans le dépôt, rien d'inventé :**
+  - relief : Copernicus DEM 2024 à 20 m, affiné à 8 m par spline cubique, puis lissé par une gaussienne de 16 m. Le DEM est un modèle de surface (arbres et toits compris), dont les bosses salissaient la maquette ; le lissage n'ajoute aucun détail ;
+  - mer : règle de D76, recalculée en Python à l'identique, avec le même compte (153 137 mailles de 40 m) ;
+  - bâtiments : empreintes Overture et hauteurs du récit (OSM, sinon GHSL 2018 brut, au moins 3 m : D59). Un bâtiment est « de la zone » si son centre est dans le contour : 14 à la ZAEF, 7 à Haidara ;
+  - routes : segments Overture, avec une largeur fixée par classe (convention d'affichage).
+- **Conventions d'affichage, pas des mesures :**
+  - **Pente :** sur une pente, un bâtiment descend jusqu'au point le plus bas de son empreinte et monte à sa hauteur au-dessus du point le plus haut, comme sur une terrasse. Avant cette règle, posés sur leur point le plus bas, les entrepôts de la ZAEF étaient enterrés côté amont. Le récit, lui, pose chaque bâtiment sur l'altitude de son centre.
+  - **Hauteur des entrepôts :** ceux de la ZAEF ne font que 3 à 4 m. Overture n'a pas de hauteur pour eux, et GHSL 2018 est antérieur à leur construction (2021-2022, D35, D44) ; ils prennent donc le minimum de 3 m de D59.
+  - **Autres :** les couleurs, la largeur des routes, le soleil et la chute sont aussi des conventions.
+- **Limite :** Haidara paraît presque vide parce qu'Overture n'y a que 7 empreintes ; les bâtiments plus récents que les images d'Overture manquent. C'est la donnée, pas un choix de la maquette.
+- **Vérifié :** captures de la scène (vue d'ensemble, plongée sur chaque zone, transition), console sans erreur ; la scène suivante ne montre plus les maquettes.
+- **Fichiers :** le chargeur glTF de three.js r160 (`GLTFLoader.js`, `BufferGeometryUtils.js`, licence MIT de `presentation/vendor/three/LICENSE`) est ajouté à `presentation/vendor/three/examples/jsm/`. Les couches intermédiaires (`data/raw/pitch/_zones3d/`) et les `.blend` ne sont pas versionnés ; deux commandes les refont (`docs/REPRODUIRE.md`, étape 45).
+- **Remplacé pour la ZAEF par D80 :** les 14 empreintes blanches de 3 m y font place à une maquette détaillée. Haidara ne change pas.
+
+## D80 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : une ZAEF détaillée, d'après le plan d'OpenStreetMap, la brochure de Tanger Med et les photos
+
+- **Pourquoi :** Adam a fourni trois images de la ZAEF (une photo aérienne, une capture satellite d'Apple Plans, une photo de chantier prise par drone). Il demande une maquette « très détaillée et correcte », complétée par les sources du web et les cartes. Celle de D79 n'avait que 14 empreintes blanches de 3 m.
+- **Sources :**
+  - **Plan :** OpenStreetMap (contributeurs d'OpenStreetMap, licence ODbL), lu par l'API Overpass dans son état du 6 décembre 2026. La requête est datée, donc reproductible ; sa réponse est mise en cache dans `data/raw/pitch/_zones3d/osm_zaef.json`. On y prend les 7 blocs d'entrepôts (ways 1136596377 à 1136596383), le parking (1136596376) et les voies de service. Les empreintes des blocs, avec leurs redents, collent à l'image satellite. Elles totalisent environ 30 000 m², pour 28 000 m² d'entrepôts dans la brochure.
+  - **Brochure :** Tanger Med, « Zone d'Activité Économique Fnideq : nouvelle offre logistique dédiée à la distribution régionale » (PDF du 19/04/2024), https://tangermed.ma/wp-content/uploads/2024/05/Brochure-ZAEF.pdf. Elle donne :
+    - 76 entrepôts construits, soit 28 000 m² d'entrepôts ;
+    - 10 ha en première phase ;
+    - une hauteur libre de 6 m ;
+    - la séparation des flux logistiques et des flux visiteurs ;
+    - des Skydome et des murs coupe-feu entre entrepôts ;
+    - des quais niveleurs et des portes sectionnelles.
+  - **Nombre de bâtiments :** Bladi.net, « La zone économique de Fnideq avance », 28/04/2021, https://www.bladi.net/zone-economique-fnideq,82233.html, annonce « 33 entrepôts de 365 à 1 000 m², modulables en fonction des besoins des investisseurs ».
+  - **76 entrepôts en première phase :**
+    - Tanger Med, « Launch of the new Fnideq economic activity zone », 05/04/2022, https://www.tangermed.ma/en/launch-of-the-new-fnideq-economic-activity-zone/ ;
+    - Le360 (Said Kadry), « La Zone d'activités économiques de Fnideq prend forme, pour contrer la contrebande à Bab Sebta », 30/05/2022, https://fr.le360.ma/economie/la-zone-dactivites-economiques-de-fnideq-prend-forme-pour-contrer-la-contrebande-a-bab-sebta-260950.
+  - **Petits bâtiments :** les empreintes Overture (administration, loges), comme en D79.
+  - **Images d'Adam :**
+    - elles servent seulement à une lecture à l'œil : les couleurs, le nombre de bâtiments par bloc, les deux niveaux de l'administration, la place du portail. Rien n'en est copié dans la maquette ;
+    - la capture satellite vient d'Apple Plans ;
+    - la source de la photo aérienne et de la photo de chantier est à retrouver.
+- **Ce que montre la maquette :**
+  - **33 bâtiments.** Chaque bloc est coupé aux redents de son empreinte (les têtes de bloc), puis en travées égales : 6, 6, 5, 6, 6, 2 et 2 bâtiments, comptés sur la photo aérienne. Le total est celui de Bladi.net.
+  - **Ouvertures :** 76 portes de quai côté voie centrale (flux logistiques) et 76 entrées vitrées avec auvent côté voies extérieures (flux visiteurs).
+  - **Bâtiments :**
+    - bardage bleu et blanc sur un socle de béton ;
+    - toiture grise bordée d'un acrotère, avec 234 lanterneaux ;
+    - murs coupe-feu qui dépassent du toit entre bâtiments voisins.
+  - **Au sol :**
+    - voies en enrobé, avec axe en tirets et lignes de rive ;
+    - 51 passages piétons et 89 places de parking ;
+    - cales jaunes devant les quais ;
+    - pelouse à l'ouest, avec 44 palmiers.
+  - **Équipements :**
+    - 97 lampadaires ;
+    - la clôture ;
+    - l'administration (deux niveaux) et 6 petits bâtiments d'un niveau ;
+    - l'auvent bleu du portail.
+  - **Calque du sol :** une texture de 4 096 × 1 680 pixels, soit 0,18 m par pixel, fondue sur ses 15 derniers mètres. Le reste du carré garde la texture de D79 (0,78 m par pixel).
+- **Conventions d'affichage, pas des mesures :**
+  - **Lots :** le plan des 76 lots n'est pas publié. On en met 2 par travée courante, 3 par tête de bloc et 2 par bâtiment des petits blocs : 19 × 2 + 10 × 3 + 4 × 2 = 76, le compte de la brochure. La place des portes et des entrées découle de ce choix.
+  - **Hauteurs :**
+    - façade de 8,4 m et acrotère de 0,6 m, soit 9 m hors tout. C'est la hauteur libre de 6 m de la brochure, plus le quai (environ 1 m), la charpente et l'acrotère ;
+    - aucune hauteur n'est mesurée. Open Buildings 2.5D Temporal est masqué sur la zone (tuile EPSG:32630), Overture n'en donne pas, et GHSL 2018 précède la construction ;
+    - les entrepôts gardent leur vraie hauteur et sont posés sur le relief ×1,3.
+  - **Plateforme :**
+    - le site a été terrassé après le relevé du DEM. Son niveau suit le profil du DEM le long de l'axe de la zone : médiane par tranche de 10 m, lissée sur 30 m, de 68 à 88 m ;
+    - chaque bâtiment est posé au niveau de son centre, d'où des gradins entre voisins ; les vraies terrasses ne sont pas mesurées ;
+    - le relief rejoint le terrain naturel sur 32 m autour de la zone.
+  - **Décor :**
+    - couleurs prises sur les photos ;
+    - écartement des lampadaires (36 m) et des palmiers (10 m) ;
+    - clôture de 2,2 m ;
+    - largeur des voies, de 6,5 à 9 m ;
+    - auvent du portail de 40 × 6 m, placé à l'œil sur la capture satellite (position approximative).
+- **Dans la page (`presentation/principal.html`) :**
+  - les entrepôts tombent comme en D79 ;
+  - la vue de l'étape ZAEF est rapprochée : 0,66 km, du sud-est, 32° au-dessus de l'horizon, la zone au-dessus et à droite du titre ;
+  - la respiration de la caméra est réduite dans les vues de moins de 2 km. Sinon, elle déplacerait la vue rapprochée de 250 m ; les autres vues ne changent pas ;
+  - en mode libre, la distance minimale passe de 0,8 à 0,4 km, pour pouvoir s'approcher des entrepôts.
+- **Vérifié :**
+  - le calcul donne 33 bâtiments, 76 portes et 76 entrées ;
+  - captures des étapes ZAEF et Haidara, console sans erreur ;
+  - gros plans rendus dans Blender, comparés aux photos.
+- **Fichiers :**
+  - `presentation/donnees/zones3d/zaef.glb` passe à 3,8 Mo ;
+  - la première exécution de `zones_3d.py` demande un accès réseau (Overpass), puis lit le cache.
 
 ## Points ouverts
 
