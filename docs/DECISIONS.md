@@ -2495,8 +2495,87 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **5. « Qui est la jumelle ? »** (page « Fnideq face à sa jumelle ») : les poids de la variante choisie (`reports/tables/sc_poids_*.csv`), en barres, et sur une carte pour les variantes aux 20 villes côtières. Disque en couleur : ville de la jumelle, surface proportionnelle au poids. Gris : ville de comparaison au poids nul. Cercle vide : Nador et Beni Ansar (D26), jamais donneuses.
   - **Fichier nouveau :** `data/processed/communes_centroides.csv`, un point par commune (centre du contour GADM, arrondi à 0,01 degré, environ 1 km), produit par `python -m src.viz.centroides_communes`. Les contours eux-mêmes restent hors du dépôt (licence GADM) ; un point par commune ne permet pas de les reconstituer.
   - **Fond de carte :** tuiles Carto servies par Streamlit, donc pas de carte hors ligne. La vue est fixe (ni zoom ni déplacement) et cadrée d'El Ouatia à Fnideq. **À vérifier par l'équipe avant le pitch :** le tracé des frontières sur ce fond de carte.
-- **Vérifié :** tableau de bord lancé en local (Streamlit 1.67), captures des quatre pages touchées dans Chromium sans écran, aucune exception ; slides régénérées (`python -m src.viz.slides`) et relues en image (6, 9, 12, 13, 15) ; les trois pages 3D ouvertes à `?etape=2&fige=1`, console sans erreur. Pas vu sur un vidéoprojecteur.
+- **6. Quatre scènes dans le style du récit** (`presentation/grille.html`, `donneuses.html`, `confiance.html`, `limites.html`, scènes D à G du sommaire `versions.html`) : les idées 1, 2, 4 et 5 deviennent des pages du pitch, au même habillage que les prototypes de D68 et D69. Chacune pose une planche 2D sur la maquette de nuit voilée (bâtiments à la radiance mesurée, D59), en trois temps au clavier.
+  - **Données :** `presentation/donnees/scenes/scenes.json`, produit par `python -m src.viz.pitch.scenes` à partir des tables (indice mensuel, poids de la jumelle, centres des communes) et des chiffres des slides (`src.viz.slides.chiffres()`, D67). Aucun chiffre n'est écrit dans les pages.
+  - **« Chaque mois, une case » :** l'éclat de la case suit l'indice, borné à 40 et 160 (orangé pour Fnideq, blanc-bleu pour la médiane des 20 villes). La médiane n'est pas la jumelle : c'est écrit dans la ligne de source, et le chiffre affiché reste l'écart à la jumelle (D15).
+  - **« Qui est la jumelle ? » :** pas de fond de carte ; les villes sont placées par leur longitude et leur latitude, et dessinent elles-mêmes le littoral. Surface des disques proportionnelle au poids, épaisseur des liens aussi ; position des étiquettes, échelle et courbure des liens sont des conventions d'affichage.
+  - **Classement ajouté pour la scène « Ce qui est sûr, ce qui l'est moins » :** la date de la rupture (D24, règle fixée avant le calcul) est rangée en solide.
+  - **`presentation/index.html` n'est pas modifié.**
+- **Vérifié :** tableau de bord lancé en local (Streamlit 1.67), captures des quatre pages touchées dans Chromium sans écran, aucune exception ; slides régénérées (`python -m src.viz.slides`) et relues en image (6, 9, 12, 13, 15) ; les trois pages 3D et les quatre scènes ouvertes à chaque étape (`?etape=N&fige=1`), en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
 - **Limites :** le classement en trois niveaux est un jugement de l'équipe, à relire par le garant de la méthode. Le PDF des slides (`reports/slides_fnideq.pdf`) est régénéré avec `python -m src.viz.slides --pdf` (15 pages).
+
+## D72 (05/12/2026, Zakariae, pitch) : deux scènes sur la mesure, « L'instrument » et « De la lumière brute à l'indice », sans chiffre nouveau
+
+- **Pourquoi :** un jury demande d'abord « d'où vient cette lumière ? » puis « qu'en avez-vous fait ? ». Deux pages du pitch y répondent, dans le style des scènes de D71. Le procédé vient du même récit sur l'îlot de chaleur de Hong Kong (une page « l'instrument », une page de couches empilées).
+- **Aucun chiffre nouveau, aucun test nouveau.** Les deux pages lisent `presentation/donnees/scenes/scenes.json` (`python -m src.viz.pitch.scenes`, clés `instrument` et `filtres`). Aucun chiffre n'est écrit dans les pages.
+- **Scène H, `presentation/instrument.html`, en trois temps :**
+  - deux photographies de la NASA, dans le domaine public : le satellite NPP en salle blanche en 2011, et la Terre de nuit vue par son capteur VIIRS en 2012. Crédits et liens dans `presentation/commun/images/CREDITS.md` ; les images sont recadrées et réduites, sans autre retouche ;
+  - quatre repères : passage vers 1 h 30 du matin et lancement fin 2011 (`docs/GUIDE_PROJET.md`), pixel d'environ 375 × 463 m (D21, D59), 153 mois de 2014-01 à 2026-09 et 161 pixels pour Fnideq (`data/raw/viirs/viirs_mensuel_communes.csv`, colonne `n_pix_total` arrondie) ;
+  - les sources et les outils du projet, par leur nom : mesures (VIIRS mensuel D1, Black Marble D24, Sentinel-1 D35, Dynamic World D12, Bank Al-Maghrib D16, HCP D62, Ookla D37), calcul (Earth Engine, Python, pysyncon), restitution (Streamlit, three.js, Blender).
+- **Scène I, `presentation/filtres.html`, en quatre couches empilées :**
+  - **Données :** les pixels mesurés du dernier mois (2026-09) sur le nord de l'emprise de la maquette (latitude ≥ 35,79 : Fnideq et Sebta), lus dans `data/raw/viirs/viirs_pixels_maquette.csv` (D59) ;
+  - couche 1 : radiance `avg_rad` du mois (D1) ; couche 2 : nombre de nuits sans nuage `cf_cvg` (D1), et rappel de la règle des mois écartés (D2) ; couche 3 : pixels gardés par le masque de D2, ceux de Fnideq en clair ; couche 4 : pixels de Fnideq seuls, avec l'indice du mois (D7, `data/processed/indice_mensuel.csv`) ;
+  - **Ce que l'on ne montre pas :** les pixels jamais éclairés. Le dépôt ne conserve que les pixels du masque : ils apparaissent comme des cases vides, dès la première couche. C'est écrit dans la ligne de source ;
+  - **Constat lu dans les données, à dire à l'oral :** à Fnideq, `sol_brut` et `sol_masque` sont égaux tous les mois. Le masque n'y retire rien ; il compte pour d'autres communes ;
+  - le premier filtre (nuits sans nuage) est fait par la NOAA dans son composite mensuel, pas par l'équipe : à dire à l'oral.
+- **Conventions d'affichage :** inclinaison des couches ; teinte orangée pour la radiance (puissance 0,6, pour voir aussi les pixels faibles), bleutée pour les nuits ; cases aux proportions d'un pixel (375 × 463). Le choix du dernier mois est une règle simple, fixée sans regarder les valeurs.
+- **Peu de texte, à la demande de l'équipe, dans les six scènes (D à I) :** une idée par étape. Dans les quatre scènes de D71, les définitions des trois niveaux, les phrases des limites et les renvois de décision sous chaque chiffre quittent l'écran : ils restent dans D71, dans le tableau de bord et dans les slides. Pour les deux scènes de cette décision : Chaque repère tient en un nombre, chaque couche en un nom, le récit en une phrase courte, la source en une ligne. Les explications de cette décision se disent à l'oral.
+- **Sommaire :** `presentation/versions.html`, section « Deux scènes sur la mesure ». **`presentation/index.html` n'est pas modifié.**
+- **Vérifié :** les deux pages ouvertes à chaque étape (`?etape=N&fige=1`) en 1600 × 900 dans Chromium sans écran, console sans erreur ; indice affiché (56) recalculé à la main : 2 526 / 4 487 × 100. Pas vu sur un vidéoprojecteur.
+- **Limites :** septembre 2026 est après le passage aux LED de Fnideq (D20) : l'indice du mois affiché n'est pas le résultat du projet, qui reste l'écart à la jumelle (D15). La liste des outils est une présentation, pas un inventaire complet (`requirements.txt` fait foi).
+
+## D73 (05/12/2026, Zakariae, pitch) : « Qui est la jumelle ? » et « Ce qui est sûr » refaites, sans cartes ni pastilles
+
+- **Pourquoi :** relecture de l'équipe. La scène de la jumelle (villes placées sur le littoral, liens, anneaux) ne disait pas clairement ce qu'est la jumelle. La scène de confiance, en trois cartes à pastille, avait l'allure d'un tableau de bord générique.
+- **Aucun chiffre nouveau.** Mêmes fichiers : `presentation/donnees/scenes/scenes.json` et `presentation/donnees/recit/recit.json`.
+- **`presentation/donneuses.html`, la jumelle comme une recette, en trois temps :**
+  - les 20 villes candidates de D15, écrites en toutes lettres ;
+  - les villes du mélange et leur poids (`reports/tables/sc_poids_elargi.csv`), avec une barre partagée selon ces poids ; à côté, la courbe de Fnideq et celle de sa jumelle jusqu'au choc (indice trimestriel, `reports/tables/sc_trajectoires_elargi.csv`) : elles se suivent ;
+  - les deux courbes jusqu'au dernier trimestre, l'écart en aplat, et le chiffre de D15.
+  - **Retirés de cette scène :** la position des villes, les anneaux « témoin » et Melilla. Melilla reste dans la scène des limites ; le rang (1ʳᵉ sur 21) reste sous le chiffre.
+- **`presentation/confiance.html`, le niveau de confiance porté par le dessin du chiffre :** chiffre plein pour « solide », segment sur un axe commun pour « en fourchette », chiffre en contour pour « exploratoire ». Le classement est celui de D71, inchangé.
+  - **Convention d'affichage :** les trois fourchettes partagent un axe de baisse en %, pour montrer leur largeur. Elles ne portent pas sur la même période (équivalent PIB depuis fin 2019 ; dépôts, lumière et dépôts depuis la réouverture) : l'axe ne sert pas à les comparer entre elles. L'équivalent PIB, écrit « 13 à 18 % d'activité en moins » ailleurs, est placé en négatif.
+- **Direction retenue pour l'habillage des scènes :** pas de cartes à coins ronds, pas de pastilles ; des filets fins, une composition asymétrique, et la donnée elle-même comme image. La palette et les caractères restent ceux du récit (D61). Les quatre autres scènes n'ont pas encore été reprises dans cette direction.
+- **Vérifié :** les deux pages ouvertes à chaque étape (`?etape=N&fige=1`) en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
+
+## D74 (05/12/2026, Zakariae, pitch) : une règle de style pour les six scènes, et un bas de page nu
+
+- **Pourquoi :** l'équipe a retenu la direction de D73 pour toutes les scènes, et demandé de retirer le texte du bas de l'écran.
+- **Règle, écrite dans `presentation/STYLE.md` :** pas de cartes à coins ronds, pas de pastilles, pas de petites majuscules espacées, pas de symétrie par défaut, pas de halo sur les chiffres ; des filets fins, une mise en page asymétrique, la donnée comme image. Elle vaut pour les scènes D à I ; le récit `presentation/index.html` garde son habillage (D61) et n'est pas modifié.
+- **Ce qui change, sans chiffre nouveau :**
+  - `grille.html` : cases sans arrondi ni lueur ; la grille de Fnideq domine, celle des villes comparables est plus petite ;
+  - `limites.html` : trois rangs séparés par des filets (le satellite, la méthode, ce qui n'a pas été fait), au lieu de deux cartes ;
+  - `instrument.html` : une grande photographie et une petite ; quatre repères en liste, séparés par des filets ; les sources et les outils en texte courant, sans pastilles ;
+  - `filtres.html` : étiquettes des couches en italique ;
+  - les six pages : titre courant en italique, chiffre rouge sans halo (`presentation/commun/scenes.css`).
+- **Bas de page nu :** la ligne de source et le rappel des touches ne s'affichent plus dans les six scènes. Les sources restent dans l'en-tête de chaque page et dans les décisions D71 à D73 ; les touches restent au sommaire `versions.html`. **Conséquence à connaître :** à l'écran, une scène ne cite plus sa source ; c'est à l'orateur de la dire si on la demande.
+- **Vérifié :** les six pages ouvertes à leur dernière étape en 1600 × 900, console sans erreur. Pas vu sur un vidéoprojecteur.
+
+## D75 (06/12/2026, pitch) : une présentation principale, et les autres pages rangées en « concepts »
+
+- **Pourquoi :** le 14 décembre, l'équipe déroule une seule présentation devant le jury, puis ouvre une simulation détaillée quand le jury demande d'expliquer une idée (le rideau, la jumelle, les filtres…).
+- **Nouvelle page, `presentation/principal.html`.** C'est une nouvelle version du récit 3D. **`presentation/index.html` n'est pas modifié** : il reste au sommaire, parmi les concepts.
+- **Sommaire, `presentation/versions.html` :** « Présentation principale » en haut, puis « Concepts » (la jumelle en trois images, lire le résultat, la mesure, la première version du récit).
+- **Aucun chiffre nouveau, aucun test nouveau.** La page lit `donnees/recit/recit.json` et `donnees/scenes/scenes.json`. Deux grandeurs sont calculées à l'écran à partir de ces fichiers, pour l'image seulement :
+  - la courbe « lumière de Fnideq, 2014 = 100 » : somme annuelle de la radiance des pixels de Fnideq de la maquette (D59), de 2014 à 2018 ;
+  - les deux paliers de la scène « nuit par nuit » : moyenne des nuits valides de Black Marble avant et après la rupture de D24. Aucun pourcentage n'en est tiré.
+- **22 scènes, dans l'ordre :** ouverture ; le territoire ; la lumière mesurée par satellite ; 2014-2018 ; octobre 2019 ; l'objectif et les défis ; nuit par nuit ; mars 2020 ; les deux zones d'activités ; l'instrument (scène H, D72) ; de la lumière brute à l'indice (scène I, D72) ; la construction de l'indice (D7) ; la recette de la jumelle (poids de D15) ; les rubans avant et après le choc (D70) ; les placebos ; le verdict ; la robustesse ; l'indice mensuel de Kalman ; le bilan ; limites et perspectives ; clôture.
+- **Ce qui change à l'écran par rapport à `index.html` :**
+  - plus de ligne de source ni de rappel des touches (comme D74) ; les sources restent dans le champ `source` de chaque scène, non affiché, et ici ;
+  - le texte courant passe en Inter, les titres et les grands chiffres restent en Cormorant Garamond ; les étiquettes changent de couleur entre les scènes de jour et de nuit ;
+  - le verdict n'affiche plus que le nom et le pourcentage de chaque commune ; le rang reste sous le grand chiffre, la p-valeur se dit à l'oral ;
+  - la robustesse devient neuf barres avec un libellé en clair et la valeur au bout ;
+  - « Commune par commune » et « Tout le littoral, pixel par pixel » ne sont pas reprises : elles restent dans `index.html`.
+- **Conventions d'affichage et décors (aucun n'est une mesure) :**
+  - *ville qui grandit* (scène 2014-2018) : la hauteur des bâtiments suit la lumière de leur pixel, rapportée à son maximum de 2014-2019. Ce ne sont pas des dates de construction ;
+  - *chute des zones* : les bâtiments situés dans les contours de la ZAEF et de Haidara tombent à leur place. Le contour de Haidara reste en pointillé (non validé, D13) ;
+  - *mur de fermeture*, *virus*, *ciel étoilé*, *balayage du satellite*, *éclair*, *frontière rouge*, *tour d'honneur* : décors. Les particules de virus sont dessinées dans la page, sans fichier externe ;
+  - *épingles*, *étapes*, *compteur*, *courbe de lumière*, *avant / après* : mise en forme de valeurs déjà mesurées.
+  - Chaque effet est repéré par le mot « EFFET » dans `principal.html`, pour le retirer seul.
+- **Textes nouveaux, sans chiffre nouveau :** les quatre défis (recensement décennal, pas de PIB communal, activité informelle, Covid cinq mois après), le bilan (−42 % de D67 ; M'diq et Martil en phase 4, D15 ; chômage de D62 à D64 ; zones, D21 et D35), les limites (Roberts 2021, D29 ; LED, D32 ; Melilla, D26) et les perspectives (électricité à demander à la SRM ou à Amendis, D62 ; emploi déclaré par commune ; suivi mensuel).
+- **Noms vérifiés :** les 20 donneuses affichées sont celles de `sc_poids_elargi.csv`. « El Ouatia » (province de Tan-Tan) est bien une donneuse de la règle élargie ; « Oualidia » appartient au premier groupe de 15 donneuses (D8) et n'apparaît donc pas dans ces scènes.
+- **Vérifié :** les 22 scènes ouvertes à chaque étape (`?scene=N&etape=K&fige=1`) en 1600 × 900 dans Chromium sans écran, console sans erreur ; balayage, ville qui grandit et chute des zones regardés en mouvement. Pas vu sur un vidéoprojecteur.
+- **Limite :** l'indice de Kalman affiche Fnideq près de 100 en fin de période alors que l'écart à la jumelle est de −42 % : un indice au-dessus de 100 peut encore être un retard (D34). À dire à l'oral, ou scène à ranger dans les concepts.
 
 ## Points ouverts
 

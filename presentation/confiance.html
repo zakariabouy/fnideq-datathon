@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq : solide, fourchette, exploratoire</title>
+<!--
+  Scène « Solide, fourchette, exploratoire » (D71) : les chiffres du pitch, rangés par niveau de confiance.
+  Solide : règle fixée avant le calcul, constat qui ne dépend pas de la mesure. Fourchette : la direction tient,
+  l'ampleur dépend de la mesure. Exploratoire : test décidé après un premier résultat. Classement : D71.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
+  Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<link rel="stylesheet" href="commun/scenes.css">
+<style>
+  /* Le niveau de confiance se lit dans le dessin du chiffre : plein (solide), segment (fourchette), contour (exploratoire). D73. */
+  #planche { top: 14vh; bottom: 29vh; display: grid; grid-template-rows: 1.25fr 1.2fr .8fr; }
+  .ch.grand b { font-size: clamp(54px, 7.6vw, 136px); line-height: .82; color: var(--ambre); }
+  .creux b { color: transparent; -webkit-text-stroke: 1.2px var(--bleu); }
+  #fourchette svg { width: 100%; height: 100%; overflow: visible; }
+  #fourchette { height: 100%; padding: 1.2vh 0; box-sizing: border-box; min-height: 0; }
+  svg text { font-family: Inter, sans-serif; font-weight: 300; font-size: 14px; fill: #8a909b; }
+  svg .val { font: 600 26px "Cormorant Garamond", serif; font-variant-numeric: lining-nums; fill: #ece6da; }
+  svg .lib { fill: #9a968c; font-size: 15px; }
+  svg .regle { stroke: #ffffff26; stroke-width: 1; }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="voile"></div>
+<div id="date">niveau de confiance</div>
+<div id="planche">
+  <div class="rang" data-etape="0"><h3>Solide</h3><div class="ligne" id="solide"></div></div>
+  <div class="rang cache" data-etape="1"><h3>En fourchette</h3><div id="fourchette"></div></div>
+  <div class="rang cache" data-etape="2" style="border-bottom: 1px solid #ffffff2e"><h3>Exploratoire</h3><div class="ligne creux" id="exploratoire"></div></div>
+</div>
+<div id="bas"><div id="titre">Ce qui est sûr, ce qui l'est moins</div><div id="recit" class="cache"></div></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
+<div id="chargement">Fnideq, chiffre par chiffre…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { chargerScene, fr, rangFr, dateFr } from "./commun/scenes.js";
+const { M, D, C, lancer } = await chargerScene();
+const ch = C.chomage, v1 = x => fr(x, 1, false);
+const chiffre = (gros, texte, classe = "") => `<div class="ch ${classe}"><b>${gros}</b><span>${texte}</span></div>`;
+document.getElementById("solide").innerHTML =
+    chiffre(`${fr(C.depuis_2019)} %`, `de lumière · ${rangFr(C.rang)} sur ${C.n}`, "grand")
+  + chiffre(`${fr(C.avant_led.ecart)} %`, "avant les LED")
+  + chiffre(dateFr(C.rupture), "la rupture")
+  + chiffre(`${v1(ch.v2024)} %`, "de chômage en 2024");
+document.getElementById("exploratoire").innerHTML =
+    chiffre(`${fr(C.nasa.ecart)} %`, "lumières de la NASA")
+  + chiffre(`${v1(ch.v2014)} → ${v1(ch.v2024)} %`, "chômage, 2014 à 2024");
+
+// --- les fourchettes : un segment par mesure, sur un même axe de baisse en %
+const F = [["équivalent PIB", C.pib.map(v => -Math.abs(v))], ["lumière et dépôts", C.activite], ["dépôts bancaires", C.depots]]
+  .map(([nom, v]) => ({ nom, a: Math.max(...v), b: Math.min(...v) }));
+const el = document.getElementById("fourchette"), L = el.clientWidth, H = el.clientHeight - 20, G = 190, DR = 110, HT = 22;
+const borne = Math.floor(Math.min(...F.map(f => f.b)) / 10) * 10, x = v => G + v / borne * (L - G - DR), pas = (H - HT) / F.length;
+let s = `<svg viewBox="0 0 ${L} ${H}">`;
+for (let v = 0; v >= borne; v -= 10) s += `<line class="regle" x1="${x(v)}" x2="${x(v)}" y1="${HT - 4}" y2="${H}"/><text x="${x(v)}" y="${HT - 10}" text-anchor="middle">${v ? fr(v, 0, false) + " %" : "0"}</text>`;
+F.forEach((f, i) => { const y = HT + pas * (i + .5);
+  s += `<text class="lib" x="0" y="${y + 5}">${f.nom}</text>`
+     + `<line x1="${x(f.a)}" x2="${x(f.b)}" y1="${y}" y2="${y}" stroke="#ffb347" stroke-width="7" stroke-linecap="round"/>`
+     + `<text class="val" x="${x(f.b) + 16}" y="${y + 8}">${fr(f.a, 0, false)} à ${fr(f.b, 0, false)} %</text>`; });
+el.innerHTML = s + "</svg>";
+
+document.getElementById("source").textContent = `Chiffres des slides et du rapport (D67) · classement : D71 · D15, D32, D24, D64 ; D29, D34, D27 ; D33, D62`;
+lancer([
+  { recit: "La baisse, sa date, son rang : solides." },
+  { recit: "Son ampleur : une fourchette." },
+  { recit: "Deux résultats restent exploratoires." },
+]);
+</script>
+</body>
+</html>
