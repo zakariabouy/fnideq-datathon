@@ -1,11 +1,11 @@
-"""Maquettes détaillées de la ZAEF et de Haidara dans Blender, exportées en .glb pour le récit 3D (D79, D80).
+"""Maquettes détaillées de la ZAEF et de Haidara dans Blender, exportées en .glb pour le récit 3D (D80, D81).
 
 À lancer avec le Python de Blender, après src/viz/pitch/zones_3d.py :
     /Applications/Blender.app/Contents/MacOS/Blender -b -P src/viz/pitch/blender_zones.py
 
-Rendu « maquette d'architecte » (D79) : bâtiments blancs, sol clair avec courbes de niveau, routes grises,
+Rendu « maquette d'architecte » (D80) : bâtiments blancs, sol clair avec courbes de niveau, routes grises,
 contour de la zone en vert (en pointillé pour Haidara, contour non validé, D13, D50).
-La ZAEF est détaillée (D80), en couleur au milieu du contexte blanc, comme un projet sur une maquette :
+La ZAEF est détaillée (D81), en couleur au milieu du contexte blanc, comme un projet sur une maquette :
 entrepôts au bardage bleu et blanc sur leur plateforme en gradins, toitures, acrotères et lanterneaux,
 portes de quai et entrées vitrées, voies en enrobé avec leur marquage, parking, pelouse plantée de palmiers,
 lampadaires, clôture, administration, loges et auvent du portail.
@@ -48,7 +48,7 @@ PAPIER, COURBE, MAITRESSE = C("#e6dfd1"), C("#c4b8a2"), C("#a39379")
 ROUTE, ROUTE_GRANDE, MER, ZONE_FOND, ZONE_TRAIT = C("#b4b8bd"), C("#959aa1"), C("#b9cfd9"), C("#cfeadb"), C("#1f9f73")
 BLANC, BLANC_ZONE = C("#f7f4ee"), C("#dcf2e6")
 EMPRISE, EMPRISE_ZONE = C("#d6cdbd"), C("#a9dcc2")     # emprise au sol des bâtiments, vue de dessus
-# ZAEF détaillée (D80) : sol vu de dessus
+# ZAEF détaillée (D81) : sol vu de dessus
 PAVE, ENROBE, PELOUSE, MARQUAGE, JAUNE, ILOT, DALLE = (C("#cbccc8"), C("#575b60"), C("#9cb07a"), C("#f3f3ee"),
                                                      C("#e5c140"), C("#cfc9bd"), C("#c9c3b7"))
 
@@ -219,7 +219,7 @@ def construire(info, relief):
 
 
 def sol_detail(D, z_sol):
-    """ZAEF (D80) : sol du site pour les vues de dessus (dallage, pelouse, enrobé, marquage, parking, cales)."""
+    """ZAEF (D81) : sol du site pour les vues de dessus (dallage, pelouse, enrobé, marquage, parking, cales)."""
     m = {k: materiau("zsol_" + k, c, 0.95) for k, c in
          (("pave", PAVE), ("pelouse", PELOUSE), ("enrobe", ENROBE), ("ilot", ILOT), ("marquage", MARQUAGE), ("jaune", JAUNE))}
     dalles("zsol_pave", D["pave"], m["pave"], 0.85, z_sol)
@@ -242,7 +242,7 @@ def sol_detail(D, z_sol):
 
 
 def construire_detail(D, z_sol):
-    """ZAEF (D80) : entrepôts, petits bâtiments et auvent (« batiments_zone »), lampadaires, palmiers et clôture (« decor »)."""
+    """ZAEF (D81) : entrepôts, petits bâtiments et auvent (« batiments_zone »), lampadaires, palmiers et clôture (« decor »)."""
     K = D["constantes"]; HM, HA, MOT, MOTF = K["h_mur"], K["h_acrotere"], K["motif"], K["motif_fen"]
     mats = {
         "bardage": materiau_image("zaef_bardage", ENTREE / "zaef_facade.png", 0.55),

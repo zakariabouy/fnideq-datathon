@@ -1,4 +1,4 @@
-"""Maquettes détaillées des deux zones d'activités (ZAEF et Haidara) : préparation des couches pour Blender (D79, D80).
+"""Maquettes détaillées des deux zones d'activités (ZAEF et Haidara) : préparation des couches pour Blender (D80, D81).
 
 Pour chaque zone, un carré de 1 600 m centré sur la zone, en mètres UTM 30N centrés sur ORIGINE,
 comme le récit 3D (presentation/donnees/recit/). Rien n'est inventé ; chaque couche dit d'où elle vient :
@@ -14,7 +14,7 @@ comme le récit 3D (presentation/donnees/recit/). Rien n'est inventé ; chaque c
 - courbes de niveau : tous les 10 m, tirées du relief affiné ;
 - contour de la zone : recit.json (ZAEF : OpenStreetMap ; Haidara : détecté, non validé, D13, D50).
 
-La ZAEF est en plus détaillée (D80) :
+La ZAEF est en plus détaillée (D81) :
 - plan : OpenStreetMap figé au 6 décembre 2026 (requête Overpass datée, mise en cache) : les 7 blocs
   d'entrepôts, les voies de service et le parking ;
 - bâtiments : chaque bloc est coupé le long de son axe aux redents de son empreinte (têtes de bloc), puis en
@@ -69,7 +69,7 @@ LARGEUR_ROUTE = {"motorway": 16, "trunk": 14, "primary": 11, "secondary": 9, "te
                  "residential": 6, "living_street": 5, "unclassified": 5, "service": 4,
                  "track": 3, "path": 1.5, "footway": 1.5, "steps": 1.5, "cycleway": 2}
 
-# --- ZAEF détaillée (D80) ---------------------------------------------------------------------------------
+# --- ZAEF détaillée (D81) ---------------------------------------------------------------------------------
 CRS, ORIGINE_LONLAT = "EPSG:32630", (-5.345, 35.85)          # comme src/viz/pitch/ville.py
 OVERPASS = "https://overpass-api.de/api/interpreter"
 DATE_OSM = "2026-12-06T00:00:00Z"                             # état d'OpenStreetMap utilisé (reproductible)
@@ -109,7 +109,7 @@ def mer_d76(R: dict) -> tuple[np.ndarray, dict]:
     return mer, RL
 
 
-# --- ZAEF détaillée (D80) ---------------------------------------------------------------------------------
+# --- ZAEF détaillée (D81) ---------------------------------------------------------------------------------
 
 def osm_zaef() -> dict:
     """Voies, bâtiments et surfaces OpenStreetMap autour de la ZAEF, à la date DATE_OSM (cache local)."""
@@ -282,7 +282,7 @@ def textures_zaef() -> None:
 
 
 def detail_zaef(zone: Polygon, cx: float, cy: float, dem, meta, B: list) -> dict:
-    """Plan détaillé de la ZAEF (D80), en mètres centrés sur (cx, cy). Renvoie aussi le profil de la plateforme."""
+    """Plan détaillé de la ZAEF (D81), en mètres centrés sur (cx, cy). Renvoie aussi le profil de la plateforme."""
     d = osm_zaef()
     tr = Transformer.from_crs(4326, CRS, always_xy=True); ox, oy = tr.transform(*ORIGINE_LONLAT)
     ways = {}
@@ -454,7 +454,7 @@ def detail_zaef(zone: Polygon, cx: float, cy: float, dem, meta, B: list) -> dict
         "cadre": {"s": [round(s0, 2), round(s1, 2)], "t": [round(t0, 3), round(t1, 3)], "px": [W, Hpx]},
         "constantes": {"h_mur": H_MUR, "h_acrotere": H_ACROTERE, "motif": MOTIF, "motif_fen": MOTIF_FEN},
         "source": f"OpenStreetMap au {DATE_OSM[:10]} (ODbL) : blocs, voies, parking ; Overture Maps : petits bâtiments ; "
-                  "découpage et décor d'après la brochure Tanger Med (2024) et les photos aériennes (D80)",
+                  "découpage et décor d'après la brochure Tanger Med (2024) et les photos aériennes (D81)",
     }
     n_ent = len(portes)
     print(f"ZAEF détaillée : {len(sections)} bâtiments, {n_ent} portes de quai, {len(entrees)} entrées, "
@@ -498,7 +498,7 @@ def main() -> None:
         # dont les bosses salissent la maquette ; le relief reste celui du DEM à l'échelle de la zone
         alt = np.maximum(ndimage.gaussian_filter(alt, sigma=2.0), 0.0)
 
-        # ZAEF : plan détaillé (D80) et plateforme terrassée, raccordée au relief sur 32 m autour de la zone
+        # ZAEF : plan détaillé (D81) et plateforme terrassée, raccordée au relief sur 32 m autour de la zone
         detail = None
         if nom == "ZAEF":
             textures_zaef()

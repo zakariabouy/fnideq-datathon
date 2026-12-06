@@ -409,7 +409,7 @@ const U = {
   uScan: { value: 1e3 },                             // EFFET « balayage du satellite »
   uChute: { value: new THREE.Vector2(0, 0) },        // EFFET « chute des zones »
   uZones: { value: 0 },                              // teinte des bâtiments des zones d'activités
-  uTrou: { value: [new THREE.Vector4(), new THREE.Vector4()] },   // maquettes détaillées des zones (D79) : x, z, rayon, part
+  uTrou: { value: [new THREE.Vector4(), new THREE.Vector4()] },   // maquettes détaillées des zones (D80) : x, z, rayon, part
 };
 // la maquette générale s'efface (fondu tramé) dans le disque où la maquette détaillée d'une zone la remplace
 const GLSL_TROU = `uniform vec4 uTrou[2];
@@ -531,10 +531,10 @@ const fondre = (nom, m, base = m.opacity ?? 1) => { m.transparent = true; m.user
   }
 }
 
-// --- maquettes détaillées des zones (D79) : faites dans Blender (src/viz/pitch/blender_zones.py), en mètres centrés
+// --- maquettes détaillées des zones (D80) : faites dans Blender (src/viz/pitch/blender_zones.py), en mètres centrés
 // sur la zone, relief ×1,3 comme ici. Posées à leur place, elles remplacent la maquette générale dans un disque de
 // 760 m, bordé d'un filet clair, quand la caméra plonge sur la zone. L'éclairage du sol est déjà dans sa texture.
-// La ZAEF est détaillée (D80) : entrepôts en couleur et décor (matériaux du .glb), et un calque de sol à 0,18 m
+// La ZAEF est détaillée (D81) : entrepôts en couleur et décor (matériaux du .glb), et un calque de sol à 0,18 m
 // par pixel posé sur la zone, fondu sur ses 15 derniers mètres.
 const R_DISQUE = 760, DETAILS = {};
 {
@@ -664,13 +664,34 @@ function poserNuits(jusqua) {          // jusqua : index de nuit (fractionnaire)
   barresNuit.instanceMatrix.needsUpdate = true;
 }
 
+// Ancres des épingles (D77) et des barres (D79) : le cœur du bâti de chaque ville, le carré de 750 m qui compte le plus de bâtiments
+// (Overture), puis la moyenne des bâtiments à moins de 1,5 km. Le centre géométrique de la commune tombait hors
+// de la ville (M'diq : à 5 km, dans les collines). dansAnneau() est déclarée plus haut (zones).
+const centresBati = B.b.map(([zone, , , a]) => { let x = 0, y = 0; const n = a.length / 2;
+  for (let i = 0; i < n; i++) { x += a[2 * i] / 10; y += a[2 * i + 1] / 10; } return [zone, x / n, y / n]; });
+function coeurDuBati(garder) {
+  const pts = centresBati.filter(([z, x, y]) => garder(z, x, y)), PAS = 250, cle = (i, j) => i * 100000 + j, nb = new Map();
+  for (const [, x, y] of pts) { const k = cle(Math.floor(x / PAS), Math.floor(y / PAS)); nb.set(k, (nb.get(k) ?? 0) + 1); }
+  let meil = null, vMeil = -1;
+  for (const k of nb.keys()) { const i = Math.round(k / 100000), j = k - i * 100000; let s = 0;
+    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) s += nb.get(cle(i + di, j + dj)) ?? 0;
+    if (s > vMeil) { vMeil = s; meil = [i, j]; } }
+  const bloc = pts.filter(([, x, y]) => Math.abs(Math.floor(x / PAS) - meil[0]) <= 1 && Math.abs(Math.floor(y / PAS) - meil[1]) <= 1);
+  const px = bloc.reduce((s, p) => s + p[1], 0) / bloc.length, py = bloc.reduce((s, p) => s + p[2], 0) / bloc.length;
+  const pres = pts.filter(([, x, y]) => Math.hypot(x - px, y - py) < 1500);
+  return [pres.reduce((s, p) => s + p[1], 0) / pres.length, pres.reduce((s, p) => s + p[2], 0) / pres.length];
+}
+const ZONE_CEUTA = 1;                                  // code de zone des bâtiments de Ceuta (src/viz/pitch/recit.py, ZONES)
+const ANCRES = Object.fromEntries(Object.keys(R.communes).map(c => [c, coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes[c].anneau))]));
+ANCRES.Sebta = coeurDuBati(z => z === ZONE_CEUTA);
+
 // --- 3. écart à la jumelle (D15) et 4. Kalman (D19) : barres posées au centre de chaque commune
 const K_BARRE = 0.026, COTE = 0.8;
 const barres = {};
 {
   const ge = couche("ecart"), gk = couche("kalman");
   for (const [c, e] of Object.entries(R.ecart)) {
-    const [cx, cy] = R.communes[c].centre, b = v3(cx, cy, altM(cx, cy) + 20);
+    const [cx, cy] = ANCRES[c], b = v3(cx, cy, altM(cx, cy) + 20);          // au cœur de la ville (D79), plus au centre géométrique de la commune
     const obs = new THREE.Mesh(geoBoite, fondre("ecart", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.42, 0.08), toneMapped: false })));
     obs.scale.set(COTE, 1, COTE); obs.position.copy(b); obs.userData.commune = c;
     const fant = new THREE.Group(); fant.position.copy(b);
@@ -772,26 +793,6 @@ for (const c of Object.keys(R.ecart)) {
   etiquette(`<div class="nom">${c}</div><div class="val">${fr(d.ecart_pct)} %</div>`, posCommune(c, () => barres[c].fant.scale.y + 0.25), ["ecart"]);
   E["etqK_" + c] = etiquette(`<div class="nom">${c}</div><div class="sous"></div>`, posCommune(c, () => barres[c].kal.scale.y + 0.2), ["kalman"]);
 }
-// Ancres des épingles (D77) : le cœur du bâti de chaque ville, le carré de 750 m qui compte le plus de bâtiments
-// (Overture), puis la moyenne des bâtiments à moins de 1,5 km. Le centre géométrique de la commune tombait hors
-// de la ville (M'diq : à 5 km, dans les collines). dansAnneau() est déclarée plus haut (zones).
-const centresBati = B.b.map(([zone, , , a]) => { let x = 0, y = 0; const n = a.length / 2;
-  for (let i = 0; i < n; i++) { x += a[2 * i] / 10; y += a[2 * i + 1] / 10; } return [zone, x / n, y / n]; });
-function coeurDuBati(garder) {
-  const pts = centresBati.filter(([z, x, y]) => garder(z, x, y)), PAS = 250, cle = (i, j) => i * 100000 + j, nb = new Map();
-  for (const [, x, y] of pts) { const k = cle(Math.floor(x / PAS), Math.floor(y / PAS)); nb.set(k, (nb.get(k) ?? 0) + 1); }
-  let meil = null, vMeil = -1;
-  for (const k of nb.keys()) { const i = Math.round(k / 100000), j = k - i * 100000; let s = 0;
-    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) s += nb.get(cle(i + di, j + dj)) ?? 0;
-    if (s > vMeil) { vMeil = s; meil = [i, j]; } }
-  const bloc = pts.filter(([, x, y]) => Math.abs(Math.floor(x / PAS) - meil[0]) <= 1 && Math.abs(Math.floor(y / PAS) - meil[1]) <= 1);
-  const px = bloc.reduce((s, p) => s + p[1], 0) / bloc.length, py = bloc.reduce((s, p) => s + p[2], 0) / bloc.length;
-  const pres = pts.filter(([, x, y]) => Math.hypot(x - px, y - py) < 1500);
-  return [pres.reduce((s, p) => s + p[1], 0) / pres.length, pres.reduce((s, p) => s + p[2], 0) / pres.length];
-}
-const ZONE_CEUTA = 1;                                  // code de zone des bâtiments de Ceuta (src/viz/pitch/recit.py, ZONES)
-const ANCRES = Object.fromEntries(Object.keys(R.communes).map(c => [c, coeurDuBati((z, x, y) => z === 0 && dansAnneau(x, y, R.communes[c].anneau))]));
-ANCRES.Sebta = coeurDuBati(z => z === ZONE_CEUTA);
 couche("lieux"); couche("fnideq"); couche("sebta");      // couches sans objet 3D : elles ne portent que des épingles
 for (const nom of Object.keys(R.communes)) { const [x, y] = ANCRES[nom];
   epingle(nom, auSol(x, y), nom === "Fnideq" ? ["lieux", "fnideq"] : ["lieux"], nom === "Fnideq" ? "ambre" : ""); }
@@ -1092,14 +1093,14 @@ const VUES = {
   nuits:      [[13.2, 1.9, 5.5], [3.5, 0.72, 5.25]],
   zones:      [[5.4, 5.6, -0.4], [-0.7, 0, 1.5]],
   haut:       [[1.5, 11, 18], [-3.5, -0.5, 8]],
-  communes:   [[28, 9, 13.0], [0.6, 1.3, 12.2]],
-  verdict:    [[28, 7.5, 12.6], [0.6, 1.9, 12.2]],
+  communes:   [[31, 9.5, 14.2], [0.6, 1.3, 13.4]],
+  verdict:    [[31, 8, 13.8], [0.6, 1.9, 13.4]],
   jumelle:    [[0.6, 3.4, 10.2], [2.0, 1.1, 0.8]],
 };
 for (const z of R.zones) {      // une vue rapprochée, du dessus, par zone d'activités
   const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length, c = v3(x, y);
   VUES["zone_" + z.nom] = [[c.x + 1.15, c.y + 1.25, c.z + 0.95], [c.x - 0.25, c.y, c.z + 0.3]];
-  if (z.nom === "ZAEF") {         // maquette détaillée (D80) : vue rapprochée du sud-est (azimut 120°, 32° au-dessus de l'horizon,
+  if (z.nom === "ZAEF") {         // maquette détaillée (D81) : vue rapprochée du sud-est (azimut 120°, 32° au-dessus de l'horizon,
     const az = 120 * Math.PI / 180, el = 32 * Math.PI / 180, d = 0.66;           // 0,66 km), la zone au-dessus et à droite du titre
     const h = [Math.sin(az), -Math.cos(az)], dr = [h[1], -h[0]];                 // vers la caméra et vers la droite de l'écran, en (x, z)
     const t = [c.x - 0.2 * dr[0] + 0.14 * h[0], c.y, c.z - 0.2 * dr[1] + 0.14 * h[1]];
@@ -1379,7 +1380,7 @@ renderer.setAnimationLoop(() => {
       const a = Math.max(0, now - cam.t0 - 3000) / 1000 * 0.035, dx = vA.x - vB.x, dz = vA.z - vB.z;
       vA.x = vB.x + dx * Math.cos(a) - dz * Math.sin(a); vA.z = vB.z + dx * Math.sin(a) + dz * Math.cos(a);
     }
-    if (!FIGE) { const a = k * Math.min(1, cam.p1.distanceTo(cam.c1) / 2);       // respiration lente, plus faible dans les vues rapprochées (D80)
+    if (!FIGE) { const a = k * Math.min(1, cam.p1.distanceTo(cam.c1) / 2);       // respiration lente, plus faible dans les vues rapprochées (D81)
       vA.x += Math.sin(t * 0.11) * 0.25 * a; vA.y += Math.sin(t * 0.15) * 0.12 * a; }
     camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
   } else if (libre) {
@@ -1441,7 +1442,7 @@ renderer.setAnimationLoop(() => {
     if (k >= 1) E.scan = null; } else { U.uScan.value = 1e3; nappeScan.visible = false; }
   if (E.chute) { const k = i => E.chute[i] == null ? 1 : 1 - rebond(Math.min(1, Math.max(0, (now - E.chute[i]) / 1300))); U.uChute.value.set(k(0), k(1) ?? 0); }
   else U.uChute.value.set(0, 0);
-  for (const d of Object.values(DETAILS)) {                                        // maquettes détaillées des zones (D79)
+  for (const d of Object.values(DETAILS)) {                                        // maquettes détaillées des zones (D80)
     const voulu = sc.chute && etape >= d.i + 1 ? 1 - E.nuit : 0;
     d.uK.value += (voulu - d.uK.value) * LISSE; d.g.visible = d.uK.value > 0.01;
     U.uTrou.value[d.i].set(d.cx * KM, -d.cy * KM, R_DISQUE * KM, d.g.visible ? d.uK.value : 0);

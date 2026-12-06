@@ -2625,9 +2625,16 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - les ancres de D77 (cœur du bâti) pour les épingles de Fnideq, M'diq, Martil et Sebta, et pour l'étiquette « Fnideq » des rubans.
 - **Ce qui ne change pas :** les scènes, les textes et les chiffres ; l'allure des épingles de Zakariae (nom, tige, point, sans pastille, `presentation/STYLE.md`, D74). Seule la tige de l'épingle « Frontière » devient violette, comme le trait.
 - **Vérifié :** captures avant / après (scènes du territoire et du Covid), console sans erreur, vérificateur.
-- **Correctif (06/12/2026, avec D79) :** le portage de la PR #49 s'était arrêté au premier des quatre gestionnaires du zoom. Il manquait `gesturechange`, `gestureend` et `wheel` ; le pincement ne zoomait donc plus ni la page ni la maquette. Pire, la molette ne zoomait plus en exploration libre, puisque `controles.enableZoom = false` avait été repris. Les trois gestionnaires sont ajoutés ; le pincement simulé (Chrome sans fenêtre) zoome la maquette, jamais la page, et → reprend le récit.
+- **Correctif (06/12/2026, avec D80) :** le portage de la PR #49 s'était arrêté au premier des quatre gestionnaires du zoom. Il manquait `gesturechange`, `gestureend` et `wheel` ; le pincement ne zoomait donc plus ni la page ni la maquette. Pire, la molette ne zoomait plus en exploration libre, puisque `controles.enableZoom = false` avait été repris. Les trois gestionnaires sont ajoutés ; le pincement simulé (Chrome sans fenêtre) zoome la maquette, jamais la page, et → reprend le récit.
 
-## D79 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : des maquettes détaillées de la ZAEF et de Haidara, faites dans Blender, pour la scène des zones d'activités
+## D79 (06/12/2026, pitch) : dans la présentation principale, les barres du verdict et de l'indice mensuel sont posées au cœur des villes
+
+- **Pourquoi :** les épingles sont au cœur du bâti depuis D77 et D78, mais les barres des scènes « Le verdict » et « Un thermomètre mensuel » restaient au centre géométrique des communes, hors des villes (M'diq à environ 5 km).
+- **Ce qui change, dans `presentation/principal.html` seulement :** les barres, leurs anneaux et leurs étiquettes prennent les ancres de D77 (`ANCRES`). Le calcul des ancres est déplacé plus haut dans le fichier, sans être modifié. Les deux vues sont recentrées pour garder Martil dans le cadre.
+- **Aucun chiffre ne change.** `presentation/index.html` n'est pas modifié.
+- **Vérifié :** les deux scènes ouvertes en 1600 × 900 dans Chromium sans écran, les trois communes dans le cadre, console sans erreur.
+
+## D80 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : des maquettes détaillées de la ZAEF et de Haidara, faites dans Blender, pour la scène des zones d'activités
 
 - **Pourquoi :** dans la scène « La réponse : deux zones d'activités » (`presentation/principal.html`), la caméra plonge sur chaque zone, mais de près la maquette générale est grossière (relief de 40 m, image Sentinel-2 de 15 m). Adam veut un modèle 3D des deux zones, fait dans Blender, à utiliser quand on se concentre sur elles.
 - **Ce qui est fait :**
@@ -2646,11 +2653,12 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Limite :** Haidara paraît presque vide parce qu'Overture n'y a que 7 empreintes ; les bâtiments plus récents que les images d'Overture manquent. C'est la donnée, pas un choix de la maquette.
 - **Vérifié :** captures de la scène (vue d'ensemble, plongée sur chaque zone, transition), console sans erreur ; la scène suivante ne montre plus les maquettes.
 - **Fichiers :** le chargeur glTF de three.js r160 (`GLTFLoader.js`, `BufferGeometryUtils.js`, licence MIT de `presentation/vendor/three/LICENSE`) est ajouté à `presentation/vendor/three/examples/jsm/`. Les couches intermédiaires (`data/raw/pitch/_zones3d/`) et les `.blend` ne sont pas versionnés ; deux commandes les refont (`docs/REPRODUIRE.md`, étape 45).
-- **Remplacé pour la ZAEF par D80 :** les 14 empreintes blanches de 3 m y font place à une maquette détaillée. Haidara ne change pas.
+- **Remplacé pour la ZAEF par D81 :** les 14 empreintes blanches de 3 m y font place à une maquette détaillée. Haidara ne change pas.
+- **Numéros :** sur la branche, cette décision et la suivante portaient les numéros D79 et D80. Elles deviennent D80 et D81 : `main` a reçu entre-temps le D79 de Zakariae (PR #50). Seuls les numéros changent.
 
-## D80 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : une ZAEF détaillée, d'après le plan d'OpenStreetMap, la brochure de Tanger Med et les photos
+## D81 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : une ZAEF détaillée, d'après le plan d'OpenStreetMap, la brochure de Tanger Med et les photos
 
-- **Pourquoi :** Adam a fourni trois images de la ZAEF (une photo aérienne, une capture satellite d'Apple Plans, une photo de chantier prise par drone). Il demande une maquette « très détaillée et correcte », complétée par les sources du web et les cartes. Celle de D79 n'avait que 14 empreintes blanches de 3 m.
+- **Pourquoi :** Adam a fourni trois images de la ZAEF (une photo aérienne, une capture satellite d'Apple Plans, une photo de chantier prise par drone). Il demande une maquette « très détaillée et correcte », complétée par les sources du web et les cartes. Celle de D80 n'avait que 14 empreintes blanches de 3 m.
 - **Sources :**
   - **Plan :** OpenStreetMap (contributeurs d'OpenStreetMap, licence ODbL), lu par l'API Overpass dans son état du 6 décembre 2026. La requête est datée, donc reproductible ; sa réponse est mise en cache dans `data/raw/pitch/_zones3d/osm_zaef.json`. On y prend les 7 blocs d'entrepôts (ways 1136596377 à 1136596383), le parking (1136596376) et les voies de service. Les empreintes des blocs, avec leurs redents, collent à l'image satellite. Elles totalisent environ 30 000 m², pour 28 000 m² d'entrepôts dans la brochure.
   - **Brochure :** Tanger Med, « Zone d'Activité Économique Fnideq : nouvelle offre logistique dédiée à la distribution régionale » (PDF du 19/04/2024), https://tangermed.ma/wp-content/uploads/2024/05/Brochure-ZAEF.pdf. Elle donne :
@@ -2664,7 +2672,7 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - **76 entrepôts en première phase :**
     - Tanger Med, « Launch of the new Fnideq economic activity zone », 05/04/2022, https://www.tangermed.ma/en/launch-of-the-new-fnideq-economic-activity-zone/ ;
     - Le360 (Said Kadry), « La Zone d'activités économiques de Fnideq prend forme, pour contrer la contrebande à Bab Sebta », 30/05/2022, https://fr.le360.ma/economie/la-zone-dactivites-economiques-de-fnideq-prend-forme-pour-contrer-la-contrebande-a-bab-sebta-260950.
-  - **Petits bâtiments :** les empreintes Overture (administration, loges), comme en D79.
+  - **Petits bâtiments :** les empreintes Overture (administration, loges), comme en D80.
   - **Images d'Adam :**
     - elles servent seulement à une lecture à l'œil : les couleurs, le nombre de bâtiments par bloc, les deux niveaux de l'administration, la place du portail. Rien n'en est copié dans la maquette ;
     - la capture satellite vient d'Apple Plans ;
@@ -2686,7 +2694,7 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
     - la clôture ;
     - l'administration (deux niveaux) et 6 petits bâtiments d'un niveau ;
     - l'auvent bleu du portail.
-  - **Calque du sol :** une texture de 4 096 × 1 680 pixels, soit 0,18 m par pixel, fondue sur ses 15 derniers mètres. Le reste du carré garde la texture de D79 (0,78 m par pixel).
+  - **Calque du sol :** une texture de 4 096 × 1 680 pixels, soit 0,18 m par pixel, fondue sur ses 15 derniers mètres. Le reste du carré garde la texture de D80 (0,78 m par pixel).
 - **Conventions d'affichage, pas des mesures :**
   - **Lots :** le plan des 76 lots n'est pas publié. On en met 2 par travée courante, 3 par tête de bloc et 2 par bâtiment des petits blocs : 19 × 2 + 10 × 3 + 4 × 2 = 76, le compte de la brochure. La place des portes et des entrées découle de ce choix.
   - **Hauteurs :**
@@ -2704,7 +2712,7 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
     - largeur des voies, de 6,5 à 9 m ;
     - auvent du portail de 40 × 6 m, placé à l'œil sur la capture satellite (position approximative).
 - **Dans la page (`presentation/principal.html`) :**
-  - les entrepôts tombent comme en D79 ;
+  - les entrepôts tombent comme en D80 ;
   - la vue de l'étape ZAEF est rapprochée : 0,66 km, du sud-est, 32° au-dessus de l'horizon, la zone au-dessus et à droite du titre ;
   - la respiration de la caméra est réduite dans les vues de moins de 2 km. Sinon, elle déplacerait la vue rapprochée de 250 m ; les autres vues ne changent pas ;
   - en mode libre, la distance minimale passe de 0,8 à 0,4 km, pour pouvoir s'approcher des entrepôts.
