@@ -2480,6 +2480,25 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Vérifié :** captures 1920 × 1080 dans Chrome sans écran (protocole DevTools), en avançant et en revenant d'une scène ; console sans erreur. Pas encore vu sur un vidéoprojecteur.
 - **Fichiers :** `presentation/index.html` seulement. `fantome.html`, `fantome_tours.html`, `fantome_rideau.html` et `versions.html` (D68, D69) ne sont pas modifiés.
 
+## D71 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : dans la maquette 3D, la mer est l'eau de Sentinel-2 reliée à la pleine mer, plus toute maille basse ; la maquette ne scintille plus
+
+- **Pourquoi :** sur la maquette du récit (`presentation/index.html`, D58, D61), toute maille du relief à 0,6 m ou moins (Copernicus DEM, 40 m) était dessinée comme de la mer. Or la plaine humide de Smir derrière Restinga, des quartiers bas de Martil, le fleuve Martil et les plages sont des terres basses : sur l'image Sentinel-2 de la maquette, ce sont des prés, des champs, du sable et des rues. Ils passaient sous l'eau, avec des bâtiments à moitié noyés (signalé par Adam le 06/12/2026, captures comparées à Apple Plans). Et la terre à peine au-dessus de 0,6 m se trouvait à quelques décimètres de la surface de la mer : au loin, les deux se disputaient les mêmes pixels et la côte scintillait.
+- **Règle :** une maille est de la mer si elle remplit trois conditions :
+  - elle est basse au DEM (≤ 0,6 m, le seuil d'avant) ;
+  - l'image Sentinel-2 de la maquette (`presentation/donnees/prefecture/sol.png`) y montre de l'eau : bleu plus fort que le rouge de 8 niveaux, luminosité moyenne sous 110 ;
+  - elle est reliée, de proche en proche, à une maille d'eau du bord de la maquette (la pleine mer).
+  - Une tache de terre basse de moins de 8 mailles (moins de 1,3 ha : bateau, écume) ne coupe pas la mer.
+  - Toute autre maille est de la terre, posée à sa hauteur mesurée, au moins au niveau 0. La surface de la mer descend à 4 m sous ce niveau, ce qui laisse au moins 4 m entre la terre la plus basse et l'eau.
+- **Effet :** 5 985 mailles (9,6 km²) qui étaient dessinées en mer redeviennent de la terre ; aucune maille ne devient de la mer. Le calcul est fait dans le navigateur, à partir des deux fichiers mesurés déjà chargés : `relief.bin` et `sol.png`, tous deux inchangés. Contrôle : la même règle écrite en Python sur les mêmes fichiers donne le même nombre de mailles de mer (153 137), affiché dans la console au chargement.
+- **Écarté :** ajouter « très sombre » à la définition de l'eau, pour rendre aux canaux de Marina Smir et au fleuve Martil leur statut d'eau. L'essai ajoute surtout de l'eau ombrée au pied des falaises de la côte nord. Les canaux et le fleuve restent donc des terres basses ; leur couleur d'eau vient de l'image Sentinel-2 posée dessus.
+- **Frontière avec Ceuta : inchangée et vérifiée.** La ligne vient des contours d'Overture Maps (Ceuta ES-CE et préfecture de M'diq-Fnideq, D58). Superposée à l'image Sentinel-2, elle suit la route de la clôture, de la plage d'El Tarajal à Benzú, sur la côte nord. Elle a le même tracé que la frontière d'Apple Plans.
+- **Rendu, sans effet sur les données :**
+  - antialiasing ×4 dans la chaîne de post-traitement : avant, la lueur (bloom) rendait sans antialiasing, et les 48 386 bâtiments scintillaient quand la caméra bougeait ;
+  - plan proche de la caméra à 100 m au lieu de 20 m, ce qui donne une profondeur environ 5 fois plus précise ;
+  - le pincement du trackpad zoome la maquette, et non plus toute la page dans Safari. Il passe en exploration libre (L), et le zoom est lissé. Le pivot de l'exploration libre est le point de la maquette au centre de l'écran.
+- **Vérifié :** captures avant et après, dans Chrome sans écran, à 1920 × 1080 et en Retina (×2) ; pincement simulé (molette + ctrl) ; console sans erreur. La part de pixels de la vue de jour qui changent fortement d'une image à l'autre passe de 0,72 % à 0,07 %. Le pincement propre à Safari (événements gesture) n'est vérifiable qu'à la main.
+- **Reste :** les scripts Blender (`src/viz/pitch/blender_ville.py`, `blender_lumiere.py`) appliquent encore l'ancien seuil (`zz <= 0.6`) ; les fichiers `.blend` et les rendus qui en sortent gardent donc les zones noyées.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
