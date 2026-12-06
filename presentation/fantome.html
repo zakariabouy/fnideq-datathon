@@ -40,6 +40,11 @@
   #source { position: fixed; right: 2vw; bottom: 2vh; max-width: 56vw; text-align: right; font: 300 clamp(11px, .78vw, 15px)/1.45 var(--sans); color: var(--texte-2); }
   #aide { position: fixed; left: 6vw; bottom: 2vh; max-width: 36vw; font: 300 clamp(11px, .78vw, 15px) var(--sans); color: var(--texte-2); }
   #libre { position: fixed; right: 2vw; top: 3vh; font: 300 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--bleu); opacity: 0; transition: opacity .6s; }
+  /* Ce qui est mesuré et ce qui n'est qu'une image (D71). */
+  #nature { position: fixed; right: 2vw; top: 6.5vh; max-width: 30vw; display: grid; gap: .7vh; justify-items: end; text-align: right; font: 300 clamp(11px, .82vw, 15px)/1.35 var(--sans); color: var(--texte); pointer-events: none; }
+  #nature b { display: inline-block; margin-right: .6em; padding: .15em .7em; border-radius: 2em; font-weight: 600; font-size: .86em; letter-spacing: .12em; text-transform: uppercase; }
+  #nature .mesure b { background: var(--ambre); color: var(--nuit); }
+  #nature .voir b { border: 1px solid var(--bleu); color: var(--bleu); }
   #chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
                 font: italic 500 22px var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
   .etiquette { position: fixed; left: 0; top: 0; pointer-events: none; transform: translate(-50%, -100%); text-align: center; white-space: nowrap;
@@ -64,6 +69,7 @@
 <div id="bas"><div id="titre" class="cache"></div><div id="recit" class="cache"></div></div>
 <div id="chiffre" class="cache"></div>
 <div id="etiquettes"></div>
+<div id="nature"><div class="mesure"><b>Mesuré</b>lumière de la vraie ville, indices, chiffre et rang (D15, D59)</div><div class="voir"><b>Pour voir</b>la jumelle, bâtiment par bâtiment : une image, pas une mesure (D68)</div></div>
 <div id="source"></div>
 <div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · L : explorer · F : plein écran</div>
 <div id="chargement">Fnideq et sa jumelle…</div>

@@ -243,6 +243,13 @@ tr.ref td{font-weight:600;background:#f3efe6}
 .nuit .card p{color:#c6ccd9}
 .tag{display:inline-block;font-size:15px;font-weight:600;padding:5px 12px;border-radius:30px;margin-bottom:12px}
 .ok{background:#e7f3ea;color:#1e6b34}.mi{background:#fff3dd;color:#8a5a00}.no{background:#f9e3e1;color:#9b2c22}
+.ex{background:#e8ecf3;color:#3b4a66}
+ul.l li .tag{margin:0 10px 0 0;vertical-align:3px}
+.conf{font-size:17px;line-height:1.5;color:#6b7280;margin-top:18px}
+.nuit .conf{color:#c6ccd9}
+.conf .tag{margin:0 6px 0 14px;font-size:13px;padding:3px 10px}
+.conf .tag:first-child{margin-left:0}
+.card ul.l li{font-size:22px}
 .grid{display:grid;gap:24px;margin-top:36px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
@@ -253,6 +260,15 @@ tr.ref td{font-weight:600;background:#f3efe6}
 .duo figcaption{font-size:18px;color:#c6ccd9;margin-top:8px}
 .step{font-size:54px;font-family:Cormorant,serif;color:#c98a2b;line-height:1}
 """
+
+
+# Niveau de confiance affiché à côté d'un chiffre (D71) : mêmes libellés et mêmes définitions que le tableau de bord.
+SOLIDE = '<span class="tag ok">Solide</span>'
+FOURCHETTE = '<span class="tag mi">Fourchette</span>'
+EXPLORATOIRE = '<span class="tag ex">Exploratoire</span>'
+LEGENDE_CONFIANCE = (f'<p class="conf">{SOLIDE}règle fixée avant le calcul, constat qui ne dépend pas de la mesure'
+                     f'{FOURCHETTE}la direction tient, l\'ampleur dépend de la mesure'
+                     f'{EXPLORATOIRE}test décidé après un premier résultat</p>')
 
 
 def slide(contenu: str, i: int, cls: str = "", src: str = "") -> str:
@@ -338,7 +354,7 @@ def construire(c: dict) -> str:
 <div class="cols" style="margin-top:24px">
 <div class="col" style="flex:1.45"><img class="fig" style="max-height:610px" src="{rel(FIGURES / '02_controle_synthetique_fnideq_elargi.png')}"></div>
 <div class="col">
-<div class="big">{pct(c['depuis_2019'])}</div><div class="bigl">depuis fin 2019<br><b>{c['rang_bi']}ʳᵉ sur {c['n']}</b> aux deux tests (p = {p_(c['p'])})</div>
+{SOLIDE}<div class="big">{pct(c['depuis_2019'])}</div><div class="bigl">depuis fin 2019<br><b>{c['rang_bi']}ʳᵉ sur {c['n']}</b> aux deux tests (p = {p_(c['p'])})</div>
 <ul class="l" style="margin-top:30px">
 <li>Fin de la contrebande, avant le Covid : <b>{pct(fn('ph2'))}</b></li>
 <li>Frontière fermée : <b>{pct(fn('ph3'))}</b></li>
@@ -375,7 +391,7 @@ def construire(c: dict) -> str:
 
     # 9. Ampleur
     S.append(slide(f"""
-<div class="kick">L'ampleur</div>
+<div class="kick">L'ampleur &nbsp;{FOURCHETTE}</div>
 <h2>La lumière donne la direction, moins l'ampleur : en activité, l'écart est de {mag(lo19)} à {mag(hi19)} % depuis fin 2019</h2>
 <table>
 <tr><th>Mesure</th><th class="r">Depuis fin 2019</th><th class="r">Depuis la réouverture (mai 2022)</th><th>Décision</th></tr>
@@ -422,9 +438,9 @@ def construire(c: dict) -> str:
 <div class="cols" style="margin-top:30px">
 <div class="col">
 <div class="big">{nb(c['chom_2014'], 1, False)} → {nb(c['chom_2024'], 1, False)} %</div>
-<div class="bigl">chômage de Fnideq, RGPH 2014 → 2024 ({nb(c['chom_2024'] - c['chom_2014'], 0)} points, contre {nb(c['chom_moy_region'], 0)} en moyenne dans les autres municipalités de la région ; {c['chom_rang']}ʳᵉ sur {c['chom_n']}, exploratoire)</div>
+<div class="bigl">chômage de Fnideq, RGPH 2014 → 2024 ({nb(c['chom_2024'] - c['chom_2014'], 0)} points, contre {nb(c['chom_moy_region'], 0)} en moyenne dans les autres municipalités de la région ; {c['chom_rang']}ʳᵉ sur {c['chom_n']}) {EXPLORATOIRE}</div>
 <ul class="l" style="margin-top:22px">
-<li>En 2024, chômage le plus haut des {c['c24_n']} villes côtières comparées : <b>{c['c24_rang']}ʳᵉ sur {c['c24_n']}</b> (médiane {nb(c['c24_med'], 1, False)} %)</li>
+<li>En 2024, chômage le plus haut des {c['c24_n']} villes côtières comparées : <b>{c['c24_rang']}ʳᵉ sur {c['c24_n']}</b> (médiane {nb(c['c24_med'], 1, False)} %) {SOLIDE}</li>
 <li>Taux d'emploi le plus bas : <b>{nb(c['temploi'], 1, False)} %</b> des 15 ans et plus (médiane {nb(c['temploi_med'], 1, False)} %)</li>
 <li>Actifs occupés : <b>{pct(c['occupes'])}</b> face à la comparaison régionale</li>
 </ul></div>
@@ -437,13 +453,19 @@ def construire(c: dict) -> str:
     S.append(slide(f"""
 <div class="kick">Limites</div>
 <h2>Le décrochage, sa date et sa significativité sont solides ; son ampleur exacte ne l'est pas</h2>
-<ul class="l" style="margin-top:28px">
+<div class="grid g2" style="margin-top:26px">
+<div class="card"><span class="tag mi">Ce que le satellite ne voit pas</span>
+<ul class="l">
 <li><b>Le passage aux LED</b> (Fnideq en novembre 2022, Martil en juin 2023) peut gonfler l'écart après 2022 : arrêtée avant, l'analyse est déjà première sur 21.</li>
 <li><b>L'ampleur dépend de la mesure</b> : d'où une fourchette, et des écarts moyens sur plusieurs années plutôt qu'un trimestre isolé.</li>
+</ul></div>
+<div class="card"><span class="tag ex">Ce que la méthode ne démontre pas</span>
+<ul class="l">
 <li><b>Nador et Beni Ansar</b>, après Melilla, ne décrochent pas ({pct(c['melilla']['Nador']['ecart'])} et {pct(c['melilla']['Beni Ansar']['ecart'])}) : le résultat est propre à Fnideq, pas à toute ville frontière.</li>
 <li><b>Le chômage 2014-2024</b> est un test exploratoire (12 communes de la région) ; le niveau de 2024 face aux villes côtières, lui, suit une règle fixée d'avance.</li>
-<li><b>Le scraping d'annonces promis</b> n'a pas été fait : les conditions d'Avito et de Mubawab l'interdisent. Ookla et Bank Al-Maghrib le remplacent.</li>
-</ul>
+</ul></div>
+</div>
+<p class="lead" style="font-size:22px"><b>Ce qui n'a pas été fait.</b> Le scraping d'annonces promis : les conditions d'Avito et de Mubawab l'interdisent. Ookla et Bank Al-Maghrib le remplacent.</p>
 """, 13, src="D20, D26, D30, D32, D36, D62, D64. Chaque limite est mesurée, pas seulement citée."))
 
     # 14. Recommandations
@@ -466,10 +488,11 @@ def construire(c: dict) -> str:
 <div class="kick">En résumé</div>
 <h2 style="font-size:46px">Fnideq a décroché en octobre 2019, et la zone d'activités n'a pas refermé l'écart</h2>
 <ul class="l" style="margin-top:30px;max-width:1250px">
-<li>Lumière <b>{pct(c['depuis_2019'])}</b> face à sa jumelle depuis fin 2019, <b>{c['rang_bi']}ʳᵉ sur {c['n']}</b> (p = {p_(c['p'])})</li>
-<li>Activité <b>−{mag(act_lo)} à −{mag(act_hi)} %</b> sous sa trajectoire depuis la réouverture</li>
-<li>Chômage <b>{nb(c['chom_2014'], 1, False)} → {nb(c['chom_2024'], 1, False)} %</b> : les habitants sont restés, l'activité est partie</li>
+<li>{SOLIDE}Lumière <b>{pct(c['depuis_2019'])}</b> face à sa jumelle depuis fin 2019, <b>{c['rang_bi']}ʳᵉ sur {c['n']}</b> (p = {p_(c['p'])})</li>
+<li>{FOURCHETTE}Activité <b>−{mag(act_lo)} à −{mag(act_hi)} %</b> sous sa trajectoire depuis la réouverture</li>
+<li>{SOLIDE}Chômage <b>{nb(c['chom_2014'], 1, False)} → {nb(c['chom_2024'], 1, False)} %</b> : les habitants sont restés, l'activité est partie</li>
 </ul>
+{LEGENDE_CONFIANCE}
 <p style="font-size:20px;margin-top:40px;color:#c6ccd9">Chaque chiffre de ces slides est relu dans les tables du dépôt : python -m src.viz.slides · {REPO_URL} · Rapport : reports/rapport_fnideq.pdf · Tableau de bord : {APP_URL}</p>
 </div>""", 15, "nuit", "Maquette de Fnideq la nuit, 2025, même échelle de lumière qu'en ouverture (D59)."))
 

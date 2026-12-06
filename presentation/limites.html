@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnideq : les limites, en deux familles</title>
+<!--
+  Scène « Les limites, en deux familles » (D71) : ce que le satellite ne voit pas, ce que la méthode ne démontre pas,
+  et ce qui n'a pas été fait. Les limites sont celles du rapport (section 8) et de la slide 13.
+  Les dates du passage aux LED sont des faits sourcés dans D20 ; les chiffres viennent des tables.
+  Aucun chiffre n'est écrit ici : tout vient de donnees/scenes/scenes.json (src.viz.pitch.scenes) et de donnees/recit/recit.json.
+  Socle commun : commun/maquette.js (la maquette de nuit, en fond) et commun/scenes.js.
+  Touches : → / espace avancer · ← revenir · R rejouer · L explorer · F plein écran. ?etape=N&fige=1 pose une étape (captures).
+-->
+<link rel="stylesheet" href="commun/habillage.css">
+<link rel="stylesheet" href="commun/scenes.css">
+<style>
+  #planche { top: 15vh; bottom: 30vh; display: grid; grid-template-rows: 1.15fr 1.15fr .7fr; }
+  .rang { grid-template-columns: 19vw 1fr; }
+  .rang > h3 { font-size: clamp(18px, 2vw, 36px); }
+  .rang .ligne { gap: 5vw; }
+  .petit b { font-size: clamp(20px, 2.1vw, 38px); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="voile"></div>
+<div id="date">ce que ce travail ne dit pas</div>
+<div id="planche">
+  <div class="rang" data-etape="0"><h3>Le satellite<br>ne voit pas</h3><div class="ligne" id="capteur"></div></div>
+  <div class="rang cache" data-etape="1"><h3>La méthode<br>ne démontre pas</h3><div class="ligne" id="methode"></div></div>
+  <div class="rang cache" data-etape="2" style="border-bottom: 1px solid #ffffff2e"><h3>Pas fait</h3><div class="ligne petit" id="reste"></div></div>
+</div>
+<div id="bas"><div id="titre">Les limites</div><div id="recit" class="cache"></div></div>
+<div id="libre">exploration libre · glisser pour tourner · L pour reprendre</div>
+<div id="etiquettes"></div>
+<div id="source"></div>
+<div id="aide">→ / espace : avancer · ← : revenir · R : rejouer · F : plein écran</div>
+<div id="chargement">Fnideq, ce que l'on ne sait pas…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { chargerScene, fr, rangFr, sansSigne } from "./commun/scenes.js";
+const { M, D, C, lancer } = await chargerScene();
+const COMMUNE = M.COMMUNE, ch = C.chomage, me = C.melilla, noms = Object.keys(me);
+const limite = (gros, texte) => `<div class="ch"><b>${gros}</b><span>${texte}</span></div>`;
+document.getElementById("capteur").innerHTML =
+    limite(`${fr(C.avant_led.ecart)} %`, `avant les LED, encore ${rangFr(C.avant_led.rang)} sur ${C.avant_led.n}`)
+  + limite(`${sansSigne(C.pib[0])} à ${sansSigne(C.pib[1])} %`, "l'ampleur, en équivalent PIB");
+document.getElementById("methode").innerHTML =
+    limite(noms.map(n => `${fr(me[n])} %`).join(" · "), "Melilla : rien de détecté")
+  + limite(`${ch.n_evolution} communes`, "chômage 2014-2024, exploratoire");
+document.getElementById("reste").innerHTML = limite("le scraping d'annonces", "interdit par les sites");
+document.getElementById("source").textContent = `Rapport, section 8 · D20, D32 (LED), D29 (ampleur), D26 (Melilla), D62 (chômage), D36 (scraping)`;
+lancer([
+  { recit: "Le satellite voit de la lumière, pas de l'argent." },
+  { recit: `Le résultat vaut pour ${COMMUNE}, pas pour toute frontière.` },
+  { recit: "La baisse est solide ; son ampleur, moins." },
+]);
+</script>
+</body>
+</html>

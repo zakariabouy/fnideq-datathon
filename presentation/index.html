@@ -73,7 +73,7 @@
   .etiquette.petite .nom { font: 300 clamp(10px, .85vw, 14px)/1.2 var(--sans); letter-spacing: .25em; text-transform: uppercase; color: #d9d3c6; }
   .etiquette.bleue .nom, .etiquette.bleue .val { color: var(--bleu); }
   .etiquette.violette .nom { color: #e2b8ff; font-weight: 500; text-shadow: 0 0 6px #05070dcc; }
-  /* épingles des villes (D72) : tête qui flotte, tige, point au sol ; nom dans une pastille sombre, lisible de jour comme de nuit */
+  /* épingles des villes (D77) : tête qui flotte, tige, point au sol ; nom dans une pastille sombre, lisible de jour comme de nuit */
   .etiquette.pin { text-shadow: none; transition: opacity .6s; --c: #e8453c; }
   .etiquette.pin.ceuta { --c: #3d8ef0; }
   .pin .flotte { position: relative; display: flex; flex-direction: column; align-items: center; animation: flotter 3.4s ease-in-out infinite; }
@@ -227,7 +227,7 @@ const texSol = await new THREE.TextureLoader().loadAsync("donnees/prefecture/sol
 texSol.colorSpace = THREE.SRGBColorSpace; texSol.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const matSol = new THREE.MeshStandardMaterial({ map: texSol, roughness: 0.95, metalness: 0 });
 
-// Mer ou terre, maille par maille (D71). Une maille de 40 m est de la mer si elle est basse au DEM (≤ 0,6 m),
+// Mer ou terre, maille par maille (D76). Une maille de 40 m est de la mer si elle est basse au DEM (≤ 0,6 m),
 // si l'image Sentinel-2 y montre de l'eau (bleu plus fort que le rouge, sombre) et si elle touche la pleine mer.
 // Avant, toute maille ≤ 0,6 m était de la mer : la plaine de Smir, des quartiers bas de Martil et les plages
 // passaient sous l'eau. Une tache de terre de moins de 8 mailles (bateau, écume) ne coupe pas la mer.
@@ -594,7 +594,7 @@ for (const c of Object.keys(R.ecart)) {
             posCommune(c, () => barres[c].fant.scale.y + 0.25), ["ecart"]);
   E["etqK_" + c] = etiquette(`<div class="nom">${c}</div><div class="sous"></div>`, posCommune(c, () => barres[c].kal.scale.y + 0.2), ["kalman"]);
 }
-// --- épingles des villes (D72) : une épingle flottante au cœur du bâti de chaque ville, dans toutes les scènes.
+// --- épingles des villes (D77) : une épingle flottante au cœur du bâti de chaque ville, dans toutes les scènes.
 // Cœur du bâti : le carré de 750 m qui compte le plus de bâtiments (Overture), puis la moyenne des bâtiments à
 // moins de 1,5 km. Le centre géométrique de la commune tombait hors de la ville (M'diq : à 5 km, dans les collines).
 const dansAnneau = (x, y, an) => { let d = false;
