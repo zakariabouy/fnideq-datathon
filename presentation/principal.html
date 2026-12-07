@@ -151,18 +151,23 @@
   #pl-instrument .outils { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr .6fr .6fr; gap: 5vw; border-top: 1px solid #ffffff30; padding-top: 1.6vh; }
   #pl-instrument .outils p { margin: 0; font: 400 var(--s-label)/1.5 var(--sans); color: #d6d0c4; }
   #pl-instrument .outils p i { display: block; font: 600 var(--s-corps)/1.3 var(--serif); font-style: normal; color: var(--texte); }
-  /* de la lumière brute à l'indice (scène I, D72 ; pile dessinée sur le relief de la maquette, D84) */
-  #pl-filtres { left: 30vw; right: -4vw; top: -12vh; bottom: -31vh; }
+  /* de la lumière brute à l'indice (scène I, D72 ; quatre feuilles à plat, empilées, D84) */
+  #pl-filtres { left: 32vw; right: -3vw; top: -10vh; bottom: -27vh; }
   body[data-pl="filtres"] #bas { max-width: 36vw; bottom: 12vh; } body[data-pl="filtres"] #recit { max-width: 34vw; }
-  #pl-filtres canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  #pl-filtres .couche { position: absolute; right: 1vw; width: 20vw; pointer-events: auto; cursor: default; }
-  #pl-filtres .nom { padding-left: 1.2vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: .9vh; }
+  #pl-filtres .couche { position: absolute; left: 0; right: 0; height: 25%; display: flex; align-items: center; }
+  #pl-filtres .plan { flex: none; width: 35vw; display: flex; justify-content: center; align-items: center; perspective: 260vh; }
+  #pl-filtres .feuille { position: relative; flex: none; height: 37vh; aspect-ratio: var(--r); transform: rotateX(62deg) rotateZ(42deg); outline: 1px solid #ffffff4d; }
+  #pl-filtres canvas { display: block; width: 100%; height: 100%; }
+  #pl-filtres .feuille i { position: absolute; width: 0; height: 0; }
+  #pl-filtres .nom { flex: 1; min-width: 0; padding-left: 1.3vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: .9vh; }
   #pl-filtres .nom b { font: 600 var(--s-chiffre)/1.05 var(--serif); font-variant-numeric: lining-nums; }
-  #pl-filtres .nom b em { font: 600 2.2em/.9 var(--serif); font-variant-numeric: lining-nums; }
-  #pl-filtres .nom i { font: 400 var(--s-label)/1.3 var(--sans); font-style: normal; color: var(--texte-2); }
+  #pl-filtres .nom b em { font: 600 2em/.9 var(--serif); font-variant-numeric: lining-nums; }
+  #pl-filtres .nom span { font: 400 var(--s-label)/1.35 var(--sans); color: var(--texte-2); max-width: 21vw; }
+  #pl-filtres .nom span b { font: 600 var(--s-label)/1.35 var(--sans); color: var(--texte); }
+  #pl-filtres .nom u { display: inline-block; width: .8em; height: .8em; margin-right: .45em; vertical-align: -.08em; text-decoration: none; }
   #pl-filtres .lieu { position: absolute; transform: translate(-50%, -100%); font: 600 var(--s-label)/1 var(--sans); color: #fff; white-space: nowrap;
                       text-shadow: 0 1px 3px #000, 0 0 8px #000; transition: opacity 1.1s ease; }
-  #pl-filtres .lieu::after { content: ""; display: block; width: 2px; height: 3.2vh; margin: 5px auto 0; background: #fff; box-shadow: 0 0 5px #000; }
+  #pl-filtres .lieu::after { content: ""; display: block; width: 2px; height: 3vh; margin: 5px auto 0; background: #fff; box-shadow: 0 0 5px #000; }
   #pl-filtres .lieu.cache { transform: translate(-50%, -100%); }
   /* construire l'indice */
   #pl-indice { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; }
@@ -1067,127 +1072,84 @@ planche("instrument", `
        ["Montrer", ["Streamlit", "three.js", "Blender"]]].map(([nom, liste]) => `<p><i>${nom}</i>${liste.join(", ")}</p>`).join("")}
   </div>`);
 
-// De la lumière brute à l'indice (scène I, D72 ; D84) : les pixels mesurés du dernier mois, couche par couche.
-// Chaque couche est le relief de la maquette (même DEM, même exagération), coupé à la côte, vu du sud-est comme les
-// vues de Fnideq. Les pixels VIIRS y sont posés à leur place (coins de la grille en mètres de la maquette, scenes.json).
-// Conventions d'affichage (D84) : la mer n'est pas dessinée, l'ouest de la grille (x < X_OUEST) est hors cadre.
-const pileFiltres = (() => {
-  const maxRad = Math.max(...F.pixels.map(p => p[2])), [nMin, nMax] = F.nuits, nFnideq = F.pixels.filter(p => p[4] === 1).length;
+// De la lumière brute à l'indice (scène I, D72 ; D84) : quatre feuilles à plat, empilées de haut en bas, une par étape,
+// vues du sud-est comme les vues de Fnideq. Chaque feuille montre les pixels VIIRS du dernier mois à leur place (coins de la grille en mètres de la maquette,
+// scenes.json), ce que l'étape garde en couleur et ce qu'elle écarte en gris. La côte vient du partage terre-mer de la
+// maquette (D76) ; ni contour de commune ni frontière, à la demande d'Adam. Le dépôt ne conserve que les pixels du masque de
+// D2 : une case de la grille sans pixel est une case que le masque écarte (D72).
+const dessinerFiltres = (() => {
+  const maxRad = Math.max(...F.pixels.map(p => p[2])), [nMin, nMax] = F.nuits, K = F.coins;
   const melange = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
-  const AMBRE = [[52, 38, 22], [255, 184, 82]], BLEU = [[34, 52, 86], [196, 226, 255]], TERRE = "rgb(27,32,43)";
-  const lumiere = r => melange(...AMBRE, Math.pow(r / maxRad, 0.5));
-  const COUCHES = [
-    { etiquette: moisFr(F.mois), nom: "Lumière brute", note: `un carré : un pixel de ${I.pixel_m[0]} × ${I.pixel_m[1]} m`, couleur: p => lumiere(p[2]) },
-    { etiquette: "filtre 1", nom: "Nuits sans nuage", note: `${nMin} à ${nMax} nuits claires par pixel`, couleur: p => melange(...BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1) },
-    { etiquette: "filtre 2", nom: "Pixels allumés", note: `${nFnideq} pixels pour Fnideq`, couleur: p => p[4] === 1 ? "rgb(238,232,220)" : "rgb(92,97,108)" },
-    { etiquette: "filtre 3 · Fnideq, base 100", nom: `<em>${fr(F.indice, 0, false)}</em>`, note: `${Math.round(F.somme).toLocaleString("fr-FR")} ÷ ${Math.round(F.reference).toLocaleString("fr-FR")} × 100`, couleur: p => p[4] === 1 ? lumiere(p[2]) : null, terre: "rgb(17,20,28)" },
+  const AMBRE = [[58, 42, 24], [255, 184, 82]], BLEU = [[34, 52, 86], [196, 226, 255]], GRIS = "rgb(50,55,66)", JOINT = "#0a0d14", MER_ = "#0a111f", TERRE = "#1d232f";
+  const lumiere = p => melange(...AMBRE, Math.pow(p[2] / maxRad, 0.5));
+  // Repère des cartes : celui de la grille, le nord géographique en haut. Dans le repère de la maquette (UTM), les lignes
+  // de la grille penchent de 1,4° ; on tourne d'autant, autour de l'origine, pour que les pixels soient des rectangles droits.
+  const a0 = K[0][0], a1 = K[0][F.n_col], rot = -Math.atan2(a1[1] - a0[1], a1[0] - a0[0]), co = Math.cos(rot), si = Math.sin(rot);
+  const tourner = (x, y) => [x * co - y * si, x * si + y * co];
+  const G = K.map(l => l.map(([x, y]) => tourner(x, y)));                      // coins de la grille, tournés
+  // cadre : Fnideq et Sebta, 12,4 km d'ouest en est, toute la hauteur de la grille
+  const XO = -5600, XE = 6800, yB = Math.max(...G[0].map(q => q[1])), yH = Math.min(...G[F.n_lig].map(q => q[1])), RATIO = (XE - XO) / (yH - yB);
+  const auCadre = (c, l) => { const x = (G[l][c][0] + G[l + 1][c + 1][0]) / 2, y = (G[l][c][1] + G[l + 1][c + 1][1]) / 2; return x > XO && x < XE && y > yB && y < yH; };
+  const mesures = new Map(F.pixels.map(p => [p[0] * 1000 + p[1], p]));
+  const cases = []; for (let l = 0; l < F.n_lig; l++) for (let c = 0; c < F.n_col; c++) if (auCadre(c, l)) cases.push([c, l, mesures.get(c * 1000 + l)]);
+  const nCases = cases.length, nEcartes = cases.filter(q => !q[2]).length, nSansNuit = cases.filter(q => q[2] && q[2][3] < 1).length, nFnideq = F.pixels.filter(p => p[4] === 1).length;
+  const nb = n => n.toLocaleString("fr-FR"), pluriel = (n, mot) => `${nb(n)} ${mot}${n > 1 ? "s" : ""}`;
+  const CARTES = [
+    { etiquette: moisFr(F.mois), nom: "Lumière brute", teinte: p => lumiere(p),
+      pied: `Un carré : un pixel de ${I.pixel_m[0]} × ${I.pixel_m[1]} m.` },
+    { etiquette: "filtre 1", nom: "Nuits sans nuage", teinte: p => p[3] < 1 ? null : melange(...BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1),
+      pied: `<b>${nMin} à ${nMax} nuits claires</b> par pixel. ${nSansNuit ? pluriel(nSansNuit, "pixel") + " sans nuit claire : " + (nSansNuit > 1 ? "écartés" : "écarté") : "Aucun pixel écarté ce mois-ci"}.` },
+    { etiquette: "filtre 2", nom: "Pixels allumés", teinte: p => lumiere(p), croix: true,
+      pied: `<u style="background:#727888"></u><b>${pluriel(nEcartes, "pixel")} jamais ${nEcartes > 1 ? "éclairés" : "éclairé"}</b> sur ${nb(nCases)} : ${nEcartes > 1 ? "écartés" : "écarté"}.${F.masque_sans_effet ? " Sans effet à Fnideq." : ""}` },
+    { etiquette: "filtre 3 · Fnideq, base 100", nom: `<em>${fr(F.indice, 0, false)}</em>`, teinte: p => p[4] === 1 ? lumiere(p) : null,
+      pied: `<b>${nb(nFnideq)} pixels de Fnideq</b><br>${nb(Math.round(F.somme))} ÷ ${nb(Math.round(F.reference))} × 100` },
   ];
-  const s = planche("filtres", `<canvas></canvas>` + COUCHES.map((c, i) => `<div class="couche" data-etape="${i}">
-    <div class="nom"><small>${c.etiquette}</small><b>${c.nom}</b><i>${c.note}</i></div></div>`).join("")
+  const pc = v => (v * 100).toFixed(2) + "%";
+  const repere = nom => { const [x, y] = tourner(...ANCRES[nom]); return `<i data-lieu="${nom}" style="left:${pc((x - XO) / (XE - XO))};top:${pc((yH - y) / (yH - yB))}"></i>`; };
+  const s = planche("filtres", CARTES.map((c, i) => `<div class="couche" data-etape="${i}" style="top:${i * 25}%">
+    <div class="plan"><div class="feuille" style="--r:${RATIO}"><canvas></canvas>${i ? "" : repere("Fnideq") + repere("Sebta")}</div></div>
+    <div class="nom"><small>${c.etiquette}</small><b>${c.nom}</b><span>${c.pied}</span></div></div>`).join("")
     + `<span class="lieu" data-etape="0" data-lieu="Fnideq">Fnideq</span><span class="lieu" data-etape="0" data-lieu="Sebta">Sebta</span>`);
+  const toiles = [...s.querySelectorAll("canvas")];
+  // les noms des lieux restent droits : posés là où l'inclinaison de la feuille projette leur repère
+  const poserLieux = () => { const r0 = s.getBoundingClientRect();
+    for (const e of s.querySelectorAll(".lieu")) { const r = s.querySelector(`.feuille i[data-lieu="${e.dataset.lieu}"]`).getBoundingClientRect();
+      e.style.left = Math.round(r.left - r0.left) + "px"; e.style.top = Math.round(r.top - r0.top) + "px"; } };
 
-  // --- emprise : la grille de scenes.json, à l'est de X_OUEST, dans le rectangle du relief
-  const X_OUEST = -7600, PAS_TEX = 10, K = F.coins, nc = RL.colonnes, nl = RL.lignes;
-  const yS = Math.max(Y0, Math.min(...K[0].map(q => q[1]))), yN = Math.min(Y1, Math.max(...K[F.n_lig].map(q => q[1]))), xE = Math.min(X1, Math.max(...K.map(l => l[F.n_col][0])));
-  const LT = Math.round((xE - X_OUEST) / PAS_TEX), HT = Math.round((yN - yS) / PAS_TEX);
-  const tx = x => (x - X_OUEST) / PAS_TEX, ty = y => (yN - y) / PAS_TEX;
-
-  // --- une texture par couche : terre nue, pixels à leur place, contour de Fnideq (GADM) et frontière
-  const tracer = (g, pts, ferme) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(tx(x), ty(y)) : g.moveTo(tx(x), ty(y))); if (ferme) g.closePath(); };
-  const textures = COUCHES.map(c => {
-    const cv = document.createElement("canvas"); cv.width = LT; cv.height = HT; const g = cv.getContext("2d");
-    // l'étendue de la grille : hors d'elle, rien n'est mesuré ici, la couche est coupée
-    tracer(g, [...K[0], ...K.map(l => l[F.n_col]), ...[...K[F.n_lig]].reverse(), ...[...K].reverse().map(l => l[0])], true);
-    g.fillStyle = c.terre ?? TERRE; g.fill();
-    g.lineJoin = "round"; g.lineWidth = 2.4; g.strokeStyle = c.terre ?? TERRE;
-    for (const p of F.pixels) { const teinte = c.couleur(p); if (!teinte) continue; const [col, lig] = p;
-      tracer(g, [K[lig][col], K[lig][col + 1], K[lig + 1][col + 1], K[lig + 1][col]], true); g.fillStyle = teinte; g.fill(); g.stroke(); }
-    const trait = (pts, ferme, couleur) => { tracer(g, pts, ferme); g.lineWidth = 17; g.strokeStyle = "#0a0d14"; g.stroke(); g.lineWidth = 10; g.strokeStyle = couleur; g.stroke(); };
-    trait(R.communes.Fnideq.anneau, true, "#ffffff");
-    for (const l of R.frontiere) trait(l, false, "#c77dee");
-    const t = new THREE.CanvasTexture(cv); t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
-  });
-  // mer ou terre (D76), à la maille du relief ; lissée par l'interpolation de la texture, la côte est coupée à mi-chemin
-  const texMer = new THREE.DataTexture(MER.map(v => v * 255), nc, nl, THREE.RedFormat, THREE.UnsignedByteType);
-  texMer.minFilter = texMer.magFilter = THREE.LinearFilter; texMer.needsUpdate = true;
-
-  // --- le relief de la maquette, découpé à l'emprise (mer à plat)
-  const j0 = Math.max(0, Math.floor((X_OUEST - X0) / RL.pas_m)), j1 = Math.min(nc - 1, Math.ceil((xE - X0) / RL.pas_m)), i0 = Math.max(0, Math.floor((Y1 - yN) / RL.pas_m)), i1 = Math.min(nl - 1, Math.ceil((Y1 - yS) / RL.pas_m));
-  const mc = j1 - j0 + 1, ml = i1 - i0 + 1, pos = new Float32Array(mc * ml * 3), uv = new Float32Array(mc * ml * 2), uvm = new Float32Array(mc * ml * 2);
-  let hMax = 0;
-  for (let i = 0; i < ml; i++) for (let j = 0; j < mc; j++) {
-    const k = (i0 + i) * nc + j0 + j, n = i * mc + j, x = X0 + (j0 + j + 0.5) * RL.pas_m, y = Y1 - (i0 + i + 0.5) * RL.pas_m, h = MER[k] ? 0 : Math.max(sY(Z[k] / 10), 0);
-    pos[3 * n] = x * KM; pos[3 * n + 1] = h; pos[3 * n + 2] = -y * KM; hMax = Math.max(hMax, h);
-    uv[2 * n] = tx(x) / LT; uv[2 * n + 1] = 1 - ty(y) / HT; uvm[2 * n] = (j0 + j + 0.5) / nc; uvm[2 * n + 1] = (i0 + i + 0.5) / nl;
-  }
-  const idx = new Uint32Array((mc - 1) * (ml - 1) * 6); let q = 0;
-  for (let i = 0; i < ml - 1; i++) for (let j = 0; j < mc - 1; j++) { const a = i * mc + j, b = a + 1, c = a + mc, d = c + 1; idx.set([a, c, b, b, c, d], q); q += 6; }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); geo.setAttribute("aMer", new THREE.BufferAttribute(uvm, 2));
-  geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.computeVertexNormals();
-
-  // --- la pile : quatre fois le même relief, une texture chacune ; caméra sans perspective, du sud-est
-  const cv = s.querySelector("canvas"), rendu = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  rendu.setClearColor(0x000000, 0);
-  const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
-  const PAS_V = 6.0, MONTEE = 1.6;                      // écart entre deux couches, hauteur d'où une couche descend (km de scène)
-  const mailles = COUCHES.map((_, i) => {
-    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true,
-      uniforms: { uCarte: { value: textures[i] }, uMer: { value: texMer }, uO: { value: 0 }, uVif: { value: 1 }, uSol: { value: new THREE.Vector3(-0.5, 0.74, -0.45).normalize() } },
-      vertexShader: `attribute vec2 aMer; varying vec2 vUv; varying vec2 vMer; varying vec3 vN;
-        void main() { vUv = uv; vMer = aMer; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `uniform sampler2D uCarte, uMer; uniform float uO, uVif; uniform vec3 uSol; varying vec2 vUv; varying vec2 vMer; varying vec3 vN;
-        void main() { if (texture2D(uMer, vec2(vMer.x, vMer.y)).r > 0.5) discard;
-          vec4 c = texture2D(uCarte, vUv); if (c.a < 0.5) discard;
-          float o = min(0.46 + 0.8 * max(dot(normalize(vN), uSol), 0.0), 1.2);          // ombrage du relief, lumière du nord-ouest
-          gl_FragColor = vec4(c.rgb * o * uVif, uO); }` }));
-    m.userData = { y: (COUCHES.length - 1 - i) * PAS_V, o: 0, vif: 1 }; m.position.y = m.userData.y + MONTEE; m.renderOrder = COUCHES.length - i; sc.add(m); return m;
-  });
-  // repère de la caméra : azimut 138° (vue du sud-est), 26° au-dessus de l'horizon
-  const AZ = 138 * Math.PI / 180, EL = 26 * Math.PI / 180, vers = new THREE.Vector3(Math.sin(AZ) * Math.cos(EL), Math.sin(EL), -Math.cos(AZ) * Math.cos(EL));
-  const centre = new THREE.Vector3((X_OUEST + xE) / 2 * KM, 0, -(yS + yN) / 2 * KM);
-  cam.position.copy(centre).addScaledVector(vers, 120); cam.lookAt(centre); cam.updateMatrixWorld();
-  const droite = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), haut = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
-  // étendue de la pile dans ce repère : les mailles de terre d'une couche, puis l'écart entre la couche du bas et celle du haut
-  let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; const p = new THREE.Vector3();
-  for (let i = 0; i < ml; i += 2) for (let j = 0; j < mc; j += 2) { if (MER[(i0 + i) * nc + j0 + j]) continue; const n = 3 * (i * mc + j);
-    if (pos[n + 2] > -yS * KM || pos[n + 2] < -yN * KM) continue;
-    p.set(pos[n], pos[n + 1], pos[n + 2]).sub(centre); const u = p.dot(droite), v = p.dot(haut); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
-  v1 += (COUCHES.length - 1) * PAS_V * haut.y;
-  const PART = 0.62, CX = 0.325;                        // part de la largeur de la planche laissée à la pile, et position de son milieu ; le reste porte les noms
-  const ecran = (x, y, h) => { p.set(x * KM, h, -y * KM).project(cam); return [(p.x + 1) / 2 * cv.clientWidth, (1 - p.y) / 2 * cv.clientHeight]; };
-  const noms = [...s.querySelectorAll(".couche")], lieux = [...s.querySelectorAll(".lieu")];
-  function taille() {
-    const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-    rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.setSize(W, H, false);
-    const k = Math.max((u1 - u0) / (W * PART), (v1 - v0) / (H * 0.94)), cu = (u0 + u1) / 2 + (0.5 - CX) * W * k, cvv = (v0 + v1) / 2;   // km par pixel
-    cam.left = cu - W * k / 2; cam.right = cu + W * k / 2; cam.top = cvv + H * k / 2; cam.bottom = cvv - H * k / 2; cam.updateProjectionMatrix();
-    noms.forEach((e, i) => { const [, y] = ecran((X_OUEST + xE) / 2, (yS + yN) / 2, mailles[i].userData.y); e.style.top = Math.round(y - e.offsetHeight / 2) + "px"; });
-    for (const e of lieux) { const [x, y] = ANCRES[e.dataset.lieu], [ex, ey] = ecran(x, y, mailles[0].userData.y + sY(altM(x, y)));
-      e.style.left = Math.round(ex) + "px"; e.style.top = Math.round(ey) + "px"; }
-    rendu.render(sc, cam);
-  }
-  // --- étapes et survol : une couche descend à sa place en se dévoilant ; survoler un nom met sa couche en avant
-  let visibles = -1, survol = -1, boucle = 0, depart = 0;
-  function animer() {
-    const now = performance.now(); let bouge = false;
-    mailles.forEach((m, i) => { const d = m.userData, co = i <= visibles && now >= depart ? 1 : 0, cv_ = survol < 0 || survol === i ? 1 : 0.32;
-      if (now < depart && i <= visibles) bouge = true;
-      d.o += (co - d.o) * 0.085; d.vif += (cv_ - d.vif) * 0.14;
-      if (Math.abs(co - d.o) < 0.002) d.o = co; else bouge = true;
-      if (Math.abs(cv_ - d.vif) < 0.004) d.vif = cv_; else bouge = true;
-      m.visible = d.o > 0.001; m.material.uniforms.uO.value = d.o; m.material.uniforms.uVif.value = d.vif; m.position.y = d.y + MONTEE * Math.pow(1 - d.o, 2); });
-    rendu.render(sc, cam);
-    boucle = bouge ? requestAnimationFrame(animer) : 0;
-  }
-  const lancer = () => { if (!boucle) boucle = requestAnimationFrame(animer); };
-  noms.forEach((e, i) => { e.addEventListener("mouseenter", () => { survol = i; lancer(); }); e.addEventListener("mouseleave", () => { survol = -1; lancer(); }); });
-  taille();
-  return { taille,
-    etape(k, instant, entree) { visibles = k; depart = performance.now() + (entree && !instant ? 900 : 0);      // à l'entrée : après le fondu de la planche
-      if (instant || entree) mailles.forEach((m, i) => { m.userData.o = instant && i <= k ? 1 : 0; m.userData.vif = 1; });
-      survol = -1; taille(); lancer(); } };
+  // Dessin à la taille de l'écran (un point du canevas = un point de l'écran) : les joints entre pixels restent nets.
+  return function dessiner() {
+    poserLieux();
+    const W = Math.round(toiles[0].clientWidth * Math.min(devicePixelRatio, 2)); if (!W || W === toiles[0].width) return;
+    const H = Math.round(W / RATIO), k = W / (XE - XO), X = x => (x - XO) * k, Y = y => (yH - y) * k, P = (x, y) => { const [u, v] = tourner(x, y); return [X(u), Y(v)]; };
+    // mer et terre à la maille du relief, et le trait de côte
+    const terre = document.createElement("canvas"), mer = document.createElement("canvas"), cote = new Path2D();
+    terre.width = mer.width = W; terre.height = mer.height = H;
+    { const gt = terre.getContext("2d"), gm = mer.getContext("2d"), nc = RL.colonnes, nl = RL.lignes, pm = RL.pas_m;
+      gt.fillStyle = MER_; gt.fillRect(0, 0, W, H); gt.fillStyle = TERRE; gm.fillStyle = "#070d1a";
+      const maille = (g, i, j) => { const [ax, ay] = P(X0 + j * pm, Y1 - i * pm), [bx, by] = P(X0 + (j + 1) * pm, Y1 - i * pm), [cx, cy] = P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm), [dx, dy] = P(X0 + j * pm, Y1 - (i + 1) * pm);
+        g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(cx, cy); g.lineTo(dx, dy); g.closePath(); g.fill(); g.lineWidth = .6; g.strokeStyle = g.fillStyle; g.stroke(); };
+      for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) { const k_ = i * nc + j, [x, y] = P(X0 + (j + .5) * pm, Y1 - (i + .5) * pm);
+        if (x < -8 || x > W + 8 || y < -8 || y > H + 8) continue;
+        maille(MER[k_] ? gm : gt, i, j);
+        if (j < nc - 1 && MER[k_] !== MER[k_ + 1]) { cote.moveTo(...P(X0 + (j + 1) * pm, Y1 - i * pm)); cote.lineTo(...P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm)); }
+        if (i < nl - 1 && MER[k_] !== MER[k_ + nc]) { cote.moveTo(...P(X0 + j * pm, Y1 - (i + 1) * pm)); cote.lineTo(...P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm)); } } }
+    const j = Math.max(1, Math.round(W / 420));                                 // joint entre deux pixels
+    toiles.forEach((cv, i) => {
+      cv.width = W; cv.height = H; const g = cv.getContext("2d"), C = CARTES[i]; g.drawImage(terre, 0, 0); g.lineJoin = g.lineCap = "round";
+      for (let l = 0; l < F.n_lig; l++) for (let c = 0; c < F.n_col; c++) {
+        const x0 = Math.round(X((G[l][c][0] + G[l + 1][c][0]) / 2)), x1 = Math.round(X((G[l][c + 1][0] + G[l + 1][c + 1][0]) / 2)), y1 = Math.round(Y((G[l][c][1] + G[l][c + 1][1]) / 2)), y0 = Math.round(Y((G[l + 1][c][1] + G[l + 1][c + 1][1]) / 2));
+        if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+        const p = mesures.get(c * 1000 + l), teinte = p ? C.teinte(p) : null;
+        if (teinte || p) { g.fillStyle = teinte ?? GRIS; g.fillRect(x0 + j, y0 + j, x1 - x0 - j, y1 - y0 - j); }                      // mesuré : gardé (couleur) ou écarté par cette étape (gris)
+        else if (C.croix) { g.fillStyle = "#727888"; g.fillRect(x0 + j, y0 + j, x1 - x0 - j, y1 - y0 - j);                         // jamais éclairé : écarté par le masque (D2)
+          g.beginPath(); g.moveTo(x0 + j, y0 + j); g.lineTo(x1, y1); g.moveTo(x1, y0 + j); g.lineTo(x0 + j, y1); g.lineWidth = 1.4 * j; g.strokeStyle = JOINT; g.stroke(); }
+      }
+      g.globalAlpha = 0.42; g.drawImage(mer, 0, 0); g.globalAlpha = 1;                // la mer en retrait : la forme de la terre ressort, les pixels en mer restent visibles
+      g.lineWidth = 1.3 * j; g.strokeStyle = "#ffffffc8"; g.stroke(cote);
+    });
+  };
 })();
+dessinerFiltres();
 
 // Construire l'indice (D7) : chaque mois divisé par la moyenne du même mois sur 2014-2018, fois 100
 const elIndice = planche("indice", `
@@ -1251,9 +1213,13 @@ const elRecette = (() => {
 // Récit : scènes. « source » n'est pas affiché : il garde la trace de l'origine de chaque scène.
 // =====================================================================================
 // Couverture (D83) : la maquette vue du dessus, entière, le nord à droite (son grand côté dans la largeur de l'écran)
-const H_COUV = Math.max(E.etendue[1] * 1.08 / (2 * Math.tan(Math.PI / 10) * innerWidth / innerHeight), E.etendue[0] * 1.12 / (2 * Math.tan(Math.PI / 10)));
+// La maquette remplit l'écran : la caméra descend jusqu'à ce que le plus juste des deux côtés déborde de 3 %, l'autre est rogné.
+// Ce qui est rogné dans la largeur l'est au sud : le bord nord reste au bord de l'écran, Sebta est entière.
+const vueCouv = () => { const T = 2 * Math.tan(Math.PI / 10), f = innerWidth / innerHeight, h = 0.97 * Math.min(E.etendue[1] / (T * f), E.etendue[0] / T);
+  const z = Math.min(E.centre.z, E.centre.z - E.etendue[1] / 2 + 0.25 + h * T * f / 2);
+  return [[E.centre.x + 0.02, h, z], [E.centre.x, 0, z]]; };
 const VUES = {
-  couverture: [[E.centre.x + 0.02, H_COUV, E.centre.z], [E.centre.x, 0, E.centre.z]],
+  couverture: vueCouv(),
   large:      [[E.centre.x + 20, 21, E.centre.z + 27], [E.centre.x, -1.2, E.centre.z]],
   territoire: [[20, 11, -9], [1.9, 0, 6.6]],
   fnideq:     [[3.0, 2.4, 6.4], [-1.3, 0.05, 2.0]],
@@ -1327,7 +1293,7 @@ const SCENES = [
   { ...PL, planche: "filtres", etapes: 4, date: "le nettoyage des données",
     titre: "De la lumière brute<br><em>à l'indice</em>",
     recit: ["Le satellite livre de la lumière, pas un chiffre.", "On écarte les nuages.", "On écarte le noir.", "On retire la saison : il reste un nombre."],
-    source: () => `NOAA VIIRS, ${moisFr(F.mois)}, Fnideq et Sebta (D1, D2, D7, D72).` },
+    source: () => `NOAA VIIRS, ${moisFr(F.mois)}, Fnideq et Sebta (D1, D2, D7, D72). Quatre feuilles à plat, pixels à leur place ; une case barrée : pixel jamais éclairé, absent du dépôt (D84).` },
   { ...PL, planche: "indice", etapes: 3, date: "l'indice",
     titre: "Un indice, <em>base 100</em>",
     recit: ["Chaque mois est comparé au même mois d'avant le choc.", "100, c'est le niveau de 2014-2018.", "Sous 100 : la ville brille moins qu'avant."],
@@ -1429,7 +1395,6 @@ function poserEtape(k, instant = false, entree = false) {
     setTimeout(() => { elRecit.textContent = texte; elRecit.classList.remove("cache"); }, instant ? 0 : 650); }
   if (s.planche === "recette") { elRecette.classList.toggle("choix", etape >= 1); elRecette.querySelectorAll(".ing i").forEach(i => i.style.width = etape >= 1 ? i.dataset.l + "%" : "0"); }
   if (s.planche === "indice" && etape === 1 && !instant) dessinerIndice(true);
-  if (s.planche === "filtres") pileFiltres.etape(etape, instant || FIGE, entree);
   if (s.vuesEtape && !entree) { const [p1, c1] = VUES[s.vuesEtape[etape]];
     cam = { t0: performance.now(), d: instant ? 1 : 3000, p0: camera.position.clone(), c0: cible.clone(), p1: new THREE.Vector3(...p1), c1: new THREE.Vector3(...c1) }; }
   // EFFET « chute des zones » : la zone i tombe à sa place à l'étape i + 1
@@ -1518,7 +1483,10 @@ addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   const s = SCENES[courant]; if (s?.graphe) GRAPHES[s.graphe](); if (s?.mini) miniLumiere(); if (s?.planche === "indice") dessinerIndice(false);
-  if (s?.planche === "filtres") pileFiltres.taille();
+  dessinerFiltres();
+  VUES.couverture = vueCouv();                        // la couverture se recadre à la nouvelle forme de la fenêtre
+  if (s?.couverture && cam) { cam.p1.set(...VUES.couverture[0]); cam.c1.set(...VUES.couverture[1]);
+    if (performance.now() - cam.t0 > cam.d) { cam.p0.copy(cam.p1); cam.c0.copy(cam.c1); } }
 });
 
 // clic sur une barre : détail de la commune ; survol : curseur
@@ -1556,7 +1524,7 @@ renderer.setAnimationLoop(() => {
       const a = Math.max(0, now - cam.t0 - 3000) / 1000 * 0.035, dx = vA.x - vB.x, dz = vA.z - vB.z;
       vA.x = vB.x + dx * Math.cos(a) - dz * Math.sin(a); vA.z = vB.z + dx * Math.sin(a) + dz * Math.cos(a);
     }
-    if (!FIGE) { const a = k * Math.min(1, cam.p1.distanceTo(cam.c1) / 2);       // respiration lente, plus faible dans les vues rapprochées (D81)
+    if (!FIGE && !sc.couverture) { const a = k * Math.min(1, cam.p1.distanceTo(cam.c1) / 2);       // respiration lente, plus faible dans les vues rapprochées (D81) ; aucune sur la couverture, cadrée au bord de la maquette
       vA.x += Math.sin(t * 0.11) * 0.25 * a; vA.y += Math.sin(t * 0.15) * 0.12 * a; }
     camera.position.copy(vA); cible.copy(vB); camera.lookAt(cible);
   } else if (libre) {

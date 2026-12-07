@@ -2812,7 +2812,8 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - Le compteur d'année, le grand chiffre de droite et le titre de la couverture gardent une taille à part.
   - Les polices restent Cormorant Garamond et Inter (D74).
 - **Couverture (nouvelle scène 0) :**
-  - la maquette vue du dessus, entière, le nord à droite ; le titre du projet au centre, l'équipe en bas ;
+  - la maquette vue du dessus, le nord à droite, remplit tout l'écran : selon la forme de la fenêtre, une bande est rognée au sud (le bord nord reste au bord de l'écran, Sebta est entière), ou à l'est et à l'ouest ; le titre du projet au centre, l'équipe en bas ;
+  - la caméra y est immobile : sa respiration lente aurait montré le bord de la maquette, et faisait basculer l'image de 180° quand elle passait de l'autre côté de la verticale ;
   - trois emplacements de logo vides en haut : logos et mentions du concours à fournir ;
   - les numéros de scène de l'adresse (`?scene=N`) sont décalés d'un : la présentation compte 23 scènes.
 - **Épingles :**
@@ -2829,28 +2830,33 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
   - au survol, la date et la valeur de chaque nuit.
 - **Vérifié :** les 23 scènes capturées à leur dernière étape en 1920 × 1080 (Chrome sans écran), console sans erreur, avant et après ; vérificateur.
 
-## D84 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : la pile des filtres dessinée sur le relief de la maquette
+## D84 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : les filtres en quatre feuilles à plat, empilées, une par étape
 
-- **Pourquoi :** sur la planche « De la lumière brute à l'indice » de `presentation/principal.html` (D72), les quatre couches étaient des rectangles de pixels inclinés. On n'y reconnaissait pas Fnideq : ni côte, ni relief, ni contour de commune. Adam demande des couches lisibles, à la forme du territoire, comme la maquette. Modèle fourni par Adam : des cartes empilées, découpées à la forme du territoire.
-- **Ce qui ne change pas :** les quatre couches, leurs données (septembre 2026) et leurs chiffres (indice 56). Aucun résultat ne change.
-- **Ce qui est mesuré :**
-  - la radiance de chaque pixel éclairé, le nombre de nuits sans nuage (14 à 19), les 155 pixels de Fnideq, l'indice : lus dans `scenes.json`, comme avant ;
-  - la légende de l'indice montre son calcul : somme du mois ÷ moyenne du même mois de 2014 à 2018, × 100 (2 526 ÷ 4 487, D7).
+- **Pourquoi :** sur la planche « De la lumière brute à l'indice » de `presentation/principal.html` (D72), les quatre couches étaient des rectangles de pixels inclinés. On n'y reconnaissait pas Fnideq, et on ne voyait pas ce que chaque filtre retire. Adam demande des couches à plat, lisibles, empilées comme avant, qui montrent les étapes.
+- **Ce qui ne change pas :** les quatre étapes, leurs données (septembre 2026) et l'indice (56). Aucun résultat ne change.
 - **La place de chaque pixel :** `src/viz/pitch/scenes.py` ajoute à `scenes.json` la clé `filtres.coins`, les coins de la grille VIIRS (15 secondes d'arc) en mètres de la maquette : UTM 30N, même origine que `ville.py`.
   - Contrôle : le centre de chaque pixel tombe à moins de 0,6 m de sa position dans `recit.json`, calculée à part (`indicateurs.py`).
   - Le reste de `scenes.json` est identique après régénération.
-- **Le dessin :**
-  - chaque couche est le relief de la maquette (Copernicus DEM, exagéré 1,3 fois comme elle), coupé à la côte avec le même partage terre-mer (D76) ;
-  - les pixels y sont posés à leur place, avec le contour de Fnideq (GADM) et la frontière de Sebta ;
-  - la pile est vue du sud-est, comme les vues de Fnideq de la présentation ;
-  - une couche descend à sa place à chaque étape ; survoler un nom met sa couche en avant.
-- **Conventions d'affichage, pas des mesures :**
-  - la mer n'est pas dessinée, alors que le satellite la mesure aussi ; ses pixels n'entrent dans aucun indice ;
-  - l'ouest de la grille (à plus de 7,6 km à l'ouest du centre de Fnideq) est hors cadre ;
-  - la terre sans pixel éclairé reste en relief sombre ; sur la dernière couche, seuls les pixels de Fnideq sont colorés ;
-  - l'exagération du relief, l'écart entre les couches, les couleurs et l'angle de vue.
+- **Le dessin :** quatre feuilles à plat, empilées de haut en bas et inclinées, vues du sud-est comme les vues de Fnideq ; une feuille de plus à chaque étape, son nom et sa légende à droite.
+  - Cadre : Fnideq et Sebta, 12,4 km d'ouest en est, toute la hauteur de la grille (1 089 cases).
+  - Sur chaque feuille : le trait de côte (partage terre-mer de la maquette, D76). Ni contour de commune ni frontière, à la demande d'Adam : les noms « Fnideq » et « Sebta » sont épinglés sur la première feuille, et la dernière montre la commune par ses pixels.
+  - Les pixels sont dessinés à la taille de l'écran : les joints entre pixels restent nets.
+- **Ce que montre chaque feuille :**
+
+  | Feuille | En couleur | En gris | Légende, lue dans les données |
+  |---|---|---|---|
+  | Lumière brute | la radiance de chaque pixel du dépôt | | taille d'un pixel |
+  | Filtre 1, nuits sans nuage | le nombre de nuits claires (14 à 19) | un pixel sans nuit claire | aucun pixel écarté ce mois-ci |
+  | Filtre 2, pixels allumés | la radiance des pixels gardés | case barrée : pixel jamais éclairé | 57 cases écartées sur 1 089 ; sans effet à Fnideq (`sol_brut` = `sol_masque`, D72) |
+  | Filtre 3, Fnideq base 100 | les 155 pixels de Fnideq | tous les autres pixels | 2 526 ÷ 4 487 × 100 = 56 (D7) |
+
+- **Limites, à dire à l'oral (déjà dans D72) :**
+  - le dépôt ne conserve que les pixels du masque de D2. Les cases jamais éclairées sont donc vides dès la première feuille ; la troisième les barre, sans montrer leur radiance ;
+  - le premier filtre est fait par la NOAA dans son composite mensuel, pas par l'équipe.
+- **Conventions d'affichage, pas des mesures :** le cadre, l'inclinaison des feuilles, les couleurs (orangé pour la radiance, puissance 0,5 ; bleuté pour les nuits), la mer assombrie pour que la terre ressorte.
+- **Versions écartées par Adam :** une pile de quatre couches en relief (trop loin d'une carte, on n'y lisait pas les étapes), puis quatre cartes côte à côte (il préfère l'empilement).
 - **Limite :** la page `presentation/filtres.html` (D72) garde l'ancien dessin.
-- **Vérifié :** la scène capturée à ses quatre étapes en 1920 × 1080 et à la dernière en 1440 × 900 (Chrome sans écran), console sans erreur ; les pixels de Fnideq tombent dans le contour GADM ; la boucle principale reste à 16,7 ms par image avec la planche ouverte ; vérificateur.
+- **Vérifié :** la scène capturée en 1920 × 1080 et en 1440 × 900 (Chrome sans écran), étape par étape au clavier, console sans erreur ; vérificateur.
 
 ## Points ouverts
 
