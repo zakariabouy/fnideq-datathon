@@ -40,6 +40,7 @@
   #vignette { background: radial-gradient(ellipse at 62% 42%, transparent 48%, #05070dcc 100%), linear-gradient(to top, #05070df5 0%, #05070db0 22%, transparent 42%); }
   #voile-droit { background: linear-gradient(to left, #05070df2 0%, #05070dc0 44%, transparent 66%); opacity: 0; }
   #voile-plein { background: #05070de6; opacity: 0; }
+  body[data-pl="defis"] #date { font-size: calc(var(--s-label) * 1.4); }      /* « la question » un peu plus grande (D85) */
   #date { position: fixed; top: 6vh; left: 6vw; font: 600 var(--s-label)/1 var(--sans); letter-spacing: .01em; color: var(--accent); transition: opacity .8s, color 1.5s; }
   #compteur { position: fixed; top: 10vh; left: 6vw; font: 600 clamp(44px, 5.4vw, 96px)/1 var(--serif); color: var(--encre);
               opacity: 0; transition: opacity 1s, color 1.5s; font-variant-numeric: lining-nums; }
@@ -59,12 +60,9 @@
   #chargement { position: fixed; inset: 0; display: grid; place-items: center; background: var(--nuit); z-index: 10;
                 font: 600 var(--s-sous) var(--serif); color: var(--texte-2); transition: opacity 1.2s; }
   #libre { position: fixed; right: 4vw; top: 4vh; font: 400 var(--s-label) var(--sans); color: var(--accent-2); opacity: 0; transition: opacity .6s; }
-  /* couverture (D83) : titre centré sur la maquette vue du dessus, logos en haut */
-  #couverture { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 5vh 6vw; text-align: center;
+  /* couverture (D83) : titre centré sur la maquette vue du dessus ; pas de logos (consigne des organisateurs, D85) */
+  #couverture { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 5vh 6vw; text-align: center;
                 pointer-events: none; color: #f6f2ea; transition: opacity 1.2s ease, transform 1.2s ease; }
-  #couverture .logos { display: flex; gap: 3vw; align-items: center; height: 9vh; }
-  #couverture .logos img { height: 100%; width: auto; }
-  #couverture .logos span { display: grid; place-items: center; height: 100%; aspect-ratio: 2.2; border: 1px dashed #ffffff80; font: 400 var(--s-label) var(--sans); color: #ffffffb0; }
   #couverture .centre { align-self: center; display: grid; gap: 2.4vh; max-width: 70vw; }
   #couverture small { font: 600 var(--s-label)/1 var(--sans); color: var(--ambre); }
   #couverture h1 { margin: 0; font: 600 clamp(48px, 6.2vw, 112px)/1 var(--serif); }
@@ -74,7 +72,6 @@
   /* graphiques */
   #graphe { position: fixed; right: 5vw; top: 11vh; width: 50vw; height: 60vh; transition: opacity 1.2s ease .4s, transform 1.2s ease .4s; pointer-events: auto; }
   #graphe svg, #mini svg { width: 100%; height: 100%; overflow: visible; }
-  body[data-graphe="nuits"] #graphe { left: 6vw; right: 7vw; width: auto; top: 9vh; height: 58vh; }      /* graphique des nuits : pleine largeur */
   svg .axe text, svg .libelle { font: 400 var(--s-label) var(--sans); fill: #c9c4b8; }
   svg .titre-axe { font: 600 var(--s-label) var(--sans); fill: var(--texte); }
   svg .grille line { stroke: #ffffff14; }
@@ -101,7 +98,7 @@
   .etiquette.epingle .tige { display: block; width: 2px; height: clamp(26px, 5vh, 60px); margin: 6px auto 0; background: currentColor; color: var(--encre); box-shadow: 0 0 6px var(--halo); position: relative; }
   .etiquette.epingle .tige::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px var(--halo); }
   /* noms des épingles : blancs avec une ombre noire, de jour comme de nuit (D83) ; la tige garde sa couleur */
-  body.jour .etiquette.epingle { text-shadow: 0 1px 2px #000, 0 0 5px #000d, 0 0 12px #000b; }
+  body.jour .etiquette.epingle { text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 2px 9px #000, 0 0 20px #000d, 0 0 34px #000a; }      /* ombre noire renforcée derrière les noms (D85) */
   body.jour .etiquette.epingle .nom, body.jour .etiquette.epingle .sous, body.jour .etiquette.epingle.ambre .nom { color: #fff; }
   body.jour .etiquette.epingle .tige { box-shadow: 0 0 5px #000c; } body.jour .etiquette.epingle .tige::after { box-shadow: 0 0 0 2px #000c; }
   .etiquette.epingle.violette .tige { color: #c58af0; } body.jour .etiquette.epingle.violette .tige { color: #7a2aa6; }
@@ -139,32 +136,33 @@
   #pl-defis .objectif { display: flex; flex-direction: column; justify-content: center; gap: 2.4vh; }
   #pl-defis .objectif b { font: 600 var(--s-titre)/1.08 var(--serif); }
   #pl-defis .liste { display: grid; grid-template-rows: repeat(4, 1fr); }
-  /* l'instrument (scène H, D72) */
-  #pl-instrument { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 3vh 5vw; }
-  #pl-instrument .photos { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.4vw; min-height: 0; align-items: end; }
-  #pl-instrument figure { margin: 0; display: flex; flex-direction: column; gap: 1vh; min-height: 0; height: 100%; }
-  #pl-instrument figure + figure { height: 62%; }
-  #pl-instrument img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+  /* l'instrument (scène H, D72 ; D85) : une grille de quatre colonnes égales. Deux photos de même taille, quatre repères en carré, les outils alignés dessous */
+  #pl-instrument { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; align-content: center; gap: 5vh 2.6vw; }
+  #pl-instrument .photos { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6vw; }
+  #pl-instrument figure { margin: 0; display: grid; gap: 1.2vh; }
+  #pl-instrument img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   #pl-instrument figcaption { font: 400 var(--s-label)/1.2 var(--sans); color: var(--texte-2); }
-  #pl-instrument .reperes { display: grid; grid-template-rows: repeat(4, 1fr); min-height: 0; }
-  #pl-instrument .rg:first-child b { color: var(--ambre); }
-  #pl-instrument .outils { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr .6fr .6fr; gap: 5vw; border-top: 1px solid #ffffff30; padding-top: 1.6vh; }
+  #pl-instrument .reperes { grid-column: 3 / 5; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0 2.6vw; }
+  #pl-instrument .rg { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: .8vh; padding-top: 1.8vh; }
+  #pl-instrument .rg b { white-space: nowrap; } #pl-instrument .rg:first-child b { color: var(--ambre); }
+  #pl-instrument .rg span { text-align: left; font-size: var(--s-label); }
+  #pl-instrument .outils { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6vw; border-top: 1px solid #ffffff30; padding-top: 2.2vh; }
   #pl-instrument .outils p { margin: 0; font: 400 var(--s-label)/1.5 var(--sans); color: #d6d0c4; }
-  #pl-instrument .outils p i { display: block; font: 600 var(--s-corps)/1.3 var(--serif); font-style: normal; color: var(--texte); }
+  #pl-instrument .outils p:first-child { grid-column: 1 / 3; }
+  #pl-instrument .outils p i { display: block; margin-bottom: .4vh; font: 600 var(--s-corps)/1.3 var(--serif); font-style: normal; color: var(--texte); }
   /* de la lumière brute à l'indice (scène I, D72 ; quatre feuilles à plat, empilées, D84) */
-  #pl-filtres { left: 32vw; right: -3vw; top: -10vh; bottom: -27vh; }
-  body[data-pl="filtres"] #bas { max-width: 36vw; bottom: 12vh; } body[data-pl="filtres"] #recit { max-width: 34vw; }
+  #pl-filtres { left: 40vw; right: 7vw; top: -8vh; bottom: -27vh; }
+  body[data-pl="filtres"] #bas { max-width: 36vw; bottom: 12vh; } body[data-pl="filtres"] #recit { max-width: 36vw; }
   #pl-filtres .couche { position: absolute; left: 0; right: 0; height: 25%; display: flex; align-items: center; }
-  #pl-filtres .plan { flex: none; width: 35vw; display: flex; justify-content: center; align-items: center; perspective: 260vh; }
-  #pl-filtres .feuille { position: relative; flex: none; height: 37vh; aspect-ratio: var(--r); transform: rotateX(62deg) rotateZ(42deg); outline: 1px solid #ffffff4d; }
+  #pl-filtres .plan { flex: none; width: 37vw; display: flex; justify-content: center; align-items: center; perspective: 260vh; }
+  #pl-filtres .feuille { position: relative; flex: none; height: 60vh; aspect-ratio: var(--r); transform: rotateX(62deg) rotateZ(42deg); }
   #pl-filtres canvas { display: block; width: 100%; height: 100%; }
   #pl-filtres .feuille i { position: absolute; width: 0; height: 0; }
-  #pl-filtres .nom { flex: 1; min-width: 0; padding-left: 1.3vw; border-left: 1px solid #ffffff38; display: flex; flex-direction: column; gap: .9vh; }
-  #pl-filtres .nom b { font: 600 var(--s-chiffre)/1.05 var(--serif); font-variant-numeric: lining-nums; }
-  #pl-filtres .nom b em { font: 600 2em/.9 var(--serif); font-variant-numeric: lining-nums; }
-  #pl-filtres .nom span { font: 400 var(--s-label)/1.35 var(--sans); color: var(--texte-2); max-width: 21vw; }
-  #pl-filtres .nom span b { font: 600 var(--s-label)/1.35 var(--sans); color: var(--texte); }
-  #pl-filtres .nom u { display: inline-block; width: .8em; height: .8em; margin-right: .45em; vertical-align: -.08em; text-decoration: none; }
+  /* étiquettes sobres, à la couleur de leur couche : un nom, une ligne (D85) */
+  #pl-filtres .nom { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .6vh; white-space: nowrap; }
+  #pl-filtres .nom b { font: 600 var(--s-corps)/1.15 var(--sans); color: var(--c); }
+  #pl-filtres .nom span { font: 400 var(--s-label)/1.3 var(--sans); color: var(--texte-2); }
+  #pl-filtres .nom em { display: block; font: 600 var(--s-titre)/1 var(--serif); font-style: normal; font-variant-numeric: lining-nums; color: var(--c); }
   #pl-filtres .lieu { position: absolute; transform: translate(-50%, -100%); font: 600 var(--s-label)/1 var(--sans); color: #fff; white-space: nowrap;
                       text-shadow: 0 1px 3px #000, 0 0 8px #000; transition: opacity 1.1s ease; }
   #pl-filtres .lieu::after { content: ""; display: block; width: 2px; height: 3vh; margin: 5px auto 0; background: #fff; box-shadow: 0 0 5px #000; }
@@ -215,9 +213,8 @@
 <div id="etiquettes"></div>
 <div id="info"></div>
 <div id="points"></div>
-<!-- Couverture (D83). Logos : déposer les fichiers dans presentation/logos/ et remplacer chaque <span> par <img src="logos/…" alt="…">. -->
+<!-- Couverture (D83), sans logos (D85). -->
 <div id="couverture" class="cache">
-  <div class="logos"><span>logo à fournir</span><span>logo à fournir</span><span>logo à fournir</span></div>
   <div class="centre">
     <small>Datathon Data-Territoires 2026</small>
     <h1>Fnideq, après la contrebande</h1>
@@ -681,12 +678,38 @@ nappeScan.visible = false; scene.add(nappeScan);
 const geoBoite = new THREE.BoxGeometry(1, 1, 1); geoBoite.translate(0, 0.5, 0);
 const mtx = new THREE.Matrix4(), coul = new THREE.Color();
 
-// --- Black Marble nuit par nuit (D24) : une barre par nuit valide, sur la mer à l'est de Fnideq
-// Black Marble nuit par nuit (D24) : dessiné en 2D par grapheNuits() (D83)
+// --- Black Marble nuit par nuit (D24) : une barre par nuit valide, sur la mer à l'est de Fnideq (étape 1, D85),
+// avec les deux moyennes chiffrées et le détail de chaque nuit au survol (D85)
+const BMX = 3.5, BMZ0 = 9.5, BMPAS = 0.07, K_NUIT = 0.04;
 const BM = R.blackmarble, nuitsValides = BM.rad.map((v, i) => [v, i]).filter(([v]) => v != null);
+const barresNuit = new THREE.InstancedMesh(geoBoite, fondre("nuits", new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })), nuitsValides.length);
+couche("nuits").add(barresNuit);
 const iRupture = BM.jours.indexOf(BM.rupture);
 const moyenne = l => l.reduce((s, v) => s + v, 0) / l.length;
 const moyAvant = moyenne(nuitsValides.filter(([, i]) => i < iRupture).map(([v]) => v)), moyApres = moyenne(nuitsValides.filter(([, i]) => i >= iRupture).map(([v]) => v));
+{
+  const g = couches.nuits, bl = fondre("nuits", new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.6), toneMapped: false }));
+  const vmax = Math.max(...nuitsValides.map(([v]) => v));
+  const mat = new THREE.Mesh(new THREE.BoxGeometry(0.014, 1, 0.014).translate(0, 0.5, 0), bl);
+  mat.scale.y = vmax * K_NUIT * 1.25; mat.position.set(BMX, 0, BMZ0 - (iRupture - 0.5) * BMPAS); g.add(mat);
+  const axe = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.004, BM.jours.length * BMPAS + 0.1),
+                             fondre("nuits", new THREE.MeshBasicMaterial({ color: 0x8cc4ff, toneMapped: false }), 0.6));
+  axe.position.set(BMX, 0.002, BMZ0 - (BM.jours.length - 1) * BMPAS / 2); g.add(axe);
+  // EFFET « avant / après » : barres orangées avant la rupture, rouges après, et la moyenne de chaque côté
+  nuitsValides.forEach(([, i], n) => barresNuit.setColorAt(n, i < iRupture ? new THREE.Color(0.95, 0.6, 0.2) : new THREE.Color(0.8, 0.22, 0.15)));
+  const gm = couche("moyennes");
+  const palier = (i0, i1, v, c) => { const l = (i1 - i0) * BMPAS, m = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, l), fondre("moyennes", new THREE.MeshBasicMaterial({ color: c, toneMapped: false })));
+    m.position.set(BMX, v * K_NUIT, BMZ0 - (i0 + i1) / 2 * BMPAS); gm.add(m); };
+  palier(-0.5, iRupture - 0.5, moyAvant, new THREE.Color(1.0, 0.9, 0.7)); palier(iRupture - 0.5, BM.jours.length - 0.5, moyApres, new THREE.Color(1.0, 0.5, 0.42));
+  E.bmMax = vmax;
+}
+function poserNuits(jusqua) {          // jusqua : index de nuit (fractionnaire) déjà « tombée »
+  nuitsValides.forEach(([v, i], n) => {
+    const h = i <= jusqua ? v * K_NUIT : 0.002;
+    mtx.makeScale(BMPAS * 0.78, h, BMPAS * 0.78).setPosition(BMX, NIV_MER, BMZ0 - i * BMPAS); barresNuit.setMatrixAt(n, mtx);
+  });
+  barresNuit.instanceMatrix.needsUpdate = true;
+}
 
 // Ancres des épingles (D77) et des barres (D79) : le cœur du bâti de chaque ville, le carré de 750 m qui compte le plus de bâtiments
 // (Overture), puis la moyenne des bâtiments à moins de 1,5 km. Le centre géométrique de la commune tombait hors
@@ -832,6 +855,13 @@ for (const z of R.zones) {
   const x = z.anneau.reduce((s, p) => s + p[0], 0) / z.anneau.length, y = z.anneau.reduce((s, p) => s + p[1], 0) / z.anneau.length;
   etiquette(`<div class="nom">${z.nom}</div><div class="sous">${z.nom_long ?? ""}</div><i class="tige"></i>`, auSol(x, y, 40), ["zones"], "epingle verte");
 }
+etiquette(`<div class="val">${dateFr(BM.rupture)}</div><div class="sous">la rupture</div>`,
+          () => new THREE.Vector3(BMX, E.bmMax * K_NUIT * 1.25 + 0.06, BMZ0 - (iRupture - 0.5) * BMPAS), ["nuits"]);
+BM.jours.forEach((j, i) => { if (j.endsWith("-01")) etiquette(`<div class="nom">${MOIS[+j.slice(5, 7) - 1]}</div>`,
+  () => new THREE.Vector3(BMX, -0.08, BMZ0 - (i + 14) * BMPAS), ["nuits"], "bas"); });
+etiquette(`<div class="sous">moyenne avant</div><div class="val" style="color: #fff3d6">${fr(moyAvant, 1, false)}</div><div class="sous">nW/cm²/sr</div>`, () => new THREE.Vector3(BMX, moyAvant * K_NUIT + 0.05, BMZ0 + 0.4 * BMPAS), ["moyennes"], "fin");
+etiquette(`<div class="sous">moyenne après</div><div class="val" style="color: #ffc2b3">${fr(moyApres, 1, false)}</div><div class="sous">nW/cm²/sr</div>`, () => new THREE.Vector3(BMX, moyApres * K_NUIT + 0.05, BMZ0 - (BM.jours.length - 0.4) * BMPAS), ["moyennes"], "debut");
+etiquette(`<div class="sous">${nuitsValides.length} nuits valides sur ${BM.jours.length}</div>`, () => new THREE.Vector3(BMX, -0.5, BMZ0 - (BM.jours.length - 8) * BMPAS), ["nuits"], "bas");
 { // la jumelle en 3D (D70) : débuts de phase, niveau 100, valeurs au bout des rubans, la ville
   const libPhase = { 2: "fin de la contrebande", 3: "frontière fermée", 4: "réouverture" }, hautJ = YR(Math.max(...SJ.synthetique)) + 0.14;
   for (const k of [2, 3, 4]) { const i = Q.indexOf(TR.debut_phases[k]);
@@ -958,55 +988,6 @@ function grapheRobustesse() {
 // EFFET « courbe de lumière » (scène « Quand l'économie tourne ») : somme annuelle de la radiance des pixels de Fnideq, 2014 = 100
 const LUM = (() => { const s = ANNEES.map((_, a) => R.pixels.reduce((t, p) => t + (p.z === "Fnideq" ? (p.rad[a] ?? 0) : 0), 0)); return s.map(v => v / s[0] * 100); })();
 const MINI = {};
-// La nuit où tout bascule (D24, D83) : une barre par nuit valide, deux axes gradués, la rupture, son intervalle à 90 %
-// et la moyenne de chaque côté. Tout vient de recit.json (blackmarble) ; l'unité est celle du produit VNP46A2.
-function grapheNuits() {
-  const { W, H } = cadre(), m = { l: 92, r: 190, t: 96, b: 84 }, N = BM.jours.length;
-  const vmax = Math.max(...nuitsValides.map(([v]) => v)), yMax = Math.ceil(vmax * 1.05 / 10) * 10;
-  const pas = (W - m.l - m.r) / N, X = i => m.l + (i + 0.5) * pas, Y = v => H - m.b - v / yMax * (H - m.t - m.b), bas = H - m.b;
-  const xR = X(iRupture) - pas / 2, [c0, c1] = BM.ic90.map(j => BM.jours.indexOf(j));
-  // intervalle à 90 % de la date de rupture
-  el("rect", { x: X(c0) - pas / 2, y: m.t, width: X(c1) - X(c0) + pas, height: bas - m.t, fill: "#ffffff0b" });
-  el("text", { x: X(c1) + pas / 2 - 8, y: m.t + 22, "text-anchor": "end", class: "phase-texte" }).textContent =
-    `intervalle à 90 % : ${+BM.ic90[0].slice(8)} ${MOIS[+BM.ic90[0].slice(5, 7) - 1]} – ${+BM.ic90[1].slice(8)} ${MOIS[+BM.ic90[1].slice(5, 7) - 1]}`;
-  // axe des valeurs
-  axeY(W, H, m, Y, Array.from({ length: yMax / 10 + 1 }, (_, k) => k * 10));
-  el("text", { x: 0, y: m.t - 60, class: "titre-axe" }).textContent = "Lumière de Fnideq, nuit par nuit";
-  el("text", { x: 0, y: m.t - 32, class: "libelle" }).textContent = "radiance moyenne (nW/cm²/sr), NASA Black Marble";
-  // axe des dates : un repère par semaine, le nom du mois au milieu du mois
-  const ga = el("g", { class: "axe" });
-  el("line", { x1: m.l, x2: W - m.r, y1: bas, y2: bas, class: "ligne-zero" });
-  BM.jours.forEach((j, i) => { const jour = +j.slice(8);
-    if ([1, 8, 15, 22].includes(jour)) { el("line", { x1: X(i), x2: X(i), y1: bas, y2: bas + (jour === 1 ? 12 : 7), stroke: "#ffffff66" });
-      el("text", { x: X(i), y: bas + 30, "text-anchor": "middle" }, ga).textContent = jour === 1 ? "1ᵉʳ" : jour; }
-    if (jour === 15) el("text", { x: X(i), y: bas + 62, "text-anchor": "middle", class: "nom-serie", fill: "#f1ece2" }).textContent = MOIS[+j.slice(5, 7) - 1]; });
-  // barres : ambre avant la rupture, corail après ; elles montent de gauche à droite
-  const gb = el("g");
-  nuitsValides.forEach(([v, i]) => {
-    const r = el("rect", { x: X(i) - pas * 0.39, y: Y(v), width: pas * 0.78, height: bas - Y(v), fill: i < iRupture ? "#f0b860" : "#e9765c" }, gb);
-    r.style.cssText = "transform-box: fill-box; transform-origin: 50% 100%;" + (FIGE ? "" : ` transform: scaleY(0); transition: transform .55s cubic-bezier(.2,.7,.2,1) ${Math.round(i / N * 5200)}ms`);
-    r.addEventListener("mousemove", e => montrerInfo(`nuit du ${dateFr(BM.jours[i])}<br><b>${fr(v, 1, false)}</b> nW/cm²/sr`, e.clientX, e.clientY));
-    r.addEventListener("mouseleave", cacherInfo);
-  });
-  if (!FIGE) { gb.getBoundingClientRect(); gb.querySelectorAll("rect").forEach(r => r.style.transform = "scaleY(1)"); }
-  // moyennes avant et après, rupture : affichées quand les barres sont montées
-  const gf = el("g");
-  el("line", { x1: m.l, x2: xR, y1: Y(moyAvant), y2: Y(moyAvant), stroke: "#fff3d6", "stroke-width": 3 }, gf);
-  el("line", { x1: xR, x2: W - m.r, y1: Y(moyApres), y2: Y(moyApres), stroke: "#ffc2b3", "stroke-width": 3 }, gf);
-  { // « moyenne avant » sur une plaque sombre, pour rester lisible devant les barres
-    const fond = el("rect", { fill: "#05070de6" }, gf), g1 = el("g", {}, gf);
-    el("text", { x: m.l + 14, y: Y(moyAvant) - 52, class: "libelle", style: "fill: #fff3d6" }, g1).textContent = "moyenne avant";
-    el("text", { x: m.l + 14, y: Y(moyAvant) - 14, class: "valeur", fill: "#fff3d6", style: "font-size: var(--s-chiffre)" }, g1).textContent = fr(moyAvant, 1, false);
-    const b = g1.getBBox(); for (const [k, v] of Object.entries({ x: b.x - 10, y: b.y - 4, width: b.width + 20, height: b.height + 6 })) fond.setAttribute(k, v); }
-  el("text", { x: W - m.r + 14, y: Y(moyApres) - 10, class: "libelle", style: "fill: #ffc2b3" }, gf).textContent = "moyenne après";
-  el("text", { x: W - m.r + 14, y: Y(moyApres) + 30, class: "valeur", fill: "#ffc2b3", style: "font-size: var(--s-chiffre)" }, gf).textContent = fr(moyApres, 1, false);
-  el("line", { x1: xR, x2: xR, y1: m.t - 6, y2: bas, stroke: "#ffffff", "stroke-width": 2.5 }, gf);
-  el("text", { x: xR, y: m.t - 46, "text-anchor": "middle", class: "valeur", fill: "#ffb347", style: "font-size: var(--s-sous)" }, gf).textContent = dateFr(BM.rupture);
-  el("text", { x: xR, y: m.t - 18, "text-anchor": "middle", class: "libelle" }, gf).textContent = "la rupture";
-  el("text", { x: W - m.r + 14, y: bas + 30, class: "libelle" }, gf).textContent = `${nuitsValides.length} nuits valides`;
-  el("text", { x: W - m.r + 14, y: bas + 58, class: "libelle" }, gf).textContent = `sur ${N}`;
-  if (!FIGE) { gf.style.opacity = 0; gf.style.transition = "opacity 1.2s ease 5.6s"; gf.getBoundingClientRect(); gf.style.opacity = 1; }
-}
 function miniLumiere() {
   const sv = document.querySelector("#mini svg"); sv.innerHTML = "";
   const r = sv.getBoundingClientRect(), W = r.width, H = r.height, m = { l: 10, r: 70, t: 46, b: 34 }, aF = an(2018), vals = LUM.slice(0, aF + 1);
@@ -1072,43 +1053,54 @@ planche("instrument", `
        ["Montrer", ["Streamlit", "three.js", "Blender"]]].map(([nom, liste]) => `<p><i>${nom}</i>${liste.join(", ")}</p>`).join("")}
   </div>`);
 
-// De la lumière brute à l'indice (scène I, D72 ; D84) : quatre feuilles à plat, empilées de haut en bas, une par étape,
-// vues du sud-est comme les vues de Fnideq. Chaque feuille montre les pixels VIIRS du dernier mois à leur place (coins de la grille en mètres de la maquette,
-// scenes.json), ce que l'étape garde en couleur et ce qu'elle écarte en gris. La côte vient du partage terre-mer de la
-// maquette (D76) ; ni contour de commune ni frontière, à la demande d'Adam. Le dépôt ne conserve que les pixels du masque de
-// D2 : une case de la grille sans pixel est une case que le masque écarte (D72).
+// De la lumière brute à l'indice (scène I, D72 ; D84, D85) : quatre couches à plat, empilées de haut en bas, une par étape,
+// découpées à la forme du territoire (la mer n'est pas dessinée) et chacune dans sa couleur. Chaque couche montre les pixels
+// VIIRS du dernier mois à leur place (coins de la grille en mètres de la maquette, scenes.json), ce que l'étape garde en
+// couleur et ce qu'elle écarte en gris. La découpe vient du partage terre-mer de la maquette (D76) ; ni cadre, ni contour de
+// commune, ni frontière, à la demande d'Adam. Le dépôt ne conserve que les pixels du masque de D2 : une case de la grille
+// sans pixel est une case que le masque écarte (D72).
 const dessinerFiltres = (() => {
   const maxRad = Math.max(...F.pixels.map(p => p[2])), [nMin, nMax] = F.nuits, K = F.coins;
   const melange = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
-  const AMBRE = [[58, 42, 24], [255, 184, 82]], BLEU = [[34, 52, 86], [196, 226, 255]], GRIS = "rgb(50,55,66)", JOINT = "#0a0d14", MER_ = "#0a111f", TERRE = "#1d232f";
-  const lumiere = p => melange(...AMBRE, Math.pow(p[2] / maxRad, 0.5));
+  const GRIS = "rgb(50,55,66)", TERRE = "#161b25";
+  // une rampe de couleurs par couche, pour les distinguer d'un coup d'œil (D85)
+  const CHALEUR = [[34, 12, 74], [87, 16, 110], [136, 34, 106], [188, 55, 84], [227, 89, 51], [249, 140, 10], [249, 201, 50], [252, 255, 164]], BLEU = [[20, 62, 116], [56, 140, 210], [150, 232, 255]],
+        VERT = [[26, 84, 62], [94, 190, 120], [202, 255, 196]], AMBRE = [[96, 62, 22], [255, 184, 82]];
+  const rampe = (R_, t) => { const u = Math.max(0, Math.min(1, t)) * (R_.length - 1), i = Math.min(R_.length - 2, Math.floor(u)); return melange(R_[i], R_[i + 1], u - i); };
+  const degrade = R_ => `linear-gradient(to right, ${R_.map(c => `rgb(${c.join(",")})`).join(", ")})`, fin = R_ => `rgb(${R_[R_.length - 1].join(",")})`;
+  const force = p => Math.pow(p[2] / maxRad, 0.5);
   // Repère des cartes : celui de la grille, le nord géographique en haut. Dans le repère de la maquette (UTM), les lignes
   // de la grille penchent de 1,4° ; on tourne d'autant, autour de l'origine, pour que les pixels soient des rectangles droits.
   const a0 = K[0][0], a1 = K[0][F.n_col], rot = -Math.atan2(a1[1] - a0[1], a1[0] - a0[0]), co = Math.cos(rot), si = Math.sin(rot);
   const tourner = (x, y) => [x * co - y * si, x * si + y * co];
   const G = K.map(l => l.map(([x, y]) => tourner(x, y)));                      // coins de la grille, tournés
-  // cadre : Fnideq et Sebta, 12,4 km d'ouest en est, toute la hauteur de la grille
-  const XO = -5600, XE = 6800, yB = Math.max(...G[0].map(q => q[1])), yH = Math.min(...G[F.n_lig].map(q => q[1])), RATIO = (XE - XO) / (yH - yB);
+  // aire montrée (D85) : la commune de Fnideq (contour GADM) et Sebta (la terre au nord-est de la frontière), rien d'autre
+  const front = R.frontiere.reduce((a, b) => b.length > a.length ? b : a), SEBTA = [...front, [front.at(-1)[0], 3e4], [3e4, 3e4], [3e4, front[0][1]]];
+  const dansAire = (x, y) => dansAnneau(x, y, R.communes.Fnideq.anneau) || dansAnneau(x, y, SEBTA);
+  // cadre : 11,6 km d'ouest en est, toute la hauteur de la grille
+  const XO = -4600, XE = 7000, yB = Math.max(...G[0].map(q => q[1])), yH = Math.min(...G[F.n_lig].map(q => q[1])), RATIO = (XE - XO) / (yH - yB);
   const auCadre = (c, l) => { const x = (G[l][c][0] + G[l + 1][c + 1][0]) / 2, y = (G[l][c][1] + G[l + 1][c + 1][1]) / 2; return x > XO && x < XE && y > yB && y < yH; };
   const mesures = new Map(F.pixels.map(p => [p[0] * 1000 + p[1], p]));
   const cases = []; for (let l = 0; l < F.n_lig; l++) for (let c = 0; c < F.n_col; c++) if (auCadre(c, l)) cases.push([c, l, mesures.get(c * 1000 + l)]);
-  const nCases = cases.length, nEcartes = cases.filter(q => !q[2]).length, nSansNuit = cases.filter(q => q[2] && q[2][3] < 1).length, nFnideq = F.pixels.filter(p => p[4] === 1).length;
+  // seules les cases dont le centre est à terre, à Fnideq ou à Sebta, sont comptées : ce sont celles que la découpe laisse voir
+  const aTerre = ([c, l]) => { const x = (K[l][c][0] + K[l + 1][c + 1][0]) / 2, y = (K[l][c][1] + K[l + 1][c + 1][1]) / 2, j = Math.floor((x - X0) / RL.pas_m), i = Math.floor((Y1 - y) / RL.pas_m);
+    return i >= 0 && j >= 0 && i < RL.lignes && j < RL.colonnes && !MER[i * RL.colonnes + j] && dansAire(x, y); };
+  const terrestres = cases.filter(aTerre);
+  const nCases = terrestres.length, nEcartes = terrestres.filter(q => !q[2]).length, nSansNuit = cases.filter(q => q[2] && q[2][3] < 1).length, nFnideq = F.pixels.filter(p => p[4] === 1).length;
   const nb = n => n.toLocaleString("fr-FR"), pluriel = (n, mot) => `${nb(n)} ${mot}${n > 1 ? "s" : ""}`;
   const CARTES = [
-    { etiquette: moisFr(F.mois), nom: "Lumière brute", teinte: p => lumiere(p),
-      pied: `Un carré : un pixel de ${I.pixel_m[0]} × ${I.pixel_m[1]} m.` },
-    { etiquette: "filtre 1", nom: "Nuits sans nuage", teinte: p => p[3] < 1 ? null : melange(...BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1),
-      pied: `<b>${nMin} à ${nMax} nuits claires</b> par pixel. ${nSansNuit ? pluriel(nSansNuit, "pixel") + " sans nuit claire : " + (nSansNuit > 1 ? "écartés" : "écarté") : "Aucun pixel écarté ce mois-ci"}.` },
-    { etiquette: "filtre 2", nom: "Pixels allumés", teinte: p => lumiere(p), croix: true,
-      pied: `<u style="background:#727888"></u><b>${pluriel(nEcartes, "pixel")} jamais ${nEcartes > 1 ? "éclairés" : "éclairé"}</b> sur ${nb(nCases)} : ${nEcartes > 1 ? "écartés" : "écarté"}.${F.masque_sans_effet ? " Sans effet à Fnideq." : ""}` },
-    { etiquette: "filtre 3 · Fnideq, base 100", nom: `<em>${fr(F.indice, 0, false)}</em>`, teinte: p => p[4] === 1 ? lumiere(p) : null,
-      pied: `<b>${nb(nFnideq)} pixels de Fnideq</b><br>${nb(Math.round(F.somme))} ÷ ${nb(Math.round(F.reference))} × 100` },
+    { nom: "Lumière brute", teinte: p => rampe(CHALEUR, force(p)), coul: fin(CHALEUR.slice(0, 6)), pied: moisFr(F.mois) },
+    { nom: "Nuits sans nuage", teinte: p => p[3] < 1 ? null : rampe(BLEU, nMax > nMin ? (p[3] - nMin) / (nMax - nMin) : 1), coul: fin(BLEU),
+      pied: `${nMin} à ${nMax} nuits claires${nSansNuit ? " ; " + pluriel(nSansNuit, "pixel") + (nSansNuit > 1 ? " écartés" : " écarté") : ""}` },
+    { nom: "Pixels allumés", teinte: p => rampe(VERT, force(p)), croix: true, coul: fin(VERT.slice(0, 2)),
+      pied: nEcartes ? `${pluriel(nEcartes, "pixel")} jamais ${nEcartes > 1 ? "éclairés, écartés" : "éclairé, écarté"}` : "aucun pixel écarté ici" },
+    { nom: "Indice de Fnideq", teinte: p => p[4] === 1 ? rampe(AMBRE, force(p)) : null, coul: fin(AMBRE), net: true, pied: `<em>${fr(F.indice, 0, false)}</em>base 100` },
   ];
   const pc = v => (v * 100).toFixed(2) + "%";
   const repere = nom => { const [x, y] = tourner(...ANCRES[nom]); return `<i data-lieu="${nom}" style="left:${pc((x - XO) / (XE - XO))};top:${pc((yH - y) / (yH - yB))}"></i>`; };
   const s = planche("filtres", CARTES.map((c, i) => `<div class="couche" data-etape="${i}" style="top:${i * 25}%">
     <div class="plan"><div class="feuille" style="--r:${RATIO}"><canvas></canvas>${i ? "" : repere("Fnideq") + repere("Sebta")}</div></div>
-    <div class="nom"><small>${c.etiquette}</small><b>${c.nom}</b><span>${c.pied}</span></div></div>`).join("")
+    <div class="nom" style="--c:${c.coul}"><b>${c.nom}</b><span>${c.pied}</span></div></div>`).join("")
     + `<span class="lieu" data-etape="0" data-lieu="Fnideq">Fnideq</span><span class="lieu" data-etape="0" data-lieu="Sebta">Sebta</span>`);
   const toiles = [...s.querySelectorAll("canvas")];
   // les noms des lieux restent droits : posés là où l'inclinaison de la feuille projette leur repère
@@ -1121,31 +1113,25 @@ const dessinerFiltres = (() => {
     poserLieux();
     const W = Math.round(toiles[0].clientWidth * Math.min(devicePixelRatio, 2)); if (!W || W === toiles[0].width) return;
     const H = Math.round(W / RATIO), k = W / (XE - XO), X = x => (x - XO) * k, Y = y => (yH - y) * k, P = (x, y) => { const [u, v] = tourner(x, y); return [X(u), Y(v)]; };
-    // mer et terre à la maille du relief, et le trait de côte
-    const terre = document.createElement("canvas"), mer = document.createElement("canvas"), cote = new Path2D();
-    terre.width = mer.width = W; terre.height = mer.height = H;
-    { const gt = terre.getContext("2d"), gm = mer.getContext("2d"), nc = RL.colonnes, nl = RL.lignes, pm = RL.pas_m;
-      gt.fillStyle = MER_; gt.fillRect(0, 0, W, H); gt.fillStyle = TERRE; gm.fillStyle = "#070d1a";
-      const maille = (g, i, j) => { const [ax, ay] = P(X0 + j * pm, Y1 - i * pm), [bx, by] = P(X0 + (j + 1) * pm, Y1 - i * pm), [cx, cy] = P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm), [dx, dy] = P(X0 + j * pm, Y1 - (i + 1) * pm);
-        g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(cx, cy); g.lineTo(dx, dy); g.closePath(); g.fill(); g.lineWidth = .6; g.strokeStyle = g.fillStyle; g.stroke(); };
-      for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) { const k_ = i * nc + j, [x, y] = P(X0 + (j + .5) * pm, Y1 - (i + .5) * pm);
-        if (x < -8 || x > W + 8 || y < -8 || y > H + 8) continue;
-        maille(MER[k_] ? gm : gt, i, j);
-        if (j < nc - 1 && MER[k_] !== MER[k_ + 1]) { cote.moveTo(...P(X0 + (j + 1) * pm, Y1 - i * pm)); cote.lineTo(...P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm)); }
-        if (i < nl - 1 && MER[k_] !== MER[k_ + nc]) { cote.moveTo(...P(X0 + j * pm, Y1 - (i + 1) * pm)); cote.lineTo(...P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm)); } } }
-    const j = Math.max(1, Math.round(W / 420));                                 // joint entre deux pixels
+    // découpe nette : la terre de Fnideq et de Sebta, à la maille du relief (40 m)
+    const terre = document.createElement("canvas"); terre.width = W; terre.height = H;
+    { const gt = terre.getContext("2d"), nc = RL.colonnes, nl = RL.lignes, pm = RL.pas_m; gt.fillStyle = gt.strokeStyle = "#fff"; gt.lineWidth = .6;
+      for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) { if (MER[i * nc + j] || !dansAire(X0 + (j + .5) * pm, Y1 - (i + .5) * pm)) continue;
+        const [ax, ay] = P(X0 + j * pm, Y1 - i * pm), [bx, by] = P(X0 + (j + 1) * pm, Y1 - i * pm), [cx, cy] = P(X0 + (j + 1) * pm, Y1 - (i + 1) * pm), [dx, dy] = P(X0 + j * pm, Y1 - (i + 1) * pm);
+        gt.beginPath(); gt.moveTo(ax, ay); gt.lineTo(bx, by); gt.lineTo(cx, cy); gt.lineTo(dx, dy); gt.closePath(); gt.fill(); gt.stroke(); } }
+    // Sans grille (D85) : une petite image, un point par pixel VIIRS, agrandie avec un lissage bilinéaire ; les teintes
+    // passent en douceur d'un pixel au suivant. Le lissage est un choix d'affichage, les valeurs restent celles des pixels.
+    // La dernière couche n'est pas lissée : l'appartenance à Fnideq est un oui ou un non.
+    const gx0 = X((G[0][0][0] + G[F.n_lig][0][0]) / 2), gx1 = X((G[0][F.n_col][0] + G[F.n_lig][F.n_col][0]) / 2), gy0 = Y((G[F.n_lig][0][1] + G[F.n_lig][F.n_col][1]) / 2), gy1 = Y((G[0][0][1] + G[0][F.n_col][1]) / 2);
+    const jl = Math.max(1, W / 420);
     toiles.forEach((cv, i) => {
-      cv.width = W; cv.height = H; const g = cv.getContext("2d"), C = CARTES[i]; g.drawImage(terre, 0, 0); g.lineJoin = g.lineCap = "round";
-      for (let l = 0; l < F.n_lig; l++) for (let c = 0; c < F.n_col; c++) {
-        const x0 = Math.round(X((G[l][c][0] + G[l + 1][c][0]) / 2)), x1 = Math.round(X((G[l][c + 1][0] + G[l + 1][c + 1][0]) / 2)), y1 = Math.round(Y((G[l][c][1] + G[l][c + 1][1]) / 2)), y0 = Math.round(Y((G[l + 1][c][1] + G[l + 1][c + 1][1]) / 2));
-        if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
-        const p = mesures.get(c * 1000 + l), teinte = p ? C.teinte(p) : null;
-        if (teinte || p) { g.fillStyle = teinte ?? GRIS; g.fillRect(x0 + j, y0 + j, x1 - x0 - j, y1 - y0 - j); }                      // mesuré : gardé (couleur) ou écarté par cette étape (gris)
-        else if (C.croix) { g.fillStyle = "#727888"; g.fillRect(x0 + j, y0 + j, x1 - x0 - j, y1 - y0 - j);                         // jamais éclairé : écarté par le masque (D2)
-          g.beginPath(); g.moveTo(x0 + j, y0 + j); g.lineTo(x1, y1); g.moveTo(x1, y0 + j); g.lineTo(x0 + j, y1); g.lineWidth = 1.4 * j; g.strokeStyle = JOINT; g.stroke(); }
-      }
-      g.globalAlpha = 0.42; g.drawImage(mer, 0, 0); g.globalAlpha = 1;                // la mer en retrait : la forme de la terre ressort, les pixels en mer restent visibles
-      g.lineWidth = 1.3 * j; g.strokeStyle = "#ffffffc8"; g.stroke(cote);
+      cv.width = W; cv.height = H; const g = cv.getContext("2d"), C = CARTES[i]; g.fillStyle = TERRE; g.fillRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
+      const petit = document.createElement("canvas"); petit.width = F.n_col; petit.height = F.n_lig; const gp = petit.getContext("2d");
+      for (let l = 0; l < F.n_lig; l++) for (let c = 0; c < F.n_col; c++) { const p = mesures.get(c * 1000 + l), teinte = p ? C.teinte(p) : null;
+        gp.fillStyle = teinte ?? (p ? GRIS : C.croix ? "#727888" : TERRE); gp.fillRect(c, F.n_lig - 1 - l, 1, 1); }      // gardé (couleur), écarté par l'étape (gris), jamais éclairé (gris clair à l'étape du masque)
+      g.imageSmoothingEnabled = !C.net; g.imageSmoothingQuality = "high"; g.drawImage(petit, gx0, gy0, gx1 - gx0, gy1 - gy0);
+      g.globalCompositeOperation = "destination-in"; g.drawImage(terre, 0, 0); g.globalCompositeOperation = "source-over";      // il reste la forme de Fnideq et de Sebta
+      g.beginPath(); front.forEach(([x, y], k) => { const q = P(x, y); k ? g.lineTo(...q) : g.moveTo(...q); }); g.lineWidth = 3 * jl; g.strokeStyle = "#000"; g.stroke();      // la frontière entre Fnideq et Sebta, en noir
     });
   };
 })();
@@ -1223,6 +1209,7 @@ const VUES = {
   large:      [[E.centre.x + 20, 21, E.centre.z + 27], [E.centre.x, -1.2, E.centre.z]],
   territoire: [[20, 11, -9], [1.9, 0, 6.6]],
   fnideq:     [[3.0, 2.4, 6.4], [-1.3, 0.05, 2.0]],
+  nuits:      [[13.2, 1.9, 5.5], [3.5, 0.72, 5.25]],
   frontiere:  [[5.6, 2.9, 3.4], [-1.1, 0.1, -1.0]],
   zones:      [[5.4, 5.6, -0.4], [-0.7, 0, 1.5]],
   haut:       [[1.5, 11, 18], [-3.5, -0.5, 8]],
@@ -1249,7 +1236,7 @@ for (const z of R.zones) {      // une vue rapprochée, du dessus, par zone d'ac
 const PL = { vue: "haut", nuit: 1, couches: [], an: [NA - 1, NA - 1] };        // fond commun des planches
 const SCENES = [
   { vue: "couverture", nuit: 0, couches: [], an: [0, 0], couverture: true, titre: "", recit: "",
-    source: "Couverture (D83) : maquette vue du dessus. Titre du dossier de candidature ; logos et mentions du concours à fournir." },
+    source: "Couverture (D83) : maquette vue du dessus. Titre du dossier de candidature ; pas de logos, à la demande des organisateurs (D85)." },
   { vue: "large", nuit: 0, couches: [], an: [0, 0],
     titre: "Fnideq, après la contrebande",
     recit: "Six ans après la fermeture de Bab Sebta, la lumière d'une ville raconte ce que les statistiques ne voient pas.",
@@ -1270,14 +1257,14 @@ const SCENES = [
     titre: "Octobre 2019 : la contrebande s'arrête",
     recit: "Le passage des porteurs ferme à Bab Sebta, du jour au lendemain.",
     source: "Fermeture du passage des porteurs : D5, D39." },
-  { ...PL, planche: "defis", etapes: 5, date: "la question",
+  { ...PL, planche: "defis", etapes: 5, date: "la question", voilePlein: 0.55,
     titre: "Mesurer l'effet, <em>sans les chiffres habituels</em>",
     recit: ["Notre objectif.", "Premier défi : le recensement est trop rare.", "Deuxième défi : aucun PIB à l'échelle de la ville.", "Troisième défi : l'informel échappe aux statistiques.", "Quatrième défi : le Covid arrive cinq mois plus tard."],
     source: "RGPH 2014 et 2024 ; comptes régionaux du HCP (D40) ; fermeture totale en mars 2020 (D39)." },
-  { vue: "fnideq", nuit: 1, couches: [], an: [an(2019), an(2019)], graphe: "nuits", voilePlein: 0.78, date: "septembre – décembre 2019",
+  { vue: "nuits", nuit: 1, couches: ["nuits"], nuits: true,
     titre: "La nuit où tout bascule",
     recit: () => `Nuit après nuit, la NASA voit la lumière de Fnideq décrocher le ${dateFr(BM.rupture)}.`,
-    source: () => `NASA Black Marble VNP46A2, Fnideq, radiance moyenne des pixels valides (nW/cm²/sr), une barre par nuit valide (${nuitsValides.length} sur ${BM.jours.length}) ; rupture et intervalle à 90 % : D24. Paliers : moyenne des nuits valides avant et après (D75). Graphique en 2D : D83.` },
+    source: () => `NASA Black Marble VNP46A2, Fnideq, radiance moyenne des pixels valides (nW/cm²/sr), une barre par nuit valide (${nuitsValides.length} sur ${BM.jours.length}) ; rupture et intervalle à 90 % : D24. Paliers : moyenne des nuits valides avant et après (D75). Barres sur la maquette, détail de chaque nuit au survol (D85).` },
   { vue: "frontiere", nuit: 1, couches: ["frontiere", "mur", "covid"], an: [an(2019), an(2022)], duree: 7, compteur: true, rouge: true,
     titre: "Mars 2020 : le deuxième choc",
     recit: "Le Covid ferme complètement la frontière, pendant plus de deux ans. Ailleurs, la lumière revient. À Fnideq, non.",
@@ -1293,7 +1280,7 @@ const SCENES = [
   { ...PL, planche: "filtres", etapes: 4, date: "le nettoyage des données",
     titre: "De la lumière brute<br><em>à l'indice</em>",
     recit: ["Le satellite livre de la lumière, pas un chiffre.", "On écarte les nuages.", "On écarte le noir.", "On retire la saison : il reste un nombre."],
-    source: () => `NOAA VIIRS, ${moisFr(F.mois)}, Fnideq et Sebta (D1, D2, D7, D72). Quatre feuilles à plat, pixels à leur place ; une case barrée : pixel jamais éclairé, absent du dépôt (D84).` },
+    source: () => `NOAA VIIRS, ${moisFr(F.mois)}, Fnideq et Sebta (D1, D2, D7, D72). Quatre couches à plat, découpées à la forme de Fnideq et de Sebta (mer et reste du territoire non dessinés), teintes lissées d'un pixel à l'autre (un pixel : ${I.pixel_m[0]} × ${I.pixel_m[1]} m), frontière en noir. Indice : ${Math.round(F.somme).toLocaleString("fr-FR")} ÷ ${Math.round(F.reference).toLocaleString("fr-FR")} × 100, sur ${F.pixels.filter(p => p[4] === 1).length} pixels de Fnideq (D84, D85).` },
   { ...PL, planche: "indice", etapes: 3, date: "l'indice",
     titre: "Un indice, <em>base 100</em>",
     recit: ["Chaque mois est comparé au même mois d'avant le choc.", "100, c'est le niveau de 2014-2018.", "Sous 100 : la ville brille moins qu'avant."],
@@ -1362,7 +1349,7 @@ function compter(retard = 0) {
 }
 
 // ---------- moteur ----------
-let courant = -1, etape = 0, cam = null, animAn = null, animTq = null, animEcart = null, animKalman = null, libre = false;
+let courant = -1, etape = 0, cam = null, animAn = null, animTq = null, animNuits = null, animEcart = null, animKalman = null, libre = false;
 const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const rebond = x => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + 0.75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + 0.9375 : n * (x -= 2.625 / d) * x + 0.984375; };
 const cible = new THREE.Vector3(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
@@ -1381,7 +1368,7 @@ function poserLibre(on) {
     if (vVisee.y < -0.05) controles.target.copy(camera.position).addScaledVector(vVisee, -camera.position.y / vVisee.y);
   }
 }
-const GRAPHES = { placebos: graphePlacebos, robustesse: grapheRobustesse, nuits: grapheNuits };
+const GRAPHES = { placebos: graphePlacebos, robustesse: grapheRobustesse };
 const elCouv = document.getElementById("couverture");
 const adresse = () => history.replaceState(null, "", `?scene=${courant}${etape ? "&etape=" + etape : ""}${FIGE ? "&fige=1" : ""}`);
 
@@ -1401,7 +1388,6 @@ function poserEtape(k, instant = false, entree = false) {
   if (s.chute) E.chute = R.zones.map((_, i) => etape >= i + 1 ? (E.chute?.[i] ?? performance.now() + (instant ? -1e5 : 2300)) : null); else E.chute = null;
   adresse();
 }
-
 function allerA(n, instant = false, etapeDepart = 0) {
   n = Math.max(0, Math.min(SCENES.length - 1, n)); if (n === courant) return;
   const s = SCENES[n], avant = n > courant, now = performance.now(); courant = n;
@@ -1413,7 +1399,7 @@ function allerA(n, instant = false, etapeDepart = 0) {
   elTitre.classList.add("cache"); elRecit.classList.add("cache"); elRecit.textContent = "";
   setTimeout(() => { elTitre.innerHTML = val(s.titre); elTitre.classList.remove("cache"); }, instant ? 0 : 650);
   document.querySelectorAll(".pl").forEach(p => p.classList.toggle("active", p.id === "pl-" + s.planche));
-  elVoilePlein.style.opacity = s.planche ? 1 : (s.voilePlein ?? 0);
+  elVoilePlein.style.opacity = s.voilePlein ?? (s.planche ? 1 : 0);
   document.body.dataset.graphe = s.graphe ?? "";
   if (s.planche === "indice") dessinerIndice(false);
   etape = -1; E.chute = null; poserEtape(etapeDepart === "fin" ? (s.etapes ?? 1) - 1 : etapeDepart, instant, true);
@@ -1434,6 +1420,8 @@ function allerA(n, instant = false, etapeDepart = 0) {
   } else animTq = null;
   elCompteur.style.opacity = s.compteur ? 1 : 0;
   E.scan = s.scan && avant && !instant ? { t0: now + 2600, d: 3600 } : null;       // EFFET « balayage du satellite »
+  animNuits = s.nuits ? { t0: now + (instant ? 0 : 2600), d: instant ? 1 : 9000 } : null;
+  if (!animNuits) poserNuits(BM.jours.length);
   animEcart = s.ecart ? { t0: now + (instant ? 0 : 2400), d: instant ? 1 : 6500 } : null;
   animKalman = s.kalman ? { t0: now + (instant ? 0 : 2400), d: instant ? 1 : 11000 } : null;
   elG.classList.toggle("cache", !s.graphe); elVoile.style.opacity = s.voile ? 1 : 0;
@@ -1495,6 +1483,13 @@ const cliquables = () => Object.values(barres).flatMap(b => [b.obs, b.kal]).filt
 renderer.domElement.addEventListener("pointermove", e => {
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, camera);
   renderer.domElement.style.cursor = ray.intersectObjects(cliquables(), false).length ? "pointer" : (libre ? "grab" : "default");
+  // survol d'une barre des nuits (D85) : la date et la radiance de cette nuit
+  if (SCENES[courant].nuits && E.couche.nuits > 0.5) {
+    const ecran = (y, i) => { const v = new THREE.Vector3(BMX, y, BMZ0 - i * BMPAS).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+    const demi = Math.abs(ecran(0, 1)[0] - ecran(0, 0)[0]) / 2;
+    const n = nuitsValides.find(([v, i]) => { const [x, yb] = ecran(NIV_MER, i), yh = ecran(v * K_NUIT, i)[1]; return Math.abs(e.clientX - x) <= demi && e.clientY >= yh - 6 && e.clientY <= yb + 6; });
+    if (n) montrerInfo(`nuit du ${dateFr(BM.jours[n[1]])}<br><b>${fr(n[0], 1, false)}</b> nW/cm²/sr`, e.clientX, e.clientY); else cacherInfo();
+  }
 });
 renderer.domElement.addEventListener("click", e => {
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, camera);
@@ -1505,7 +1500,7 @@ renderer.domElement.addEventListener("click", e => {
 
 // départ
 camera.position.set(...VUES.large[0]); cible.set(...VUES.large[1]); camera.lookAt(cible);
-poserEcart(3); poserKalman(MOISK.length - 1);
+poserNuits(BM.jours.length); poserEcart(3); poserKalman(MOISK.length - 1);
 const depart = +(params.get("scene") ?? 0), etape0 = +(params.get("etape") ?? 0);
 allerA(depart, depart > 0 || FIGE, etape0);
 const chargement = document.getElementById("chargement"); chargement.style.opacity = 0; setTimeout(() => chargement.remove(), 1300);
@@ -1565,7 +1560,8 @@ renderer.setAnimationLoop(() => {
   U.uAn.value = E.annee;
   U.uCroit.value += ((sc.croit ? 1 : 0) - U.uCroit.value) * LISSE;
   if (sc.mini) majMini(E.annee);
-  elDate.textContent = E.dateFixe ?? sc.date ?? (sc.compteur ? "lumière mesurée par satellite" : "");
+  elDate.textContent = E.dateFixe ?? sc.date ?? (sc.nuits ? "nuit par nuit · 2019" : sc.compteur ? "lumière mesurée par satellite" : "");
+  couches.moyennes.userData.cible = sc.nuits && !animNuits ? 1 : 0;
   if (sc.tq) elCompteur.innerHTML = `${Q[E.seg].slice(0, 4)}<small>T${Q[E.seg].slice(5)}</small>`;
   else elCompteur.textContent = Math.round(ANNEES[0] + E.annee);
   // couches
@@ -1594,6 +1590,9 @@ renderer.setAnimationLoop(() => {
     for (const m of matsCouche.zones ?? []) if (m.userData.zone === R.zones[d.i].nom) m.opacity *= 1 - d.uK.value;
   }
   // écart, Kalman
+  if (animNuits && now >= animNuits.t0) { const k = Math.min(1, (now - animNuits.t0) / animNuits.d); poserNuits(k * (BM.jours.length - 1));
+    elDate.textContent = "nuit du " + dateFr(BM.jours[Math.round(k * (BM.jours.length - 1))]); if (k === 1) { animNuits = null; E.dateFixe = "septembre – décembre 2019"; } }
+  else if (animNuits) poserNuits(-1);
   if (animEcart && now >= animEcart.t0) {
     const k = Math.min(1, (now - animEcart.t0) / animEcart.d), ph = R.ecart.Fnideq.phases, seg = 1 / ph.length;
     const i = Math.min(ph.length - 1, Math.floor(k / seg)), f = Math.min(1, ((k - i * seg) / seg) / 0.35);   // chaque phase : passage puis maintien

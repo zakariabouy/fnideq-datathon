@@ -2832,6 +2832,8 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 
 ## D84 (06/12/2026, Adam Daoudi avec Claude Code, pitch) : les filtres en quatre feuilles à plat, empilées, une par étape
 
+> Dessin révisé le 07/12/2026 (D85) : couches découpées à la forme de Fnideq et de Sebta, sans cadre, une couleur par couche.
+
 - **Pourquoi :** sur la planche « De la lumière brute à l'indice » de `presentation/principal.html` (D72), les quatre couches étaient des rectangles de pixels inclinés. On n'y reconnaissait pas Fnideq, et on ne voyait pas ce que chaque filtre retire. Adam demande des couches à plat, lisibles, empilées comme avant, qui montrent les étapes.
 - **Ce qui ne change pas :** les quatre étapes, leurs données (septembre 2026) et l'indice (56). Aucun résultat ne change.
 - **La place de chaque pixel :** `src/viz/pitch/scenes.py` ajoute à `scenes.json` la clé `filtres.coins`, les coins de la grille VIIRS (15 secondes d'arc) en mètres de la maquette : UTM 30N, même origine que `ville.py`.
@@ -2857,6 +2859,29 @@ Rangs : test bilatéral (ratio RMSPE), puis test unilatéral (écart standardis�
 - **Versions écartées par Adam :** une pile de quatre couches en relief (trop loin d'une carte, on n'y lisait pas les étapes), puis quatre cartes côte à côte (il préfère l'empilement).
 - **Limite :** la page `presentation/filtres.html` (D72) garde l'ancien dessin.
 - **Vérifié :** la scène capturée en 1920 × 1080 et en 1440 × 900 (Chrome sans écran), étape par étape au clavier, console sans erreur ; vérificateur.
+
+## D85 (07/12/2026, Adam Daoudi avec Claude Code, pitch) : retouches de la présentation principale après relecture
+
+Quatre retouches demandées par Adam sur `presentation/principal.html`. Aucun chiffre ne change.
+
+- **Couverture sans logos.** Les organisateurs du datathon ont indiqué à Adam qu'il ne faut pas de logos : les trois emplacements « logo à fournir » de D83 sont retirés. Le titre, le sous-titre et les noms restent.
+- **Noms des villes.** Dans les vues de jour, l'ombre noire derrière les noms épinglés (Martil, M'diq, Fnideq, Sebta, Frontière) est renforcée, pour qu'ils se détachent du relief clair.
+- **Planche « la question ».** Le voile sombre posé sur la maquette passe de 90 % à environ 50 % d'opacité sur cette planche seulement : la maquette de nuit se devine derrière le texte. La mention « la question » en haut est agrandie de 40 %. Les autres planches gardent leur voile.
+- **« La nuit où tout bascule » revient sur la maquette.**
+  - Le dessin d'avant D83 revient : une barre par nuit valide posée sur la mer de la maquette, qui monte nuit après nuit, avec la rupture et les deux paliers de moyenne. Le graphique gradué en 2D de D83 est retiré de la présentation, à la demande d'Adam.
+  - Deux informations du graphique 2D sont reprises : la valeur de chaque moyenne (avant et après la rupture, en nW/cm²/sr) et le nombre de nuits valides.
+  - Au survol d'une barre, une bulle donne la date de la nuit et sa radiance, comme sur le graphique 2D.
+  - Mêmes données (`recit.json`, Black Marble, D24). La hauteur des barres est proportionnelle à la radiance ; il n'y a plus d'axe gradué, les valeurs se lisent dans les moyennes et au survol.
+- **Planche « nos outils ».** Mise en page refaite sur une grille de quatre colonnes égales : les deux photos de la NASA à la même taille (4:3, sans recadrage), les quatre repères en carré avec le chiffre au-dessus de sa légende, et les outils alignés sur les mêmes colonnes. Le contenu ne change pas.
+- **Planche des filtres : des couches à la forme de Fnideq et de Sebta, une couleur par couche** (révise le dessin de D84 ; les données et les quatre étapes ne changent pas).
+  - Adam ne veut plus de feuilles rectangulaires, mais des silhouettes nettes, comme sur la page de référence (`hk-heat-island-story.vercel.app`).
+  - Chaque couche est découpée à l'aire qui nous intéresse : la commune de Fnideq (contour GADM, déjà dans `recit.json`) et Sebta (la terre au nord-est de la frontière d'Overture Maps, D58), limitées à la terre par le partage terre-mer de la maquette (D76). Ni cadre ni trait de côte. À la demande d'Adam, la frontière entre Fnideq et Sebta est tracée en noir sur chaque couche.
+  - Convention d'affichage : le satellite mesure aussi la mer et le reste du territoire ; ces pixels ne sont plus montrés. Un pixel à cheval sur la côte ou sur le contour est coupé. Ceux de Fnideq entrent tous dans l'indice, coupés ou non.
+  - Plus de grille : les pixels ne sont plus séparés par des joints, et les teintes des trois premières couches sont lissées d'un pixel au suivant (interpolation bilinéaire à l'affichage). C'est un choix d'affichage : aucune valeur n'est recalculée, la mesure reste d'une valeur par pixel de 375 × 463 m. La dernière couche n'est pas lissée, l'appartenance à Fnideq étant un oui ou un non.
+  - Une rampe de couleurs par couche : lumière brute du violet sombre au jaune pâle (la rampe « inferno » de la page de référence), nuits claires en bleu, pixels allumés en vert, indice de Fnideq en ambre sur la silhouette grise de Sebta.
+  - Étiquettes allégées, à la couleur de leur couche : un nom et une ligne (le mois, « 14 à 19 nuits claires », le nombre de pixels écartés, « 56, base 100 »). La taille du pixel, la formule de l'indice et le nombre de pixels de Fnideq passent dans la ligne de source.
+  - Dans cette aire, le filtre 2 n'écarte aucun pixel (« aucun pixel écarté ici »), ce que D72 disait déjà pour Fnideq. Le compte est calculé par la page sur les cases dont le centre est dans l'aire.
+- **Vérifié** dans Chrome sans écran, à 1920 × 1080, sans erreur dans la console. Safari reste à vérifier.
 
 ## Points ouverts
 
