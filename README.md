@@ -32,6 +32,7 @@ Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al H
 | Livrable | Où le trouver |
 |---|---|
 | Rapport, 9 pages | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
+| Rapport scientifique, 7 pages (D86) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
 | Slides, 15 diapositives | [reports/slides_fnideq.pdf](reports/slides_fnideq.pdf) |
 | Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app). En local : `streamlit run app/tableau_de_bord.py` |
 | Dataset final | [dataset_final_mensuel.csv](data/processed/dataset_final_mensuel.csv) : une ligne par commune et par mois, 2014-2026. [dataset_final_communes.csv](data/processed/dataset_final_communes.csv) : une ligne par commune |

@@ -2883,6 +2883,19 @@ Quatre retouches demandées par Adam sur `presentation/principal.html`. Aucun ch
   - Dans cette aire, le filtre 2 n'écarte aucun pixel (« aucun pixel écarté ici »), ce que D72 disait déjà pour Fnideq. Le compte est calculé par la page sur les cases dont le centre est dans l'aire.
 - **Vérifié** dans Chrome sans écran, à 1920 × 1080, sans erreur dans la console. Safari reste à vérifier.
 
+## D86 (07/12/2026, Adam Daoudi avec Claude Code, livrable) : un rapport scientifique de 7 pages, à côté du rapport de 9 pages
+
+- **Pourquoi :** le rapport du 01/12 (`reports/rapport_fnideq.pdf`) est écrit comme un article de presse, et sa source n'est pas dans le dépôt (D67). Le jury attend un rapport de 5 à 10 pages ; une version au format d'article scientifique (question, données, identification, résultats, limites) le rend plus facile à évaluer.
+- **Fichiers :** source `reports/rapport/rapport_scientifique.tex`, PDF `reports/rapport_scientifique.pdf`. Compilation : `cd reports/rapport && pdflatex rapport_scientifique.tex`, deux fois (TeX Live, sans paquet supplémentaire). L'ancien rapport est gardé tel quel : l'équipe choisit lequel déposer.
+- **Aucun chiffre nouveau :** chaque nombre est relu dans `reports/tables/` ou dans ce journal, et porte son numéro de décision en exposant. Un script a vérifié que chaque nombre du `.tex` se retrouve dans une table ou dans ce journal.
+- **Échelle de l'ampleur de D67 :** lumière −42 % depuis 2019T4 et −49 % depuis la réouverture ; activité −13 % à −18 % depuis 2019T4 (équivalent PIB) et −16 % à −35 % depuis la réouverture.
+- **Choix d'écriture :**
+  - les équations de l'indice (D7), du contrôle synthétique (D8, D15), du test par permutation et de l'élasticité (D40) sont données ; le filtre de Kalman (D19) est décrit en une phrase ;
+  - trois tableaux de résultats (phases, robustesse, ampleur) et deux figures déjà produites (`02_controle_synthetique_fnideq_elargi.png`, `12_rupture_quotidienne_fnideq.png`) ; aucune nouvelle figure ;
+  - les variantes décidées après un premier résultat restent marquées *exploratoires* (Black Marble masqué, D33 ; sans Aïn Harrouda, D15 et D67 ; chômage 2014-2024, D62) ;
+  - les analyses qui ne trouvent rien et ne changent pas la conclusion (NO₂, camions, pêche, Wikipédia, OSM, Meta RWI) ne sont pas reprises, faute de place ; elles restent dans ce journal et dans le rapport de 9 pages.
+- **Ce qui ne change pas :** aucun résultat.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
