@@ -485,7 +485,17 @@ python -m src.viz.pitch.zones_3d
 & "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b -P src/viz/pitch/blender_zones.py
 ```
 
-Sorties : `presentation/donnees/zones3d/zaef.glb` et `haidara.glb`, les aperçus `presentation/blender/zones_*_apercu.jpg` et les fichiers de travail `zones_*.blend` (non versionnés). Sous macOS, Blender est `/Applications/Blender.app/Contents/MacOS/Blender`. Pour ne refaire qu'une zone, ajouter son nom après `--` : `... -P src/viz/pitch/blender_zones.py -- haidara`. Si l'API Overpass répond « 502 », relancer : les serveurs publics sont parfois saturés.
+Sorties : `presentation/donnees/zones3d/zaef.glb` et `haidara.glb`, les aperçus `presentation/blender/zones_*_apercu.jpg` et les fichiers de travail `zones_*.blend` (aperçus et fichiers de travail non versionnés). Sous macOS, Blender est `/Applications/Blender.app/Contents/MacOS/Blender`. Pour ne refaire qu'une zone, ajouter son nom après `--` : `... -P src/viz/pitch/blender_zones.py -- haidara`. Si l'API Overpass répond « 502 », relancer : les serveurs publics sont parfois saturés.
+
+**Recompiler le rapport final** (voir `docs/DECISIONS.md`, D86). Demande une distribution LaTeX (TeX Live ou MiKTeX), sans paquet supplémentaire. Le rapport lit deux figures de `reports/figures/` ; `pdflatex` se lance deux fois pour les renvois :
+
+```powershell
+cd reports/rapport
+pdflatex rapport_scientifique.tex
+pdflatex rapport_scientifique.tex
+```
+
+Sortie : `reports/rapport/rapport_scientifique.pdf`, à copier dans `reports/rapport_scientifique.pdf`. `python -m pytest tests/test_rapport_scientifique.py -v` vérifie ensuite chaque chiffre du rapport contre les tables.
 
 **Vérifier le repo avant chaque push** (manifeste, dictionnaire, fins de ligne, figures, code ; voir `CONTRIBUTING.md`, §2). GitHub relance la même vérification sur chaque Pull Request :
 

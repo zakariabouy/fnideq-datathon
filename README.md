@@ -4,7 +4,7 @@
 
 Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al Hoceima · thématique 05, « Économie territoriale en temps quasi réel »
 
-[**Rapport (8 pages)**](reports/rapport_scientifique.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Tableau de bord en ligne**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
+[**Rapport (8 pages)**](reports/rapport_scientifique.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Présentation en ligne**](https://fnideq-apres-la-contrebande.vercel.app) · [**Tableau de bord**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
 
 ---
 
@@ -34,12 +34,13 @@ Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al H
 | Rapport final, 8 pages (D86) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
 | Première version du rapport, 9 pages | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
 | Slides, 15 diapositives | [reports/slides_fnideq.pdf](reports/slides_fnideq.pdf) |
-| Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app). En local : `streamlit run app/tableau_de_bord.py` |
+| Présentation en ligne | [fnideq-apres-la-contrebande.vercel.app](https://fnideq-apres-la-contrebande.vercel.app) : le récit 3D du pitch, sans rien installer |
+| Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app), en accès privé jusqu'au 13 décembre 2026. En local : `streamlit run app/tableau_de_bord.py` |
 | Dataset final | [dataset_final_mensuel.csv](data/processed/dataset_final_mensuel.csv) : une ligne par commune et par mois, 2014-2026. [dataset_final_communes.csv](data/processed/dataset_final_communes.csv) : une ligne par commune |
 | Dictionnaire des variables | [data/processed/DICTIONNAIRE.md](data/processed/DICTIONNAIRE.md) |
 | Récit 3D du pitch | [presentation/versions.html](presentation/versions.html) : le récit complet et trois mises en image de la jumelle (voir [plus bas](#le-récit-3d-du-pitch)) |
 | Code | [src/](src/), par étape : collecte, nettoyage, indicateur, inférence causale, figures |
-| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : 69 décisions datées et justifiées (D1 à D69) |
+| Choix méthodologiques | [docs/DECISIONS.md](docs/DECISIONS.md) : 86 décisions datées et justifiées (D1 à D86) |
 | Figures | [reports/figures/](reports/figures/), toutes produites par les scripts de `src/` |
 
 ## Ce que montrent les données
@@ -121,13 +122,13 @@ Sous Mac ou Linux, remplacer les lignes 3 et 4 par `python3.13 -m venv .venv` et
 
 La commande refait le contrôle synthétique et ses 20 placebos, en cinq minutes environ. Elle affiche le rang de Fnideq (1 sur 21 aux deux tests, p = 0,048) et l'écart par phase, puis réécrit la figure ci-dessus et les tables `reports/tables/sc_*_elargi.csv`. Les écarts peuvent varier de quelques dixièmes de point selon la version des bibliothèques ; le rang ne change pas.
 
-**Tout refaire, de la collecte aux slides :** [docs/REPRODUIRE.md](docs/REPRODUIRE.md) détaille les 44 étapes, avec leurs commandes, leurs sorties et leur durée. Les extractions satellite demandent un projet Google Earth Engine, gratuit pour l'usage académique.
+**Tout refaire, de la collecte aux slides :** [docs/REPRODUIRE.md](docs/REPRODUIRE.md) détaille les 45 étapes, avec leurs commandes, leurs sorties et leur durée. Les extractions satellite demandent un projet Google Earth Engine, gratuit pour l'usage académique.
 
 **Vérifier l'intégrité du dépôt :** `python -m src.verifier` contrôle les empreintes SHA-256 des données ([data/MANIFEST.md](data/MANIFEST.md)), le dictionnaire, les figures et le journal des décisions. GitHub relance cette vérification sur chaque Pull Request.
 
 ## Le tableau de bord
 
-[fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app) suit Fnideq, M'diq et Martil en temps quasi réel. Il ne recalcule rien : il lit les tables du dépôt, et chaque chiffre affiché renvoie à sa décision. Sept pages : vue d'ensemble, lumière mois par mois, Fnideq face à sa jumelle, suivi par le filtre de Kalman, autres sources, cartes, méthode et limites.
+[fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app) suit Fnideq, M'diq et Martil en temps quasi réel. Jusqu'au 13 décembre 2026, la version en ligne demande une invitation ; la version locale ci-dessous est identique. Il ne recalcule rien : il lit les tables du dépôt, et chaque chiffre affiché renvoie à sa décision. Sept pages : vue d'ensemble, lumière mois par mois, Fnideq face à sa jumelle, suivi par le filtre de Kalman, autres sources, cartes, méthode et limites.
 
 En local, il n'a besoin que de quatre bibliothèques :
 
@@ -138,7 +139,7 @@ streamlit run app/tableau_de_bord.py
 
 ## Le récit 3D du pitch
 
-Une maquette 3D de Fnideq, éclairée par les données du dépôt, raconte le choc en images. Le navigateur bloque la lecture des données d'une page ouverte directement depuis le disque : il faut un serveur local.
+Une maquette 3D de Fnideq, éclairée par les données du dépôt, raconte le choc en images. Elle est en ligne : <https://fnideq-apres-la-contrebande.vercel.app>. Pour la lancer depuis le dépôt : le navigateur bloque la lecture des données d'une page ouverte directement depuis le disque : il faut un serveur local.
 
 ```powershell
 cd presentation

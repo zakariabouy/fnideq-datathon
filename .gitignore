@@ -72,3 +72,12 @@ presentation/blender/*.blend1
 # Conditions d'utilisation : pas de redistribution de la base brute (D65, D66)
 data/raw/acled/
 data/raw/tourisme/
+
+# Rendus Blender : seuls ceux qu'utilisent les slides et le journal sont versionnés ;
+# les autres images et les vidéos du pitch se régénèrent avec src/viz/pitch/blender_*.py
+presentation/blender/*
+!presentation/blender/lumiere_batiments_2018.png
+!presentation/blender/lumiere_batiments_2025.png
+!presentation/blender/rendu_2018.png
+!presentation/blender/rendu_2025.png
+!presentation/blender/rendu_jour.png
