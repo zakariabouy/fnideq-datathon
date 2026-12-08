@@ -188,7 +188,7 @@ def affirmations():
         f"{h['rang']} et {h['rang_unilateral']} ({fr(float(h['p_valeur']), 3)}) & D22")
     add("texte LED -28 %", f"Avant eux, l'écart est déjà de {fr(ecart_depuis_2019T4('_elargi_fin-2022T3'))} %")
     add("limites LED", f"({fr(ecart_depuis_2019T4('_elargi_fin-2022T3'))} %, rang {rangs('_elargi_fin-2022T3')[0]})")
-    add("limites sans Aïn Harrouda", f"sans elle, l'écart est de {fr(ecart_depuis_2019T4('_elargi_sans_ain-harrouda'))} %")
+    add("limites sans Aïn Harrouda", f"laisse l'écart à {fr(ecart_depuis_2019T4('_elargi_sans_ain-harrouda'))} % (exploratoire)")
 
     # --- ampleur (tableau 4), échelle D67
     pib = {(x["periode"]): x for x in lire("equivalent_pib.csv")
@@ -337,6 +337,106 @@ def affirmations():
            if x["indicateur"] == "lumieres" and x["date"] == "principale"}
     add("Melilla", f"sur la lumière ({fr(float(mel['Nador']['ecart_apres_pct']))} % et {fr(float(mel['Beni Ansar']['ecart_apres_pct']))} %)")
 
+    # --- D87 (exploratoire) : validation hors échantillon, combinaisons de jumelle, borne LED
+    RP = "remarques_prof/"
+    v1, v2 = lire(RP + "validation_hors_echantillon.csv")
+    assert v1["test_hors_echantillon"] == "2017T4-2019T3" and v1["n_trimestres_test"] == "8"
+    assert v2["ajustement"] == "2014T1-2016T4" and v2["n_trimestres_test"] == "11"
+    pv = sorted(((float(x["poids"]), x["donneuse"]) for x in lire(RP + "validation_hors_echantillon_poids.csv")
+                 if x["coupure"] == "2017T4" and float(x["poids"]) > 0.01), reverse=True)
+    add("D87 poids hors échantillon", "(" + ", ".join(
+        f"{d.replace('Ain Harrouda', 'Aïn Harrouda')} {fr(w, 2)}" for w, d in pv) + ")")
+    add("D87 erreur hors échantillon 2017T4", f"prédit les huit trimestres 2017T4-2019T3 avec une erreur de "
+        f"{fr(float(v1['rmspe_hors_echantillon']), 2)} points, contre {fr(float(v1['rmspe_ajustement']), 2)} sur l'ajustement")
+    add("D87 erreur hors échantillon 2017T1", f"l'erreur est de {fr(float(v2['rmspe_hors_echantillon']), 2)} points "
+        f"contre {fr(float(v2['rmspe_ajustement']), 2)}")
+    add("D87 rang de l'erreur hors échantillon", f"Fnideq est {v1['rang_rmspe_hors_echantillon_sur_21']}\\textsuperscript{{e}} "
+        f"puis {v2['rang_rmspe_hors_echantillon_sur_21']}\\textsuperscript{{e}} sur 21")
+    add("D87 médianes des placebos", f"(médianes de {fr(float(v1['rmspe_hors_echantillon_mediane_placebos']), 1)} et "
+        f"{fr(float(v2['rmspe_hors_echantillon_mediane_placebos']), 1)} points)")
+    add("D87 jumelles prolongées", f"un écart de {fr(float(v1['ecart_pct_depuis_2019T4_memes_poids']), 1)} % et "
+        f"{fr(float(v2['ecart_pct_depuis_2019T4_memes_poids']), 1)} % depuis 2019T4")
+    der = [float(x["ecart"]) for x in lire(RP + "validation_hors_echantillon_series.csv")
+           if x["coupure"] == "2017T4" and x["periode"].startswith("test")][-4:]
+    add("D87 quatre derniers trimestres", f"sont tous légèrement sous la jumelle ({fr(max(der), 1)} à {fr(min(der), 1)} points)"
+        if max(der) < 0 else "<<un trimestre au-dessus de la jumelle>>")
+    add("D87 écart moyen après", f"devant les {fr(-float(pl['ecart_moyen_apres']))} points d'écart moyen après le choc")
+
+    led = lire(RP + "borne_led.csv")
+    l0, l56, l100, lint = led
+    assert l56["part_convertie"] == "0.56" and l100["part_convertie"] == "1.0"
+    add("D87 facteur et part de Tucson", f"d'un facteur d'environ {fr(float(l100['facteur_applique_depuis_2022T4']), 2)}, et "
+        f"l'éclairage public y faisait {fr(100 * float(l56['part_convertie']))} % des lumens installés")
+    e4 = lambda x: fr(float(x["ecart_pct_depuis_2022T2"]), 1)
+    e19 = lambda x: fr(float(x["ecart_pct_depuis_2019T4"]), 1)
+    add("D87 borne LED depuis la réouverture", f"passe de {e4(l0)} % à {e4(l56)} % si le facteur s'applique à 56 % de la lumière, "
+        f"et à {e4(l100)} % s'il s'applique à toute la lumière")
+    add("D87 borne LED depuis 2019T4", f"il passe de {e19(l0)} % à {e19(l56)} % et {e19(l100)} %")
+    add("D87 borne LED rangs", "Fnideq reste au premier rang du test unilatéral dans les deux cas, et passe au deuxième rang "
+        "du test bilatéral dans le cas extrême"
+        if (l56["rang_bilateral"], l56["rang_unilateral"], l100["rang_bilateral"], l100["rang_unilateral"]) == ("1", "1", "2", "1")
+        else "<<rangs de la borne LED>>")
+    add("D87 borne interne", f"ne baisse que de {fr(100 * (1 - float(l0['fnideq_2023']) / float(l0['fnideq_2022'])))} % entre 2022 et 2023, "
+        f"et attribuer toute cette baisse aux LED laisse l'écart à {e4(lint)} % depuis la réouverture")
+    add("D87 borne LED, tableau 3", f"Borne LED, facteur 1,16 sur toute la lumière de Fnideq depuis 2022T4, \\emph{{exploratoire}} "
+        f"& {fr(float(l100['ecart_pct_depuis_2019T4']))} % & {l100['rang_bilateral']} et {l100['rang_unilateral']} "
+        f"({fr(float(l100['p_bilateral']), 2)} ; {fr(float(l100['p_unilateral']), 2)}) & D87")
+    add("D87 borne LED, limites", f"entre {e4(l100)} % et {e4(l56)} %, au lieu de {e4(l0)} %")
+
+    comb = {x["specification"]: x for x in lire(RP + "combinaisons_jumelle.csv")}
+
+    def cellules(x):
+        return (f"& {fr(float(x['rmspe_avant']), 1)} & {fr(float(x['ecart_pct_depuis_2019T4']), 1)} "
+                f"& {fr(float(x['ecart_pct_2019T4_2022T3']), 1)} & {x['rang_bilateral']} et {x['rang_unilateral']} ({x['n_unites']}) \\\\")
+
+    def jumelle(x):
+        return x["poids_sup_1pct"].replace(".", ",").replace("Ain Harrouda", "Aïn Harrouda")
+
+    for libelle, spec in [("Référence", "reference"), ("Sans Aïn Harrouda", "sans Ain Harrouda"),
+                          ("Sans Essaouira", "sans Essaouira"), ("Sans Gueznaia", "sans Gueznaia"),
+                          ("Sans Aïn Harrouda ni Essaouira", "sans Ain Harrouda + Essaouira"),
+                          ("Sans Aïn Harrouda ni Gueznaia", "sans Ain Harrouda + Gueznaia"),
+                          ("Sans Essaouira ni Gueznaia", "sans Essaouira + Gueznaia"),
+                          ("Sans les trois villes de la jumelle", "sans le trio de la jumelle"),
+                          ("Sans la périphérie de Casablanca", "sans la périphérie de Casablanca")]:
+        add(f"D87 tableau 4 : {libelle}", f"{libelle} & {jumelle(comb[spec])} {cellules(comb[spec])}")
+    for libelle, spec in [("Moyenne simple des 20 villes & poids égaux, sans ajustement", "moyenne simple des 20 donneuses"),
+                          ("Médiane des 20 villes & sans ajustement", "médiane des 20 donneuses"),
+                          ("Fnideq seule, face à son niveau moyen d'avant & aucune jumelle", "Fnideq seule, niveau moyen 2014T1-2019T3"),
+                          ("Fnideq seule, face à ses quatre derniers trimestres & aucune jumelle",
+                           "Fnideq seule, niveau des 4 derniers trimestres (2018T4-2019T3)")]:
+        add(f"D87 tableau 4 : {libelle[:30]}", f"{libelle} {cellules(comb[spec])}")
+    autres = [x for x in comb.values() if x["famille"].startswith("b.")
+              and x["specification"] not in ("sans Ain Harrouda", "sans Essaouira", "sans Gueznaia")]
+    pah = [float(x["poids"]) for x in lire(RP + "combinaisons_poids.csv")
+           if x["donneuse"] == "Ain Harrouda" and x["specification"] in {a["specification"] for a in autres}]
+    assert len(pah) == len(autres) and {(x["rang_bilateral"], x["rang_unilateral"], x["n_unites"]) for x in autres} == {("1", "1", "20")}
+    bornes = lambda col, d=1: (fr(max(float(x[col]) for x in autres), d), fr(min(float(x[col]) for x in autres), d))
+    add("D87 tableau 4 : les autres retraits", f"Les {len(autres)} autres retraits d'une ville & Aïn Harrouda ({fr(min(pah), 2)} à {fr(max(pah), 2)}), "
+        f"Essaouira et Gueznaia & {bornes('rmspe_avant')[1]} à {bornes('rmspe_avant')[0]} & {bornes('ecart_pct_depuis_2019T4')[0]} à "
+        f"{bornes('ecart_pct_depuis_2019T4')[1]} & {bornes('ecart_pct_2019T4_2022T3')[0]} à {bornes('ecart_pct_2019T4_2022T3')[1]} & 1 et 1 (20) \\\\")
+    add("D87 nombre de compositions", f"avec {len(comb)} compositions")
+    avec = [float(x["ecart_pct_depuis_2019T4"]) for x in comb.values() if not x["famille"].startswith("f.")]
+    add("D87 fourchette avec une jumelle", f"l'écart depuis 2019T4 va de {fr(max(avec), 1)} % à {fr(min(avec), 1)} %")
+    add("D87 sans jumelle", f"sans jumelle, il est de {fr(float(comb['Fnideq seule, niveau moyen 2014T1-2019T3']['ecart_pct_depuis_2019T4']), 1)} %")
+    add("D87 unilatéral partout", f"au premier rang dans les {len(comb)} compositions"
+        if {x["rang_unilateral"] for x in comb.values()} == {"1"} else "<<rang unilatéral>>")
+    rb = [int(x["rang_bilateral"]) for x in comb.values()]
+    add("D87 bilatéral fragile", f"deuxième ou troisième dans {sum(r in (2, 3) for r in rb)} compositions, et cinquième quand elle est comparée à son seul passé"
+        if max(rb) == 5 and sum(r > 3 for r in rb) == 1 else "<<rangs bilatéraux>>")
+    casa = [x["commune"] for x in lire(RP + "donneuses_provinces_poids.csv") if x["peripherie_casablanca"] == "True"]
+    add("D87 périphérie de Casablanca", "les cinq villes de la périphérie de Casablanca retirées ensemble (Aïn Harrouda, Dar Bouazza, "
+        "Bouznika, El Mansouria, Sidi Rahal Chatai)"
+        if sorted(casa) == ["Ain Harrouda", "Bouznika", "Dar Bouazza", "El Mansouria", "Sidi Rahal Chatai"] else "<<périphérie>>")
+    ah = ligne(RP + "croissance_avant_apres.csv", commune="Ain Harrouda")
+    add("D87 Aïn Harrouda accélère", f"({fr(float(ah['croissance_annuelle_avant_pct']), 1, True)} % par an avant, "
+        f"{fr(float(ah['croissance_annuelle_apres_pct']), 1, True)} % après, quatrième accélération des 20 villes)"
+        if ah["rang_acceleration_sur_20"] == "4" else "<<rang de l'accélération>>")
+    add("D87 Aïn Harrouda niveau", f"sa hausse de niveau ({fr(float(ah['variation_niveau_pct']), signe=True)} %) est au milieu des 20 villes "
+        f"(rang {ah['rang_variation_niveau_sur_20']})")
+    e41 = {fr(float(comb[k]["ecart_pct_depuis_2019T4"])) for k in ("sans Ain Harrouda", "sans la périphérie de Casablanca")}
+    add("D87 sans Aïn Harrouda ou sans la périphérie", f"laisse l'écart à {e41.pop()} % (exploratoire)" if len(e41) == 1 else "<<écarts différents>>")
+
     # --- p plancher
     add("p minimum 21", f"1/21 = {fr(1 / 21, 3)}")
     add("plancher 12 et 16", f"ne descendent pas sous {fr(1 / 12, 3)} et {fr(1 / 16, 3)}")
@@ -370,7 +470,12 @@ FAITS = [
     ("0,26 à 0,36", "Elle tombe au milieu de celle de la Banque mondiale** (0,262 à 0,36"),
     ("Sans la bande de 2 km le long de la frontière", "Sans la bande de 2 km"),
     ("faux choc en 2017T4", "faux traitement en 2017T4"),
-    ("journal des 86 décisions", "## D86 "),
+    ("journal des 87 décisions", "## D87 "),
+    ("projet de 1 830 ha situé dans la commune", "un projet de 1 830 ha situé dans la commune d'Aïn Harrouda"),
+    ("10 milliards de dirhams sur les 23 prévus", "10 milliards de dirhams investis sur les 23 prévus"),
+    ("lancée en juillet 2019", "lancée en juillet 2019"),
+    ("d'un facteur d'environ 1,16, et l'éclairage public y faisait 56 % des lumens installés",
+     "d'un facteur d'environ 1,16, et que l'éclairage public faisait 56 % des lumens installés"),
     ("Radiance des pixels éclairés, 500 m", "500 m"),
     ("2014-01 à 2026-09", "2014-01 à 2026-09"),
     ("Ookla Open Data & Téléphones ayant fait un test de débit (présence) & 2019T1 à 2026T3", "2019T1 à 2026T3"),

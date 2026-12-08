@@ -1,0 +1,5 @@
+cas,part_convertie,facteur_applique_depuis_2022T4,baisse_apparente_corrigee_pct,fnideq_2022,fnideq_2023,ecart_pct_depuis_2019T4,ecart_pct_depuis_2022T2,ecart_pct_2019T4_2022T3,ratio_rmspe,ecart_standardise,n_unites,rang_bilateral,p_bilateral,rang_unilateral,p_unilateral
+sans correction (référence),,1.0,0.0,73.0925,67.0576,-41.7433,-48.8031,-28.0316,12.5706,-11.7256,21,1,0.0476,1,0.0476
+part convertie 56 % (éclairage public de Tucson),0.56,1.0837,7.7241,73.0925,67.0576,-39.1796,-45.0537,-28.0316,11.7101,-11.0055,21,1,0.0476,1,0.0476
+"part convertie 100 % (facteur 1,16 sur toute la lumière)",1.0,1.16,13.7931,73.0925,67.0576,-36.8429,-41.6364,-28.0316,10.9396,-10.3491,21,2,0.0952,1,0.0476
+borne interne : toute la baisse de Fnideq de 2022 à 2023 attribuée aux LED,,1.09,8.2565,73.0925,67.0576,-38.987,-44.772,-28.0316,11.6461,-10.9514,21,1,0.0476,1,0.0476

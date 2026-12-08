@@ -4,7 +4,7 @@
 
 Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al Hoceima · thématique 05, « Économie territoriale en temps quasi réel »
 
-[**Rapport (8 pages)**](reports/rapport_scientifique.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Présentation en ligne**](https://fnideq-apres-la-contrebande.vercel.app) · [**Tableau de bord**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
+[**Rapport (10 pages)**](reports/rapport_scientifique.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Présentation en ligne**](https://fnideq-apres-la-contrebande.vercel.app) · [**Tableau de bord**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
 
 ---
 
@@ -31,7 +31,7 @@ Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al H
 
 | Livrable | Où le trouver |
 |---|---|
-| Rapport final, 8 pages (D86) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
+| Rapport final, 10 pages (D86, D87) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
 | Première version du rapport, 9 pages | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
 | Slides, 15 diapositives | [reports/slides_fnideq.pdf](reports/slides_fnideq.pdf) |
 | Présentation en ligne | [fnideq-apres-la-contrebande.vercel.app](https://fnideq-apres-la-contrebande.vercel.app) : le récit 3D du pitch, sans rien installer |

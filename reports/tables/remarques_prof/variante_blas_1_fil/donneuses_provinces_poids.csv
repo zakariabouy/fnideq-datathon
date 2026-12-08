@@ -1,0 +1,21 @@
+commune,province_gadm,region_gadm,province_actuelle_code_hcp,peripherie_casablanca,population_2014,donneuse_d4,poids_reference
+Ain Harrouda,Casablanca,GrandCasablanca,Mohammedia,True,62420.0,False,0.566
+Essaouira,Essaouira,Marrakech-Tensift-AlHaouz,,False,77966.0,True,0.2636
+Gueznaia,Tanger-Assilah,Tanger-Tétouan,,False,23601.0,False,0.1704
+Harhoura,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,,False,15361.0,True,0.0
+Dar Bouazza,Casablanca,GrandCasablanca,Nouaceur,True,151373.0,False,0.0
+Ain Attig,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,,False,25078.0,False,0.0
+Al Hoceima,AlHoceïma,Taza-AlHoceima-Taounate,,False,56716.0,True,0.0
+Skhirate,Skhirate-Témara,Rabat-Salé-Zemmour-Zaer,,False,59775.0,True,0.0
+Sidi Ifni,Tiznit,Souss-Massa-Draâ,,False,21618.0,True,0.0
+Sidi Rahal Chatai,Settat,Chaouia-Ouardigha,Berrechid,True,20628.0,False,0.0
+El Mansouria,BenSlimane,Chaouia-Ouardigha,Benslimane,True,19853.0,False,0.0
+Mehdia,Kénitra,Gharb-Chrarda-BéniHssen,,False,28636.0,True,0.0
+Sidi Bouknadel,Salé,Rabat-Salé-Zemmour-Zaer,,False,25255.0,False,0.0
+Bouznika,BenSlimane,Chaouia-Ouardigha,Benslimane,True,37238.0,True,0.0
+Azemmour,ElJadida,Doukkala-Abda,,False,40920.0,True,0.0
+El Jadida,ElJadida,Doukkala-Abda,,False,194934.0,True,0.0
+El Ouatia,Tan-Tan,Guelmim-Es-Semara,,False,9295.0,False,0.0
+Lqliaa,Inezgane-AïtMelloul,Souss-Massa-Draâ,,False,83235.0,False,0.0
+Assilah,Tanger-Assilah,Tanger-Tétouan,,False,31147.0,True,0.0
+Larache,Larache,Tanger-Tétouan,,False,125008.0,True,0.0

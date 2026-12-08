@@ -1,0 +1,90 @@
+specification,donneuse,poids
+reference,Ain Harrouda,0.5968
+reference,Essaouira,0.2424
+reference,Gueznaia,0.1609
+sans Ain Attig,Ain Harrouda,0.5681
+sans Ain Attig,Essaouira,0.2642
+sans Ain Attig,Gueznaia,0.1677
+sans Ain Harrouda,Ain Attig,0.1358
+sans Ain Harrouda,Assilah,0.1882
+sans Ain Harrouda,Essaouira,0.3594
+sans Ain Harrouda,Gueznaia,0.2708
+sans Ain Harrouda,Harhoura,0.0457
+sans Al Hoceima,Ain Harrouda,0.607
+sans Al Hoceima,Essaouira,0.2424
+sans Al Hoceima,Gueznaia,0.1505
+sans Assilah,Ain Harrouda,0.5889
+sans Assilah,Essaouira,0.2524
+sans Assilah,Gueznaia,0.1587
+sans Azemmour,Ain Harrouda,0.5833
+sans Azemmour,Al Hoceima,0.0346
+sans Azemmour,Essaouira,0.2323
+sans Azemmour,Gueznaia,0.1497
+sans Bouznika,Ain Harrouda,0.6144
+sans Bouznika,Essaouira,0.2364
+sans Bouznika,Gueznaia,0.1492
+sans Dar Bouazza,Ain Harrouda,0.5882
+sans Dar Bouazza,Essaouira,0.2506
+sans Dar Bouazza,Gueznaia,0.1612
+sans El Jadida,Ain Harrouda,0.5902
+sans El Jadida,Essaouira,0.2514
+sans El Jadida,Gueznaia,0.1585
+sans El Mansouria,Ain Harrouda,0.6072
+sans El Mansouria,Essaouira,0.2393
+sans El Mansouria,Gueznaia,0.1535
+sans El Ouatia,Ain Harrouda,0.625
+sans El Ouatia,Essaouira,0.2295
+sans El Ouatia,Gueznaia,0.1419
+sans El Ouatia,Mehdia,0.0037
+sans Essaouira,Ain Harrouda,0.8064
+sans Essaouira,Azemmour,0.0237
+sans Essaouira,Sidi Ifni,0.1699
+sans Gueznaia,Ain Harrouda,0.6843
+sans Gueznaia,Dar Bouazza,0.0953
+sans Gueznaia,Essaouira,0.1988
+sans Gueznaia,Mehdia,0.0217
+sans Harhoura,Ain Harrouda,0.5926
+sans Harhoura,Essaouira,0.2477
+sans Harhoura,Gueznaia,0.1598
+sans Larache,Ain Harrouda,0.5644
+sans Larache,Essaouira,0.2665
+sans Larache,Gueznaia,0.169
+sans Lqliaa,Ain Harrouda,0.5879
+sans Lqliaa,Essaouira,0.2534
+sans Lqliaa,Gueznaia,0.1588
+sans Mehdia,Ain Harrouda,0.5642
+sans Mehdia,Essaouira,0.2637
+sans Mehdia,Gueznaia,0.1721
+sans Sidi Bouknadel,Ain Harrouda,0.6141
+sans Sidi Bouknadel,Essaouira,0.2361
+sans Sidi Bouknadel,Gueznaia,0.1498
+sans Sidi Ifni,Ain Harrouda,0.5642
+sans Sidi Ifni,Essaouira,0.2637
+sans Sidi Ifni,Gueznaia,0.1721
+sans Sidi Rahal Chatai,Ain Harrouda,0.6155
+sans Sidi Rahal Chatai,Essaouira,0.2373
+sans Sidi Rahal Chatai,Gueznaia,0.1467
+sans Sidi Rahal Chatai,Mehdia,0.0005
+sans Skhirate,Ain Harrouda,0.6157
+sans Skhirate,Essaouira,0.236
+sans Skhirate,Gueznaia,0.1482
+sans Ain Harrouda + Essaouira,Ain Attig,0.3169
+sans Ain Harrouda + Essaouira,Assilah,0.4814
+sans Ain Harrouda + Essaouira,Gueznaia,0.1625
+sans Ain Harrouda + Essaouira,Sidi Ifni,0.0392
+sans Ain Harrouda + Gueznaia,Ain Attig,0.3762
+sans Ain Harrouda + Gueznaia,Assilah,0.1378
+sans Ain Harrouda + Gueznaia,Essaouira,0.3555
+sans Ain Harrouda + Gueznaia,Harhoura,0.1306
+sans Essaouira + Gueznaia,Ain Harrouda,0.8064
+sans Essaouira + Gueznaia,Azemmour,0.0237
+sans Essaouira + Gueznaia,Sidi Ifni,0.1699
+sans le trio de la jumelle,Ain Attig,0.1622
+sans le trio de la jumelle,Assilah,0.5552
+sans le trio de la jumelle,Dar Bouazza,0.2411
+sans le trio de la jumelle,Sidi Ifni,0.0416
+sans la périphérie de Casablanca,Ain Attig,0.1523
+sans la périphérie de Casablanca,Assilah,0.1596
+sans la périphérie de Casablanca,Essaouira,0.3824
+sans la périphérie de Casablanca,Gueznaia,0.2991
+sans la périphérie de Casablanca,Harhoura,0.0066

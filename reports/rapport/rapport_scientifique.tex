@@ -109,7 +109,7 @@ où $\overline{L}_{i,m(t)}$ est la moyenne du même mois calendaire avant le cho
 où $\mathbf X$ contient l'indice moyen de chaque année avant le choc et sur toute la période 2014T1-2019T3 (23 trimestres), et $\mathbf V$ est choisie pour minimiser l'erreur de prédiction avant le choc\D{8}. L'effet au trimestre $t$ est $\hat\tau_t = Y_{1t} - \sum_j \hat w_j Y_{jt}$, résumé par phase~: fin de la contrebande, frontière ouverte (2019T4-2020T1)~; frontière fermée (2020T2-2022T1)~; réouverture et zone d'activités (depuis 2022T2, soit depuis mai 2022). Le Covid frappe aussi les donneuses et s'annule dans la comparaison~; la fermeture de la frontière, elle, est propre à Fnideq, et la phase «~frontière fermée~» mêle donc ses effets à ceux de la fin de la contrebande~; les étés 2020 et 2021 n'ont pas non plus connu le transit estival des Marocains de l'étranger par Bab Sebta. L'estimation suppose qu'aucun autre choc propre à Fnideq n'intervient après 2019 et que les donneuses, loin de la frontière, ne sont pas touchées.
 
 \paragraph{Inférence.} On refait le calcul en faisant comme si chaque donneuse avait subi le choc, les autres servant de donneuses (placebo). Si Fnideq s'écarte plus que toutes, le hasard est peu probable. La statistique compare l'erreur de prédiction (RMSPE, racine de l'erreur quadratique moyenne) après et avant le choc~:
-\[ R_i = \mathrm{RMSPE}_i^{\text{après}} \big/ \mathrm{RMSPE}_i^{\text{avant}} ; \] elle mesure combien l'écart grandit après le choc. La $p$-valeur est le rang de Fnideq divisé par $J+1$. Le test bilatéral compte un écart anormal dans les deux sens~; le test unilatéral ne compte que les baisses (écart moyen divisé par l'erreur d'avant le choc). Un placebo dans le temps (faux choc en 2017T4) vérifie que la méthode ne crée pas d'effet.
+\[ R_i = \mathrm{RMSPE}_i^{\text{après}} \big/ \mathrm{RMSPE}_i^{\text{avant}} ; \] elle mesure combien l'écart grandit après le choc. La $p$-valeur est le rang de Fnideq divisé par $J+1$. Le test bilatéral compte un écart anormal dans les deux sens~; le test unilatéral ne compte que les baisses (écart moyen divisé par l'erreur d'avant le choc). Un placebo dans le temps (faux choc en 2017T4) vérifie que la méthode ne crée pas d'effet~: les poids sont réajustés sur les seuls trimestres d'avant le faux choc, puis la jumelle prédit les trimestres suivants, qu'elle n'a pas vus, jusqu'en 2019T3. C'est une validation hors échantillon.
 
 \paragraph{Datation.} Sur les images quotidiennes Black Marble (bande corrigée de la lune, pixels clairs de haute qualité), on calcule pour chaque nuit l'écart en log de Fnideq aux mêmes dates de 2017-2018, moins la médiane du même écart chez les donneuses. Une rupture unique de la moyenne est estimée par moindres carrés sur les dates du 15 août au 31 décembre 2019~; son intervalle à 90~\% vient d'un bootstrap par blocs de 7 nuits (999 tirages)\D{24}.
 
@@ -122,7 +122,7 @@ où $\mathbf X$ contient l'indice moyen de chaque année avant le choc et sur to
 
 \subsection{H1~: un décrochage net et durable}
 
-La jumelle de Fnideq combine Aïn Harrouda (0,60), commune de la périphérie de Casablanca, Essaouira (0,24) et Gueznaia (0,16). Avant le choc, elle suit Fnideq avec une erreur moyenne de 4,3 points d'indice (RMSPE). Après, l'écart s'ouvre par paliers et ne se referme pas (tableau~\ref{tab:phases}, figure~\ref{fig:sc}).
+La jumelle de Fnideq combine Aïn Harrouda (0,60), commune de la périphérie de Casablanca, Essaouira (0,24) et Gueznaia (0,16). Avant le choc, elle suit Fnideq avec une erreur moyenne de 4,3 points d'indice (RMSPE), mesurée sur les trimestres qui ont servi à l'ajustement (erreur en échantillon). Après, l'écart s'ouvre par paliers et ne se referme pas (tableau~\ref{tab:phases}, figure~\ref{fig:sc}).
 
 \begin{table}[!ht]
 \centering\small
@@ -151,6 +151,15 @@ L'écart combine deux mouvements~: depuis la réouverture, la jumelle progresse 
 \label{fig:sc}
 \end{figure}
 
+\paragraph{Validation hors échantillon (exploratoire).} L'erreur de 4,3 points est mesurée en échantillon~; à la suite d'une relecture externe, nous détaillons donc le test hors échantillon\D{87}. Avec des poids ajustés sur 2014T1-2017T3 seulement, la jumelle (Aïn Harrouda 0,63, Essaouira 0,20, Dar Bouazza 0,16) prédit les huit trimestres 2017T4-2019T3 avec une erreur de 4,42 points, contre 4,72 sur l'ajustement (figure~\ref{fig:hors}). Avec une coupure plus précoce, ajustement jusqu'en 2016T4 et onze trimestres prédits, l'erreur est de 3,87 points contre 4,79. Pour cette erreur hors échantillon, Fnideq est 20\textsuperscript{e} puis 21\textsuperscript{e} sur 21~: presque toutes les donneuses sont moins bien prédites par leur propre jumelle (médianes de 10,3 et 9,2 points). Prolongées après le choc sans être réajustées, ces deux jumelles donnent un écart de $-43{,}2$~\% et $-42{,}9$~\% depuis 2019T4. Une réserve~: les quatre derniers trimestres d'avant le choc sont tous légèrement sous la jumelle ($-1{,}5$ à $-8{,}7$ points), un écart faible devant les 52 points d'écart moyen après le choc.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.92\textwidth]{26_validation_hors_echantillon_fnideq.png}
+\caption{Validation hors échantillon de la jumelle de Fnideq, pour deux coupures. Les poids sont ajustés sur les trimestres d'avant la zone grise~; la zone grise est prédite sans avoir servi à l'ajustement. Les séries s'arrêtent en 2019T3, avant le choc. NOAA VIIRS, calculs des auteurs, exploratoire\D{87}.}
+\label{fig:hors}
+\end{figure}
+
 \subsection{La rupture date de l'automne 2019}
 
 L'estimateur de rupture place la date au 26 octobre 2019 (IC 90~\%~: 25 septembre - 12 décembre 2019), soit 17 jours après la fermeture du passage des porteurs, avec un saut de $-9$~\% (figure~\ref{fig:rupture}). L'intervalle couvre onze semaines~: la lumière date la rupture à l'automne 2019, pas au jour près. Aucune date d'août n'entre dans l'intervalle~: la piste d'une suspension «~dès fin août~», avancée par une source de presse, est écartée\D{24}. Le choc se voit aussi de l'autre côté~: le nombre de camions embarqués (Ro-Ro) au port de Ceuta, d'où partaient les marchandises de la contrebande, baisse de 12,5~\% sur un an dès octobre 2019 et de 23 à 33~\% de novembre à février, quand celui de Melilla et de l'ensemble des ports espagnols progresse\D{31}~; de novembre 2019 à février 2020, les exportations espagnoles vers Ceuta reculent de 33~\% face à 69 partenaires (rang 5 sur 70, $p = 0{,}071$)\D{54}.
@@ -165,6 +174,8 @@ L'estimateur de rupture place la date au 26 octobre 2019 (IC 90~\%~: 25 septembr
 \subsection{Robustesse}
 
 Le tableau~\ref{tab:robustesse} reprend les contrôles. Le rang 1 tient dans sept des neuf contrôles fixés à l'avance. Les deux exceptions~: arrêtée en 2020T1, sur deux trimestres seulement, l'estimation place Fnideq au deuxième rang du test bilatéral et au premier du test unilatéral\D{32}~; avec le produit Black Marble non masqué, la date et l'ampleur tiennent, pas la significativité\D{18}. Le contrôle décisif est l'arrêt de l'estimation en 2022T3~: les premiers passages documentés de l'éclairage public aux LED, que le capteur VIIRS voit mal \cite{kyba}, datent de novembre 2022 à Fnideq et de juin 2023 à Martil\D{20}. Avant eux, l'écart est déjà de $-28$~\%.
+
+\paragraph{Borne LED (exploratoire).} Pour les trimestres d'après novembre 2022, nous transposons une mesure faite à Tucson\D{87}~: après le passage de l'éclairage public aux LED, le capteur VIIRS y sous-estime la lumière d'un facteur d'environ 1,16, et l'éclairage public y faisait 56~\% des lumens installés \cite{barentine}. On remonte l'indice de Fnideq de ce facteur à partir de 2022T4, sans rien corriger chez les donneuses, ce qui est défavorable à notre résultat. L'écart depuis la réouverture passe de $-49{,}2$~\% à $-45{,}5$~\% si le facteur s'applique à 56~\% de la lumière, et à $-42{,}1$~\% s'il s'applique à toute la lumière~; depuis 2019T4, il passe de $-42{,}2$~\% à $-39{,}7$~\% et $-37{,}3$~\%. Fnideq reste au premier rang du test unilatéral dans les deux cas, et passe au deuxième rang du test bilatéral dans le cas extrême. Une borne interne concorde~: la lumière de Fnideq ne baisse que de 8~\% entre 2022 et 2023, et attribuer toute cette baisse aux LED laisse l'écart à $-45{,}2$~\% depuis la réouverture. C'est une borne, pas une mesure~: la part de l'éclairage public dans la lumière de Fnideq n'est pas connue, et le facteur corrige la sensibilité du capteur, pas une éventuelle baisse de la puissance installée.
 
 \begin{table}[!ht]
 \centering\small
@@ -185,6 +196,36 @@ Masque de population au lieu du masque de lumière & $-42$~\% & 1 et 1 (0,048) &
 Black Marble (NASA) non masqué, 15 villes & $-26$~\% & 5 et 2 (0,31 ; 0,13) & D18 \\
 Black Marble (NASA) masqué, \emph{exploratoire} & $-34$~\% & 1 et 1 (0,048) & D33 \\
 Sans Aïn Harrouda (60~\% de la jumelle), \emph{exploratoire} & $-41$~\% & 2 et 1 (0,10 ; 0,05) & D15, D67 \\
+Borne LED, facteur 1,16 sur toute la lumière de Fnideq depuis 2022T4, \emph{exploratoire} & $-37$~\% & 2 et 1 (0,10 ; 0,05) & D87 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Composition de la jumelle (exploratoire).} Aïn Harrouda pèse 60~\% de la jumelle. À la suite d'une relecture externe, nous avons refait l'estimation avec 30 compositions\D{87}~: chaque donneuse retirée tour à tour, les villes de la jumelle retirées par paires puis toutes les trois, les cinq villes de la périphérie de Casablanca retirées ensemble (Aïn Harrouda, Dar Bouazza, Bouznika, El Mansouria, Sidi Rahal Chatai), la moyenne simple et la médiane des 20 villes, et Fnideq comparée à son seul passé (tableau~\ref{tab:combinaisons}). L'ampleur tient~: avec une jumelle, l'écart depuis 2019T4 va de $-41{,}0$~\% à $-48{,}7$~\%~; sans jumelle, il est de $-29{,}3$~\%, un plancher, puisque cette comparaison ne retire pas la hausse commune aux autres villes. Le test unilatéral place Fnideq au premier rang dans les 30 compositions. Le test bilatéral est fragile~: Fnideq y est deuxième ou troisième dans 6 compositions, et cinquième quand elle est comparée à son seul passé, parce que des villes en hausse passent devant.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Combinaisons de jumelle, \emph{exploratoire} (décidées après avoir vu les résultats)\D{87}. Erreur~: RMSPE sur 2014T1-2019T3, en points d'indice. Écart~: depuis 2019T4, en \% de la jumelle~; avant LED~: le même écart arrêté en 2022T3, avant tout passage aux LED documenté. Rangs de Fnideq au test bilatéral et au test unilatéral, parmi $n$ communes. Les 30 lignes sont dans \texttt{reports/tables/remarques\_prof/combinaisons\_jumelle.csv}.}
+\label{tab:combinaisons}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}Yrrrc@{}}
+\toprule
+Composition & Jumelle obtenue (poids de plus de 1~\%) & Erreur & Écart & Avant LED & Rangs ($n$) \\
+\midrule
+Référence & Aïn Harrouda 0,60 ; Essaouira 0,24 ; Gueznaia 0,16 & 4,3 & $-42{,}2$ & $-28{,}5$ & 1 et 1 (21) \\
+Sans Aïn Harrouda & Essaouira 0,36 ; Gueznaia 0,27 ; Assilah 0,19 ; Ain Attig 0,14 ; Harhoura 0,05 & 5,1 & $-41{,}0$ & $-25{,}6$ & 2 et 1 (20) \\
+Sans Essaouira & Aïn Harrouda 0,81 ; Sidi Ifni 0,17 ; Azemmour 0,02 & 4,4 & $-45{,}5$ & $-32{,}7$ & 1 et 1 (20) \\
+Sans Gueznaia & Aïn Harrouda 0,68 ; Essaouira 0,20 ; Dar Bouazza 0,10 ; Mehdia 0,02 & 4,5 & $-42{,}7$ & $-29{,}3$ & 1 et 1 (20) \\
+Les 17 autres retraits d'une ville & Aïn Harrouda (0,56 à 0,63), Essaouira et Gueznaia & 4,3 à 4,4 & $-41{,}7$ à $-42{,}4$ & $-28{,}0$ à $-28{,}8$ & 1 et 1 (20) \\
+Sans Aïn Harrouda ni Essaouira & Assilah 0,48 ; Ain Attig 0,32 ; Gueznaia 0,16 ; Sidi Ifni 0,04 & 6,1 & $-48{,}7$ & $-31{,}5$ & 1 et 1 (19) \\
+Sans Aïn Harrouda ni Gueznaia & Ain Attig 0,38 ; Essaouira 0,36 ; Assilah 0,14 ; Harhoura 0,13 & 5,5 & $-43{,}5$ & $-28{,}6$ & 3 et 1 (19) \\
+Sans Essaouira ni Gueznaia & Aïn Harrouda 0,81 ; Sidi Ifni 0,17 ; Azemmour 0,02 & 4,4 & $-45{,}5$ & $-32{,}7$ & 1 et 1 (19) \\
+Sans les trois villes de la jumelle & Assilah 0,56 ; Dar Bouazza 0,24 ; Ain Attig 0,16 ; Sidi Ifni 0,04 & 6,0 & $-46{,}7$ & $-29{,}3$ & 2 et 1 (18) \\
+Sans la périphérie de Casablanca & Essaouira 0,38 ; Gueznaia 0,30 ; Assilah 0,16 ; Ain Attig 0,15 & 5,0 & $-41{,}0$ & $-25{,}6$ & 1 et 1 (16) \\
+Moyenne simple des 20 villes & poids égaux, sans ajustement & 10,6 & $-47{,}8$ & $-36{,}2$ & 2 et 1 (21) \\
+Médiane des 20 villes & sans ajustement & 10,7 & $-47{,}2$ & $-36{,}0$ & 3 et 1 (21) \\
+Fnideq seule, face à son niveau moyen d'avant & aucune jumelle & 7,1 & $-29{,}3$ & $-21{,}8$ & 5 et 1 (21) \\
+Fnideq seule, face à ses quatre derniers trimestres & aucune jumelle & 7,3 & $-30{,}5$ & $-23{,}1$ & 2 et 1 (21) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -229,9 +270,9 @@ Le choc n'a pas vidé la ville, mais elle a cessé de croître. Sa population st
 \section{Validité et limites}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{LED.} Le passage aux LED peut gonfler l'ampleur après novembre 2022 ; il ne peut expliquer ni la date, ni le signe, ni le rang, établis avant lui ($-28$~\%, rang 1)\D{32}.
+\item \textbf{LED.} Le passage aux LED peut gonfler l'ampleur après novembre 2022 ; il ne peut expliquer ni la date, ni le signe, ni le rang, établis avant lui ($-28$~\%, rang 1)\D{32}. Une borne transposée de Tucson \cite{barentine} laisse l'écart depuis la réouverture entre $-42{,}1$~\% et $-45{,}5$~\%, au lieu de $-49{,}2$~\% (exploratoire)\D{87}~; la part de l'éclairage public à Fnideq n'étant pas connue, ce n'est pas une mesure.
 \item \textbf{Dérive lumière-dépôts.} Dans la zone de Tétouan, la lumière croît moins vite que les dépôts dès 2014, avant le choc\D{19,34}~; nos données ne permettent pas d'en isoler la cause. C'est une raison de plus pour ne pas lire l'ampleur de la lumière brute. Hors grands chocs, lumière et dépôts ne varient ensemble d'un trimestre à l'autre guère plus qu'au hasard\D{30}~: seuls les écarts durables sont lisibles. Pour l'indice fusionné et les dépôts, le faux choc de 2017T4 donne un écart petit mais non nul (rapports de 3,6 à 4,9, contre 0,94 pour la lumière)\D{16,19,34}.
-\item \textbf{Composition de la jumelle.} Aïn Harrouda pèse 60~\%~; sans elle, l'écart est de $-41$~\% (exploratoire). L'ampleur des dépôts varie de $-8$~\% à $-23$~\% selon le groupe de comparaison\D{27,38}. La jumelle est faite de villes en forte croissance démographique~: une partie de l'écart peut venir de la population, qui stagne à Fnideq.
+\item \textbf{Composition de la jumelle.} Aïn Harrouda pèse 60~\%, et un choc propre à cette commune après 2019 fausserait la jumelle. Un candidat existe~: l'éco-cité Zenata, projet de 1\,830~ha situé dans la commune \cite{zenata}, où 10 milliards de dirhams sur les 23 prévus étaient investis et la vente des premiers logements lancée en juillet 2019 \cite{zenata2}. La lumière d'Aïn Harrouda accélère en effet après 2019 ($+2{,}0$~\% par an avant, $+5{,}8$~\% après, quatrième accélération des 20 villes). Mais sa hausse de niveau ($+32$~\%) est au milieu des 20 villes (rang 10), et la retirer, ou retirer les cinq villes de la périphérie de Casablanca, laisse l'écart à $-41$~\% (exploratoire)\D{87}. Le rang au test bilatéral, lui, dépend de la composition (tableau~\ref{tab:combinaisons}). L'ampleur des dépôts varie de $-8$~\% à $-23$~\% selon le groupe de comparaison\D{27,38}. La jumelle est faite de villes en forte croissance démographique~: une partie de l'écart peut venir de la population, qui stagne à Fnideq.
 \item \textbf{Élasticité.} Elle est estimée sur les variations annuelles de régions (trimestrielles et nationales chez Roberts \cite{roberts})~; l'appliquer à l'écart durable d'une commune est une extrapolation. Sans 2020 et 2021, elle vaut 0,24 ($p = 0{,}078$)\D{29,40}.
 \item \textbf{Facteur commun à l'aire de Tétouan.} La lumière de Tétouan, exclue des donneuses, baisse autant que celle de Fnideq (indice annuel de 57 et 73 en 2025 dans ses deux arrondissements, contre 65 à Fnideq)~: un facteur commun à l'aire urbaine, choc diffusé ou éclairage, n'est pas exclu.
 \item \textbf{Validité externe.} Appliquée à Nador et Beni Ansar après la fin de la contrebande avec Melilla, la méthode ne détecte rien sur la lumière ($-1$~\% et $-4$~\%)~; les dépôts y reculent sans être significatifs\D{26}. Le décrochage de Fnideq n'est pas celui de toute ville frontalière.
@@ -251,13 +292,14 @@ Fnideq a décroché à la date du choc, plus fortement que toute ville comparabl
 \item \textbf{Suivre la commune chaque mois.} L'indice fusionné lumière-dépôts se met à jour au rythme des données et compare Fnideq à des villes témoins~; il est livré avec un tableau de bord, en complément d'un recensement décennal. Il sert à repérer des écarts durables, pas à juger un mois isolé.
 \end{enumerate}
 
-\paragraph{Reproductibilité.} Code, données dérivées et journal des 86 décisions sont dans le dépôt \texttt{zakariabouy/fnideq-datathon}~; \texttt{docs/REPRODUIRE.md} décrit la chaîne complète, et \texttt{python -m src.verifier} contrôle la cohérence des tables. Relancée sur macOS avec les mêmes versions des bibliothèques, la chaîne redonne les mêmes rangs et les mêmes conclusions~: 97 tables sur 190 sont identiques à l'octet, les autres dépendent de l'optimiseur du contrôle synthétique et varient de quelques dixièmes de point ($-42{,}0$~\% au lieu de $-42{,}2$~\%), sans changer aucun rang cité~; la $p$-valeur de l'élasticité passe de 0,015 à 0,016 (\texttt{docs/VERIFICATION\_RAPPORT.md}).
+\paragraph{Reproductibilité.} Code, données dérivées et journal des 87 décisions sont dans le dépôt \texttt{zakariabouy/fnideq-datathon}~; \texttt{docs/REPRODUIRE.md} décrit la chaîne complète, et \texttt{python -m src.verifier} contrôle la cohérence des tables. Relancée sur macOS avec les mêmes versions des bibliothèques, la chaîne redonne les mêmes rangs et les mêmes conclusions~: 97 tables sur 190 sont identiques à l'octet, les autres dépendent de l'optimiseur du contrôle synthétique et varient de quelques dixièmes de point ($-42{,}0$~\% au lieu de $-42{,}2$~\%), sans changer aucun rang cité~; la $p$-valeur de l'élasticité passe de 0,015 à 0,016 (\texttt{docs/VERIFICATION\_RAPPORT.md}).
 
 %-------------------------------------------------------------------
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}
 \bibitem{abadie2010} A.~Abadie, A.~Diamond, J.~Hainmueller (2010). Synthetic control methods for comparative case studies. \emph{Journal of the American Statistical Association} 105(490), 493-505.
 \bibitem{abadie2015} A.~Abadie, A.~Diamond, J.~Hainmueller (2015). Comparative politics and the synthetic control method. \emph{American Journal of Political Science} 59(2), 495-510.
+\bibitem{barentine} J.~C.~Barentine, C.~E.~Walker, M.~Kocifaj, F.~Kundracik, A.~Juan, J.~Kanemoto, C.~K.~Monrad (2018). Skyglow changes over Tucson, Arizona, resulting from a municipal LED street lighting conversion. \emph{Journal of Quantitative Spectroscopy and Radiative Transfer} 212, 10-23. arXiv 1802.03474.
 \bibitem{elvidge} C.~D.~Elvidge, K.~Baugh, M.~Zhizhin, F.-C.~Hsu, T.~Ghosh (2017). VIIRS night-time lights. \emph{International Journal of Remote Sensing} 38(21), 5860-5879.
 \bibitem{henderson} J.~V.~Henderson, A.~Storeygard, D.~N.~Weil (2012). Measuring economic growth from outer space. \emph{American Economic Review} 102(2), 994-1028.
 \bibitem{kyba} C.~C.~M.~Kyba et al. (2017). Artificially lit surface of Earth at night increasing in radiance and extent. \emph{Science Advances} 3(11), e1701528.
@@ -268,6 +310,8 @@ Fnideq a décroché à la date du choc, plus fortement que toute ville comparabl
 \bibitem{erips2} \emph{e-RIPS, Revista Internacional de Pensamiento Social} (Université de Séville), sur la fermeture de la frontière en mars 2020. \url{https://revistascientificas.us.es/index.php/erips/article/download/21163/20197/97045}.
 \bibitem{map} MAP, via Médias24 (13/02/2022). Les premiers commerçants accueillis à la nouvelle zone d'activités économiques de Fnideq. \url{https://medias24.com/2022/02/13/les-premiers-commercants-accueillis-a-la-nouvelle-zone-dactivites-economiques-de-fnideq/}.
 \bibitem{medias24} Médias24 (17/05/2022). Réouverture du point de passage de Sebta. \url{https://medias24.com/2022/05/17/en-video-reouverture-du-point-de-passage-de-sebta/}.
+\bibitem{zenata} Construction21. Eco-Cité Zenata, fiche du projet (modifiée le 27/07/2016). \url{https://www.construction21.org/city/ma/eco-cite-zenata-en.html}.
+\bibitem{zenata2} Médias24 (18/07/2019). Eco-cité de Zenata~: la vente des premiers appartements démarre. \url{https://medias24.com/2019/07/18/eco-cite-de-zenata-la-vente-des-premiers-appartements-demarre/}.
 \end{thebibliography}
 
 \end{document}

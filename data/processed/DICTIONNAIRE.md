@@ -1359,3 +1359,21 @@ Produit par `python -m src.collect.osm_historique` (requêtes Overpass datées, 
 ## `reports/tables/osm_historique.csv` : croissance de la carte, janvier 2019 → juillet 2026 (D52)
 
 Produit par `python -m src.viz.osm_historique`. Une ligne par mesure et commune : `mesure`, `commune`, `objets_2019` (au 1er janvier 2019), `objets_2026` (au 1er juillet 2026), `croissance_pct` (vide si moins de 10 objets en 2019), `statut` (`traitee` ou `donneuse_d15`), `rang_croissance` (1 = plus forte croissance), `n_classees` (communes classées pour cette mesure). Descriptif, sans test.
+
+---
+
+## `reports/tables/remarques_prof/*.csv` : vérifications après une relecture externe (D87, exploratoire)
+
+Produit par `python scripts/remarques_prof.py`. Lumière NOAA, Fnideq face aux 20 donneuses de D15. Le sous-dossier `variante_blas_1_fil/` contient les mêmes fichiers, calculés avec un seul fil de calcul (`--fils-blas=1`).
+
+- **`combinaisons_jumelle.csv`** : une ligne par composition de jumelle (30). `specification`, `famille`, `donneuses_retirees` ; `poids_sup_1pct` (donneuses de plus de 1 % et leur poids) ; `rmspe_avant` (points d'indice, 2014T1-2019T3) ; `ratio_rmspe` ; `ecart_pts_depuis_2019T4` ; `ecart_pct_depuis_2019T4`, `ecart_pct_2019T4_2020T1`, `ecart_pct_2020T2_2022T1`, `ecart_pct_depuis_2022T2`, `ecart_pct_2019T4_2022T3` (écart moyen ÷ jumelle moyenne de la fenêtre, en %) ; `ecart_standardise` (écart moyen ÷ RMSPE avant) ; `n_unites`, `rang_bilateral`, `p_bilateral`, `rang_unilateral`, `p_unilateral` (comme `sc_placebos.csv`) ; `rang_bilateral_2022T3`, `rang_unilateral_2022T3` (mêmes rangs, fenêtre arrêtée en 2022T3) ; `note`.
+- **`combinaisons_poids.csv`** : `specification`, `donneuse`, `poids` (poids non nuls).
+- **`combinaisons_trajectoires.csv`** : `specification`, `trimestre`, `observe`, `synthetique`, `ecart` (points d'indice).
+- **`validation_hors_echantillon.csv`** : une ligne par coupure. `ajustement`, `test_hors_echantillon` (fenêtres) ; `n_trimestres_ajustement`, `n_trimestres_test` ; `poids_sup_1pct` ; `rmspe_ajustement`, `rmspe_hors_echantillon`, `ratio` ; `ecart_moyen_pts_hors_echantillon`, `ecart_moyen_pct_hors_echantillon`, `ecart_max_abs_pts_hors_echantillon` ; `rmspe_meme_fenetre_poids_reference` (poids de D15 sur la même fenêtre, en échantillon) ; `rmspe_hors_echantillon_mediane_placebos`, `rang_rmspe_hors_echantillon_sur_21` (1 = plus grande erreur) ; `*_faux_choc` (rangs du faux choc, comme `sc_placebos.csv`) ; `ecart_pct_*_memes_poids` (mêmes poids prolongés après 2019T4).
+- **`validation_hors_echantillon_poids.csv`** : `coupure`, `donneuse`, `poids`.
+- **`validation_hors_echantillon_series.csv`** : `coupure`, `trimestre`, `periode` (ajustement, test hors échantillon, après le choc), `observe`, `synthetique`, `ecart`, `ecart_pct`.
+- **`donneuses_provinces_poids.csv`** : `commune`, `province_gadm`, `region_gadm` (découpage de 2009), `province_actuelle_code_hcp` (lue dans le code HCP de 2014, renseignée pour la périphérie de Casablanca), `peripherie_casablanca`, `population_2014`, `donneuse_d4`, `poids_reference`.
+- **`trajectoires_annuelles.csv`** : `annee`, puis l'indice annuel moyen de Fnideq, de chaque donneuse, de la jumelle de référence et la médiane des 20 donneuses (2026 : T1 à T3).
+- **`croissance_avant_apres.csv`** : une ligne par commune. `poids_reference` ; `niveau_moyen_2014T1_2019T3`, `niveau_moyen_2019T4_2026T3`, `variation_niveau_pct` ; `croissance_annuelle_avant_pct`, `croissance_annuelle_apres_pct` (pente de ln(indice), en % par an) ; `niveau_2018T4_2019T3`, `niveau_2025T4_2026T3` ; `acceleration_pts` ; `rang_acceleration_sur_20`, `rang_variation_niveau_sur_20` (1 = la plus forte, parmi les 20 donneuses).
+- **`ecart_trimestriel_2022_2026.csv`** : `trimestre`, `observe`, `synthetique`, `ecart`, `ecart_pct`, `fnideq_pct_niveau_2014T1_2019T3`, `jumelle_pct_niveau_2014T1_2019T3`, `led_fnideq_documentees` (avant ou après novembre 2022, D20).
+- **`borne_led.csv`** : une ligne par cas. `cas`, `part_convertie` (s), `facteur_applique_depuis_2022T4`, `baisse_apparente_corrigee_pct`, `fnideq_2022`, `fnideq_2023` (indice annuel), puis écarts et rangs comme `combinaisons_jumelle.csv`. Borne par transposition de Barentine et al. (2018), pas une mesure.

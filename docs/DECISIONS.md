@@ -2911,6 +2911,49 @@ Quatre retouches demandées par Adam sur `presentation/principal.html`. Aucun ch
   - le test du rapport suit : 137 contrôles, puis 140 avec le point précédent. Le README et les slides renvoient au rapport final (`src/viz/slides.py`, HTML et PDF régénérés ; hors ces trois retouches et les deux renvois, le HTML régénéré est identique au précédent).
 - **Ce qui ne change pas :** aucun résultat.
 
+## D87 (08/12/2026, Zakariae, livrable) : trois ajouts au rapport après une relecture externe (exploratoire)
+
+- **Pourquoi :** un enseignant a relu le rapport, les slides et le journal. Trois remarques : (1) comment l'erreur de la jumelle avant le choc est-elle calculée, et la jumelle est-elle testée sur des trimestres qu'elle n'a pas vus ; (2) les villes de la jumelle sont-elles vraiment comparables, ou l'une d'elles a-t-elle connu un choc propre après 2019 (variable omise) ; (3) peut-on borner l'effet des LED avec un chiffre publié.
+- **Statut : exploratoire.** Tout est décidé après avoir vu les résultats de D15. Aucune règle n'a été fixée avant le calcul ; le rapport le dit à chaque ajout. Aucun résultat déjà présenté ne change.
+- **Fichiers :** `scripts/remarques_prof.py` (réutilise `src.causal.controle_synthetique` sans le modifier) → `reports/tables/remarques_prof/*.csv` ; `python -m src.viz.validation_hors_echantillon` → figure `26_validation_hors_echantillon_fnideq.png`.
+- **1. Validation hors échantillon.** Les 4,3 points du rapport sont une erreur en échantillon : `rmspe` la calcule sur les trimestres qui ont servi à l'ajustement (2014T1-2019T3). Le faux choc de 2017T4 (D8, D15) est déjà un test hors échantillon : les poids sont réajustés sur 2014T1-2017T3, puis la jumelle prédit 2017T4-2019T3. On le détaille et on ajoute une coupure en 2017T1.
+
+  | | Coupure 2017T4 | Coupure 2017T1 |
+  |---|---|---|
+  | Poids | Aïn Harrouda 0,63 ; Essaouira 0,20 ; Dar Bouazza 0,16 | Aïn Harrouda 0,58 ; Essaouira 0,23 ; Gueznaia 0,16 ; Ain Attig 0,03 |
+  | RMSPE à l'ajustement | 4,72 | 4,79 |
+  | RMSPE hors échantillon | 4,42 | 3,87 |
+  | Écart moyen hors échantillon | −1,8 point (−1,7 %) | −0,9 point (−0,9 %) |
+  | RMSPE hors échantillon médian des 20 placebos | 10,3 | 9,2 |
+  | Rang de Fnideq pour cette erreur (1 = la plus grande) | 20ᵉ sur 21 | 21ᵉ sur 21 |
+  | Mêmes poids prolongés après le choc, écart depuis 2019T4 | −43,2 % | −42,9 % |
+
+  - **Réserve :** les quatre derniers trimestres d'avant le choc (2018T4-2019T3) sont tous sous la jumelle, de −1,5 à −8,7 points.
+- **2. Composition de la jumelle : 30 combinaisons** (`combinaisons_jumelle.csv`). Référence ; chacune des 20 donneuses retirée tour à tour ; les trois villes de la jumelle retirées par paires, puis toutes les trois ; les cinq villes de la périphérie de Casablanca retirées ensemble (Aïn Harrouda, Dar Bouazza, Bouznika, El Mansouria, Sidi Rahal Chatai ; province lue dans le code HCP de 2014) ; moyenne simple et médiane des 20 villes ; Fnideq face à son seul passé (niveau moyen 2014T1-2019T3, puis quatre derniers trimestres).
+  - **L'ampleur tient :** avec une jumelle, l'écart depuis 2019T4 va de −41,0 % (sans Aïn Harrouda ; sans la périphérie de Casablanca) à −48,7 % (sans Aïn Harrouda ni Essaouira). Sans jumelle : −29,3 %, un plancher, car la hausse commune aux autres villes n'est pas retirée.
+  - **Le test unilatéral tient partout :** Fnideq est 1ʳᵉ dans les 30 combinaisons, sur toute la période et jusqu'en 2022T3.
+  - **Le test bilatéral est fragile :** Fnideq n'est pas 1ʳᵉ dans 7 combinaisons sur 30. Elle est 2ᵉ sans Aïn Harrouda (déjà en D15), sans les trois villes de la jumelle, avec la moyenne simple, et face à ses quatre derniers trimestres ; 3ᵉ sans Aïn Harrouda ni Gueznaia et avec la médiane ; 5ᵉ face à son niveau moyen d'avant. Des villes en hausse passent devant.
+  - **Sans la périphérie de Casablanca :** −41,0 %, 1ʳᵉ sur 16 aux deux tests (p = 0,0625, le minimum avec 15 donneuses).
+  - **Aïn Harrouda et l'éco-cité Zenata.** Sources ouvertes et lues le 08/12/2026 :
+    - Construction21, fiche « Eco-Cité Zenata » (modifiée le 27/07/2016), https://www.construction21.org/city/ma/eco-cite-zenata-en.html : un projet de 1 830 ha situé dans la commune d'Aïn Harrouda ;
+    - Médias24, « Eco-cité de Zenata : la vente des premiers appartements démarre », 18/07/2019, https://medias24.com/2019/07/18/eco-cite-de-zenata-la-vente-des-premiers-appartements-demarre/ : 10 milliards de dirhams investis sur les 23 prévus, et la vente des premiers logements lancée en juillet 2019.
+    - La lumière d'Aïn Harrouda accélère après 2019 : +2,0 % par an avant, +5,8 % après, 4ᵉ accélération des 20 villes (`croissance_avant_apres.csv`). Sa hausse de niveau (+32 %) est au milieu des 20 villes (rang 10). Le lien avec Zenata est une hypothèse, pas un résultat : aucune donnée ne sépare l'éco-cité du reste de la commune.
+- **3. Borne LED** (`borne_led.csv`). Source ouverte et lue le 08/12/2026 : Barentine et al. (2018), « Skyglow changes over Tucson, Arizona, resulting from a municipal LED street lighting conversion », *Journal of Quantitative Spectroscopy and Radiative Transfer* 212, 10-23, arXiv 1802.03474. Les auteurs écrivent que le capteur VIIRS-DNB sous-estime la lumière des LED blanches de l'éclairage public d'un facteur d'environ 1,16, et que l'éclairage public faisait 56 % des lumens installés de Tucson avant la conversion.
+  - **Calcul :** l'indice de Fnideq est multiplié, à partir de 2022T4 (premier trimestre après les LED documentées, D20), par 1 / (1 − s × (1 − 1/1,16)), où s est la part de la lumière convertie. Rien n'est corrigé chez les donneuses, ce qui est défavorable au résultat. Écarts et rangs sont recalculés avec la jumelle et les placebos de la référence.
+
+  | Cas | Facteur | Depuis 2022T2 | Depuis 2019T4 | Rangs sur 21 |
+  |---|---|---|---|---|
+  | Sans correction (D15) | 1 | −49,2 % | −42,2 % | 1 et 1 |
+  | s = 56 % (éclairage public de Tucson) | 1,084 | −45,5 % | −39,7 % | 1 et 1 |
+  | s = 100 % (toute la lumière) | 1,16 | −42,1 % | −37,3 % | 2 et 1 |
+  | Borne interne : toute la baisse de 2022 à 2023 attribuée aux LED | 1,09 | −45,2 % | −39,5 % | 1 et 1 |
+
+  - **Borne interne :** la lumière de Fnideq ne baisse que de 8 % entre 2022 et 2023 (indice annuel de 73,1 à 67,1).
+  - **Ce n'est pas une mesure :** la part de l'éclairage public dans la lumière de Fnideq n'est pas connue, et le facteur corrige la sensibilité du capteur, pas une éventuelle baisse de la puissance installée (à Tucson, les lumens installés ont aussi été réduits).
+- **Sensibilité numérique constatée :** les poids dépendent un peu du nombre de fils de calcul de la bibliothèque d'algèbre. Avec un seul fil, la référence donne 0,566 / 0,264 / 0,170 et −41,7 % au lieu de 0,597 / 0,242 / 0,161 et −42,2 % ; sur les 30 combinaisons, l'écart depuis 2019T4 bouge d'au plus 0,7 point, et un seul rang change (sans les trois villes de la jumelle : 1ʳᵉ au lieu de 2ᵉ au test bilatéral). C'est du même ordre que la relance sous macOS (D86). Les résultats cités sont ceux du réglage qui retrouve les tables du dépôt ; l'autre jeu est dans `reports/tables/remarques_prof/variante_blas_1_fil/`.
+- **Dans le rapport** (`reports/rapport/rapport_scientifique.tex`, 10 pages au lieu de 8) : la phrase sur le placebo dans le temps (section 3) ; « erreur en échantillon », un paragraphe et la figure 2 (section 4.1) ; un paragraphe « Borne LED », une ligne au tableau 3, un paragraphe et le tableau 4 « Combinaisons de jumelle » (section 4.3) ; les limites « LED » et « Composition de la jumelle » (section 5) ; trois références. `tests/test_rapport_scientifique.py` contrôle les nouveaux chiffres depuis les tables.
+- **Ce qui ne change pas :** aucun résultat de D15 à D86. Les slides ne sont pas modifiées.
+
 ## Points ouverts
 
 - **Halo de Sebta :** les pixels VIIRS font environ 460 m et la lumière « bave » sur 1 à 2 km. Les pixels de Fnideq proches de la frontière captent donc une partie de la lumière de Sebta.
