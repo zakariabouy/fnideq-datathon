@@ -30,7 +30,7 @@ Le garant répond de sa zone : il tranche en cas de désaccord technique et s'as
    git switch -c feat/stl-desaisonnalisation
    ```
 3. **Travailler** en faisant des commits petits et fréquents (format au §4).
-4. **Vérifier avant de pousser.** Demander à Claude Code d'appliquer la checklist de `CLAUDE.md` (§12), puis lancer :
+4. **Vérifier avant de pousser.** Appliquer la checklist de vérification de l'équipe, puis lancer :
    ```powershell
    python -m src.verifier
    ```
@@ -55,7 +55,7 @@ Le garant répond de sa zone : il tranche en cas de désaccord technique et s'as
     ```
 
 **Pas de relecture humaine systématique.** On n'a pas le temps de relire toutes les PR, et chacun travaille avec Claude Code. La relecture est donc remplacée par deux filets :
-- **la checklist de `CLAUDE.md` (§12)**, que Claude Code applique avant chaque push, chez chacun ;
+- **la checklist de vérification de l'équipe**, appliquée avant chaque push, chez chacun ;
 - **la vérification automatique** (`python -m src.verifier`, relancée par GitHub sur chaque PR) : manifeste et empreintes, dictionnaire des variables, fins de ligne, figures produites par un script, code qui se compile, numérotation des décisions, secrets, fichiers trop gros et format du titre de la PR.
 
 **Seule exception : une PR qui change un résultat déjà présenté** (titre avec `!`, §4). Avant de la fusionner, un autre membre lit la description et regarde la figure : cinq minutes, dans la journée. Si personne n'a répondu au bout de 12 h, l'auteur fusionne et le signale dans le groupe.
@@ -191,7 +191,7 @@ git diff --staged
 
 Un code ou un texte produit avec une IA (Claude, ChatGPT…) est **lancé par son auteur**, qui en répond comme s'il l'avait écrit. On le mentionne dans la PR.
 
-Avec Claude Code, la checklist de `CLAUDE.md` (§12) s'applique avant chaque push. Comme `CLAUDE.md` est dans le repo, le Claude Code de chaque membre suit les mêmes règles.
+La checklist de vérification de l'équipe s'applique avant chaque push, chez chaque membre.
 
 ---
 

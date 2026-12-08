@@ -81,3 +81,6 @@ presentation/blender/*
 !presentation/blender/rendu_2018.png
 !presentation/blender/rendu_2025.png
 !presentation/blender/rendu_jour.png
+
+# Instructions locales de travail, non versionnées
+CLAUDE.md

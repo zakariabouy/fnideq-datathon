@@ -1364,7 +1364,7 @@ Produit par `python -m src.viz.osm_historique`. Une ligne par mesure et commune 
 
 ## `reports/tables/remarques_prof/*.csv` : vérifications après une relecture externe (D87, exploratoire)
 
-Produit par `python scripts/remarques_prof.py`. Lumière NOAA, Fnideq face aux 20 donneuses de D15. Le sous-dossier `variante_blas_1_fil/` contient les mêmes fichiers, calculés avec un seul fil de calcul (`--fils-blas=1`).
+Produit par `scripts/remarques_prof.py` (retiré du dépôt le 08/12/2026, lisible dans l'historique Git au commit 6543535). Lumière NOAA, Fnideq face aux 20 donneuses de D15. Le sous-dossier `variante_blas_1_fil/` contient les mêmes fichiers, calculés avec un seul fil de calcul (`--fils-blas=1`).
 
 - **`combinaisons_jumelle.csv`** : une ligne par composition de jumelle (30). `specification`, `famille`, `donneuses_retirees` ; `poids_sup_1pct` (donneuses de plus de 1 % et leur poids) ; `rmspe_avant` (points d'indice, 2014T1-2019T3) ; `ratio_rmspe` ; `ecart_pts_depuis_2019T4` ; `ecart_pct_depuis_2019T4`, `ecart_pct_2019T4_2020T1`, `ecart_pct_2020T2_2022T1`, `ecart_pct_depuis_2022T2`, `ecart_pct_2019T4_2022T3` (écart moyen ÷ jumelle moyenne de la fenêtre, en %) ; `ecart_standardise` (écart moyen ÷ RMSPE avant) ; `n_unites`, `rang_bilateral`, `p_bilateral`, `rang_unilateral`, `p_unilateral` (comme `sc_placebos.csv`) ; `rang_bilateral_2022T3`, `rang_unilateral_2022T3` (mêmes rangs, fenêtre arrêtée en 2022T3) ; `note`.
 - **`combinaisons_poids.csv`** : `specification`, `donneuse`, `poids` (poids non nuls).

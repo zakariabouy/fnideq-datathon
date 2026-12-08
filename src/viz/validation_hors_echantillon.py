@@ -1,7 +1,7 @@
 """Figure 26 : la jumelle de Fnideq prédit-elle des trimestres qu'elle n'a pas vus ? (D87, exploratoire)
 
 Entrée : reports/tables/remarques_prof/validation_hors_echantillon_series.csv et
-         validation_hors_echantillon.csv (scripts/remarques_prof.py)
+         validation_hors_echantillon.csv (scripts/remarques_prof.py, retiré du dépôt le 08/12/2026, lisible dans l'historique Git au commit 6543535)
 Sortie : reports/figures/26_validation_hors_echantillon_fnideq.png
 
 Deux panneaux, un par coupure. Les poids de la jumelle sont ajustés sur les trimestres

@@ -2915,7 +2915,7 @@ Quatre retouches demandées par Adam sur `presentation/principal.html`. Aucun ch
 
 - **Pourquoi :** un enseignant a relu le rapport, les slides et le journal. Trois remarques : (1) comment l'erreur de la jumelle avant le choc est-elle calculée, et la jumelle est-elle testée sur des trimestres qu'elle n'a pas vus ; (2) les villes de la jumelle sont-elles vraiment comparables, ou l'une d'elles a-t-elle connu un choc propre après 2019 (variable omise) ; (3) peut-on borner l'effet des LED avec un chiffre publié.
 - **Statut : exploratoire.** Tout est décidé après avoir vu les résultats de D15. Aucune règle n'a été fixée avant le calcul ; le rapport le dit à chaque ajout. Aucun résultat déjà présenté ne change.
-- **Fichiers :** `scripts/remarques_prof.py` (réutilise `src.causal.controle_synthetique` sans le modifier) → `reports/tables/remarques_prof/*.csv` ; `python -m src.viz.validation_hors_echantillon` → figure `26_validation_hors_echantillon_fnideq.png`.
+- **Fichiers :** `scripts/remarques_prof.py` (retiré du dépôt le 08/12/2026, lisible dans l'historique Git au commit 6543535 ; réutilise `src.causal.controle_synthetique` sans le modifier) → `reports/tables/remarques_prof/*.csv` ; `python -m src.viz.validation_hors_echantillon` → figure `26_validation_hors_echantillon_fnideq.png`.
 - **1. Validation hors échantillon.** Les 4,3 points du rapport sont une erreur en échantillon : `rmspe` la calcule sur les trimestres qui ont servi à l'ajustement (2014T1-2019T3). Le faux choc de 2017T4 (D8, D15) est déjà un test hors échantillon : les poids sont réajustés sur 2014T1-2017T3, puis la jumelle prédit 2017T4-2019T3. On le détaille et on ajoute une coupure en 2017T1.
 
   | | Coupure 2017T4 | Coupure 2017T1 |
