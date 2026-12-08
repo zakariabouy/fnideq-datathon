@@ -4,7 +4,7 @@
 
 Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al Hoceima · thématique 05, « Économie territoriale en temps quasi réel »
 
-[**Rapport (9 pages)**](reports/rapport_fnideq.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Tableau de bord en ligne**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
+[**Rapport (8 pages)**](reports/rapport_scientifique.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Tableau de bord en ligne**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
 
 ---
 
@@ -31,8 +31,8 @@ Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al H
 
 | Livrable | Où le trouver |
 |---|---|
-| Rapport, 9 pages | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
-| Rapport scientifique, 7 pages (D86) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
+| Rapport final, 8 pages (D86) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
+| Première version du rapport, 9 pages | [reports/rapport_fnideq.pdf](reports/rapport_fnideq.pdf) |
 | Slides, 15 diapositives | [reports/slides_fnideq.pdf](reports/slides_fnideq.pdf) |
 | Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app). En local : `streamlit run app/tableau_de_bord.py` |
 | Dataset final | [dataset_final_mensuel.csv](data/processed/dataset_final_mensuel.csv) : une ligne par commune et par mois, 2014-2026. [dataset_final_communes.csv](data/processed/dataset_final_communes.csv) : une ligne par commune |
@@ -102,7 +102,7 @@ Le décrochage de Fnideq, sa date et sa significativité sont solides. Son ample
 - **Un engagement n'a pas pu être tenu.** Le scraping d'annonces annoncé dans la candidature est interdit par les conditions des sites (D36). On l'a remplacé par Ookla.
 - **Le contour de la zone de Haidara n'est pas validé** sur le terrain (D50).
 
-La liste complète est dans la section 8 du [rapport](reports/rapport_fnideq.pdf).
+La liste complète est dans la section 5 du [rapport](reports/rapport_scientifique.pdf).
 
 ## Reproduire le résultat principal en cinq minutes
 
@@ -183,4 +183,4 @@ Pour aller plus loin : [docs/GUIDE_PROJET.md](docs/GUIDE_PROJET.md) explique le 
 - Roberts, M. (2021), *Tracking Economic Activity in Response to the COVID-19 Crisis Using Nighttime Lights – The Case of Morocco*, Banque mondiale, Policy Research Working Paper 9538.
 - Abadie, A., Diamond, A. et Hainmueller, J. (2010), « Synthetic Control Methods for Comparative Case Studies », *Journal of the American Statistical Association*, 105(490).
 
-Les références de presse de la chronologie sont dans le [rapport](reports/rapport_fnideq.pdf), section 1.
+Les références de presse de la chronologie sont dans le [rapport](reports/rapport_scientifique.pdf), section 1 et références.

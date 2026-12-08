@@ -6,7 +6,7 @@ Contrôle complet de `reports/rapport_scientifique.pdf` (D86) : chaque chiffre d
 
 `python3 -m pytest tests/test_rapport_scientifique.py` recalcule chaque chiffre depuis `reports/tables/` et le cherche dans le `.tex`. Les faits sans table sont cherchés mot pour mot dans `docs/DECISIONS.md`. Le test échoue si un nombre du rapport n'est couvert par aucun contrôle.
 
-**Résultat : 114 contrôles sur 114 passent.** Trois corrections avaient été faites avant (D86) : Ro-Ro de Ceuta −12,5 % et −23 % à −33 %, p = 0,237.
+**Résultat : 114 contrôles sur 114 passent** (140 sur 140 après la relecture finale du 08/12/2026, qui ajoute des contrôles pour les phrases nouvelles). Trois corrections avaient été faites avant (D86) : Ro-Ro de Ceuta −12,5 % et −23 % à −33 %, p = 0,237.
 
 ## 2. Le code relancé face aux tables versionnées
 

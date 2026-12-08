@@ -303,7 +303,7 @@ def construire(c: dict) -> str:
 <div class="ev"><div class="d">9 octobre 2019</div><div class="t">Fermeture du passage de Tarajal II, celui des porteurs : fin de la contrebande dite « vivrière »</div></div>
 <div class="ev"><div class="d">13-14 mars 2020</div><div class="t">Covid : la frontière avec Sebta se ferme complètement</div></div>
 <div class="ev"><div class="d">12 février 2022</div><div class="t">La zone d'activités économiques de Fnideq accueille ses 53 premiers commerçants</div></div>
-<div class="ev"><div class="d">16-17 mai 2022</div><div class="t">Réouverture aux personnes, pas aux marchandises</div></div>
+<div class="ev"><div class="d">17 mai 2022</div><div class="t">Réouverture aux personnes, pas aux marchandises</div></div>
 </div>
 <p class="lead" style="color:#c6ccd9;margin-top:70px">Ce choc est invisible dans les statistiques habituelles : les moyennes régionales sont tirées par Tanger et Tanger Med, et le recensement n'a lieu que tous les dix ans.</p>
 """, 2, "nuit", "Sources des dates : Yabiladi (cité par BIG Review), e-RIPS, Médias24 (17/05/2022), MAP via Médias24 (13/02/2022) ; voir le rapport, section 1, et D5, D39."))
@@ -372,7 +372,7 @@ def construire(c: dict) -> str:
 <div class="col">
 <ul class="l">
 <li><b>Nuit par nuit</b> (NASA Black Marble) : rupture le {pd.Timestamp(c['rupture']).strftime('%d/%m/%Y')}, intervalle à 90 % du {pd.Timestamp(c['ic_deb']).strftime('%d/%m')} au {pd.Timestamp(c['ic_fin']).strftime('%d/%m')}. Aucune date d'août.</li>
-<li><b>Port de Ceuta</b>, camions Ro-Ro sur un an : {pct(c['port_oct'])} en octobre 2019, puis {pct(c['port_max'])} à {pct(c['port_min'])} de novembre à février, avant le Covid.</li>
+<li><b>Port de Ceuta</b>, camions Ro-Ro sur un an : {pct(c['port_oct'], 1)} en octobre 2019, puis {pct(c['port_max'])} à {pct(c['port_min'])} de novembre à février, avant le Covid.</li>
 <li><b>Exportations de l'Espagne vers Ceuta</b>, novembre 2019-février 2020 : {pct(c['comext'])} face à {c['comext_n'] - 1} pays, {c['comext_rang']}ᵉ sur {c['comext_n']}.</li>
 </ul></div></div>
 """, 7, src="NASA VNP46A2 (D24) ; Puertos del Estado (D31) ; Eurostat Comext (D54)."))
@@ -428,7 +428,7 @@ def construire(c: dict) -> str:
 <li><b>Autour de la ZAEF</b> : {pct(c['zaef'])} (p = {nb(c['zaef_p'], 2, False)}), mais elle est à moins d'un kilomètre de Bab Sebta, rouvert au même moment.</li>
 <li><b>La ville</b> : {pct(fn('ph3'))} pendant la fermeture, {pct(fn('ph4'))} depuis la réouverture.</li>
 </ul>
-<p class="lead" style="font-size:21px">H3 n'est soutenue que dans sa version la plus faible. Le contour de Haidara n'est pas validé sur le terrain.</p></div></div>
+<p class="lead" style="font-size:21px">H3 n'est pas confirmée telle qu'énoncée : aucune partie de l'écart ne se referme. Le contour de Haidara n'est pas validé sur le terrain.</p></div></div>
 """, 11, src="Sentinel-1 (D35), Dynamic World (D21), Esri (D44), lumière pixel par pixel selon la distance aux zones (D21, D50)."))
 
     # 12. H4
@@ -479,7 +479,7 @@ def construire(c: dict) -> str:
 <div class="card"><h3>HCP, distributeur d'électricité</h3><p>Mettre en ligne l'emploi et le chômage par commune ; rendre disponible l'électricité par catégorie, pour séparer éclairage public et activité.</p></div>
 </div>
 <p class="lead">Tableau de bord en temps quasi réel : <b>{APP_URL}</b></p>
-""", 14, src="Rapport, section 9 ; tableau de bord : app/tableau_de_bord.py, qui lit les mêmes tables."))
+""", 14, src="Rapport, section 6 ; tableau de bord : app/tableau_de_bord.py, qui lit les mêmes tables."))
 
     # 15. Conclusion
     S.append(slide(f"""
@@ -493,7 +493,7 @@ def construire(c: dict) -> str:
 <li>{SOLIDE}Chômage <b>{nb(c['chom_2014'], 1, False)} → {nb(c['chom_2024'], 1, False)} %</b> : les habitants sont restés, l'activité est partie</li>
 </ul>
 {LEGENDE_CONFIANCE}
-<p style="font-size:20px;margin-top:40px;color:#c6ccd9">Chaque chiffre de ces slides est relu dans les tables du dépôt : python -m src.viz.slides · {REPO_URL} · Rapport : reports/rapport_fnideq.pdf · Tableau de bord : {APP_URL}</p>
+<p style="font-size:20px;margin-top:40px;color:#c6ccd9">Chaque chiffre de ces slides est relu dans les tables du dépôt : python -m src.viz.slides · {REPO_URL} · Rapport : reports/rapport_scientifique.pdf · Tableau de bord : {APP_URL}</p>
 </div>""", 15, "nuit", "Maquette de Fnideq la nuit, 2025, même échelle de lumière qu'en ouverture (D59)."))
 
     corps = "\n".join(S)

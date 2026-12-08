@@ -121,8 +121,8 @@ def affirmations():
             f"{fr(float(ph['synthetique']), 1)} & {fr(float(ph['ecart_pct']), 1)} %")
     p4 = phase("_elargi", "Fnideq", "4.")
     p1 = phase("_elargi", "Fnideq", "1.")
-    add("deux mouvements", f"la jumelle progresse de {fr(float(p4['synthetique']) - 100)} % et Fnideq recule de "
-        f"{fr(100 * (1 - float(p4['observe']) / float(p1['observe'])))} % par rapport à son niveau d'avant le choc")
+    add("deux mouvements", f"la jumelle progresse de {fr(100 * (float(p4['synthetique']) / float(p1['synthetique']) - 1))} % et Fnideq recule de "
+        f"{fr(100 * (1 - float(p4['observe']) / float(p1['observe'])))} %, chacune par rapport à son niveau d'avant le choc")
     e42 = ecart_depuis_2019T4("_elargi")
     add("tableau 2 depuis 2019T4", f"Depuis 2019T4 & & & {fr(e42, 1)} %")
     ph2 = float(phase("_elargi", "Fnideq", "2.")["ecart_pct"])
@@ -138,8 +138,15 @@ def affirmations():
     j = lambda d: f"{int(d[8:])} {mois[d[5:7]]}"
     add("date de rupture", f"place la date au {j(r['date_rupture'])} 2019")
     add("IC 90 %", f"IC 90 % : {j(r['ic90_debut'])} - {j(r['ic90_fin'])} 2019")
-    add("résumé date", f"datent la rupture au {j(r['date_rupture'])} 2019")
-    add("titre 4.2", f"La rupture date du {j(r['date_rupture'])} 2019")
+    add("résumé date", f"datent la rupture à l'automne 2019 (estimation centrale : {j(r['date_rupture'])})")
+    add("titre 4.2", "La rupture date de l'automne 2019"
+        if "2019-09-23" <= r["date_rupture"] <= "2019-12-20" else "<<la rupture n'est pas en automne>>")
+    add("saut de la rupture", f"avec un saut de {fr(float(r['saut_pct']))} %")
+    from datetime import date
+    largeur = (date.fromisoformat(r["ic90_fin"]) - date.fromisoformat(r["ic90_debut"])).days
+    add("largeur de l'intervalle", "L'intervalle couvre onze semaines" if round(largeur / 7) == 11 else "<<largeur IC>>")
+    rv = ligne("rupture_quotidienne_resultats.csv", specification="ecart_fnideq")
+    add("rupture, variante Fnideq seule", f"(variante, rupture le {j(rv['date_rupture'])})")
     jours = int(r["date_rupture"][8:]) - 9  # fermeture du 9 octobre (D5)
     add("jours après la fermeture", f"soit {jours} jours après la fermeture")
 
@@ -163,7 +170,12 @@ def affirmations():
     rob("Référence (20 villes côtières)", "_elargi", "D15")
     rob("Sans les mois de juin (lumière parasite du solstice)", "_elargi_sans-mois-6", "D28")
     rob("Sans l'été (tourisme, retour estival des Marocains de l'étranger)", "_elargi_sans-mois-6-7-8-9", "D28")
-    rob("Arrêt en 2022T3, avant tout passage aux LED", "_elargi_fin-2022T3", "D32")
+    rob("Arrêt en 2022T3, avant tout passage aux LED documenté", "_elargi_fin-2022T3", "D32")
+    rob("Arrêt en 2020T1, avant la fermeture de la frontière", "_elargi_fin-2020T1", "D32")
+    rob("Black Marble (NASA) non masqué, 15 villes", "_blackmarble", "D18")
+    assert rangs("_elargi_fin-2020T1")[:2] == (2, 1) and rangs("_blackmarble")[:2] == (5, 2)
+    add("sept contrôles sur neuf", "Le rang 1 tient dans sept des neuf contrôles fixés à l'avance")
+    add("résumé -28 %", f"{fr(ecart_depuis_2019T4('_elargi_fin-2022T3'))} % jusqu'en septembre 2022")
     rob("Masque de population au lieu du masque de lumière", "_pop_elargi", "D43")
     rob("Black Marble (NASA) masqué, \\emph{exploratoire}", "_bm_gee_elargi", "D33")
     rob("Sans Aïn Harrouda (60 % de la jumelle), \\emph{exploratoire}", "_elargi_sans_ain-harrouda", "D15, D67")
@@ -208,6 +220,24 @@ def affirmations():
         p = placebo(suffixe)
         add(f"ampleur {libelle}", f"{libelle} & depuis mai 2022 & {e} % & "
             f"{int(float(p['rang_unilateral']))}/{n} ({fr(float(p['p_unilateral']), 3)})")
+    bas = ligne("elasticite_regionale_equivalent_pib.csv", periode="depuis 2019Q4", elasticite="D40, borne basse")
+    haut = ligne("elasticite_regionale_equivalent_pib.csv", periode="depuis 2019Q4", elasticite="D40, borne haute")
+    add("fourchette avec l'IC de l'élasticité", f"({fr(float(el['ic95_bas']), 2)} à {fr(float(el['ic95_haut']), 2)}), elle va de "
+        f"{fr(-float(bas['equivalent_pib_pct']))} à {fr(-float(haut['equivalent_pib_pct']))} %")
+    rb = lambda s: int(float(placebo(s)["rang"]))
+    e_ = "\\textsuperscript{e}"
+    add("rangs bilatéraux", f"{rb('_kalman')}{e_} sur 16 et {rb('_kalman_elargi')}{e_} sur 37 pour l'indice fusionné, "
+        f"{rb('_bam_depots')}{e_} sur 16 et {rb('_bam_depots_elargi')}{e_} sur 38 pour les dépôts totaux")
+    tot = {g: ligne("depots_residents_ecarts.csv", mesure="total (variante c)", groupe=g, apres="2019-2024", commune="Fnideq")
+           for g in ("D16", "D27")}
+    add("dépôts totaux, méthode de D47", f"les dépôts totaux donnent {fr(float(tot['D16']['ecart_pct']))} % et "
+        f"{fr(float(tot['D27']['ecart_pct']))} %")
+    faux = [float(ligne(f"sc_placebos{s}.csv", commune="Fnideq", type="placebo_temps_2017Q4")["ratio"])
+            for s in ("_kalman", "_kalman_elargi", "_bam_depots", "_bam_depots_elargi")]
+    add("faux choc, indice fusionné et dépôts", f"(rapports de {fr(min(faux), 1)} à {fr(max(faux), 1)}, "
+        f"contre {fr(float(tps['ratio']), 2)} pour la lumière)")
+    elb = [x for x in lire("elasticite_regionale.csv") if x["variante"].startswith("(b)")][0]
+    add("élasticité sans 2020-2021", f"elle vaut {fr(float(elb['beta']), 2)} (p = {fr(float(elb['p_wcr']), 3)})")
     amp("Kalman lumière + dépôts, 15 villes côtières", "_kalman", 16)
     amp("Kalman lumière + dépôts, 36 villes du pays", "_kalman_elargi", 37)
     amp("Dépôts totaux, 15 villes côtières", "_bam_depots", 16)
@@ -236,6 +266,9 @@ def affirmations():
     # --- H3
     zh = ligne("proximite_effets.csv", zone="Haidara", fenetre="base")
     za = ligne("proximite_effets.csv", zone="ZAEF", fenetre="base")
+    add("H3 l'écart se creuse", f"{fr(float(phase('_elargi', 'Fnideq', '3.')['ecart_pct']))} % pendant la fermeture, "
+        f"{fr(ph4)} % depuis la réouverture, et déjà {fr(float(phase('_elargi_fin-2022T3', 'Fnideq', '4.')['ecart_pct']))} % "
+        f"sur les deux premiers trimestres de la réouverture")
     add("H3 Haidara", f"autour de Haidara ({fr(float(zh['effet_pct']))} %, p = {fr(float(zh['p_unilateral']), 2)})")
     add("H3 ZAEF", f"gagne {fr(float(za['effet_pct']))} % autour de la ZAEF (p = {fr(float(za['p_unilateral']), 2)})")
     cee = lire("cee_communes.csv")
@@ -255,11 +288,13 @@ def affirmations():
     pop, pauv = hp("var_population_pct"), hp("var_pauvrete_pct")
     add("H4 population", f"({fr(float(pop['valeur']), 1)} %, rang {pop['rang']} sur {pop['n_unites']}, p = {fr(float(pop['p_unilateral']), 2)})")
     add("H4 pauvreté", f"({fr(float(pauv['valeur']))} %, rang {pauv['rang']} sur {pauv['n_unites']})")
+    add("H4 population, médiane", f"gagne {fr(float(pop['mediane_donneuses']))} %")
     rad = ligne("radar_did_effets.csv", indicateur="radar_elargi", commune="Fnideq", specification="apres")
     add("H4 radar", f"au radar ({fr(float(rad['effet_pct']))} %, p = {fr(float(rad['p_permutation']), 2)})")
     ok = ligne("presence_ookla_ecarts.csv", mesure="devices", groupe="D15",
                phase="4. Réouverture + zone d'activités", commune="Fnideq")
     add("H4 Ookla", f"({fr(float(ok['ecart_pct']), signe=True)} %, rang {ok['rang']} sur {ok['n_unites']})")
+    add("donneuses avec Ookla", f"et {int(ok['n_unites']) - 1} ont des données Ookla")
     e = ligne("emploi_rgph_communes.csv", commune="Fnideq")
     add("H4 chômage 2014-2024", f"passe de {fr(float(e['chomage_2014']), 1)} % à {fr(float(e['chomage_2024']), 1)} %")
     add("résumé chômage", f"le chômage passe de {fr(float(e['chomage_2014']), 1)} % à {fr(float(e['chomage_2024']), 1)} % entre les recensements")
@@ -268,7 +303,11 @@ def affirmations():
     add("H4 +16 points", f"soit {fr(float(ch['valeur']), signe=True)} points contre {fr(float(ch['moyenne_comparaison']), signe=True)} "
         f"en moyenne dans les {ncomp} autres municipalités")
     em = ligne("emploi_rgph_ecarts.csv", mesure="emploi (log)", commune="Fnideq")
-    add("H4 emploi -33 %", f"actifs occupés évoluent de {fr(float(em['ecart_pct']))} % par rapport à ces municipalités")
+    esp = lambda x: f"{round(float(x)):,}".replace(",", " ")
+    reculs = {x["commune"]: float(x["log_emploi"]) for x in lire("emploi_rgph_communes.csv") if x["statut"] == "comparaison"}
+    assert float(e["log_emploi"]) < min(reculs.values()), "Fnideq n'a pas le plus fort recul"
+    add("H4 emploi -32 %", f"actifs occupés reculent de {fr(100 * (1 - float(e['occupes_2024']) / float(e['occupes_2014'])))} % "
+        f"(de {esp(e['occupes_2014'])} à {esp(e['occupes_2024'])}), le plus fort recul des {int(float(em['n_unites']))} municipalités")
     add("H4 rang 1/12", f"(rang {int(float(em['rang_sens_du_choc']))} sur {int(float(em['n_unites']))}, p = {fr(float(em['p_unilateral']), 3)}, exploratoire)")
     c24 = lire("chomage_2024_communes.csv")
     fn = [x for x in c24 if x["commune"] == "Fnideq"][0]
@@ -278,6 +317,14 @@ def affirmations():
     add("H4 2024 suivante et médiane", f"(la suivante : {fr(d[0], 1)} % ; médiane : {fr(med, 1)} %)")
     add("H4 taux d'emploi", f"son taux d'emploi le plus bas, {fr(float(fn['taux_emploi']), 1)} % (p = {fr(float(fn['p_taux_emploi']), 3)})")
     assert fn["rang_chomage"] == "1" and fn["rang_taux_emploi"] == "1"
+    n21 = 1 + len(d)
+    p_chom = fr(float(fn["p_chomage"]), 3)
+    add("résumé chômage rang", f"le plus haut des {n21} villes (rang {fn['rang_chomage']} sur {n21}, p = {p_chom})")
+    add("conclusion deux mesures au premier rang", f"au premier rang des {n21} villes (p = {p_chom} chacune)"
+        if p_chom == p048 else "<<p-valeurs différentes>>")
+    add("conclusion lumière et chômage", f"la lumière satellitaire, {fr(-e42)} % sous sa trajectoire depuis fin 2019, "
+        f"et le chômage du recensement, {fr(float(e['chomage_2024']), 1)} % en 2024 contre "
+        f"{fr(float(e['chomage_2014']), 1)} % en 2014 (le rang porte sur le niveau de 2024)")
     add("résumé habitants", f"commune frontalière de {int(fn['pop_legale']):,} habitants".replace(",", " "))
     add("conclusion chômage presque doublé", "le chômage a presque doublé"
         if 1.8 <= float(e["chomage_2024"]) / float(e["chomage_2014"]) < 2 else "<<ratio>>")
@@ -288,11 +335,11 @@ def affirmations():
     add("validation 22 communes", f"Sur les {v['n']} communes du HCP")
     mel = {x["commune"]: x for x in lire("melilla_effets.csv")
            if x["indicateur"] == "lumieres" and x["date"] == "principale"}
-    add("Melilla", f"(lumière {fr(float(mel['Nador']['ecart_apres_pct']))} % et {fr(float(mel['Beni Ansar']['ecart_apres_pct']))} %)")
+    add("Melilla", f"sur la lumière ({fr(float(mel['Nador']['ecart_apres_pct']))} % et {fr(float(mel['Beni Ansar']['ecart_apres_pct']))} %)")
 
     # --- p plancher
     add("p minimum 21", f"1/21 = {fr(1 / 21, 3)}")
-    add("plancher 12 et 16", f"plafonnent à {fr(1 / 12, 3)} et {fr(1 / 16, 3)}")
+    add("plancher 12 et 16", f"ne descendent pas sous {fr(1 / 12, 3)} et {fr(1 / 16, 3)}")
     add("plancher 20 donneuses", f"p ne descend pas sous {fr(1 / 21, 3)}")
     return A
 
@@ -330,7 +377,12 @@ FAITS = [
     ("Sentinel-1, Dynamic World, Esri & Bâti (radar et occupation du sol) & 2015 – 2026", "2015-01 à 2026-09"),
     ("le radar Sentinel-1 date le chantier de la ZAEF de 2021-2022 et celui de Haidara de 2022 à 2024",
      "La ZAEF se construit en 2021-2022, Haidara de 2022 à 2024** : le radar date les chantiers"),
-    ("redonne à l'identique 97 tables sur 190", "| Identiques à l'octet | 97 |"),
+    ("97 tables sur 190 sont identiques à l'octet", "| Identiques à l'octet | 97 |"),
+    ("indice annuel de 57 et 73 en 2025 dans ses deux arrondissements, contre 65 à Fnideq", "| Tétouan Al Azhar | 98 | 65 | 57 |"),
+    ("indice annuel de 57 et 73 en 2025", "| Tétouan Sidi Al Mandri | 120 | 75 | 73 |"),
+    ("contre 65 à Fnideq", "| Fnideq | 98 | 73 | 65 |"),
+    ("les 20 donneuses font 23 communes", "Mêmes 23 communes que NOAA"),
+    ("15 donneuses ont leur propre ligne dans les statistiques bancaires", "cela devrait donner 15 donneuses"),
     ("(-42,0 % au lieu de -42,2 %)", "| Écart depuis 2019T4 | −42,2 % | −42,0 % |"),
     ("passe de 0,015 à 0,016", "| p de l'élasticité | 0,015 | 0,016 |"),
     ("dans un rayon de 2 km, le bâti suit le reste de la commune", "les anneaux de 0-1 km et de 1-2 km restent au même niveau"),

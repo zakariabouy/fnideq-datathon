@@ -5,6 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
+\addto\captionsfrench{\def\tablename{Tableau}}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage[a4paper,margin=2.3cm]{geometry}
@@ -18,6 +19,8 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\-\do\.}
+\hypersetup{pdftitle={Fnideq après la contrebande}, pdfauthor={Zakariae Bouyaknifen, Adam Daoudi, Mouad Aoussar}}
 
 \graphicspath{{../figures/}}
 \setlist{itemsep=1pt,topsep=3pt}
@@ -44,7 +47,7 @@ Zakariae Bouyaknifen \quad Adam Daoudi \quad Mouad Aoussar\\[2pt]
 
 \vspace{2pt}
 \begin{quote}\small
-\textbf{Résumé.} Le 9 octobre 2019, le Maroc ferme le passage des porteurs de Bab Sebta et met fin à la contrebande dite «~vivrière~». Nous estimons l'effet de ce choc sur l'activité de Fnideq, commune frontalière de 77\,250 habitants (RGPH 2024), à partir de la lumière nocturne vue par satellite chaque mois (VIIRS, 2014-2026). Nous la comparons à une «~jumelle~», moyenne pondérée de villes côtières qui reproduit Fnideq avant le choc, tirée de 20 villes choisies par une règle publiée avant tout calcul. Depuis fin 2019, la lumière de Fnideq est 42~\% sous sa trajectoire contrefactuelle ($-49$~\% depuis la réouverture de mai 2022) ; aucune des 20 villes ne fait pire (rang 1 sur 21, $p = 0{,}048$). Les images quotidiennes datent la rupture au 26 octobre 2019. Converti en activité avec l'élasticité PIB-lumière publiée pour le Maroc, l'écart représente 13 à 18~\% d'activité en moins depuis fin 2019 (16~\% avec notre élasticité, estimée sur les comptes régionaux du HCP). La population, le bâti et la présence ne décrochent pas ; le chômage passe de 18,2~\% à 34,5~\% entre les recensements de 2014 et 2024, et son niveau de 2024 est le plus haut des 21 villes. Les zones d'activités ouvertes en 2022 sont construites, mais aucun effet d'entraînement n'est mesurable.
+\textbf{Résumé.} Le 9 octobre 2019, le Maroc ferme le passage des porteurs de Bab Sebta et met fin à la contrebande dite «~vivrière~». Nous estimons l'effet de ce choc sur l'activité de Fnideq, commune frontalière de 77\,250 habitants (RGPH 2024), à partir de la lumière nocturne vue par satellite chaque mois (VIIRS, 2014-2026). Nous la comparons à une «~jumelle~», moyenne pondérée de villes côtières qui reproduit Fnideq avant le choc, tirée de 20 villes choisies par une règle publiée avant tout calcul. Depuis fin 2019, la lumière de Fnideq est 42~\% sous sa trajectoire contrefactuelle ($-49$~\% depuis la réouverture de mai 2022 ; $-28$~\% jusqu'en septembre 2022, avant tout passage aux LED documenté) ; aucune des 20 villes ne fait pire (rang 1 sur 21, $p = 0{,}048$). Les images quotidiennes datent la rupture à l'automne 2019 (estimation centrale~: 26 octobre). Converti en activité avec l'élasticité PIB-lumière publiée pour le Maroc, l'écart représente 13 à 18~\% d'activité en moins depuis fin 2019 (16~\% avec notre élasticité, estimée sur les comptes régionaux du HCP). Une mesure officielle, indépendante de la lumière, va dans le même sens~: le chômage passe de 18,2~\% à 34,5~\% entre les recensements de 2014 et 2024, et son niveau de 2024 est le plus haut des 21 villes (rang 1 sur 21, $p = 0{,}048$). La population stagne, le bâti et la présence ne décrochent pas. La zone d'activités ouverte en 2022 et la zone industrielle de Haidara sont construites, mais aucun effet d'entraînement n'est mesurable.
 
 \smallskip
 \textbf{Mots-clés~:} lumières nocturnes, contrôle synthétique, économie frontalière, inférence par permutation, Maroc.
@@ -53,11 +56,11 @@ Zakariae Bouyaknifen \quad Adam Daoudi \quad Mouad Aoussar\\[2pt]
 %-------------------------------------------------------------------
 \section{Introduction}
 
-Pendant des décennies, l'économie de Fnideq a reposé sur le passage de marchandises depuis Sebta, porté à dos d'homme par le poste frontière de Bab Sebta (Tarajal). Le choc qui y met fin est net et daté~: fermeture du passage des porteurs le 9 octobre 2019, au début d'une opération contre la contrebande \cite{fnh,big}, fermeture totale de la frontière avec le Covid les 13-14 mars 2020 \cite{erips2}, ouverture de la zone d'activités économiques de Fnideq (ZAEF) le 12 février 2022 \cite{map}, réouverture de la frontière aux personnes, et non aux marchandises, le 17 mai 2022 \cite{medias24}.
+Pendant des décennies, l'économie de Fnideq a reposé sur le passage de marchandises depuis Sebta, porté à dos d'homme à travers le poste-frontière de Bab Sebta (Tarajal). La chronologie du choc est nette~: fermeture du passage des porteurs le 9 octobre 2019, au début d'une opération contre la contrebande \cite{fnh,big}, fermeture totale de la frontière avec le Covid les 13-14 mars 2020 \cite{erips2}, accueil des premiers commerçants de la zone d'activités économiques de Fnideq (ZAEF) le 12 février 2022 \cite{map}, réouverture de la frontière aux personnes, et non aux marchandises, le 17 mai 2022 \cite{medias24}.
 
 Ce choc échappe à la statistique publique~: le recensement est décennal, les comptes sont régionaux, et les moyennes de la région sont tirées par Tanger. La question est donc posée à l'échelle de la commune et du mois~: \emph{l'activité de Fnideq a-t-elle décroché par rapport à des villes comparables, et la reconversion annoncée a-t-elle refermé l'écart~?} Quatre hypothèses ont été fixées au départ~: \textbf{H1}, décrochage après 2019~; \textbf{H2}, Fnideq plus touchée que M'diq et Martil~; \textbf{H3}, la zone d'activités ne referme qu'une partie de l'écart~; \textbf{H4}, le choc se voit dans les indicateurs sociaux du recensement.
 
-L'étude apporte trois résultats. (i) Un effet causal significatif, avec un groupe de comparaison fixé avant de voir les données. (ii) Une datation de la rupture au jour près, indépendante des sources de presse. (iii) Une triangulation par des mesures qui ne dépendent pas de l'éclairage (dépôts bancaires, radar, recensement), qui sépare une baisse d'activité d'un départ des habitants.
+L'étude apporte trois résultats. (i) Un effet causal significatif, avec un groupe de comparaison fixé avant de voir les données. (ii) Une datation de la rupture à l'automne 2019, à partir d'images quotidiennes et indépendante des sources de presse. (iii) Une triangulation par des mesures qui ne dépendent pas de l'éclairage (dépôts bancaires, radar, recensement), qui sépare une baisse d'activité d'un départ des habitants.
 
 %-------------------------------------------------------------------
 \section{Données}
@@ -74,10 +77,12 @@ Source (producteur) & Mesure & Période & Rôle \\
 \midrule
 VIIRS DNB mensuel (NOAA) \cite{elvidge} & Radiance des pixels éclairés, 500 m & 2014-01 à 2026-09 & I \\
 Black Marble (NASA) \cite{roman} & Radiance par nuit, corrigée de la lune & 2017 – 2020 (datation), 2014 – 2026 (contrôle) & I, V \\
-Dépôts par localité (Bank Al-Maghrib) & Dépôts totaux et des résidents & 2014 – 2026 & A, V \\
+Dépôts par localité (Bank Al-Maghrib) & Dépôts totaux (chaque mois, sans l'année 2015) et des résidents (fin d'année) & 2014 – 2026 & A, V \\
 Comptes régionaux (HCP) & PIB régional en volume & 2015 – 2024 & A \\
 RGPH, pauvreté multidimensionnelle (HCP) & Population, chômage, emploi, pauvreté & 2014, 2024 & V \\
+Recensement des établissements économiques (HCP) & Établissements, emplois permanents, année de création & 2023 & V \\
 Sentinel-1, Dynamic World, Esri & Bâti (radar et occupation du sol) & 2015 – 2026 & V \\
+Sentinel-2 & Chantiers des zones d'activités (indices de sol nu et de bâti) & 2017 – 2026 & V \\
 Ookla Open Data & Téléphones ayant fait un test de débit (présence) & 2019T1 à 2026T3 & V \\
 Puertos del Estado, Eurostat (Comext) & Camions embarqués (Ro-Ro) au port de Ceuta, exportations espagnoles vers Ceuta & depuis 2014 & V \\
 GADM 4.1 & Limites communales & -- & -- \\
@@ -89,9 +94,9 @@ GADM 4.1 & Limites communales & -- & -- \\
 \begin{equation}
 I_{it} = 100 \times \frac{L_{it}}{\overline{L}_{i,m(t)}^{\,2014\text{-}2018}},
 \end{equation}
-où $\overline{L}_{i,m(t)}$ est la moyenne du même mois calendaire avant le choc. L'indice est moyenné par trimestre (51 trimestres, 2014T1-2026T3). Sur les 22 communes du HCP de l'étude, il suit la direction des changements du recensement~: la variation 2014-2024 de la lumière est corrélée à celle du nombre de ménages (Spearman 0,49, $p = 0{,}02$)\D{10}, ce qui est cohérent avec ce que \cite{roberts} trouve pour le Maroc entier.
+où $\overline{L}_{i,m(t)}$ est la moyenne du même mois calendaire avant le choc. L'indice est moyenné par trimestre (51 trimestres, 2014T1-2026T3)~; T désigne le trimestre. Sur les 22 communes du HCP de l'étude, il suit la direction des changements du recensement~: la variation 2014-2024 de la lumière est corrélée à celle du nombre de ménages (Spearman 0,49, $p = 0{,}02$)\D{10}, ce qui est cohérent avec ce que Roberts \cite{roberts} trouve pour le Maroc entier.
 
-\paragraph{Groupe de comparaison.} Les «~donneuses~», villes candidates pour composer la jumelle, sont les 20 communes urbaines situées à moins de 1~km de la côte et de taille comparable (8\,162 à 194\,934 habitants en 2014), hors de la province de Tétouan et des provinces voisines de Sebta, de Melilla et de l'Algérie. La règle n'utilise que la géographie et le recensement de 2014 ; elle a été versée dans le dépôt Git avant toute extraction de lumière\D{15}. Avec 20 donneuses, la plus petite $p$-valeur de permutation possible est $1/21 = 0{,}048$.
+\paragraph{Groupe de comparaison.} Les «~donneuses~», villes candidates pour composer la jumelle, sont les 20 communes urbaines situées à moins de 1~km de la côte et de taille comparable (8\,162 à 194\,934 habitants en 2014), hors de la province de Tétouan et des provinces voisines de Sebta, de Melilla et de l'Algérie. La règle n'utilise que la géographie et le recensement de 2014 ; elle a été versée dans le dépôt Git avant toute extraction de lumière\D{15}. Avec 20 donneuses, la plus petite $p$-valeur de permutation possible est $1/21 = 0{,}048$. Le nombre d'unités varie ensuite selon la source~: les trois communes de la préfecture (Fnideq, M'diq, Martil) et les 20 donneuses font 23 communes~; 15 donneuses ont leur propre ligne dans les statistiques bancaires et 17 ont des données Ookla.
 
 %-------------------------------------------------------------------
 \section{Stratégie d'identification}
@@ -101,14 +106,14 @@ où $\overline{L}_{i,m(t)}$ est la moyenne du même mois calendaire avant le cho
 \hat{\mathbf w} = \arg\min_{\mathbf w}\; \big\lVert \mathbf X_1 - \mathbf X_0 \mathbf w \big\rVert_{\mathbf V}
 \quad\text{s.c.}\quad w_j \ge 0,\;\; \textstyle\sum_j w_j = 1,
 \end{equation}
-où $\mathbf X$ contient l'indice moyen de chaque année avant le choc et sur toute la période 2014T1-2019T3 (23 trimestres), et $\mathbf V$ est choisie pour minimiser l'erreur de prédiction avant le choc\D{8}. L'effet au trimestre $t$ est $\hat\tau_t = Y_{1t} - \sum_j \hat w_j Y_{jt}$, résumé par phase~: fin de la contrebande, frontière ouverte (2019T4-2020T1)~; frontière fermée (2020T2-2022T1)~; réouverture et zone d'activités (depuis 2022T2)~; T désigne le trimestre. Le Covid frappe aussi les donneuses et s'annule dans la comparaison~; la fermeture de la frontière, elle, est propre à Fnideq, et la phase «~frontière fermée~» mêle donc ses effets à ceux de la fin de la contrebande. L'estimation suppose qu'aucun autre choc propre à Fnideq n'intervient après 2019 et que les donneuses, loin de la frontière, ne sont pas touchées.
+où $\mathbf X$ contient l'indice moyen de chaque année avant le choc et sur toute la période 2014T1-2019T3 (23 trimestres), et $\mathbf V$ est choisie pour minimiser l'erreur de prédiction avant le choc\D{8}. L'effet au trimestre $t$ est $\hat\tau_t = Y_{1t} - \sum_j \hat w_j Y_{jt}$, résumé par phase~: fin de la contrebande, frontière ouverte (2019T4-2020T1)~; frontière fermée (2020T2-2022T1)~; réouverture et zone d'activités (depuis 2022T2, soit depuis mai 2022). Le Covid frappe aussi les donneuses et s'annule dans la comparaison~; la fermeture de la frontière, elle, est propre à Fnideq, et la phase «~frontière fermée~» mêle donc ses effets à ceux de la fin de la contrebande~; les étés 2020 et 2021 n'ont pas non plus connu le transit estival des Marocains de l'étranger par Bab Sebta. L'estimation suppose qu'aucun autre choc propre à Fnideq n'intervient après 2019 et que les donneuses, loin de la frontière, ne sont pas touchées.
 
 \paragraph{Inférence.} On refait le calcul en faisant comme si chaque donneuse avait subi le choc, les autres servant de donneuses (placebo). Si Fnideq s'écarte plus que toutes, le hasard est peu probable. La statistique compare l'erreur de prédiction (RMSPE, racine de l'erreur quadratique moyenne) après et avant le choc~:
 \[ R_i = \mathrm{RMSPE}_i^{\text{après}} \big/ \mathrm{RMSPE}_i^{\text{avant}} ; \] elle mesure combien l'écart grandit après le choc. La $p$-valeur est le rang de Fnideq divisé par $J+1$. Le test bilatéral compte un écart anormal dans les deux sens~; le test unilatéral ne compte que les baisses (écart moyen divisé par l'erreur d'avant le choc). Un placebo dans le temps (faux choc en 2017T4) vérifie que la méthode ne crée pas d'effet.
 
 \paragraph{Datation.} Sur les images quotidiennes Black Marble (bande corrigée de la lune, pixels clairs de haute qualité), on calcule pour chaque nuit l'écart en log de Fnideq aux mêmes dates de 2017-2018, moins la médiane du même écart chez les donneuses. Une rupture unique de la moyenne est estimée par moindres carrés sur les dates du 15 août au 31 décembre 2019~; son intervalle à 90~\% vient d'un bootstrap par blocs de 7 nuits (999 tirages)\D{24}.
 
-\paragraph{Ampleur.} La lumière suit mieux la direction de l'activité que son ampleur \cite{roberts,henderson}. On traduit donc l'écart en «~équivalent PIB~» par une élasticité, la hausse du PIB en \% associée à 1~\% de lumière en plus. Sur 10 régions (celles dont le contour satellite correspond à la région du HCP) et 2015-2024, $\Delta\ln \text{PIB}_{rt} = \beta\, \Delta\ln L_{rt} + \delta_t + \varepsilon_{rt}$ donne $\hat\beta = 0{,}32$ (IC 95~\% par bootstrap par région~: 0,10 à 0,55~; $p = 0{,}015$)\D{40}, au milieu de l'intervalle publié pour le Maroc, 0,26 à 0,36 \cite{roberts}. Un filtre de Kalman fournit une seconde mesure~: lumière et dépôts bancaires reflètent une même activité cachée, que le filtre extrait en isolant ce que chaque série ajoute de propre (passage aux LED pour la lumière, retard pour les dépôts, qui sont un stock)\D{19}.
+\paragraph{Ampleur.} La lumière suit mieux la direction de l'activité que son ampleur \cite{henderson,roberts}. On traduit donc l'écart en «~équivalent PIB~» par une élasticité, la hausse du PIB en \% associée à 1~\% de lumière en plus. Sur 10 régions (celles dont le contour satellite correspond à la région du HCP) et 2015-2024, $\Delta\ln \text{PIB}_{rt} = \beta\, \Delta\ln L_{rt} + \delta_t + \varepsilon_{rt}$ donne $\hat\beta = 0{,}32$ (IC 95~\% par bootstrap par région~: 0,10 à 0,55~; $p = 0{,}015$)\D{40}, au milieu des valeurs publiées pour le Maroc, 0,26 à 0,36 selon le masque et la période \cite{roberts}. Un filtre de Kalman fournit une seconde mesure~: lumière et dépôts bancaires reflètent une même activité cachée, que le filtre extrait en isolant ce que chaque série ajoute de propre (passage aux LED pour la lumière, retard pour les dépôts, qui sont un stock)\D{19}.
 
 \paragraph{Discipline.} Chaque test a sa règle écrite et datée avant le calcul dans le journal des décisions du dépôt (notées D$n$ dans ce texte). Les variantes décidées après avoir vu un résultat sont signalées comme exploratoires.
 
@@ -137,7 +142,7 @@ Depuis 2019T4 & & & $-42{,}2$~\% \\
 \end{tabular}
 \end{table}
 
-L'écart combine deux mouvements~: depuis la réouverture, la jumelle progresse de 31~\% et Fnideq recule de 34~\% par rapport à son niveau d'avant le choc. Le rapport des RMSPE de Fnideq (12,8) est le plus élevé des 21 communes~: rang 1 aux deux tests, $p = 0{,}048$, le minimum atteignable. Le faux choc de 2017T4 ne produit aucun écart (rapport 0,94). \textbf{H1 est confirmée.} L'écart de la première phase, $-17$~\%, est mesuré pour l'essentiel avant le Covid (la frontière ferme à la mi-mars 2020).
+L'écart combine deux mouvements~: depuis la réouverture, la jumelle progresse de 30~\% et Fnideq recule de 34~\%, chacune par rapport à son niveau d'avant le choc. Le rapport des RMSPE de Fnideq (12,8) est le plus élevé des 21 communes~: rang 1 aux deux tests, $p = 0{,}048$, le minimum atteignable. Le faux choc de 2017T4 ne produit aucun écart (rapport 0,94). \textbf{H1 est confirmée.} L'écart de la première phase, $-17$~\%, est mesuré pour l'essentiel avant le Covid (la frontière ferme à la mi-mars 2020).
 
 \begin{figure}[!t]
 \centering
@@ -146,24 +151,24 @@ L'écart combine deux mouvements~: depuis la réouverture, la jumelle progresse 
 \label{fig:sc}
 \end{figure}
 
-\subsection{La rupture date du 26 octobre 2019}
+\subsection{La rupture date de l'automne 2019}
 
-L'estimateur de rupture place la date au 26 octobre 2019 (IC 90~\%~: 25 septembre - 12 décembre 2019), soit 17 jours après la fermeture du passage des porteurs (figure~\ref{fig:rupture}). Aucune date d'août n'entre dans l'intervalle~: la piste d'une suspension «~dès fin août~», avancée par une source de presse, est écartée\D{24}. Le choc se voit aussi de l'autre côté~: le nombre de camions embarqués (Ro-Ro) au port de Ceuta, d'où partaient les marchandises de la contrebande, baisse de 12,5~\% sur un an dès octobre 2019 et de 23 à 33~\% de novembre à février, quand celui de Melilla et de l'ensemble des ports espagnols progresse\D{31}~; de novembre 2019 à février 2020, les exportations espagnoles vers Ceuta reculent de 33~\% face à 69 partenaires (rang 5 sur 70, $p = 0{,}071$)\D{54}.
+L'estimateur de rupture place la date au 26 octobre 2019 (IC 90~\%~: 25 septembre - 12 décembre 2019), soit 17 jours après la fermeture du passage des porteurs, avec un saut de $-9$~\% (figure~\ref{fig:rupture}). L'intervalle couvre onze semaines~: la lumière date la rupture à l'automne 2019, pas au jour près. Aucune date d'août n'entre dans l'intervalle~: la piste d'une suspension «~dès fin août~», avancée par une source de presse, est écartée\D{24}. Le choc se voit aussi de l'autre côté~: le nombre de camions embarqués (Ro-Ro) au port de Ceuta, d'où partaient les marchandises de la contrebande, baisse de 12,5~\% sur un an dès octobre 2019 et de 23 à 33~\% de novembre à février, quand celui de Melilla et de l'ensemble des ports espagnols progresse\D{31}~; de novembre 2019 à février 2020, les exportations espagnoles vers Ceuta reculent de 33~\% face à 69 partenaires (rang 5 sur 70, $p = 0{,}071$)\D{54}.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=0.66\textwidth]{12_rupture_quotidienne_fnideq.png}
-\caption{Écart nuit par nuit de la lumière de Fnideq à celle des donneuses, août 2019 - mars 2020, chaque nuit comparée aux mêmes dates de 2017-2018. Zone colorée~: intervalle à 90~\% de la date de rupture. NASA Black Marble VNP46A2\D{24}.}
+\includegraphics[width=0.72\textwidth]{12_rupture_quotidienne_fnideq.png}
+\caption{Écart nuit par nuit de la lumière de Fnideq à celle des donneuses, août 2019 - mars 2020, chaque nuit comparée aux mêmes dates de 2017-2018. En haut, Fnideq moins la médiane des donneuses (référence)~; en bas, Fnideq seule (variante, rupture le 30 octobre). Zone colorée~: intervalle à 90~\% de la date de rupture. Pointillés~: dates avancées par les sources (31 août, 9 et 16 octobre). NASA Black Marble VNP46A2\D{24}.}
 \label{fig:rupture}
 \end{figure}
 
 \subsection{Robustesse}
 
-Le tableau~\ref{tab:robustesse} reprend les contrôles. Le rang 1 tient dans tous ceux qui étaient fixés à l'avance. Le contrôle décisif est l'arrêt de l'estimation en 2022T3~: les premiers passages documentés de l'éclairage public aux LED, que le capteur VIIRS voit mal, datent de novembre 2022 à Fnideq et de juin 2023 à Martil\D{20}. Avant eux, l'écart est déjà de $-28$~\%.
+Le tableau~\ref{tab:robustesse} reprend les contrôles. Le rang 1 tient dans sept des neuf contrôles fixés à l'avance. Les deux exceptions~: arrêtée en 2020T1, sur deux trimestres seulement, l'estimation place Fnideq au deuxième rang du test bilatéral et au premier du test unilatéral\D{32}~; avec le produit Black Marble non masqué, la date et l'ampleur tiennent, pas la significativité\D{18}. Le contrôle décisif est l'arrêt de l'estimation en 2022T3~: les premiers passages documentés de l'éclairage public aux LED, que le capteur VIIRS voit mal \cite{kyba}, datent de novembre 2022 à Fnideq et de juin 2023 à Martil\D{20}. Avant eux, l'écart est déjà de $-28$~\%.
 
 \begin{table}[!ht]
 \centering\small
-\caption{Robustesse. Écart moyen de la lumière depuis 2019T4~; rang de Fnideq au test bilatéral et au test unilatéral, sur 21 communes (20 sans Aïn Harrouda~; un seul test par permutation pour la différence-de-différences).}
+\caption{Robustesse. Écart moyen de la lumière depuis 2019T4~; rang de Fnideq au test bilatéral et au test unilatéral, sur 21 communes (20 sans Aïn Harrouda, 16 avec Black Marble non masqué~; un seul test par permutation pour la différence-de-différences).}
 \label{tab:robustesse}
 \begin{tabularx}{\textwidth}{@{}Yrcc@{}}
 \toprule
@@ -174,8 +179,10 @@ Différence-de-différences, test par permutation & $-46$~\% & 1 (0,048) & D17 \
 Sans la bande de 2 km le long de la frontière (halo de Sebta) & $-46$~\% & 1 et 1 (0,048) & D22 \\
 Sans les mois de juin (lumière parasite du solstice) & $-44$~\% & 1 et 1 (0,048) & D28 \\
 Sans l'été (tourisme, retour estival des Marocains de l'étranger) & $-45$~\% & 1 et 1 (0,048) & D28 \\
-Arrêt en 2022T3, avant tout passage aux LED & $-28$~\% & 1 et 1 (0,048) & D32 \\
+Arrêt en 2022T3, avant tout passage aux LED documenté & $-28$~\% & 1 et 1 (0,048) & D32 \\
+Arrêt en 2020T1, avant la fermeture de la frontière & $-17$~\% & 2 et 1 (0,10 ; 0,05) & D32 \\
 Masque de population au lieu du masque de lumière & $-42$~\% & 1 et 1 (0,048) & D43 \\
+Black Marble (NASA) non masqué, 15 villes & $-26$~\% & 5 et 2 (0,31 ; 0,13) & D18 \\
 Black Marble (NASA) masqué, \emph{exploratoire} & $-34$~\% & 1 et 1 (0,048) & D33 \\
 Sans Aïn Harrouda (60~\% de la jumelle), \emph{exploratoire} & $-41$~\% & 2 et 1 (0,10 ; 0,05) & D15, D67 \\
 \bottomrule
@@ -184,11 +191,11 @@ Sans Aïn Harrouda (60~\% de la jumelle), \emph{exploratoire} & $-41$~\% & 2 et 
 
 \subsection{Ampleur~: une fourchette, pas un point}
 
-Les mesures concordent sur le signe et divergent sur l'ampleur (tableau~\ref{tab:ampleur}). L'écart de lumière, $-42$~\% depuis fin 2019, correspond à 13 à 18~\% d'activité en moins avec l'élasticité de \cite{roberts}, 16~\% avec la nôtre. Depuis la réouverture, les deux mesures d'activité, équivalent PIB et filtre de Kalman, vont de $-16$~\% (équivalent PIB) à $-35$~\% (Kalman, villes côtières). Les dépôts confirment la direction sans dépendre de l'éclairage, mais leur ampleur dépend du groupe de comparaison~: face aux villes côtières, la jumelle s'appuie sur des banlieues de Casablanca en plein essor bancaire\D{38}. Les dépôts des seuls résidents, sans ceux des Marocains résidant à l'étranger (MRE), placent Fnideq au premier rang face aux villes côtières et au deuxième face au pays.
+Les mesures concordent sur le signe et divergent sur l'ampleur (tableau~\ref{tab:ampleur}). L'écart de lumière, $-42$~\% depuis fin 2019, correspond à 13 à 18~\% d'activité en moins avec l'élasticité de Roberts \cite{roberts}, 16~\% avec la nôtre. Cette fourchette sépare deux élasticités, ce n'est pas un intervalle de confiance~: avec l'incertitude de la nôtre (0,10 à 0,55), elle va de 5 à 26~\%. Depuis la réouverture, les deux mesures d'activité, équivalent PIB et filtre de Kalman, vont de $-16$~\% (équivalent PIB) à $-35$~\% (Kalman, villes côtières). Les dépôts confirment la direction sans dépendre de l'éclairage, mais leur ampleur dépend du groupe de comparaison~: face aux villes côtières, la jumelle s'appuie sur des banlieues de Casablanca en plein essor bancaire\D{38}. Les dépôts des seuls résidents, sans ceux des Marocains résidant à l'étranger (MRE), placent Fnideq au premier rang face aux villes côtières et au deuxième face au pays. Au test bilatéral, qui compte aussi les hausses, Fnideq est moins bien classée~: 2\textsuperscript{e} sur 16 et 7\textsuperscript{e} sur 37 pour l'indice fusionné, 2\textsuperscript{e} sur 16 et 13\textsuperscript{e} sur 38 pour les dépôts totaux, des villes en forte hausse passant devant.
 
 \begin{table}[!ht]
 \centering\small
-\caption{Ampleur selon la mesure. Rang de Fnideq au test unilatéral, calculé sur toute la période après le choc. Toutes les règles de comparaison ont été fixées avant le calcul.}
+\caption{Ampleur selon la mesure. Rang de Fnideq au test unilatéral, calculé sur toute la période après le choc. Toutes les règles de comparaison ont été fixées avant le calcul. Les dépôts des résidents sont mesurés par une différence de moyennes sur les encours de fin d'année, et ne se comparent pas ligne à ligne aux dépôts totaux~: par cette méthode, les dépôts totaux donnent $-22$~\% et $-17$~\%\D{47}.}
 \label{tab:ampleur}
 \begin{tabularx}{\textwidth}{@{}Ylrc@{}}
 \toprule
@@ -212,28 +219,31 @@ Dépôts des résidents, 37 villes du pays & fin 2019 - fin 2024 & $-18$~\% & 2/
 
 \textbf{H2 est confirmée en partie.} Fnideq décroche le plus fort dès le début~: $-17$~\% de lumière dès la première phase, contre $-10$~\% à M'diq et $-14$~\% à Martil (même méthode). Sur la lumière, les trois communes sont au premier rang du test unilatéral~; la fusion lumière-dépôts face aux villes du pays les départage~: $-22$~\% pour Fnideq depuis la réouverture, $-12$~\% pour M'diq, $-10$~\% pour Martil\D{34}. Les dépôts des résidents de Martil progressent même plus vite que ceux des villes côtières ($+13$~\%)\D{47}. Le choc est d'abord celui de Fnideq.
 
-\textbf{H3 n'est soutenue que dans sa version la plus faible.} Les zones sont bien construites~: le radar Sentinel-1 date le chantier de la ZAEF de 2021-2022 et celui de Haidara de 2022 à 2024\D{35}, ce que confirment Dynamic World, Esri et Sentinel-2\D{21,44,45}. Mais rien ne bouge autour~: dans un rayon de 2~km, le bâti suit le reste de la commune~; la lumière ne gagne rien autour de Haidara ($-4$~\%, $p = 0{,}63$) et gagne 29~\% autour de la ZAEF ($p = 0{,}10$), un gain confondu avec la réouverture de Bab Sebta, à 0,95~km\D{21}. À l'échelle de la ville, l'écart ne se referme pas~: il atteint déjà $-28$~\% avant tout passage aux LED, et rien ne bouge autour des zones. Le recensement des établissements de 2023 le confirme~: la part créée depuis 2020 (41~\%) est celle de la commune de comparaison médiane, et Fnideq garde un tissu de petits commerces (64,5~\% des établissements, la plus forte part des 23 communes) qui emploient peu~: 78 emplois permanents pour 1\,000 habitants, contre 129 pour la commune de comparaison médiane\D{63}.
+\textbf{H3 n'est pas confirmée telle qu'énoncée~: aucune partie de l'écart ne se referme.} Les zones sont bien construites~: le radar Sentinel-1 date le chantier de la ZAEF de 2021-2022 et celui de Haidara de 2022 à 2024\D{35}, ce que confirment Dynamic World, Esri et Sentinel-2\D{21,44,45}. Mais rien ne bouge autour~: dans un rayon de 2~km, le bâti suit le reste de la commune~; la lumière ne gagne rien autour de Haidara ($-4$~\%, $p = 0{,}63$) et gagne 29~\% autour de la ZAEF ($p = 0{,}10$), un gain confondu avec la réouverture de Bab Sebta, à 0,95~km\D{21}. À l'échelle de la ville, l'écart se creuse~: $-29$~\% pendant la fermeture, $-49$~\% depuis la réouverture, et déjà $-36$~\% sur les deux premiers trimestres de la réouverture, avant tout passage aux LED documenté\D{32}. Le recensement des établissements de 2023 le confirme~: la part créée depuis 2020 (41~\%) est celle de la commune de comparaison médiane, et Fnideq garde un tissu de petits commerces (64,5~\% des établissements, la plus forte part des 23 communes) qui emploient peu~: 78 emplois permanents pour 1\,000 habitants, contre 129 pour la commune de comparaison médiane\D{63}.
 
 \subsection{H4~: les habitants restent, l'activité part}
 
-Le choc n'a pas vidé la ville. Sa population stagne entre 2014 et 2024 ($-0{,}2$~\%, rang 3 sur 21, $p = 0{,}14$)\D{23}~; son bâti ne décroche pas au radar ($-4$~\%, $p = 0{,}40$)\D{35}~; le nombre d'appareils mesurés par Ookla suit celui des donneuses depuis la réouverture ($+1$~\%, rang 11 sur 18)\D{37}. On en déduit que c'est l'activité par habitant qui baisse, et le marché du travail le confirme~: entre les deux recensements, le chômage de Fnideq passe de 18,2~\% à 34,5~\%, soit $+16$ points contre $+2$ en moyenne dans les 11 autres municipalités de la région, et ses actifs occupés évoluent de $-33$~\% par rapport à ces municipalités (rang 1 sur 12, $p = 0{,}083$, exploratoire)\D{62}. Avec une règle fixée avant de voir les données, son chômage de 2024 est le plus élevé des 21 villes côtières (la suivante~: 25,8~\%~; médiane~: 17,6~\%) et son taux d'emploi le plus bas, 29,5~\% ($p = 0{,}048$)\D{64}. En revanche, la pauvreté multidimensionnelle, qui mesure l'éducation, le logement et l'accès aux services, et non le revenu, baisse presque comme ailleurs ($-30$~\%, rang 8 sur 21)\D{23}. \textbf{H4 est confirmée par l'emploi, pas par la pauvreté multidimensionnelle.}
+Le choc n'a pas vidé la ville, mais elle a cessé de croître. Sa population stagne entre 2014 et 2024 ($-0{,}2$~\%, rang 3 sur 21, $p = 0{,}14$), quand la médiane des 20 villes de comparaison gagne 42~\%\D{23}~; son bâti ne décroche pas au radar ($-4$~\%, $p = 0{,}40$)\D{35}~; le nombre d'appareils mesurés par Ookla suit celui des donneuses depuis la réouverture ($+1$~\%, rang 11 sur 18)\D{37}. On en déduit que c'est l'activité par habitant qui baisse, et le marché du travail le confirme~: entre les deux recensements, le chômage de Fnideq passe de 18,2~\% à 34,5~\%, soit $+16$ points contre $+2$ en moyenne dans les 11 autres municipalités de la région, et ses actifs occupés reculent de 32~\% (de 23\,495 à 16\,061), le plus fort recul des 12 municipalités (rang 1 sur 12, $p = 0{,}083$, exploratoire)\D{62}. Avec une règle fixée avant de voir les données, son chômage de 2024 est le plus élevé des 21 villes côtières (la suivante~: 25,8~\%~; médiane~: 17,6~\%) et son taux d'emploi le plus bas, 29,5~\% ($p = 0{,}048$)\D{64}. En revanche, la pauvreté multidimensionnelle, qui mesure l'éducation, le logement et l'accès aux services, et non le revenu, baisse presque comme ailleurs ($-30$~\%, rang 8 sur 21)\D{23}. \textbf{H4 est confirmée par l'emploi, pas par la pauvreté multidimensionnelle.}
 
 %-------------------------------------------------------------------
 \section{Validité et limites}
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{LED.} Le passage aux LED peut gonfler l'ampleur après novembre 2022 ; il ne peut expliquer ni la date, ni le signe, ni le rang, établis avant lui ($-28$~\%, rang 1)\D{32}.
-\item \textbf{Dérive lumière-dépôts.} Dans la zone de Tétouan, la lumière croît moins vite que les dépôts dès 2014, avant le choc\D{19,34}~; nos données ne permettent pas d'en isoler la cause. C'est une raison de plus pour ne pas lire l'ampleur de la lumière brute. Hors grands chocs, lumière et dépôts ne varient ensemble d'un trimestre à l'autre guère plus qu'au hasard\D{30}~: seuls les écarts durables sont lisibles.
-\item \textbf{Composition de la jumelle.} Aïn Harrouda pèse 60~\%~; sans elle, l'écart est de $-41$~\% (exploratoire). L'ampleur des dépôts varie de $-8$~\% à $-23$~\% selon le groupe de comparaison\D{27,38}.
-\item \textbf{Validité externe.} Appliquée à Nador et Beni Ansar après la fin de la contrebande avec Melilla, la méthode ne détecte rien (lumière $-1$~\% et $-4$~\%)\D{26}. Le décrochage de Fnideq n'est pas celui de toute ville frontalière.
-\item \textbf{Granularité des $p$-valeurs.} Avec 20 donneuses, $p$ ne descend pas sous 0,048 ; les tests à 12 ou 16 unités plafonnent à 0,083 et 0,063.
-\item \textbf{Ce qui n'a pas pu être mesuré.} Le scraping d'annonces prévu à la candidature est interdit par les conditions des sites visés\D{36}~; le contour de la zone de Haidara n'est pas validé\D{50}~; les limites communales viennent de GADM 4.1, base mondiale des limites administratives.
+\item \textbf{Dérive lumière-dépôts.} Dans la zone de Tétouan, la lumière croît moins vite que les dépôts dès 2014, avant le choc\D{19,34}~; nos données ne permettent pas d'en isoler la cause. C'est une raison de plus pour ne pas lire l'ampleur de la lumière brute. Hors grands chocs, lumière et dépôts ne varient ensemble d'un trimestre à l'autre guère plus qu'au hasard\D{30}~: seuls les écarts durables sont lisibles. Pour l'indice fusionné et les dépôts, le faux choc de 2017T4 donne un écart petit mais non nul (rapports de 3,6 à 4,9, contre 0,94 pour la lumière)\D{16,19,34}.
+\item \textbf{Composition de la jumelle.} Aïn Harrouda pèse 60~\%~; sans elle, l'écart est de $-41$~\% (exploratoire). L'ampleur des dépôts varie de $-8$~\% à $-23$~\% selon le groupe de comparaison\D{27,38}. La jumelle est faite de villes en forte croissance démographique~: une partie de l'écart peut venir de la population, qui stagne à Fnideq.
+\item \textbf{Élasticité.} Elle est estimée sur les variations annuelles de régions (trimestrielles et nationales chez Roberts \cite{roberts})~; l'appliquer à l'écart durable d'une commune est une extrapolation. Sans 2020 et 2021, elle vaut 0,24 ($p = 0{,}078$)\D{29,40}.
+\item \textbf{Facteur commun à l'aire de Tétouan.} La lumière de Tétouan, exclue des donneuses, baisse autant que celle de Fnideq (indice annuel de 57 et 73 en 2025 dans ses deux arrondissements, contre 65 à Fnideq)~: un facteur commun à l'aire urbaine, choc diffusé ou éclairage, n'est pas exclu.
+\item \textbf{Validité externe.} Appliquée à Nador et Beni Ansar après la fin de la contrebande avec Melilla, la méthode ne détecte rien sur la lumière ($-1$~\% et $-4$~\%)~; les dépôts y reculent sans être significatifs\D{26}. Le décrochage de Fnideq n'est pas celui de toute ville frontalière.
+\item \textbf{Granularité des $p$-valeurs.} Avec 20 donneuses, $p$ ne descend pas sous 0,048 ; les tests à 12 ou 16 unités ne descendent pas sous 0,083 et 0,063.
+\item \textbf{Ce qui n'a pas pu être mesuré.} Le scraping d'annonces prévu à la candidature est interdit par les conditions des sites visés\D{36}~; le contour de la zone de Haidara n'est pas validé\D{50}.
+\item \textbf{Limites communales.} Elles viennent de GADM 4.1, base mondiale des limites administratives, et non d'un découpage officiel.
 \end{itemize}
 
 %-------------------------------------------------------------------
 \section{Conclusion et implications}
 
-Fnideq a décroché à la date du choc, plus fortement que toute ville comparable, et l'écart ne s'est pas refermé près de sept ans après. La lumière en donne la date et le signe, les dépôts et le recensement en confirment le sens~; l'ampleur se lit en fourchette, de 13 à 18~\% d'activité en moins depuis fin 2019. Trois implications en découlent.
+Fnideq a décroché à la date du choc, plus fortement que toute ville comparable, et l'écart ne s'est pas refermé près de sept ans après. Deux mesures indépendantes la placent au premier rang des 21 villes ($p = 0{,}048$ chacune)~: la lumière satellitaire, 42~\% sous sa trajectoire depuis fin 2019, et le chômage du recensement, 34,5~\% en 2024 contre 18,2~\% en 2014 (le rang porte sur le niveau de 2024). La lumière en donne la date et le signe, les dépôts en confirment le sens~; l'ampleur se lit en fourchette, de 13 à 18~\% d'activité en moins depuis fin 2019. Trois implications en découlent.
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Cibler l'emploi des habitants restés.} La population et le bâti sont stables, le chômage a presque doublé~: la reconversion se joue sur l'emploi local, pas sur l'attractivité résidentielle.
@@ -241,7 +251,7 @@ Fnideq a décroché à la date du choc, plus fortement que toute ville comparabl
 \item \textbf{Suivre la commune chaque mois.} L'indice fusionné lumière-dépôts se met à jour au rythme des données et compare Fnideq à des villes témoins~; il est livré avec un tableau de bord, en complément d'un recensement décennal. Il sert à repérer des écarts durables, pas à juger un mois isolé.
 \end{enumerate}
 
-\paragraph{Reproductibilité.} Code, données dérivées et journal des 86 décisions sont dans le dépôt \texttt{zakariabouy/fnideq-datathon}~; \texttt{docs/REPRODUIRE.md} décrit la chaîne complète, et \texttt{python -m src.verifier} contrôle la cohérence des tables. Relancée sur macOS avec les mêmes versions des bibliothèques, la chaîne redonne à l'identique 97 tables sur 190~; les autres dépendent de l'optimiseur du contrôle synthétique et varient de quelques dixièmes de point ($-42{,}0$~\% au lieu de $-42{,}2$~\%), sans changer aucun rang cité~; la $p$-valeur de l'élasticité passe de 0,015 à 0,016 (\texttt{docs/VERIFICATION\_RAPPORT.md}).
+\paragraph{Reproductibilité.} Code, données dérivées et journal des 86 décisions sont dans le dépôt \texttt{zakariabouy/fnideq-datathon}~; \texttt{docs/REPRODUIRE.md} décrit la chaîne complète, et \texttt{python -m src.verifier} contrôle la cohérence des tables. Relancée sur macOS avec les mêmes versions des bibliothèques, la chaîne redonne les mêmes rangs et les mêmes conclusions~: 97 tables sur 190 sont identiques à l'octet, les autres dépendent de l'optimiseur du contrôle synthétique et varient de quelques dixièmes de point ($-42{,}0$~\% au lieu de $-42{,}2$~\%), sans changer aucun rang cité~; la $p$-valeur de l'élasticité passe de 0,015 à 0,016 (\texttt{docs/VERIFICATION\_RAPPORT.md}).
 
 %-------------------------------------------------------------------
 \small
@@ -250,13 +260,14 @@ Fnideq a décroché à la date du choc, plus fortement que toute ville comparabl
 \bibitem{abadie2015} A.~Abadie, A.~Diamond, J.~Hainmueller (2015). Comparative politics and the synthetic control method. \emph{American Journal of Political Science} 59(2), 495-510.
 \bibitem{elvidge} C.~D.~Elvidge, K.~Baugh, M.~Zhizhin, F.-C.~Hsu, T.~Ghosh (2017). VIIRS night-time lights. \emph{International Journal of Remote Sensing} 38(21), 5860-5879.
 \bibitem{henderson} J.~V.~Henderson, A.~Storeygard, D.~N.~Weil (2012). Measuring economic growth from outer space. \emph{American Economic Review} 102(2), 994-1028.
+\bibitem{kyba} C.~C.~M.~Kyba et al. (2017). Artificially lit surface of Earth at night increasing in radiance and extent. \emph{Science Advances} 3(11), e1701528.
 \bibitem{roberts} M.~Roberts (2021). Tracking economic activity in response to the COVID-19 crisis using nighttime lights~: the case of Morocco. \emph{Development Engineering} 6, 100067~; Banque mondiale, Policy Research Working Paper 9538.
 \bibitem{roman} M.~O.~Román et al. (2018). NASA's Black Marble nighttime lights product suite. \emph{Remote Sensing of Environment} 210, 113-143. doi:10.1016/j.rse.2018.03.017.
 \bibitem{fnh} Finances News Hebdo. Lutte contre la contrebande~: et maintenant~? \url{https://www.fnh.ma/article/actualite-politique/lutte-contre-la-contrebande-et-maintenant}.
 \bibitem{big} \emph{Borders in Globalization Review}, citant Yabiladi, sur la fermeture de Tarajal~II le 9 octobre 2019. \url{https://journals.uvic.ca/index.php/bigreview/article/view/19862/8810}.
 \bibitem{erips2} \emph{e-RIPS, Revista Internacional de Pensamiento Social} (Université de Séville), sur la fermeture de la frontière en mars 2020. \url{https://revistascientificas.us.es/index.php/erips/article/download/21163/20197/97045}.
-\bibitem{map} MAP, via Médias24 (13/02/2022). Les premiers commerçants accueillis à la nouvelle zone d'activités économiques de Fnideq.
-\bibitem{medias24} Médias24 (17/05/2022). Réouverture du point de passage de Sebta.
+\bibitem{map} MAP, via Médias24 (13/02/2022). Les premiers commerçants accueillis à la nouvelle zone d'activités économiques de Fnideq. \url{https://medias24.com/2022/02/13/les-premiers-commercants-accueillis-a-la-nouvelle-zone-dactivites-economiques-de-fnideq/}.
+\bibitem{medias24} Médias24 (17/05/2022). Réouverture du point de passage de Sebta. \url{https://medias24.com/2022/05/17/en-video-reouverture-du-point-de-passage-de-sebta/}.
 \end{thebibliography}
 
 \end{document}
