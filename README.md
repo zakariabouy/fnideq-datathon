@@ -1,10 +1,32 @@
-# Fnideq après la contrebande
+<h1 align="center">Fnideq après la contrebande</h1>
 
-**Mesurer la reconversion économique d'un territoire frontalier par les données satellitaires.**
+<p align="center">
+  <b>Mesurer la reconversion économique d'un territoire frontalier par les données satellitaires.</b>
+</p>
 
-Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al Hoceima · thématique 05, « Économie territoriale en temps quasi réel »
+<p align="center">
+  Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al Hoceima<br>
+  Thématique 05, « Économie territoriale en temps quasi réel »
+</p>
 
-[**Rapport (10 pages)**](reports/rapport_scientifique.pdf) · [**Slides (15)**](reports/slides_fnideq.pdf) · [**Présentation en ligne**](https://fnideq-apres-la-contrebande.vercel.app) · [**Tableau de bord**](https://fnideq-datathon.streamlit.app) · [**Dataset**](data/processed/) et [**dictionnaire**](data/processed/DICTIONNAIRE.md) · [**Récit 3D**](presentation/versions.html) · [**Journal des décisions**](docs/DECISIONS.md)
+<p align="center">
+  <a href="https://fnideq-apres-la-contrebande.vercel.app"><img alt="Présentation en ligne" src="https://img.shields.io/badge/Pr%C3%A9sentation_3D-en_ligne-000000?logo=vercel&logoColor=white"></a>
+  <a href="https://fnideq-datathon.streamlit.app"><img alt="Tableau de bord" src="https://img.shields.io/badge/Tableau_de_bord-Streamlit-FF4B4B?logo=streamlit&logoColor=white"></a>
+  <a href="reports/rapport_scientifique.pdf"><img alt="Rapport" src="https://img.shields.io/badge/Rapport-10_pages-1F4E79"></a>
+  <a href="docs/DECISIONS.md"><img alt="Journal des décisions" src="https://img.shields.io/badge/D%C3%A9cisions-D1_%C3%A0_D87-2E7D32"></a>
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="reports/rapport_scientifique.pdf"><b>Rapport (10 pages)</b></a> ·
+  <a href="reports/slides_fnideq.pdf"><b>Slides (15)</b></a> ·
+  <a href="https://fnideq-apres-la-contrebande.vercel.app"><b>Présentation en ligne</b></a> ·
+  <a href="https://fnideq-datathon.streamlit.app"><b>Tableau de bord</b></a><br>
+  <a href="data/processed/"><b>Dataset</b></a> et
+  <a href="data/processed/DICTIONNAIRE.md"><b>dictionnaire</b></a> ·
+  <a href="presentation/versions.html"><b>Récit 3D</b></a> ·
+  <a href="docs/DECISIONS.md"><b>Journal des décisions</b></a>
+</p>
 
 ---
 
@@ -14,7 +36,8 @@ Datathon Data-Territoires 2026 · HCP, direction régionale Tanger-Tétouan-Al H
 
 **La méthode.** On suit l'activité de chaque commune, mois par mois, avec la lumière nocturne vue par satellite. On compare Fnideq à une « jumelle » : un mélange de 20 villes côtières non touchées, qui reproduit sa trajectoire d'avant le choc (contrôle synthétique). Le Covid touche aussi ces villes : il s'annule dans l'écart. Les données du HCP et une dizaine d'autres sources vérifient ensuite le résultat.
 
-**Le résultat.** Fnideq a décroché, et la zone d'activités ouverte en 2022 n'a pas refermé l'écart.
+> [!IMPORTANT]
+> **Le résultat.** Fnideq a décroché, et la zone d'activités ouverte en 2022 n'a pas refermé l'écart.
 
 | | |
 |---|---|
