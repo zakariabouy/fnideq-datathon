@@ -84,3 +84,6 @@ presentation/blender/*
 
 # Instructions locales de travail, non versionnées
 CLAUDE.md
+
+# Version PDF des slides : gardée en local, se régénère avec python -m src.viz.slides --pdf
+reports/slides_fnideq.pdf

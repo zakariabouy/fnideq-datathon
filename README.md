@@ -19,7 +19,6 @@
 
 <p align="center">
   <a href="reports/rapport_scientifique.pdf"><b>Rapport (10 pages)</b></a> ·
-  <a href="reports/slides_fnideq.pdf"><b>Slides (15)</b></a> ·
   <a href="https://fnideq-apres-la-contrebande.vercel.app"><b>Présentation en ligne</b></a> ·
   <a href="https://fnideq-datathon.streamlit.app"><b>Tableau de bord</b></a><br>
   <a href="data/processed/"><b>Dataset</b></a> et
@@ -55,7 +54,6 @@
 | Livrable | Où le trouver |
 |---|---|
 | Rapport final, 10 pages (D86, D87) | [reports/rapport_scientifique.pdf](reports/rapport_scientifique.pdf) ; source LaTeX dans [reports/rapport/](reports/rapport/) |
-| Version PDF de secours de la présentation 3D (15 diapositives) | [reports/slides_fnideq.pdf](reports/slides_fnideq.pdf) |
 | Présentation en ligne | [fnideq-apres-la-contrebande.vercel.app](https://fnideq-apres-la-contrebande.vercel.app) : le récit 3D du pitch, sans rien installer |
 | Tableau de bord | En ligne : [fnideq-datathon.streamlit.app](https://fnideq-datathon.streamlit.app), en accès privé jusqu'au 13 décembre 2026. En local : `streamlit run app/tableau_de_bord.py` |
 | Dataset final | [dataset_final_mensuel.csv](data/processed/dataset_final_mensuel.csv) : une ligne par commune et par mois, 2014-2026. [dataset_final_communes.csv](data/processed/dataset_final_communes.csv) : une ligne par commune |
